@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Motion";
 import { ButtonLink } from "@/components/ui/Button";
-import { Header, LotusMark } from "@/components/ui/Header";
+import { Header } from "@/components/ui/Header";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { landingContent } from "@/modules/landing/content";
@@ -16,8 +17,8 @@ export function NotFound() {
       <Header />
       <main className="flex grow items-center justify-center px-6 py-16">
         <Stagger onMount stagger={0.08} className="flex max-w-[420px] flex-col items-center gap-3 text-center">
-          <StaggerItem variant="popIn" className="flex size-16 items-center justify-center rounded-[18px] bg-maroon text-gold">
-            <LotusMark size={34} />
+          <StaggerItem variant="popIn" className="size-16 overflow-hidden rounded-[18px]">
+            <Image src="/brand/app-icon-maroon.svg" alt="" width={64} height={64} unoptimized className="size-16" />
           </StaggerItem>
           <StaggerItem aria-hidden className="font-serif text-6xl leading-none font-bold text-gold">404</StaggerItem>
           <StaggerItem

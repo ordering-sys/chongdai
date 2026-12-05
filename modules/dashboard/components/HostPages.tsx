@@ -89,5 +89,5 @@ export function EditorPage() {
 export function TemplatePickerPage() {
   const isClient = useIsClient();
   if (!isClient) return <DashboardSkeleton variant="form" />;
-  return <RequireSession fallback={<DashboardSkeleton variant="form" />}>{() => <TemplatePicker />}</RequireSession>;
+  return <RequireSession fallback={<DashboardSkeleton variant="form" />}>{(session) => <TemplatePicker session={session} />}</RequireSession>;
 }

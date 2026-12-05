@@ -17,12 +17,21 @@ const qrCells = (() => {
   return cells;
 })();
 
-export function MockQr({ className }: { className?: string }) {
+/** `logo` puts the Chongdai app icon in the centre, as branded KHQR codes do. */
+export function MockQr({ className, logo = false }: { className?: string; logo?: boolean }) {
   return (
-    <div className={cn("grid grid-cols-[repeat(21,minmax(0,1fr))]", className)} aria-hidden>
-      {qrCells.map((on, i) => (
-        <div key={i} className={cn("aspect-square", on ? "bg-charcoal" : "bg-white")} />
-      ))}
+    <div className={cn("relative", className)} aria-hidden>
+      <div className="grid grid-cols-[repeat(21,minmax(0,1fr))]">
+        {qrCells.map((on, i) => (
+          <div key={i} className={cn("aspect-square", on ? "bg-charcoal" : "bg-white")} />
+        ))}
+      </div>
+      {logo && (
+        <span className="absolute inset-0 flex items-center justify-center">
+          {/* eslint-disable-next-line @next/next/no-img-element -- tiny decorative SVG */}
+          <img src="/brand/mark-gold.svg" alt="" className="size-[26%] rounded-full bg-white p-[2%]" />
+        </span>
+      )}
     </div>
   );
 }

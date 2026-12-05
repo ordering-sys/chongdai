@@ -1,6 +1,6 @@
 # Supabase and payment setup
 
-Step-by-step setup for TheabKa's backend: Supabase (Postgres, Auth, Storage) and KHQR payments through Bakong. Run the steps in order. The schema lives in `supabase/migrations/`; never edit an applied migration, add a new one.
+Step-by-step setup for Chongdai's backend: Supabase (Postgres, Auth, Storage) and KHQR payments through Bakong. Run the steps in order. The schema lives in `supabase/migrations/`; never edit an applied migration, add a new one.
 
 ## Environment variables
 
@@ -17,7 +17,7 @@ Put these in `.env.local` (development) and in Vercel. `NEXT_PUBLIC_*` values ar
 | `PAYMENT_WEBHOOK_SIGNATURE_HEADER` | server | signature header name, default `x-signature` |
 | `PAYMENT_CONFIRM_WEBHOOKS` | server | `true` re-confirms each webhook with the provider's status API |
 | `BAKONG_ACCOUNT_ID` | server | receiving Bakong account, e.g. `name@bank` |
-| `BAKONG_MERCHANT_NAME` | server | name shown in the KHQR (default TheabKa) |
+| `BAKONG_MERCHANT_NAME` | server | name shown in the KHQR (default Chongdai) |
 | `BAKONG_MERCHANT_CITY` | server | city in the KHQR (default Phnom Penh) |
 | `BAKONG_API_TOKEN` | **secret**, server | Bakong Open API token |
 | `BAKONG_API_URL` | server | Bakong Open API base URL |
@@ -55,7 +55,11 @@ The migrations create:
 | `20261124110000_rsvp_limits_and_upgrades.sql` | `plans.max_rsvps`, the RSVP limit and burst throttle, and `payments.kind` for Basic → Premium upgrades |
 | `20261124120000_invitation_guests.sql` | `invitation_guests` (personal links, Premium), the guest-facing greeting functions, and `rsvps.invited_guest_id` |
 | `20261124130000_guest_companions.sql` | Replaces `with_family` with `companion` on `invitation_guests` |
+| `20261125100000_template_blush_pavilion.sql` | Adds the Premium wedding template Blush Pavilion (`decor: "pavilion"` in its theme) |
+| `20261201090000_songs_bucket.sql` | Public `songs` bucket (15 MB, audio only, read-only for everyone) for the built-in songs in `music_tracks` |
+| `20261201100000_invitations_song_urls.sql` | Moves invitations saved with an old song url (`/music/<id>.mp3` or a YouTube link) to the current `music_tracks` url. Apply after the song urls point at the `songs` bucket. |
 | `20261125090000_gift_ledger.sql` | `plans.gift_ledger` and `gift_entries` (the host's gift ledger, Premium, owner-only RLS, read-only after the online period), and adds the ledger to the retention purge |
+| `20261203090000_plan_prices.sql` | New plan prices: Basic 900 cents / 36,000 riel, Premium 2,500 cents / 100,000 riel (upgrade 1,600 / 64,000) |
 
 Optional: regenerate the TypeScript types once linked:
 
@@ -66,7 +70,7 @@ npx supabase gen types typescript --linked > lib/supabase/database.types.ts
 Check in the dashboard afterwards:
 
 - **Table Editor**: every table shows "RLS enabled".
-- **Storage**: buckets `photos`, `music`, `gift-qr` exist, are **not public**, with a 10 MB limit.
+- **Storage**: buckets `photos`, `music`, `gift-qr` exist, are **not public**, with a 10 MB limit. Bucket `songs` is **public** (built-in songs only).
 - **Database > Functions**: `mark_payment_paid` exists. It must not be executable by `anon` or `authenticated` (the migration revokes it).
 
 ## 3. Auth: 6-digit email code
@@ -80,7 +84,7 @@ Hosts sign in (and register, on first use) with their email: the app sends a 6-d
      1. Create a personal access token at <https://supabase.com/dashboard/account/tokens>.
      2. Add it to `.env` as `SUPABASE_ACCESS_TOKEN=...` (it's an account-level secret; remove it when done).
      3. Run `node --env-file=.env scripts/push-email-templates.mjs --dry-run` to check, then without `--dry-run` to apply.
-   - **Dashboard.** Go to **Authentication > Emails > Templates**. In **Magic Link** and in **Confirm signup**, set the subject to `លេខកូដ TheabKa · Your TheabKa code` and paste the HTML from `otp-code.html` (without the comment at the top) as the body. Make sure `{{ .ConfirmationURL }}` no longer appears anywhere.
+   - **Dashboard.** Go to **Authentication > Emails > Templates**. In **Magic Link** and in **Confirm signup**, set the subject to `លេខកូដ Chongdai · Your Chongdai code` and paste the HTML from `otp-code.html` (without the comment at the top) as the body. Make sure `{{ .ConfirmationURL }}` no longer appears anywhere.
 
    Don't use `supabase config push` for this: it pushes the whole Auth config and would overwrite dashboard settings such as Google sign-in and SMTP.
 3. **Code length 6.** The script sets it. If you used the dashboard, set **Email OTP Length** to `6` under **Authentication > Providers > Email** (the app accepts 6 to 8 digits as a safety net, but the screen says 6). Keep **Email OTP Expiration** at 600 to 3600 s.
@@ -104,20 +108,20 @@ The app has no email code of its own: Supabase Auth sends the codes, so Resend i
      | Field | Value |
      | --- | --- |
      | Sender email | `no-reply@mail.your-domain.com` (must be on the verified domain) |
-     | Sender name | `TheabKa ធៀបការ` |
+     | Sender name | `Chongdai ចងដៃ` |
      | Host | `smtp.resend.com` |
      | Port | `465` (or `587` if 465 is blocked) |
      | Username | `resend` |
      | Password | your Resend API key |
 
 4. **Raise Supabase's email rate limit.** With custom SMTP on, go to **Authentication → Rate Limits** and set **emails per hour** to what your Resend plan allows (Supabase's default is low). Keep the per-user limits.
-5. **Test.** Sign in at `/signin` with a Gmail, a Yahoo and an Outlook address. Check that the code arrives in the inbox (not spam) and the sender shows as TheabKa. Delivery logs are in Resend under **Emails**; failures on the Supabase side show in **Authentication → Logs**.
+5. **Test.** Sign in at `/signin` with a Gmail, a Yahoo and an Outlook address. Check that the code arrives in the inbox (not spam) and the sender shows as Chongdai. Delivery logs are in Resend under **Emails**; failures on the Supabase side show in **Authentication → Logs**.
 
 Treat the Resend API key as a secret: it lives only in Supabase's SMTP settings, never in this repo or `.env`.
 
 ## 4. Auth: Google
 
-Google sign-in runs on the app's own domain, so Google's account picker says "to continue to YOUR-DOMAIN" (or "TheabKa" once the consent screen is verified) instead of `YOUR-PROJECT-REF.supabase.co`:
+Google sign-in runs on the app's own domain, so Google's account picker says "to continue to YOUR-DOMAIN" (or "Chongdai" once the consent screen is verified) instead of `YOUR-PROJECT-REF.supabase.co`:
 
 `/auth/google` → Google → `/auth/google/callback` → the server swaps Google's code for an ID token → `supabase.auth.signInWithIdToken()` sets the normal Supabase session → redirect to `?next=` (same-site paths only, default `/app`).
 
@@ -125,7 +129,7 @@ Google sign-in runs on the app's own domain, so Google's account picker says "to
    - Authorized JavaScript origins: `http://localhost:3000`, `https://YOUR-DOMAIN`
    - Authorized redirect URIs: `http://localhost:3000/auth/google/callback`, `https://YOUR-DOMAIN/auth/google/callback`
    - Google doesn't accept wildcards, so Vercel preview URLs can't use Google sign-in (use the email code there), unless you add each preview URL by hand.
-2. Configure the OAuth consent screen (app name TheabKa, support email, scopes `email`, `profile`, `openid`). For verification, the authorized domain is YOUR-DOMAIN only; `supabase.co` is no longer needed.
+2. Configure the OAuth consent screen (app name Chongdai, support email, scopes `email`, `profile`, `openid`). For verification, the authorized domain is YOUR-DOMAIN only; `supabase.co` is no longer needed.
 3. In Supabase **Authentication > Sign In / Providers > Google**: enable it and put the Client ID in **Client IDs**. Supabase checks that the ID token was issued for one of these IDs. Leave **Skip nonce checks** off.
 4. Set `NEXT_PUBLIC_GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env` and in Vercel (see `docs/environment.md`).
 
@@ -141,6 +145,16 @@ The migration creates the buckets and policies. Nothing to click, but verify:
 - Owners can upload only into their own folder for an invitation they own. Music uploads also require a Premium invitation.
 - Anyone can read files of a **live** invitation (through signed URLs). Draft files are visible only to the owner.
 - If you change limits, do it in a new migration, not in the dashboard, so environments stay in sync.
+
+### Built-in songs (`songs` bucket)
+
+Built-in songs are public files, not host data:
+
+1. In **Storage > songs**, upload an audio file you have the rights to (e.g. `sarika.mp3`).
+2. Copy its public URL: `<SUPABASE_URL>/storage/v1/object/public/songs/sarika.mp3`.
+3. In **Table Editor > music_tracks**, paste it into that song's `url` (and keep `active` on).
+
+The app reads songs from `music_tracks`, so the editor and guest pages pick up the change. Invitations that already chose a song keep their old url until the host picks it again, or until you apply `20261201100000_invitations_song_urls.sql`, which moves them to the current urls (safe to run again after later url changes). The app can't write to this bucket; only the dashboard or the service role can.
 
 ### Deleting drafts
 
@@ -172,11 +186,11 @@ To test, publish an invitation with the sandbox, then in the SQL editor move it 
 
 ## 6. Payments
 
-Pricing comes from the `plans` table: Basic 500 cents / 20,000 riel (3 photos, 150 RSVPs), Premium 1,500 cents / 60,000 riel (6 photos, custom music, unlimited RSVPs). The server computes the amount from the invitation's template tier; the client never sends an amount.
+Pricing comes from the `plans` table: Basic 900 cents / 36,000 riel (3 photos, 150 RSVPs), Premium 2,500 cents / 100,000 riel (6 photos, custom music, unlimited RSVPs). The server computes the amount from the invitation's template tier; the client never sends an amount.
 
 ### Upgrades (Basic → Premium)
 
-A live Basic invitation can pay the difference (1,000 cents / 40,000 riel) from its pay page: POST `/api/payments/khqr` with `upgrade: true`. The payment row has `kind = 'upgrade'` and `plan = 'premium'`; `mark_payment_paid()` raises `paid_tier` to Premium and keeps `published_at`, so the link doesn't change. Purged invitations can't be upgraded.
+A live Basic invitation can pay the difference (1,600 cents / 64,000 riel) from its pay page: POST `/api/payments/khqr` with `upgrade: true`. The payment row has `kind = 'upgrade'` and `plan = 'premium'`; `mark_payment_paid()` raises `paid_tier` to Premium and keeps `published_at`, so the link doesn't change. Purged invitations can't be upgraded.
 
 ### RSVP limits
 
@@ -211,7 +225,7 @@ If anything is missing, POST `/api/payments/khqr` refuses with HTTP 422 `{"error
 To test the webhook locally:
 
 ```bash
-BODY='{"provider_ref":"TK...","status":"paid","amount":500,"currency":"USD"}'
+BODY='{"provider_ref":"TK...","status":"paid","amount":900,"currency":"USD"}'
 SIG=$(printf '%s' "$BODY" | openssl dgst -sha256 -hmac "$PAYMENT_WEBHOOK_SECRET" -hex | sed 's/^.* //')
 curl -X POST http://localhost:3000/api/payments/webhook \
   -H "content-type: application/json" -H "x-signature: $SIG" -d "$BODY"

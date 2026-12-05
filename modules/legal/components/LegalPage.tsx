@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Motion";
-import { Card } from "@/components/ui/Card";
 import { Header } from "@/components/ui/Header";
 import { cn } from "@/lib/cn";
 import { COMPANY, LEGAL_UPDATED } from "@/lib/company";
@@ -31,7 +30,7 @@ function formatUpdated(date: string, lang: Lang) {
   return `${formatDayMonth(date, lang)} ${lang === "km" ? `ឆ្នាំ${toKhmerNumerals(year)}` : year}`;
 }
 
-function Block({ block }: { block: LegalBlock }) {
+function Block({ block, newTab }: { block: LegalBlock; newTab: string }) {
   if (typeof block === "string") return <p>{block}</p>;
   if ("list" in block) {
     return (
@@ -45,6 +44,8 @@ function Block({ block }: { block: LegalBlock }) {
       {block.text}{" "}
       <a href={block.link.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-maroon underline">
         {block.link.label}
+        <span aria-hidden> ↗</span>
+        <span className="sr-only"> {newTab}</span>
       </a>
     </p>
   );
@@ -76,19 +77,32 @@ export function LegalPage({ kind, content }: { kind: Kind; content: Record<Lang,
         <p className="mt-6">{doc.intro}</p>
         </Reveal>
 
+        {/* Anchors are numbered, not named, so a link works in both languages (e.g. /privacy#section-5). */}
+        <nav aria-labelledby="legal-contents" className="mt-6 rounded-card bg-ivory px-4 py-3">
+          <h2 id="legal-contents" className="text-sm font-bold">{ui.contents}</h2>
+          <ol className="mt-1 text-sm">
+            {doc.sections.map((section, i) => (
+              <li key={section.heading}>
+                <a href={`#section-${i + 1}`} className="flex min-h-11 items-center text-maroon underline-offset-2 hover:underline">
+                  {lang === "km" ? toKhmerNumerals(i + 1) : i + 1}. {section.heading}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
         {doc.sections.map((section, i) => (
-          <Reveal as="section" key={section.heading} className="mt-8">
+          <section key={section.heading} id={`section-${i + 1}`} className="mt-8 scroll-mt-20">
             <h2 className="mb-2 text-[17px] font-bold text-charcoal">
               {lang === "km" ? toKhmerNumerals(i + 1) : i + 1}. {section.heading}
             </h2>
             <div className="space-y-3">
-              {section.body.map((block, j) => <Block key={j} block={block} />)}
+              {section.body.map((block, j) => <Block key={j} block={block} newTab={ui.newTab} />)}
             </div>
-          </Reveal>
+          </section>
         ))}
 
-        <Reveal>
-        <Card className="mt-10">
+        <section className="mt-10 border-t border-line pt-6">
           <h2 className="mb-1 text-[17px] font-bold">{ui.contactTitle}</h2>
           <p className="text-muted">{ui.contactBody[kind]}</p>
           <p className="mt-2">
@@ -99,8 +113,7 @@ export function LegalPage({ kind, content }: { kind: Kind; content: Record<Lang,
           <p className="text-[13px] text-muted">
             {COMPANY.name} · {lang === "km" ? COMPANY.cityKm : COMPANY.cityEn}
           </p>
-        </Card>
-        </Reveal>
+        </section>
 
         <nav className="mt-8 flex flex-wrap gap-x-6 text-sm font-semibold">
           <Link href={other.href} className="flex min-h-11 items-center text-maroon underline">

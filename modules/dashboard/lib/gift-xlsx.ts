@@ -8,7 +8,7 @@
  *      Summary: total riel, total dollars (live SUM formulas), givers
  *      Table: # | Name | English name | Side | Gift | Riel | Dollars | Description | Note | Date added
  *      with a frozen, filterable header and a total row.
- *   Footer note: recorded by the host; TheabKa doesn't handle gift money.
+ *   Footer note: recorded by the host; Chongdai doesn't handle gift money.
  *
  * Riel and dollars stay in separate columns so each can be totalled; nothing is converted.
  * exceljs is loaded on demand so it never weighs on the dashboard bundle.
@@ -69,12 +69,12 @@ export async function buildGiftXlsx(info: GiftSheetInfo): Promise<ArrayBuffer> {
   const totals = giftTotals(rows);
 
   const wb = new ExcelJS.Workbook();
-  wb.creator = "TheabKa";
+  wb.creator = "Chongdai";
   wb.created = new Date();
   const ws = wb.addWorksheet("Gifts", {
     properties: { defaultRowHeight: 22 },
     pageSetup: { paperSize: 9, orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.3, footer: 0.3 } },
-    headerFooter: { oddFooter: "&L&8TheabKa&R&8&P / &N" },
+    headerFooter: { oddFooter: "&L&8Chongdai&R&8&P / &N" },
   });
 
   ws.columns = [

@@ -31,6 +31,7 @@ export const EyeOffIcon = (p: IconProps) => <Icon {...p}><path d="M3 3l18 18M10.
 export const UserIcon = (p: IconProps) => <Icon {...p}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></Icon>;
 export const PlusIcon = (p: IconProps) => <Icon {...p}><path d="M12 5v14M5 12h14" /></Icon>;
 export const PlayIcon = (p: IconProps) => <Icon fill="currentColor" stroke="none" {...p}><path d="M8 5v14l11-7z" /></Icon>;
+export const PauseIcon = (p: IconProps) => <Icon fill="currentColor" stroke="none" {...p}><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></Icon>;
 export const GridIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /></Icon>;
 export const EditIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><path d="M4 20h4L19 9l-4-4L4 16v4z" /></Icon>;
 export const QrIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3" /></Icon>;
@@ -51,7 +52,8 @@ export function GoogleIcon({ size = 20 }: { size?: number }) {
     </svg>
   );
 }
-export const SparkleIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z" /></Icon>;
+export const HeartIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></Icon>;
+export const ListIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" /></Icon>;
 export const ImageIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="10" r="1.8" /><path d="M21 16l-5-5-9 9" /></Icon>;
 export const MusicIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><path d="M9 18V6l11-2v12" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="17.5" cy="16" r="2.5" /></Icon>;
 export const GlobeIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></Icon>;
@@ -64,3 +66,19 @@ export const LinkIcon = (p: IconProps) => <Icon strokeWidth={1.9} {...p}><path d
 export const CopyIcon = (p: IconProps) => <Icon strokeWidth={1.9} {...p}><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9" /></Icon>;
 export const ExternalIcon = (p: IconProps) => <Icon strokeWidth={1.9} {...p}><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" /></Icon>;
 export const TrashIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" /></Icon>;
+
+/** Telegram's brand mark (filled circle with paper plane), in its own colours. */
+export const TelegramIcon = ({ size = 20, ...props }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden {...props}>
+    <circle cx="12" cy="12" r="12" fill="var(--color-telegram)" />
+    <path fill="#fff" d="M5.4 11.8l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.7-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.3-.4-.1l-6.9 4.4-3-.9c-.6-.2-.7-.6.2-.9z" />
+  </svg>
+);
+
+/** Messenger's brand mark (speech bubble with lightning bolt), in its own colours. */
+export const MessengerIcon = ({ size = 20, ...props }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden {...props}>
+    <path fill="var(--color-messenger)" d="M12 1.5C6.1 1.5 1.5 5.8 1.5 11.6c0 3 1.2 5.6 3.3 7.4.2.2.3.4.3.6l.1 1.9c0 .6.6 1 1.2.7l2.1-.9c.2-.1.4-.1.6-.1 1 .3 2 .4 3 .4 5.9 0 10.5-4.3 10.5-10.1S17.9 1.5 12 1.5z" />
+    <path fill="#fff" d="M5.7 14.7l3.1-4.9c.5-.8 1.5-1 2.2-.4l2.5 1.8c.2.2.5.2.8 0l3.3-2.5c.4-.3 1 .2.7.6l-3.1 4.9c-.5.8-1.5 1-2.2.4l-2.5-1.8c-.2-.2-.5-.2-.8 0l-3.3 2.5c-.4.3-1-.2-.7-.6z" />
+  </svg>
+);

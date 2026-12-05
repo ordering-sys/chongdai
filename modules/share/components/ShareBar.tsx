@@ -10,10 +10,11 @@ import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
 import { useContent } from "@/lib/i18n";
 import { inviteUrl } from "@/lib/use-client";
+import { LoadingBlock } from "@/components/ui/Spinner";
 
 const content = {
   en: { link: "Share link", send: "Send", copy: "Copy", copied: "Copied", copiedToast: "Link copied", messengerToast: "Link copied. Paste it in Messenger.", qr: "QR code", view: "View", viewInvite: "View invitation", qrTitle: "QR code for your invitation", qrHint: "Print it on cards or show it at the venue.", download: "Download QR image", close: "Close", qrAlt: "QR code linking to the invitation" },
-  km: { link: "តំណចែករំលែក", send: "ផ្ញើ", copy: "ចម្លង", copied: "បានចម្លង", copiedToast: "បានចម្លងតំណ", messengerToast: "បានចម្លងតំណ។ សូមបិទភ្ជាប់ក្នុង Messenger។", qr: "QR", view: "មើល", viewInvite: "មើលធៀបការ", qrTitle: "កូដ QR សម្រាប់ធៀបការរបស់អ្នក", qrHint: "បោះពុម្ពលើកាត ឬបង្ហាញនៅកន្លែងកម្មវិធី។", download: "ទាញយករូប QR", close: "បិទ", qrAlt: "កូដ QR ភ្ជាប់ទៅធៀបការ" },
+  km: { link: "តំណចែករំលែក", send: "ផ្ញើ", copy: "ចម្លង", copied: "បានចម្លង", copiedToast: "បានចម្លងតំណ", messengerToast: "បានចម្លងតំណ។ សូមបិទភ្ជាប់ក្នុង Messenger។", qr: "QR", view: "មើល", viewInvite: "មើលលិខិតអញ្ជើញ", qrTitle: "កូដ QR សម្រាប់លិខិតអញ្ជើញរបស់អ្នក", qrHint: "បោះពុម្ពលើកាត ឬបង្ហាញនៅកន្លែងកម្មវិធី។", download: "ទាញយករូប QR", close: "បិទ", qrAlt: "កូដ QR ភ្ជាប់ទៅលិខិតអញ្ជើញ" },
 };
 
 type Props = {
@@ -74,7 +75,7 @@ export function ShareBar({ slug, title, showView = true, layout = "stack", note,
   const menuItem = "flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-left text-sm font-semibold text-charcoal no-underline hover:bg-sand-light";
   const menuIcon = "flex size-8 shrink-0 items-center justify-center rounded-full";
   const closeSendMenu = () => sendMenu.current?.removeAttribute("open");
-  // "theabka.com/i/dara-sophea": muted host, bold slug.
+  // "chongdai.com/i/dara-sophea": muted host, bold slug.
   const cut = display.indexOf("/i/");
   const host = cut >= 0 ? display.slice(0, cut + 3) : "";
   const path = cut >= 0 ? display.slice(cut + 3) : display;
@@ -196,12 +197,12 @@ function QrSheet({ open, onClose, url, slug }: { open: boolean; onClose: () => v
     <BottomSheet open={open} onClose={onClose} title={c.qrTitle} closeLabel={c.close}>
       <div className="flex flex-col items-center gap-3">
         <div className="flex size-[240px] items-center justify-center rounded-card border border-line bg-white p-2">
-          {dataUrl ? <img src={dataUrl} alt={c.qrAlt} className="size-full" /> : <div className="size-full motion-safe:animate-pulse rounded-lg bg-sand" />}
+          {dataUrl ? <img src={dataUrl} alt={c.qrAlt} className="size-full" /> : <LoadingBlock className="size-full" />}
         </div>
         <p className="text-center text-[13px] text-muted">{c.qrHint}</p>
         <a
           href={dataUrl ?? undefined}
-          download={`theabka-${slug}-qr.png`}
+          download={`chongdai-${slug}-qr.png`}
           aria-disabled={!dataUrl}
           className="flex min-h-12 w-full items-center justify-center rounded-card bg-maroon px-5 text-[15px] font-semibold text-white no-underline hover:bg-maroon-dark aria-disabled:pointer-events-none aria-disabled:opacity-50"
         >

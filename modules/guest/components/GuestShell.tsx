@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- host-uploaded KHQR image */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE, popIn } from "@/components/motion/Motion";
 import { BottomSheet } from "@/components/ui/BottomSheet";
@@ -10,14 +10,17 @@ import { CheckIcon, CloseIcon, GiftIcon, MailIcon } from "@/components/ui/Icons"
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
-import { addDays, formatDayMonth, formatNumber } from "@/lib/khmer";
+import { formatNumber } from "@/lib/khmer";
+import { saveImage } from "@/lib/save-image";
 import type { Invitation, Template } from "@/lib/mock-data";
 import { addRsvp, addView, markGuestOpened } from "@/lib/store";
 import { defaultPartySize, guestNameEn, guestNameKm, type InvitedGuest } from "@/modules/guest/lib/greeting";
 import { guestContent } from "@/modules/guest/content";
 import { DoorsOpenContext } from "./reveal";
+import { useMusic } from "@/modules/guest/hooks/useMusic";
 import { inputClass } from "@/components/ui/field";
 import { BlossomCanopy, DoorArch, PAVILION_SEAL } from "@/components/invitation/PavilionArt";
+import { GildedFrame } from "@/components/invitation/GildedCardArt";
 
 /**
  * `demo`: the built-in sample invitation. Views and RSVPs aren't saved, and a "Sample" pill links home.
@@ -56,12 +59,25 @@ function CoverGreeting({ guest, accent }: { guest: InvitedGuest; accent: string 
 export function GuestShell({ invitation: inv, template, demo = false, openingAnimation = true, rsvpsOpen = true, guest, guestCode, children }: Props) {
   const c = useContent(guestContent);
   const [doors, setDoors] = useState<"closed" | "opening" | "gone">("closed");
+  // The floating controls step aside while the guest scrolls down (so text never runs under them) and come back on scroll up.
+  const [scrollingDown, setScrollingDown] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setScrollingDown(y > last && y > 80);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const [sheet, setSheet] = useState<"rsvp" | "gift" | null>(null);
-  const [playing, setPlaying] = useState(false);
-  const audio = useRef<HTMLAudioElement>(null);
-  // Set when the song can't load (missing file, expired link): the music button is hidden.
-  const [musicBroken, setMusicBroken] = useState(false);
-  const hasMusic = !!inv.musicUrl && !inv.musicUrl.startsWith("custom:") && !musicBroken;
+  // An audio file (built-in song or upload); `broken` (missing file, expired link) hides the button.
+  const songUrl = inv.musicUrl && !inv.musicUrl.startsWith("custom:") ? inv.musicUrl : null;
+  const music = useMusic(songUrl);
+  const playing = music.playing;
+  const hasMusic = !!songUrl && !music.broken;
   const hasGift = !!inv.giftQrUrl;
 
   // Lock page scroll while the doors cover it.
@@ -72,24 +88,10 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
     };
   }, [doors]);
 
-  function play() {
-    const el = audio.current;
-    if (!el) return;
-    el.play().then(
-      () => setPlaying(true),
-      () => {
-        setPlaying(false);
-        // Some browsers still refuse (power saving, the tap ended before the audio was ready).
-        // Try once more on the guest's next touch anywhere on the page.
-        window.addEventListener("pointerdown", () => void el.play().then(() => setPlaying(true), () => {}), { once: true });
-      },
-    );
-  }
-
   function openDoors() {
     setDoors("opening");
     // Opening is a user gesture, so browsers allow audio to start here.
-    if (hasMusic && !inv.musicMutedDefault) play();
+    if (hasMusic && !inv.musicMutedDefault) music.play();
     // Doors (Premium) slide for 1 s; the plain cover (Basic) goes at once.
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setTimeout(() => {
@@ -104,17 +106,19 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
   }
 
   function toggleMusic() {
-    if (playing) {
-      audio.current?.pause();
-      setPlaying(false);
-    } else play();
+    if (playing) music.pause();
+    else music.play();
   }
 
   const opened = doors !== "closed";
 
   return (
     <DoorsOpenContext.Provider value={opened}>
+    {/* Wide screens: the template's own colour around the column, so the invitation sits on its paper
+        (a soft tint of the accent for white templates). Phones never see it. */}
+    <div className="min-h-dvh" style={{ background: template.theme.bg.toUpperCase() === "#FFFFFF" ? `${template.theme.accent}14` : template.theme.bg }}>
     <div className="relative mx-auto min-h-dvh max-w-[480px] bg-white ring-1 ring-line">
+      {/* unslop-anything-ignore focus-removed -- focused by code when the doors open, not by Tab */}
       <main id="invitation" tabIndex={-1} className="outline-none" inert={doors !== "gone"}>{children}</main>
 
       {/* Sample invitation: a pill back to the landing page (top-left, opposite the controls). */}
@@ -122,10 +126,10 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
         <motion.a
           href="/"
           className="fixed top-3 left-[max(0.75rem,calc(50vw-240px+0.75rem))] z-20 flex min-h-11 items-center gap-2 rounded-full bg-charcoal/70 py-1.5 pr-3.5 pl-1.5 text-[13px] font-semibold text-white no-underline backdrop-blur-sm"
-          inert={doors !== "gone"}
+          inert={doors !== "gone" || scrollingDown}
           initial={false}
-          animate={opened ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
-          transition={{ duration: 0.4, ease: EASE, delay: opened ? 0.8 : 0 }}
+          animate={opened && !scrollingDown ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
+          transition={{ duration: 0.25, ease: EASE, delay: opened && doors === "opening" ? 0.8 : 0 }}
         >
           <span className="rounded-full bg-gold px-2 py-0.5 text-[11px] font-bold text-charcoal">{c.sample}</span>
           {c.sampleCta}
@@ -135,10 +139,10 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
       {/* Top-right controls */}
       <motion.div
         className="fixed top-3 right-[max(0.75rem,calc(50vw-240px+0.75rem))] z-20 flex items-center gap-2"
-        inert={doors !== "gone"}
+        inert={doors !== "gone" || scrollingDown}
         initial={false}
-        animate={opened ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
-        transition={{ duration: 0.4, ease: EASE, delay: opened ? 0.8 : 0 }}
+        animate={opened && !scrollingDown ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
+        transition={{ duration: 0.25, ease: EASE, delay: opened && doors === "opening" ? 0.8 : 0 }}
       >
         <LanguageToggle variant="dark" />
         {hasMusic && (
@@ -163,29 +167,15 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
           </motion.button>
         )}
       </motion.div>
-      {hasMusic && (
-        <audio
-          ref={audio}
-          src={inv.musicUrl!}
-          loop
-          preload="none"
-          onPause={() => setPlaying(false)}
-          onPlaying={() => setPlaying(true)}
-          onError={() => {
-            console.warn("[guest] music failed to load:", inv.musicUrl);
-            setMusicBroken(true);
-            setPlaying(false);
-          }}
-        />
-      )}
+      {music.element}
 
-      {/* Sticky action bar: slides up once the doors open. */}
+      {/* Sticky action bar: slides up right after the doors open. */}
       <motion.div
-        className="fixed inset-x-0 bottom-0 z-20 mx-auto flex max-w-[480px] gap-2.5 border-t border-line bg-white/95 px-4 pt-3 pb-[max(1.125rem,env(safe-area-inset-bottom))] backdrop-blur-sm"
+        className="fixed inset-x-0 bottom-0 z-20 mx-auto flex max-w-[480px] gap-2.5 border-t border-line bg-white px-4 pt-3 pb-[max(1.125rem,env(safe-area-inset-bottom))]"
         inert={doors !== "gone"}
         initial={false}
         animate={{ y: opened ? "0%" : "110%" }}
-        transition={{ type: "spring", stiffness: 260, damping: 30, delay: opened ? 0.9 : 0 }}
+        transition={{ type: "spring", stiffness: 260, damping: 30, delay: opened ? 0.3 : 0 }}
       >
         <Button className={cn("min-h-[52px]", hasGift ? "flex-[2]" : "flex-1")} onClick={() => setSheet("rsvp")}>
           <MailIcon size={18} />
@@ -208,6 +198,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
         ) : (
           <PlainCover invitation={inv} template={template} guest={guest} onOpen={openDoors} />
         ))}
+    </div>
     </div>
     </DoorsOpenContext.Provider>
   );
@@ -242,7 +233,7 @@ function PlainCover({ invitation: inv, template, guest, onOpen }: { invitation: 
         {last(inv.groomEn)} &amp; {last(inv.brideEn)}
       </span>
       <span className="mt-5 flex min-h-11 items-center rounded-full border px-5 text-sm" style={{ borderColor: accent }}>
-        <span lang="km">ចុចដើម្បីបើក</span>&nbsp;·&nbsp;<span lang="en">Tap to open</span>
+        <span lang="km">ចុចដើម្បីបើក</span>&nbsp;·&nbsp;<span lang="en">Tap or click to open</span>
       </span>
     </button>
   );
@@ -255,7 +246,13 @@ function Doors({ invitation: inv, template, guest, opening, onOpen }: { invitati
   const door = "absolute inset-y-0 w-1/2";
   const doorTransition = { duration: 1, ease: [0.7, 0, 0.3, 1] } as const;
   // Blush Pavilion: ivory doors with gold arches under a blossom canopy, and a gold seal.
-  const pavilion = template.theme.decor === "pavilion";
+  const pavilion = template.theme.layout === "pavilion";
+  // Royal Frame: a second ruled line inside each door, echoing the page border.
+  const royal = template.theme.layout === "royal-frame";
+  // Gilded Card: doors swing open on hinges (3D) instead of sliding, each with a square double rule and flourish.
+  const gilded = template.theme.layout === "gilded-card";
+  const swing = (side: "left" | "right") =>
+    gilded ? { rotateY: opening ? (side === "left" ? -105 : 105) : 0, opacity: opening ? 0.4 : 1 } : { x: opening ? (side === "left" ? "-100%" : "100%") : "0%" };
   const doorBg = (side: "left" | "right") =>
     pavilion ? `linear-gradient(${side === "left" ? 90 : 270}deg, #F9E9E4 0%, #FFF8F3 85%, #F3DCD5 100%)` : bg;
 
@@ -265,32 +262,42 @@ function Doors({ invitation: inv, template, guest, opening, onOpen }: { invitati
       onClick={onOpen}
       disabled={opening}
       aria-label={c.open}
-      className="fixed inset-0 z-40 mx-auto block max-w-[480px] cursor-pointer overflow-hidden"
+      className={cn("fixed inset-0 z-40 mx-auto block max-w-[480px] cursor-pointer overflow-hidden", gilded && "[perspective:1400px]")}
     >
       <motion.span
-        className={cn(door, "left-0 border-r")}
+        className={cn(door, "left-0 border-r", gilded && "origin-left")}
         style={{ background: doorBg("left"), borderColor: accent }}
         initial={false}
-        animate={{ x: opening ? "-100%" : "0%" }}
-        transition={doorTransition}
+        animate={swing("left")}
+        transition={gilded ? { duration: 1.3, ease: [0.6, 0, 0.2, 1], delay: 0.35 } : doorTransition}
       >
         {pavilion ? (
           <DoorArch className="absolute inset-0 size-full" />
+        ) : gilded ? (
+          <span className="absolute inset-y-1 right-0 left-1"><GildedFrame color={accent} /></span>
         ) : (
-          <span className="absolute inset-y-4 right-2 left-4 rounded-l-card border" style={{ borderColor: accent }} />
+          <>
+            <span className="absolute inset-y-4 right-2 left-4 rounded-l-card border" style={{ borderColor: accent }} />
+            {royal && <span className="absolute inset-y-6 right-3.5 left-6 rounded-l-lg border opacity-70" style={{ borderColor: accent }} />}
+          </>
         )}
       </motion.span>
       <motion.span
-        className={cn(door, "right-0 border-l")}
+        className={cn(door, "right-0 border-l", gilded && "origin-right")}
         style={{ background: doorBg("right"), borderColor: accent }}
         initial={false}
-        animate={{ x: opening ? "100%" : "0%" }}
-        transition={doorTransition}
+        animate={swing("right")}
+        transition={gilded ? { duration: 1.3, ease: [0.6, 0, 0.2, 1], delay: 0.35 } : doorTransition}
       >
         {pavilion ? (
           <DoorArch className="absolute inset-0 size-full -scale-x-100" />
+        ) : gilded ? (
+          <span className="absolute inset-y-1 right-1 left-0"><GildedFrame color={accent} /></span>
         ) : (
-          <span className="absolute inset-y-4 right-4 left-2 rounded-r-card border" style={{ borderColor: accent }} />
+          <>
+            <span className="absolute inset-y-4 right-4 left-2 rounded-r-card border" style={{ borderColor: accent }} />
+            {royal && <span className="absolute inset-y-6 right-6 left-3.5 rounded-r-lg border opacity-70" style={{ borderColor: accent }} />}
+          </>
         )}
       </motion.span>
       {pavilion && (
@@ -309,35 +316,27 @@ function Doors({ invitation: inv, template, guest, opening, onOpen }: { invitati
         style={{ color: fg }}
         // No entrance: the server-rendered doors must be readable before JavaScript loads.
         initial={false}
-        animate={opening ? { opacity: 0, scale: 0.6 } : { opacity: 1, scale: 1 }}
+        animate={opening ? (gilded ? { opacity: 0, scale: 1.25, y: -20 } : { opacity: 0, scale: 0.6 }) : { opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.4, ease: EASE }}
       >
         {guest && <CoverGreeting guest={guest} accent={accent} />}
         <span lang="km" className="font-moul text-base leading-[1.9]" style={{ color: accent }}>
           {template.eventType === "wedding" ? "សិរីមង្គលអាពាហ៍ពិពាហ៍" : "ពិធីភ្ជាប់ពាក្យ"}
         </span>
-        {/* Monogram breathes gently to invite a tap. */}
-        <motion.span
+        <span
           className="flex size-24 items-center justify-center rounded-full border-4"
-          style={pavilion ? { background: PAVILION_SEAL, borderColor: "rgba(255,255,255,0.35)" } : { background: accent, borderColor: "var(--color-gold-light)" }}
-          animate={{ scale: [1, 1.06, 1] }}
-          transition={{ duration: 2.4, ease: "easeInOut", repeat: Infinity }}
+          style={pavilion ? { background: PAVILION_SEAL, borderColor: "rgba(255,255,255,0.35)" } : gilded ? { background: fg, borderColor: accent } : { background: accent, borderColor: "var(--color-gold-light)" }}
         >
-          <span lang="en" className="font-serif text-[30px] italic" style={{ color: pavilion ? "var(--color-maroon-dark)" : bg }}>
+          <span lang="en" className="font-serif text-[30px] italic" style={{ color: pavilion ? "var(--color-maroon-dark)" : gilded ? accent : bg }}>
             {initial(inv.groomEn)}&amp;{initial(inv.brideEn)}
           </span>
-        </motion.span>
+        </span>
         <span lang="en" className="font-serif text-2xl italic">
           {inv.groomEn.split(" ").at(-1)} &amp; {inv.brideEn.split(" ").at(-1)}
         </span>
-        <motion.span
-          className="mt-[18px] rounded-full border px-[18px] py-2 text-sm"
-          style={{ borderColor: accent }}
-          animate={{ opacity: [0.65, 1, 0.65] }}
-          transition={{ duration: 2.4, ease: "easeInOut", repeat: Infinity }}
-        >
-          <span lang="km">ចុចដើម្បីបើក</span> · <span lang="en">Tap to open</span>
-        </motion.span>
+        <span className="mt-[18px] rounded-full border px-[18px] py-2 text-sm" style={{ borderColor: accent }}>
+          <span lang="km">ចុចដើម្បីបើក</span> · <span lang="en">Tap or click to open</span>
+        </span>
       </motion.span>
     </button>
   );
@@ -372,7 +371,6 @@ function RsvpSheet({
   const [touched, setTouched] = useState(false);
   const [sentName, setSentName] = useState<string | null>(null);
   const nameOk = name.trim().length > 0;
-  const replyBy = formatDayMonth(addDays(inv.eventDate, -7), lang);
 
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<false | "network" | "busy">(false);
@@ -380,7 +378,7 @@ function RsvpSheet({
   const [closed, setClosed] = useState(!rsvpsOpen);
   // Remembered on this phone only, to stop accidental double replies. Not a security measure.
   // Read only while the sheet is open, which never happens during server rendering.
-  const repliedKey = `theabka:rsvp:${inv.id}`;
+  const repliedKey = `chongdai:rsvp:${inv.id}`;
   const repliedBefore = open && !demo && readFlag(repliedKey);
 
   async function submit(e: React.FormEvent) {
@@ -433,6 +431,7 @@ function RsvpSheet({
     <BottomSheet
       open={open}
       onClose={close}
+      dialogOnDesktop
       title={sentName ? undefined : closed ? c.rsvpClosedTitle : c.rsvpTitle}
       label={c.thanksLabel}
       closeLabel={c.close}
@@ -460,7 +459,7 @@ function RsvpSheet({
             </svg>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.4, ease: EASE }} lang="km" className="font-moul text-xl leading-[1.9] text-maroon">សូមអរគុណ</motion.div>
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.4, ease: EASE }} lang="en" className="font-serif text-xl italic">Thank you, {sentName || "friend"}!</motion.div>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.4, ease: EASE }} lang="en" className="font-serif text-xl italic">Thank you, {sentName}!</motion.div>
           <p className="max-w-[280px] text-sm text-muted">{attending ? c.thanksYes : c.thanksNo}</p>
           <Button variant="secondary" className="mt-2.5 min-w-[200px]" onClick={close}>{c.backInv}</Button>
           {onGift && <Button variant="gold" className="min-w-[200px]" onClick={onGift}>{c.sendGift}</Button>}
@@ -472,7 +471,6 @@ function RsvpSheet({
         </div>
       ) : (
         <form onSubmit={submit} noValidate className="flex flex-col gap-3">
-          <p className="-mt-2 text-[13px] text-muted">{c.rsvpBy(replyBy)}</p>
           {repliedBefore && <p className="rounded-card bg-gold-soft px-3 py-2 text-[13px] leading-[1.7] text-gold-ink">{c.alreadyReplied}</p>}
           <div>
             <label htmlFor="rsvp-name" className="text-[13px] font-semibold text-ink-soft">{c.name}</label>
@@ -569,7 +567,7 @@ function RsvpSheet({
 function GiftSheet({ open, onClose, invitation: inv }: { open: boolean; onClose: () => void; invitation: Invitation }) {
   const c = useContent(guestContent);
   return (
-    <BottomSheet open={open} onClose={onClose} title={c.giftTitle} closeLabel={c.close}>
+    <BottomSheet dialogOnDesktop open={open} onClose={onClose} title={c.giftTitle} closeLabel={c.close}>
       <div className="flex flex-col items-center gap-2.5">
         <img
           src={inv.giftQrUrl!}
@@ -583,16 +581,16 @@ function GiftSheet({ open, onClose, invitation: inv }: { open: boolean; onClose:
             {inv.giftNoteEn && <div lang="en" className="text-[13px] text-muted">{inv.giftNoteEn}</div>}
           </div>
         )}
-        <a
-          href={inv.giftQrUrl!}
-          download={`khqr-${inv.slug}`}
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-card bg-maroon px-5 text-[15px] font-semibold text-white no-underline hover:bg-maroon-dark"
+        <button
+          type="button"
+          onClick={() => void saveImage(inv.giftQrUrl!, `khqr-${inv.slug}`)}
+          className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-card bg-maroon px-5 text-[15px] font-semibold text-white hover:bg-maroon-dark"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <path d="M12 3v12M7 10l5 5 5-5M4 21h16" />
           </svg>
           {c.save}
-        </a>
+        </button>
         <p className="text-center text-[11px] text-muted">{c.never}</p>
       </div>
     </BottomSheet>

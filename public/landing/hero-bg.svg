@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="800" fill="#FFFFFF"/>
+
+  <!-- Soft ivory panel behind the envelope -->
+  <path d="M900 0 H1600 V800 H1010 C940 640 1020 520 960 380 C910 260 980 120 900 0 Z" fill="#FBF6EE"/>
+
+
+  <!-- Concentric gold arcs framing the envelope -->
+  <g fill="none" stroke="#C9A24B" stroke-linecap="round">
+    <circle cx="1290" cy="390" r="330" stroke-opacity="0.28" stroke-width="1"/>
+    <circle cx="1290" cy="390" r="372" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 8"/>
+    <circle cx="1290" cy="390" r="420" stroke-opacity="0.12" stroke-width="1"/>
+  </g>
+
+
+  <!-- Thin maroon hairline along the bottom -->
+  <rect y="799" width="1600" height="1" fill="#7A1F2B" fill-opacity="0.08"/>
+</svg>

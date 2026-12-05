@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -30,17 +31,15 @@ export function Logo({ className }: { className?: string }) {
         className,
       )}
     >
-      <span className="relative flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-linear-to-br from-maroon to-maroon-dark text-gold ring-1 ring-gold/30 ring-inset lg:size-[38px]">
-        <LotusMark size={21} className="transition-transform duration-500 ease-out group-hover:-translate-y-px group-hover:scale-110" />
-      </span>
-      <span className="flex flex-col">
-        <span lang="km" className="font-moul text-[15px] leading-[1.6] text-maroon lg:text-base">
-          {t.brand.nameKm}
-        </span>
-        <span lang="en" className="-mt-1 font-sans text-[10.5px] leading-none font-semibold tracking-[0.14em] text-muted transition-colors group-hover:text-gold-deep">
-          THEABKA
-        </span>
-      </span>
+      <Image
+        src="/brand/logo-horizontal-on-light.svg"
+        alt=""
+        width={384}
+        height={136}
+        priority
+        unoptimized
+        className="h-11 w-auto lg:h-12"
+      />
     </Link>
   );
 }

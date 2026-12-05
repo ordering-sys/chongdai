@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { CountUp, EASE, Reveal, Stagger, StaggerItem } from "@/components/motion/Motion";
 import { ShareBar } from "@/modules/share/components/ShareBar";
 import { Badge, StatusBadge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
-import { CheckIcon, ChevronRightIcon, ClockIcon, CloseIcon, DownloadIcon, EditIcon, EyeIcon, GiftIcon, LockIcon, MailIcon, PinIcon, SparkleIcon, UserIcon } from "@/components/ui/Icons";
+import { ChevronRightIcon, ClockIcon, DownloadIcon, EditIcon, LockIcon, MailIcon, PinIcon, HeartIcon } from "@/components/ui/Icons";
 import { Lotus } from "@/components/invitation/TemplateArt";
 import { TopBar } from "@/components/ui/TopBar";
 import { useToast } from "@/components/ui/Toast";
@@ -20,13 +20,16 @@ import { getRsvps, getViewCount, type Draft, type Session } from "@/lib/store";
 import { AccountMenu } from "./AccountMenu";
 import { GiftLedger } from "./GiftLedger";
 import { GuestList } from "./GuestList";
+import { LoadFailed } from "./LoadFailed";
 import { dashboardContent } from "@/modules/dashboard/content";
 import { retentionState } from "@/modules/retention/lib/policy";
 import { giftLedgerAccess } from "@/modules/dashboard/lib/gift-ledger";
 import { inputClass } from "@/components/ui/field";
+import { LoadingBlock } from "@/components/ui/Spinner";
 
 type Filter = "all" | "yes" | "no";
-type Tab = "replies" | "guests" | "gifts";
+type SortKey = "name" | "status" | "people" | "date";
+type Tab = "replies" | "guests";
 
 export function InvitationDashboard({ invitation: inv, session }: { invitation: Draft; session: Session }) {
   const c = useContent(dashboardContent).detail;
@@ -38,23 +41,67 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
 
   const [all, setAll] = useState<Rsvp[] | null>(null);
   const [opened, setOpened] = useState(0);
+  // A failed load is shown as an error with a retry, never as "no replies yet".
+  const [failed, setFailed] = useState(false);
+  const [reload, setReload] = useState(0);
   useEffect(() => {
     let alive = true;
-    Promise.all([getRsvps(inv.id).catch(() => []), getViewCount(inv.id).catch(() => 0)]).then(([list, views]) => {
-      if (!alive) return;
-      setAll([...list].sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
-      setOpened(views);
-    });
+    Promise.all([getRsvps(inv.id), getViewCount(inv.id)]).then(
+      ([list, views]) => {
+        if (!alive) return;
+        setAll([...list].sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
+        setOpened(views);
+        setFailed(false);
+      },
+      () => alive && setFailed(true),
+    );
     return () => {
       alive = false;
     };
-  }, [inv.id]);
+  }, [inv.id, reload]);
+  const retryLoad = () => {
+    setFailed(false);
+    setReload((n) => n + 1);
+  };
+
+  // The export menu (<details>) closes on Escape and on a click outside it.
+  useEffect(() => {
+    const close = (e: Event) => {
+      const menu = exportMenu.current;
+      if (!menu?.open) return;
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !menu.contains(e.target as Node)) {
+        menu.open = false;
+        if (e instanceof KeyboardEvent) menu.querySelector("summary")?.focus();
+      }
+    };
+    document.addEventListener("keydown", close);
+    document.addEventListener("pointerdown", close);
+    return () => {
+      document.removeEventListener("keydown", close);
+      document.removeEventListener("pointerdown", close);
+    };
+  }, []);
   const stats = { ...getRsvpStats(all ?? []), opened };
 
   const rows = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return (all ?? []).filter((r) => (filter === "all" || (filter === "yes") === r.attending) && (!needle || r.guestName.toLowerCase().includes(needle)));
   }, [all, q, filter]);
+
+  // Desktop table sort (header buttons). Default: newest first, as the list arrives.
+  const [sort, setSort] = useState<{ key: SortKey; dir: "asc" | "desc" }>({ key: "date", dir: "desc" });
+  const sortedRows = useMemo(() => {
+    const value = (r: Rsvp): string | number =>
+      sort.key === "name" ? r.guestName.toLowerCase()
+      : sort.key === "status" ? (r.attending ? 0 : 1)
+      : sort.key === "people" ? (r.attending ? r.partySize : -1)
+      : r.createdAt;
+    const out = [...rows].sort((a, b) => (value(a) < value(b) ? -1 : value(a) > value(b) ? 1 : 0));
+    return sort.dir === "asc" ? out : out.reverse();
+  }, [rows, sort]);
+  function sortBy(key: SortKey) {
+    setSort((s) => (s.key === key ? { key, dir: s.dir === "asc" ? "desc" : "asc" } : { key, dir: key === "date" ? "desc" : "asc" }));
+  }
 
   const tpl = getTemplate(inv.templateId) ?? templates[0];
   const short = (s: string) => s.split(" ").at(-1) || s;
@@ -75,13 +122,13 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
   const guestsEnabled = !!inv.paidTier && PLANS[inv.paidTier].personalLinks && retention.kind === "online";
   const guestsCanUpgrade = inv.paidTier === "basic" && retention.kind === "online";
   const showGuestTab = live && (guestsEnabled || guestsCanUpgrade);
-  // "Gifts" tab: a summary of the gift book (/app/[id]/gifts). Premium reads it until the content
-  // is purged and edits it while online; Basic sees it with a lock and an upgrade button.
+  // Gift book (/app/[id]/gifts): a summary card beside the numbers, not a tab. Premium reads it until
+  // the content is purged and edits it while online.
   const gifts = giftLedgerAccess(inv);
-  const showGiftTab = gifts.enabled || gifts.canUpgrade;
+  // On Basic the reply limit takes the second row on desktop, so the gift card goes to the third.
+  const giftCardRow3 = rsvpMax !== null && retention.kind === "online";
   const tabs: Tab[] = ["replies"];
   if (showGuestTab) tabs.push("guests");
-  if (showGiftTab) tabs.push("gifts");
   const [tabState, setTab] = useState<Tab>("replies");
   const tab: Tab = tabs.includes(tabState) ? tabState : "replies";
   const fmtDate = (d: string) => (lang === "km" ? formatKhmerDate(d) : formatEnglishDate(d));
@@ -110,7 +157,7 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
         notAttending: t.rsvp.notAttending,
         totalGuests: c.stats.total,
         cols: { no: r.no, ...c.cols },
-        brand: "TheabKa",
+        brand: "Chongdai",
       },
     };
   }
@@ -171,12 +218,28 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
   const replyRate = pct(replies, stats.opened);
   const yesPct = pct(stats.attending, replies);
   const noPct = pct(stats.notAttending, replies);
-  const tiles = [
-    { label: c.stats.opened, value: stats.opened, cls: "text-charcoal", chip: "bg-sand text-charcoal", bar: "bg-charcoal", Icon: EyeIcon, pct: replyRate, sub: c.sub.replyRate(fmt(replyRate)) },
-    { label: c.stats.attending, value: stats.attending, cls: "text-jade-ink", chip: "bg-jade-soft text-jade-ink", bar: "bg-jade", Icon: CheckIcon, pct: yesPct, sub: c.sub.ofReplies(fmt(yesPct)) },
-    { label: c.stats.notAttending, value: stats.notAttending, cls: "text-maroon", chip: "bg-rose-soft text-maroon", bar: "bg-maroon", Icon: CloseIcon, pct: noPct, sub: c.sub.ofReplies(fmt(noPct)) },
-    { label: c.stats.total, value: stats.totalGuests, cls: "text-gold-ink", chip: "bg-gold-soft text-gold-ink", bar: "bg-gold", Icon: UserIcon, pct: stats.totalGuests > 0 ? 100 : 0, sub: c.sub.companions },
+  // pct: null means the tile has no bar (a total has nothing to be a share of).
+  const tiles: { label: string; value: number; cls: string; bar: string; pct: number | null; sub: string }[] = [
+    { label: c.stats.opened, value: stats.opened, cls: "text-charcoal", bar: "bg-charcoal", pct: replyRate, sub: c.sub.replyRate(fmt(replyRate)) },
+    { label: c.stats.attending, value: stats.attending, cls: "text-jade-ink", bar: "bg-jade", pct: yesPct, sub: c.sub.ofReplies(fmt(yesPct)) },
+    { label: c.stats.notAttending, value: stats.notAttending, cls: "text-maroon", bar: "bg-maroon", pct: noPct, sub: c.sub.ofReplies(fmt(noPct)) },
+    { label: c.stats.total, value: stats.totalGuests, cls: "text-gold-ink", bar: "bg-gold", pct: null, sub: c.sub.companions },
   ];
+
+  /** Tabs follow the ARIA pattern: arrow keys, Home and End move between them; only the active one is in the Tab order. */
+  function onTabKey(e: React.KeyboardEvent<HTMLDivElement>) {
+    const i = tabs.indexOf(tab);
+    const next =
+      e.key === "ArrowRight" ? (i + 1) % tabs.length
+      : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length
+      : e.key === "Home" ? 0
+      : e.key === "End" ? tabs.length - 1
+      : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    setTab(tabs[next]);
+    document.getElementById(`tab-${tabs[next]}`)?.focus();
+  }
   const filters: [Filter, string, number][] = [
     ["all", c.all, replies],
     ["yes", t.rsvp.attending, stats.attending],
@@ -187,7 +250,7 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
     <div className="min-h-dvh">
       <header className="sticky top-0 z-10 border-b border-line bg-white px-3 py-2 lg:px-6">
         <div className="mx-auto max-w-[1200px]">
-          <TopBar backHref="/app" title={<span lang="en">{names}</span>} flags end={<AccountMenu session={session} />} />
+          <TopBar backHref="/app" title={lang === "km" ? <span lang="km">{namesKm}</span> : <span lang="en">{names}</span>} flags end={<AccountMenu session={session} />} />
         </div>
       </header>
 
@@ -227,7 +290,7 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
               )}
               <ul className="mt-2.5 flex flex-wrap gap-1.5 text-xs text-ink-soft lg:mt-3 lg:gap-2 lg:text-[13px]">
                 <li className={chip}>
-                  <SparkleIcon size={14} className="text-gold-deep" />
+                  <HeartIcon size={14} className="text-gold-deep" />
                   {t.eventType[tpl.eventType]}
                 </li>
                 {inv.eventDate && (
@@ -244,15 +307,18 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
                 )}
               </ul>
             </div>
-
-            <ButtonLink href={`/app/${inv.id}/edit`} variant="secondary" size="sm" className="hidden shrink-0 lg:inline-flex">
+            {/* Phones: an icon button in the card (label for screen readers); desktop shows the label. */}
+            <ButtonLink href={`/app/${inv.id}/edit`} variant="secondary" size="sm" aria-label={c.edit} title={c.edit} className="min-h-11 min-w-11 shrink-0 self-start px-2.5 lg:self-center lg:px-3">
               <EditIcon size={16} />
-              {c.edit}
+              <span aria-hidden className="hidden lg:inline">{c.edit}</span>
             </ButtonLink>
           </div>
         </Reveal>
 
-        <Reveal onMount delay={0.08}>
+        {/* Desktop: share and the reply limit on the left, the four numbers in a 2×2 block on the right,
+            so the replies table starts on the first screen. Phones keep the single column in this order. */}
+        <div className={cn("flex flex-col gap-3.5", !failed && "lg:grid lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-5")}>
+        <Reveal onMount delay={0.08} className="lg:col-start-1 lg:row-start-1">
           {retention.kind === "online" ? (
             <>
               <ShareBar
@@ -284,37 +350,37 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
           )}
         </Reveal>
 
-        <Stagger as="ul" onMount delay={0.15} stagger={0.07} className="grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-4">
+        {/* Numbers only when they are real: hidden while the replies failed to load. */}
+        {!failed && (
+        <Stagger as="ul" onMount delay={0.15} stagger={0.07} className={cn("grid grid-cols-2 gap-2.5 lg:col-start-2 lg:row-start-1 lg:gap-4 lg:self-start", giftCardRow3 ? "lg:row-span-3" : "lg:row-span-2")}>
           {tiles.map((s) => (
-            <StaggerItem as="li" key={s.label} whileHover={{ y: -3 }} className="flex flex-col rounded-card bg-white p-3.5 shadow-card lg:p-5">
-              <div className="flex items-start justify-between gap-2">
-                <span className="truncate pt-1 text-xs font-semibold text-muted lg:text-[13px]">{s.label}</span>
-                <span aria-hidden className={cn("flex size-9 shrink-0 items-center justify-center rounded-[10px] lg:size-10", s.chip)}>
-                  <s.Icon size={18} />
-                </span>
-              </div>
+            <StaggerItem as="li" key={s.label} className="flex flex-col rounded-card bg-white p-3.5 shadow-card lg:p-5">
+              <span className="line-clamp-2 text-xs font-semibold text-muted lg:text-[13px]">{s.label}</span>
               <CountUp
                 value={s.value}
                 format={(n) => formatNumber(n, lang)}
-                className={cn("-mt-1 block text-[30px] leading-[1.3] font-bold tracking-tight lg:text-[38px]", s.cls)}
+                className={cn("block text-[30px] leading-[1.3] font-bold tracking-tight lg:text-[38px]", s.cls)}
               />
               <div className="mt-auto pt-2">
-                <div aria-hidden className="h-1.5 overflow-hidden rounded-full bg-sand-light">
-                  <motion.div
-                    className={cn("h-full rounded-full", s.bar)}
-                    initial={{ width: 0 }}
-                    animate={{ width: `${s.pct}%` }}
-                    transition={{ duration: 0.9, ease: EASE, delay: 0.3 }}
-                  />
-                </div>
+                {s.pct !== null && (
+                  <div aria-hidden className="h-1.5 overflow-hidden rounded-full bg-sand-light">
+                    <motion.div
+                      className={cn("h-full rounded-full", s.bar)}
+                      initial={{ width: 0 }}
+                      animate={{ width: `${s.pct}%` }}
+                      transition={{ duration: 0.9, ease: EASE, delay: 0.3 }}
+                    />
+                  </div>
+                )}
                 <p className="mt-1.5 truncate text-[11.5px] text-muted lg:text-xs">{s.sub}</p>
               </div>
             </StaggerItem>
           ))}
         </Stagger>
+        )}
 
-        {rsvpMax !== null && retention.kind === "online" && (
-          <Reveal onMount delay={0.2} className="rounded-card bg-white p-4 shadow-card lg:px-5">
+        {rsvpMax !== null && retention.kind === "online" && !failed && (
+          <Reveal onMount delay={0.2} className="rounded-card bg-white p-4 shadow-card lg:col-start-1 lg:row-start-2 lg:self-start lg:px-5">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <p className="text-sm font-semibold text-charcoal">{c.rsvpLimit.used(fmt(rsvpUsed), fmt(rsvpMax))}</p>
               <p className="text-xs text-muted">{c.rsvpLimit.coming(fmt(stats.totalGuests))}</p>
@@ -341,10 +407,14 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
           </Reveal>
         )}
 
-        <ButtonLink href={`/app/${inv.id}/edit`} variant="secondary" fullWidth className="lg:hidden">
-          <EditIcon size={16} />
-          {c.edit}
-        </ButtonLink>
+        {/* Gift book card. Premium: fills the slot the reply limit takes on Basic. Basic: locked, under the limit. */}
+        {(gifts.enabled || gifts.canUpgrade) && !failed && (
+          <Reveal onMount delay={0.2} className={cn("lg:col-start-1 lg:self-start", giftCardRow3 ? "lg:row-start-3" : "lg:row-start-2")}>
+            <GiftLedger invitation={inv} access={gifts} card />
+          </Reveal>
+        )}
+
+        </div>
 
         {/* The guest and gift tabs don't clip, so their row menus (⋯) can open past the card's bottom edge. */}
         <Reveal
@@ -357,10 +427,10 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
           <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-3 lg:px-5 lg:py-4">
             {tabs.length > 1 ? (
               // Lists that share one card: replies, guests invited by name and the gift ledger (Premium).
-              <div role="tablist" aria-label={c.rsvps} className="flex max-w-full min-w-0 gap-1 overflow-x-auto rounded-card bg-sand-light p-1">
+              <div role="tablist" aria-label={c.rsvps} onKeyDown={onTabKey} className="flex max-w-full min-w-0 gap-1 overflow-x-auto rounded-card bg-sand-light p-1">
                 {tabs.map((key) => {
                   const on = tab === key;
-                  const locked = (key === "guests" && !guestsEnabled) || (key === "gifts" && !gifts.enabled);
+                  const locked = (key === "guests" && !guestsEnabled);
                   return (
                     <button
                       key={key}
@@ -369,14 +439,14 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
                       role="tab"
                       aria-selected={on}
                       aria-controls={`panel-${key}`}
+                      tabIndex={on ? 0 : -1}
                       onClick={() => setTab(key)}
                       className={cn(
                         "flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-[9px] px-2.5 text-sm leading-[1.6] font-semibold whitespace-nowrap transition-colors sm:px-3",
                         on ? "bg-white text-charcoal shadow-card" : "text-muted hover:text-charcoal",
                       )}
                     >
-                      {key === "gifts" && <GiftIcon size={15} className={on ? "text-maroon" : undefined} />}
-                      <span id={on ? "rsvp-title" : undefined}>{key === "replies" ? c.rsvps : key === "guests" ? c.guests.tab : c.gifts.tab}</span>
+                      <span id={on ? "rsvp-title" : undefined}>{key === "replies" ? c.rsvps : c.guests.tab}</span>
                       {key === "replies" && (
                         <span className="rounded-full bg-maroon px-1.5 text-[11px] leading-[1.7] text-white">{fmt(all?.length ?? 0)}</span>
                       )}
@@ -387,13 +457,10 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
               </div>
             ) : (
               <div className="flex items-center gap-3">
-                <span aria-hidden className="hidden size-10 items-center justify-center rounded-[10px] bg-gold-soft text-maroon sm:flex">
-                  <MailIcon size={19} />
-                </span>
                 <div>
                   <h2 id="rsvp-title" className="flex items-center gap-2 text-base leading-[1.6] font-bold lg:text-lg">
                     {c.rsvps}
-                    <span className="rounded-full bg-maroon px-2 text-xs leading-[1.7] font-semibold text-white">{fmt(rows.length)}</span>
+                    <span className="rounded-full bg-maroon px-2 text-xs leading-[1.7] font-semibold text-white">{fmt(all?.length ?? 0)}</span>
                   </h2>
                   <p className="hidden text-xs text-muted sm:block">{c.rsvpsHint}</p>
                 </div>
@@ -426,18 +493,15 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
                 </summary>
                 <div className="absolute right-0 z-20 mt-1.5 w-64 rounded-card bg-white p-1.5 shadow-lift ring-1 ring-line">
                   {([
-                    ["xlsx", c.export.xlsx, c.export.xlsxHint, "bg-jade-soft text-jade-ink", "XLSX"],
-                    ["pdf", c.export.pdf, c.export.pdfHint, "bg-rose-soft text-maroon", "PDF"],
-                  ] as const).map(([kind, label, hint, tone, tag]) => (
+                    ["xlsx", c.export.xlsx, c.export.xlsxHint],
+                    ["pdf", c.export.pdf, c.export.pdfHint],
+                  ] as const).map(([kind, label, hint]) => (
                     <button
                       key={kind}
                       type="button"
                       onClick={() => runExport(kind, exportMenu.current)}
                       className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-left hover:bg-sand-light"
                     >
-                      <span aria-hidden lang="en" className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold tracking-wide", tone)}>
-                        {tag}
-                      </span>
                       <span className="min-w-0">
                         <span className="block text-sm font-semibold text-charcoal">{label}</span>
                         <span className="block truncate text-xs text-muted">{hint}</span>
@@ -452,10 +516,6 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
           {tab === "guests" ? (
             <div id="panel-guests" role="tabpanel" aria-labelledby="tab-guests">
               <GuestList invitation={inv} rsvps={all ?? []} enabled={guestsEnabled} canUpgrade={guestsCanUpgrade} embedded />
-            </div>
-          ) : tab === "gifts" ? (
-            <div id="panel-gifts" role="tabpanel" aria-labelledby="tab-gifts">
-              <GiftLedger invitation={inv} access={gifts} />
             </div>
           ) : (
           <div id="panel-replies" role={tabs.length > 1 ? "tabpanel" : undefined} aria-labelledby={tabs.length > 1 ? "tab-replies" : undefined}>
@@ -499,17 +559,14 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
             </div>
           </div>
 
-          {all === null ? (
-            <div aria-busy className="flex flex-col gap-3 px-4 py-5">
-              {[0, 1, 2].map((i) => <div key={i} className="h-10 motion-safe:animate-pulse rounded-card bg-sand" />)}
-            </div>
+          {failed ? (
+            <LoadFailed message={c.loadFailed} retry={c.retry} onRetry={retryLoad} />
+          ) : all === null ? (
+            <LoadingBlock className="h-40" />
           ) : all.length === 0 ? (
             <div className="flex flex-col items-center px-6 py-10 text-center lg:py-14">
-              <span aria-hidden className="relative flex size-20 items-center justify-center rounded-full bg-gold-soft text-maroon">
-                <span className="absolute -inset-2.5 rounded-full border-[1.5px] border-dashed border-gold/50" />
-                <MailIcon size={34} strokeWidth={1.4} />
-              </span>
-              <h3 className="mt-6 text-base leading-[1.6] font-bold">{c.noRsvpsTitle}</h3>
+              <MailIcon size={34} strokeWidth={1.4} className="text-gold-deep" />
+              <h3 className="mt-3 text-base leading-[1.6] font-bold">{c.noRsvpsTitle}</h3>
               <p className="mt-1 max-w-85 text-sm text-muted">{c.noRsvpsBody}</p>
             </div>
           ) : rows.length === 0 ? (
@@ -518,14 +575,9 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
             <>
               {/* Mobile: cards */}
               <ul className="flex flex-col lg:hidden">
-                <AnimatePresence initial={false} mode="popLayout">
-                {rows.map((r, i) => (
-                  <motion.li
+                {rows.map((r) => (
+                  <li
                     key={r.id}
-                    layout
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE, delay: Math.min(i, 8) * 0.03 } }}
-                    exit={{ opacity: 0, transition: { duration: 0.15 } }}
                     className="flex gap-3 border-t border-sand px-3.5 py-3 first:border-t-0"
                   >
                     <span aria-hidden className={cn("flex size-9 shrink-0 items-center justify-center rounded-full font-bold", r.attending ? "bg-gold-soft text-gold-ink" : "bg-sand text-muted")}>
@@ -542,9 +594,8 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
                       </div>
                       {r.message && <p className="mt-1 text-[13px] text-ink-soft">{r.message}</p>}
                     </div>
-                  </motion.li>
+                  </li>
                 ))}
-                </AnimatePresence>
               </ul>
 
               {/* Desktop: table */}
@@ -552,22 +603,20 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
                 <table className="w-full min-w-[720px] border-collapse text-left text-sm">
                   <thead>
                     <tr className="text-xs text-muted">
-                      <th scope="col" className="px-5 py-2.5 font-semibold">{c.cols.name}</th>
-                      <th scope="col" className="px-3 py-2.5 font-semibold">{c.cols.status}</th>
-                      <th scope="col" className="px-3 py-2.5 font-semibold">{c.cols.people}</th>
+                      {([
+                        ["name", c.cols.name, "pl-3"],
+                        ["status", c.cols.status, ""],
+                        ["people", c.cols.people, ""],
+                      ] as const).map(([key, label, pad]) => (
+                        <SortHeader key={key} label={label} active={sort.key === key} dir={sort.dir} onClick={() => sortBy(key)} className={pad} />
+                      ))}
                       <th scope="col" className="px-3 py-2.5 font-semibold">{c.cols.message}</th>
-                      <th scope="col" className="px-5 py-2.5 font-semibold">{c.cols.date}</th>
+                      <SortHeader label={c.cols.date} active={sort.key === "date"} dir={sort.dir} onClick={() => sortBy("date")} className="pr-3" />
                     </tr>
                   </thead>
                   <tbody>
-                    {rows.map((r, i) => (
-                      <motion.tr
-                        key={r.id}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.25, delay: Math.min(i, 10) * 0.025 }}
-                        className="border-t border-sand transition-colors hover:bg-ivory"
-                      >
+                    {sortedRows.map((r) => (
+                      <tr key={r.id} className="border-t border-sand">
                         <td className="px-5 py-3 font-semibold">{r.guestName}</td>
                         <td className="px-3 py-3">
                           <Badge tone={r.attending ? "jade" : "rose"}>{r.attending ? t.rsvp.attending : t.rsvp.notAttending}</Badge>
@@ -575,7 +624,7 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
                         <td className="px-3 py-3">{r.attending ? formatNumber(r.partySize, lang) : "—"}</td>
                         <td className="px-3 py-3 text-ink-soft">{r.message ?? ""}</td>
                         <td className="px-5 py-3 whitespace-nowrap text-muted">{formatShortDate(r.createdAt, lang)}</td>
-                      </motion.tr>
+                      </tr>
                     ))}
                   </tbody>
                 </table>
@@ -587,5 +636,21 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
         </Reveal>
       </main>
     </div>
+  );
+}
+
+/** A table header that sorts its column; `aria-sort` tells screen readers which one is active. */
+function SortHeader({ label, active, dir, onClick, className }: { label: string; active: boolean; dir: "asc" | "desc"; onClick: () => void; className?: string }) {
+  return (
+    <th scope="col" aria-sort={active ? (dir === "asc" ? "ascending" : "descending") : undefined} className={cn("px-1 py-1 font-semibold", className)}>
+      <button
+        type="button"
+        onClick={onClick}
+        className={cn("flex min-h-10 cursor-pointer items-center gap-1 rounded-lg px-2 hover:text-charcoal", active && "text-charcoal")}
+      >
+        {label}
+        <ChevronRightIcon size={13} className={cn("transition-transform", dir === "asc" ? "-rotate-90" : "rotate-90", !active && "opacity-0")} />
+      </button>
+    </th>
   );
 }

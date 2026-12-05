@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   // Absolute base for Open Graph URLs. Set NEXT_PUBLIC_SITE_URL in production.
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: {
-    default: "ធៀបការ TheabKa: Digital wedding invitations",
-    template: "%s · TheabKa",
+    default: "ចងដៃ Chongdai: Digital wedding invitations",
+    template: "%s · Chongdai",
   },
   description:
     "Create a Khmer and English wedding or engagement invitation, share one link, and collect RSVPs. Pay once by KHQR.",

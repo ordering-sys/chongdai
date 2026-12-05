@@ -4,7 +4,7 @@ import { privacyContent } from "@/modules/legal/content";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "What information TheabKa collects, including Google sign-in data, how it is used, and your choices.",
+  description: "What information Chongdai collects, including Google sign-in data, how it is used, and your choices.",
 };
 
 export default function PrivacyPage() {

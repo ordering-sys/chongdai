@@ -6,10 +6,15 @@ import { useCloseOnHide } from "@/components/ui/use-close-on-hide";
 import type { Invitation, Photo } from "@/lib/mock-data";
 import { InvitationCover } from "./InvitationCover";
 
-/** Full-screen invitation preview for hosts (editor and pay screens). */
+/**
+ * Full-screen invitation preview for hosts (editor and pay screens).
+ * `body`: the whole invitation (cover included), scrolled inside the dialog; without it, the cover only.
+ * Passed in because components/ can't import the guest module that renders it.
+ * `footer`: pinned under the invitation (e.g. a "Use this template" button).
+ */
 export function PreviewDialog({
-  open, onClose, invitation, photos, label, closeLabel,
-}: { open: boolean; onClose: () => void; invitation: Invitation; photos: Photo[]; label: string; closeLabel: string }) {
+  open, onClose, invitation, photos, label, closeLabel, body, footer,
+}: { open: boolean; onClose: () => void; invitation: Invitation; photos: Photo[]; label: string; closeLabel: string; body?: React.ReactNode; footer?: React.ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;
@@ -22,8 +27,13 @@ export function PreviewDialog({
   return (
     <dialog ref={ref} onClose={onClose} aria-label={label} className="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-scrim">
       {open && (
-        <div className="relative mx-auto h-full max-w-[480px] animate-sheet-up">
-          <InvitationCover invitation={invitation} photos={photos} />
+        <div className="relative mx-auto flex h-full max-w-[480px] flex-col animate-sheet-up">
+          {body ? (
+            <div className="min-h-0 grow overflow-y-auto overscroll-contain bg-white">{body}</div>
+          ) : (
+            <div className="min-h-0 grow"><InvitationCover invitation={invitation} photos={photos} /></div>
+          )}
+          {footer && <div className="border-t border-line bg-white px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">{footer}</div>}
           <button
             type="button"
             onClick={onClose}

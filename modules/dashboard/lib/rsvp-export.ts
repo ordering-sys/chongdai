@@ -91,8 +91,7 @@ export function buildRsvpReportHtml(
   * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { margin: 0; color: #2B2B2B; font: 10.5pt/1.6 "Kantumruy Pro", Inter, sans-serif; }
   .top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 2px solid #7A1F2B; }
-  .brand { font-family: Moul, serif; color: #7A1F2B; font-size: 12pt; line-height: 1.9; }
-  .brand small { font-family: Inter, sans-serif; font-size: 7.5pt; letter-spacing: .14em; color: #5C5C5C; margin-left: 6px; }
+  .brand { display: block; height: 40px; width: auto; }
   .exported { font-size: 8.5pt; color: #5C5C5C; text-align: right; }
   .kicker { margin-top: 18px; font-size: 9pt; font-weight: 600; letter-spacing: .04em; color: #8A6A1F; text-transform: uppercase; }
   h1 { margin: 2px 0 0; font-size: 20pt; line-height: 1.6; }
@@ -123,7 +122,7 @@ export function buildRsvpReportHtml(
 </head>
 <body>
   <div class="top">
-    <div class="brand">ធៀបការ<small>THEABKA</small></div>
+    <img class="brand" src="${typeof window === "undefined" ? "" : window.location.origin}/brand/logo-horizontal-on-light.svg" alt="ចងដៃ Chongdai">
     <div class="exported">${html(l.exported)}<br><b>${html(info.exportedAt)}</b></div>
   </div>
   <div class="kicker">${html(l.title)}</div>

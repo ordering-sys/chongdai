@@ -9,6 +9,7 @@ import type {
 } from "@/lib/supabase/database.types";
 import { urlToRef } from "./storage-refs";
 import type { Draft, Invitation, MusicTrack, Photo, Rsvp, ScheduleItem, Template } from "./types";
+import { TEMPLATE_LAYOUTS, type TemplateLayout } from "@/lib/mock-data";
 
 type Parents = Invitation["parents"];
 type ParentPair = Parents["groom"];
@@ -211,7 +212,7 @@ export function rowToTemplate(row: TemplateRow, plans: PlanRow[]): Template {
     thumbnailUrl: row.thumbnail_url,
     theme: {
       bg: str(theme.bg), fg: str(theme.fg), accent: str(theme.accent), ctaFg: str(theme.ctaFg),
-      ...(theme.decor === "pavilion" ? { decor: "pavilion" as const } : {}),
+      layout: toLayout(theme),
     },
   };
 }
@@ -226,4 +227,10 @@ export function rowToMusicTrack(row: MusicTrackRow): MusicTrack {
     duration: row.duration,
     url: row.url,
   };
+}
+
+/** theme.layout when it is a known layout; rows not yet migrated fall back on the old theme.decor. */
+function toLayout(theme: Record<string, unknown>): TemplateLayout {
+  if ((TEMPLATE_LAYOUTS as readonly unknown[]).includes(theme.layout)) return theme.layout as TemplateLayout;
+  return theme.decor === "pavilion" ? "pavilion" : "classic";
 }

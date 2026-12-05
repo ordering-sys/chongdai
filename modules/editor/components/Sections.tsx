@@ -5,19 +5,22 @@ import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import {
-  ClockIcon, CloseIcon, EditIcon, GiftIcon, GlobeIcon, ImageIcon, MusicIcon, PinIcon, PlayIcon, PlusIcon, SparkleIcon, UserIcon,
+  ClockIcon, CloseIcon, EditIcon, GiftIcon, GlobeIcon, ImageIcon, MusicIcon, PinIcon, PlayIcon, ListIcon, PlusIcon, UserIcon,
 } from "@/components/ui/Icons";
 import { MockQr } from "@/components/invitation/MockQr";
+import { VenueMap } from "@/components/ui/VenueMap";
+import { isShortMapsLink, parseCoordinates, type LatLng } from "@/lib/maps-link";
 import { cn } from "@/lib/cn";
 import { MAX_UPLOAD_BYTES } from "@/modules/editor/lib/image";
-import { uploadGiftQr, uploadMusic, uploadPhoto, type UploadError } from "@/lib/store";
+import { listMusicTracks, uploadGiftQr, uploadMusic, uploadPhoto, type MusicTrack, type UploadError } from "@/lib/store";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { formatEnglishDate, formatKhmerDate, formatNumber, formatTime } from "@/lib/khmer";
-import { PLANS, musicTracks, sampleInvitation, type Tier } from "@/lib/mock-data";
+import { PLANS, sampleInvitation, type Tier } from "@/lib/mock-data";
 import type { Draft } from "@/lib/store";
 import { editorContent } from "@/modules/editor/content";
 import { Alert, CardHeader, EditorCard, SubHeading, TextArea, TextField, fieldClass } from "./fields";
 import { newId } from "@/modules/editor/hooks/useDraft";
+import { LoadingBlock } from "@/components/ui/Spinner";
 
 export type SectionProps = {
   draft: Draft;
@@ -29,11 +32,10 @@ export type SectionProps = {
 export function CoupleSection({ draft, update }: SectionProps) {
   const c = useContent(editorContent).couple;
   const req = useContent(editorContent).required;
-  const side =(who: "groom" | "bride") => {
-    const p = draft.parents[who];
-    const sample = sampleInvitation.parents[who];
-    const setParent = (key: keyof typeof p, value: string) =>
-      update((d) => ({ parents: { ...d.parents, [who]: { ...d.parents[who], [key]: value } } }));
+  // Parents are optional: folded away unless the host has already filled some in.
+  const hasParents = (["groom", "bride"] as const).some((who) => Object.values(draft.parents[who]).some((v) => v.trim()));
+  const [parentsOpen, setParentsOpen] = useState(hasParents);
+  const names = (who: "groom" | "bride") => {
     const nameKm = who === "groom" ? "groomKm" : "brideKm";
     const nameEn = who === "groom" ? "groomEn" : "brideEn";
     return (
@@ -41,20 +43,55 @@ export function CoupleSection({ draft, update }: SectionProps) {
         <CardHeader icon={<UserIcon size={20} />} title={c[who]} tone={who === "groom" ? "maroon" : "gold"} />
         <TextField id={`${who}-km`} requiredLabel={req} label={c.nameKm} lang="km" placeholder={sampleInvitation[nameKm]} value={draft[nameKm]} onChange={(e) => update({ [nameKm]: e.target.value })} />
         <TextField id={`${who}-en`} requiredLabel={req} label={c.nameEn} lang="en" autoCapitalize="words" placeholder={sampleInvitation[nameEn]} value={draft[nameEn]} onChange={(e) => update({ [nameEn]: e.target.value })} />
-        <SubHeading>{c.parents}</SubHeading>
+      </EditorCard>
+    );
+  };
+  const parents = (who: "groom" | "bride") => {
+    const p = draft.parents[who];
+    const sample = sampleInvitation.parents[who];
+    const setParent = (key: keyof typeof p, value: string) =>
+      update((d) => ({ parents: { ...d.parents, [who]: { ...d.parents[who], [key]: value } } }));
+    return (
+      <div className="flex flex-col gap-3">
+        <SubHeading>{c[who]}</SubHeading>
         <div className="grid gap-3 sm:grid-cols-2">
           <TextField id={`${who}-f-km`} label={c.fatherKm} lang="km" placeholder={sample.fatherKm} value={p.fatherKm} onChange={(e) => setParent("fatherKm", e.target.value)} />
           <TextField id={`${who}-m-km`} label={c.motherKm} lang="km" placeholder={sample.motherKm} value={p.motherKm} onChange={(e) => setParent("motherKm", e.target.value)} />
           <TextField id={`${who}-f-en`} label={c.fatherEn} lang="en" placeholder={sample.fatherEn} value={p.fatherEn} onChange={(e) => setParent("fatherEn", e.target.value)} />
           <TextField id={`${who}-m-en`} label={c.motherEn} lang="en" placeholder={sample.motherEn} value={p.motherEn} onChange={(e) => setParent("motherEn", e.target.value)} />
         </div>
-      </EditorCard>
+      </div>
     );
   };
   return (
-    <div className="grid gap-4 xl:grid-cols-2">
-      {side("groom")}
-      {side("bride")}
+    <div className="flex flex-col gap-4">
+      <div className="grid gap-4 lg:grid-cols-2">
+        {names("groom")}
+        {names("bride")}
+      </div>
+      <div className="overflow-hidden rounded-card bg-white shadow-card">
+        <button
+          type="button"
+          onClick={() => setParentsOpen((o) => !o)}
+          aria-expanded={parentsOpen}
+          aria-controls="parents-fields"
+          className="flex min-h-16 w-full cursor-pointer items-center gap-3 px-4 py-3 text-left hover:bg-sand-light/50 lg:px-5"
+        >
+          <span className="min-w-0 grow">
+            <span className="block text-[15px] leading-[1.6] font-bold">
+              {c.parentsTitle} <span className="font-medium text-muted">· {c.optional}</span>
+            </span>
+            <span className="block text-[13px] leading-[1.7] text-muted">{c.parentsHint}</span>
+          </span>
+          <span className="shrink-0 text-sm font-semibold text-maroon">{parentsOpen ? c.hideParents : c.showParents}</span>
+        </button>
+        {parentsOpen && (
+          <div id="parents-fields" className="grid gap-6 border-t border-line p-4 lg:grid-cols-2 lg:p-5">
+            {parents("groom")}
+            {parents("bride")}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -92,38 +129,34 @@ export function DateSection({ draft, update }: SectionProps) {
   );
 }
 
-/* c. Venue — mock map; the real app uses the Google Maps place picker. */
-const MAP_BOUNDS = { latMin: 11.55, latMax: 11.62, lngMin: 104.88, lngMax: 104.97 };
+/* c. Venue: paste a Google Maps link, then fine-tune the pin on a real map. */
+const PHNOM_PENH = { lat: 11.5564, lng: 104.9282 };
 
 export function VenueSection({ draft, update }: SectionProps) {
   const c = useContent(editorContent).venue;
   const cards = useContent(editorContent).cards;
   const req = useContent(editorContent).required;
-  const x = ((draft.lng - MAP_BOUNDS.lngMin) / (MAP_BOUNDS.lngMax - MAP_BOUNDS.lngMin)) * 100;
-  const y = ((MAP_BOUNDS.latMax - draft.lat) / (MAP_BOUNDS.latMax - MAP_BOUNDS.latMin)) * 100;
-  const directions = `https://www.google.com/maps/dir/?api=1&destination=${draft.lat},${draft.lng}`;
+  const hasPin = !(draft.lat === 0 && draft.lng === 0);
+  const pos = hasPin ? { lat: draft.lat, lng: draft.lng } : PHNOM_PENH;
+  const directions = `https://www.google.com/maps/dir/?api=1&destination=${pos.lat},${pos.lng}`;
+  const [link, setLink] = useState("");
+  const [linkState, setLinkState] = useState<"idle" | "finding" | "found" | "error">("idle");
 
-  function movePin(e: React.MouseEvent<HTMLButtonElement>) {
-    if (e.detail === 0) return; // Enter/Space: arrow keys handle keyboard users
-    const r = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width;
-    const py = (e.clientY - r.top) / r.height;
-    update({
-      lng: +(MAP_BOUNDS.lngMin + px * (MAP_BOUNDS.lngMax - MAP_BOUNDS.lngMin)).toFixed(5),
-      lat: +(MAP_BOUNDS.latMax - py * (MAP_BOUNDS.latMax - MAP_BOUNDS.latMin)).toFixed(5),
-    });
-  }
-
-  function nudgePin(e: React.KeyboardEvent<HTMLButtonElement>) {
-    const step = 0.0015;
-    const d = ({ ArrowUp: [step, 0], ArrowDown: [-step, 0], ArrowLeft: [0, -step], ArrowRight: [0, step] } as Record<string, number[]>)[e.key];
-    if (!d) return;
-    e.preventDefault();
-    const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-    update({
-      lat: +clamp(draft.lat + d[0], MAP_BOUNDS.latMin, MAP_BOUNDS.latMax).toFixed(5),
-      lng: +clamp(draft.lng + d[1], MAP_BOUNDS.lngMin, MAP_BOUNDS.lngMax).toFixed(5),
-    });
+  async function applyLink(raw: string = link) {
+    const text = raw.trim();
+    if (!text) return;
+    setLinkState("finding");
+    let hit = parseCoordinates(text);
+    if (!hit && isShortMapsLink(text)) {
+      const res = await fetch("/api/maps/resolve", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url: text }) }).catch(() => null);
+      if (res?.ok) hit = (await res.json()) as LatLng;
+    }
+    if (hit) {
+      update({ lat: hit.lat, lng: hit.lng });
+      setLinkState("found");
+    } else {
+      setLinkState("error");
+    }
   }
 
   return (
@@ -139,27 +172,54 @@ export function VenueSection({ draft, update }: SectionProps) {
       </EditorCard>
       <EditorCard>
         <CardHeader icon={<GlobeIcon size={20} />} title={cards.map} tone="gold" />
-        <button
-          type="button"
-          onClick={movePin}
-          onKeyDown={nudgePin}
-          aria-label={c.mapLabel}
-          aria-describedby="map-coords"
-          className="relative h-[170px] w-full cursor-crosshair overflow-hidden rounded-card bg-map-land ring-1 ring-line lg:h-[220px]"
-        >
-          {/* Stylised river and roads */}
-          <span aria-hidden className="absolute -inset-x-5 top-[70px] h-[34px] -rotate-12 bg-map-road" />
-          <span aria-hidden className="absolute inset-y-0 left-[15%] w-2.5 bg-white" />
-          <span aria-hidden className="absolute inset-x-0 top-[130px] h-2 bg-white" />
-          <span aria-hidden className="absolute inset-y-0 left-[60%] w-2 bg-white" />
-          <span aria-hidden className="absolute -translate-x-1/2 -translate-y-full text-maroon" style={{ left: `${x}%`, top: `${y}%` }}>
-            <PinIcon size={34} fill="currentColor" stroke="white" strokeWidth={1.2} />
-          </span>
-          <span className="absolute right-2 bottom-2 rounded-lg bg-white px-2 py-1 text-[11px] text-ink-soft">{c.tapPin}</span>
-        </button>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="maps-link" className="text-[13px] font-semibold">{c.linkLabel}</label>
+          <div className="flex gap-2">
+            <input
+              id="maps-link"
+              type="url"
+              inputMode="url"
+              lang="en"
+              placeholder={c.linkPlaceholder}
+              value={link}
+              onChange={(e) => {
+                setLink(e.target.value);
+                setLinkState("idle");
+              }}
+              onPaste={(e) => {
+                const text = e.clipboardData.getData("text");
+                if (text) {
+                  e.preventDefault();
+                  setLink(text.trim());
+                  setLinkState("idle");
+                  void applyLink(text);
+                }
+              }}
+              onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), applyLink())}
+              aria-describedby="maps-link-help"
+              className={cn(fieldClass, "min-w-0 grow")}
+            />
+            <Button type="button" variant="secondary" size="sm" onClick={() => applyLink()} disabled={!link.trim() || linkState === "finding"} className="shrink-0">
+              {linkState === "finding" ? c.linkFinding : c.linkApply}
+            </Button>
+          </div>
+          <p id="maps-link-help" aria-live="polite" className={cn("text-xs leading-[1.7]", linkState === "error" ? "text-maroon" : linkState === "found" ? "text-jade" : "text-muted")}>
+            {linkState === "error" ? c.linkError : linkState === "found" ? c.linkFound : c.linkHelp}
+          </p>
+        </div>
+        <div className="relative">
+          <VenueMap
+            lat={pos.lat}
+            lng={pos.lng}
+            onMove={(lat, lng) => update({ lat, lng })}
+            label={c.mapLabel}
+            className="h-55 rounded-card ring-1 ring-line lg:h-70"
+          />
+          <span className="pointer-events-none absolute top-2 right-2 z-500 rounded-lg bg-white/95 px-2 py-1 text-[11px] text-ink-soft shadow-card">{c.tapPin}</span>
+        </div>
         <div className="-mb-1 flex items-center justify-between gap-2">
           <span id="map-coords" lang="en" aria-live="polite" className="text-[13px] text-muted">
-            {draft.lat.toFixed(4)}° N, {draft.lng.toFixed(4)}° E
+            {pos.lat.toFixed(5)}, {pos.lng.toFixed(5)}
           </span>
           <a href={directions} target="_blank" rel="noreferrer" className="flex min-h-11 items-center text-[13px] font-semibold text-maroon">
             {c.directions}
@@ -190,7 +250,7 @@ export function ScheduleSection({ draft, update }: SectionProps) {
   return (
     <EditorCard>
       <CardHeader
-        icon={<SparkleIcon size={20} />}
+        icon={<ListIcon size={20} />}
         title={cards.schedule}
         aside={draft.schedule.length > 0 && <Badge tone="gold">{formatNumber(draft.schedule.length, lang)}</Badge>}
       />
@@ -398,10 +458,33 @@ export function MusicSection({ draft, update, tier }: SectionProps) {
   const input = useRef<HTMLInputElement>(null);
   const [playing, setPlaying] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Built-in songs come from the database (music_tracks): each url is a link to an audio file.
+  const [musicTracks, setMusicTracks] = useState<MusicTrack[] | null>(null);
+  const preview = useRef<HTMLAudioElement | null>(null);
+  useEffect(() => {
+    listMusicTracks().then(setMusicTracks, () => setMusicTracks([]));
+    return () => preview.current?.pause();
+  }, []);
+
+  function togglePreview(tr: MusicTrack) {
+    if (!preview.current) {
+      preview.current = new Audio();
+      preview.current.onended = () => setPlaying(null);
+      preview.current.onerror = () => setPlaying(null);
+    }
+    const el = preview.current;
+    if (playing === tr.id) {
+      el.pause();
+      setPlaying(null);
+      return;
+    }
+    el.src = tr.url;
+    setPlaying(tr.id);
+    el.play().catch(() => setPlaying(null));
+  }
   const canUpload = PLANS[tier].customMusic;
   const errs = useContent(editorContent).photos;
   const customSelected = !!draft.customMusicName && draft.musicUrl === `custom:${draft.customMusicName}`;
-
   const [uploading, setUploading] = useState(false);
   async function onFile(file: File | undefined) {
     if (input.current) input.current.value = "";
@@ -422,15 +505,15 @@ export function MusicSection({ draft, update, tier }: SectionProps) {
       <EditorCard>
       <CardHeader icon={<MusicIcon size={20} />} title={cards.music} />
       <ul aria-label={c.groupLabel} className="flex flex-col gap-2">
-        {musicTracks.map((tr) => {
+        {musicTracks === null && <li><LoadingBlock className="h-14" /></li>}
+        {(musicTracks ?? []).map((tr) => {
           const on = draft.musicUrl === tr.url;
           const isPlaying = playing === tr.id;
           return (
             <li key={tr.id} className={cn("flex min-h-14 items-center gap-3 rounded-card border-[1.5px] py-2 pr-3 pl-2", on ? "border-maroon bg-rose-soft/40" : "border-line-strong bg-white")}>
-              {/* Preview playback is simulated until the audio files are added. */}
               <button
                 type="button"
-                onClick={() => setPlaying(isPlaying ? null : tr.id)}
+                onClick={() => togglePreview(tr)}
                 aria-label={`${c.play}: ${lang === "km" ? tr.nameKm : tr.nameEn}`}
                 aria-pressed={isPlaying}
                 className={cn("flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full", on ? "bg-maroon text-white" : "bg-sand text-maroon")}
@@ -577,3 +660,4 @@ export function GiftSection({ draft, update }: SectionProps) {
     </div>
   );
 }
+

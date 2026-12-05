@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -7,7 +8,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { EASE, Stagger, StaggerItem } from "@/components/motion/Motion";
 import { Button } from "@/components/ui/Button";
 import { GoogleIcon } from "@/components/ui/Icons";
-import { LotusMark } from "@/components/ui/Header";
 import { TopBar } from "@/components/ui/TopBar";
 import { useSession } from "@/modules/auth/components/RequireSession";
 import * as auth from "@/lib/auth/client";
@@ -45,6 +45,7 @@ export function SignIn() {
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [googleBusy, setGoogleBusy] = useState(false);
   // Set when Google sign-in bounces back with /signin?error=… (see app/auth/google/callback).
   const [oauthError, setOauthError] = useState<"oauth_denied" | "oauth_failed" | null>(null);
   useEffect(() => {
@@ -54,6 +55,12 @@ export function SignIn() {
     if (code === "oauth_denied" || code === "oauth_failed") setOauthError(code);
   }, []);
   const shownError = error || (oauthError ? c.errors[oauthError] : "");
+
+  // Desktop: focus the email field on arrival. Not on phones, where it would throw the keyboard over the page.
+  const emailRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (window.matchMedia("(min-width: 1024px)").matches) emailRef.current?.focus();
+  }, []);
 
   const address = email.trim().toLowerCase();
   const emailOk = auth.isValidEmail(address);
@@ -110,31 +117,27 @@ export function SignIn() {
     signingIn.current = true;
     setOauthError(null);
     setBusy(true);
+    setGoogleBusy(true);
     const r = await auth.signInWithGoogle(auth.nextFromLocation() ?? "/app"); // leaves the page on success
     if (!r.ok) {
       setBusy(false);
+      setGoogleBusy(false);
       signingIn.current = false;
       setError(errorText(r));
     }
   }
 
   return (
-    // Desktop: the same column, framed as a card on a soft background.
-    <div className="flex min-h-dvh flex-col lg:items-center lg:justify-center lg:bg-sand-light lg:px-6 lg:py-10">
-    <main className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col lg:min-h-0 lg:rounded-2xl lg:bg-white lg:pb-2 lg:shadow-card">
+    // Desktop: the same column, framed as a card on the white page.
+    <div className="flex min-h-dvh flex-col lg:items-center lg:justify-center lg:px-6 lg:py-10">
+    <main className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col lg:min-h-0 lg:rounded-card lg:bg-white lg:pb-2 lg:shadow-card">
       <div className="px-3 py-3">
         <TopBar backHref="/" />
       </div>
 
       <Stagger onMount stagger={0.08} className="flex flex-col items-center px-6 pt-4 text-center">
-        <StaggerItem variant="popIn" className="flex size-16 items-center justify-center rounded-[18px] bg-maroon text-gold">
-          <motion.span
-            className="flex"
-            animate={{ rotate: [0, -6, 6, 0] }}
-            transition={{ duration: 1.2, ease: "easeInOut", delay: 0.6 }}
-          >
-            <LotusMark size={34} />
-          </motion.span>
+        <StaggerItem variant="popIn" className="size-16 overflow-hidden rounded-[18px]">
+          <Image src="/brand/app-icon-maroon.svg" alt="" width={64} height={64} unoptimized className="size-16" />
         </StaggerItem>
         <StaggerItem as="h1" className="mt-[18px] mb-1 text-2xl font-bold">{c.title}</StaggerItem>
         <StaggerItem as="p" className="text-sm text-muted">
@@ -148,20 +151,15 @@ export function SignIn() {
         </StaggerItem>
       </Stagger>
 
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: EASE, delay: 0.25 }}
-        className="flex flex-col gap-3.5 px-6 pt-7"
-      >
-        <AnimatePresence mode="wait" initial={false}>
+      <div className="flex flex-col gap-3.5 px-6 pt-7">
+        {/* The next step comes in at once (no waiting for the old one to leave), so the code field and keyboard are quick. */}
+        <AnimatePresence initial={false}>
         {step === "email" ? (
           <motion.form
             key="email"
-            initial={{ opacity: 0, x: -24 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -24 }}
-            transition={{ duration: 0.22, ease: EASE }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.18, ease: EASE }}
             className="flex flex-col gap-3.5"
             noValidate
             onSubmit={(e) => {
@@ -171,6 +169,7 @@ export function SignIn() {
           >
             <label htmlFor="email" className="text-sm font-semibold">{c.email}</label>
             <input
+              ref={emailRef}
               id="email"
               type="email"
               inputMode="email"
@@ -181,22 +180,19 @@ export function SignIn() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               onBlur={() => setTouched(true)}
-              // The disabled button blocks Enter, so show why straight away.
-              onKeyDown={(e) => e.key === "Enter" && setTouched(true)}
-              aria-invalid={showEmailError}
+                aria-invalid={showEmailError}
               aria-describedby={showEmailError ? "email-error" : undefined}
               className={cn(inputClass, "min-h-[52px] px-3.5 text-[17px]")}
             />
             {showEmailError && <p id="email-error" className="text-[13px] text-maroon">{c.emailError}</p>}
-            <Button type="submit" fullWidth disabled={busy || !emailOk} className="min-h-[52px]">{busy ? c.wait : c.send}</Button>
+            <Button type="submit" fullWidth disabled={busy} className="min-h-[52px]">{busy && !googleBusy ? c.wait : c.send}</Button>
           </motion.form>
         ) : (
           <motion.form
             key="otp"
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 24 }}
-            transition={{ duration: 0.22, ease: EASE }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.18, ease: EASE }}
             className="flex flex-col gap-3.5"
             onSubmit={(e) => {
               e.preventDefault();
@@ -207,6 +203,7 @@ export function SignIn() {
             <input
               id="otp"
               inputMode="numeric"
+              pattern="[0-9]*"
               autoComplete="one-time-code"
               maxLength={8}
               placeholder="••••••"
@@ -214,10 +211,10 @@ export function SignIn() {
               autoFocus
               aria-describedby="otp-hint"
               onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 8))}
-              className={cn(inputClass, "min-h-[52px] px-3.5 text-center text-2xl font-bold tracking-[0.6em] placeholder:text-line-strong")}
+              className={cn(inputClass, "min-h-[52px] px-3.5 text-center indent-[0.6em] text-2xl font-bold tracking-[0.6em] placeholder:text-line-strong")}
             />
             <p id="otp-hint" className="text-center text-[13px] text-muted">{c.codeHint}</p>
-            <Button type="submit" fullWidth disabled={!otpOk || busy} className="min-h-[52px]">{busy ? c.wait : c.cont}</Button>
+            <Button type="submit" fullWidth disabled={!otpOk || busy} className="min-h-[52px]">{busy && !googleBusy ? c.wait : c.cont}</Button>
             <div className="flex flex-wrap items-center justify-center gap-x-4 text-[13px]">
               <button
                 type="button"
@@ -249,9 +246,9 @@ export function SignIn() {
               key="error"
               role="alert"
               initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto", x: [0, -6, 6, -3, 0] }}
+              animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.35 }}
+              transition={{ duration: 0.25 }}
               className="overflow-hidden rounded-card bg-rose-soft px-3 py-2 text-[13px] text-maroon"
             >
               {shownError}
@@ -259,6 +256,9 @@ export function SignIn() {
           )}
         </AnimatePresence>
 
+        {/* Google only on the email step: on the code step the host has already chosen email. */}
+        {step === "email" && (
+        <>
         <div className="my-1.5 flex items-center gap-3 text-[13px] text-muted">
           <div className="h-px grow bg-line-strong" />
           <span>{c.or}</span>
@@ -273,9 +273,11 @@ export function SignIn() {
           className="min-h-[52px] gap-2.5 border-line-strong text-charcoal hover:bg-sand-light"
         >
           <GoogleIcon />
-          {c.google}
+          {googleBusy ? c.wait : c.google}
         </Button>
-      </motion.div>
+        </>
+        )}
+      </div>
 
       <p className="mt-auto p-6 text-center text-xs text-muted">
         {c.terms.before}

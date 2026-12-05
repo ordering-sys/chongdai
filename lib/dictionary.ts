@@ -5,7 +5,7 @@ export type Lang = "km" | "en";
  * its shape, so a missing translation is a type error.
  */
 const en = {
-  brand: { name: "TheabKa", nameKm: "ធៀបការ" },
+  brand: { name: "Chongdai", nameKm: "ចងដៃ" },
   common: {
     signIn: "Sign in",
     close: "Close",
@@ -25,7 +25,7 @@ const en = {
 export type Dictionary = typeof en;
 
 const km: Dictionary = {
-  brand: { name: "TheabKa", nameKm: "ធៀបការ" },
+  brand: { name: "Chongdai", nameKm: "ចងដៃ" },
   common: {
     signIn: "ចូលគណនី",
     close: "បិទ",

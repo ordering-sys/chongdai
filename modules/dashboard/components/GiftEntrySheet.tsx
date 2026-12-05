@@ -344,6 +344,7 @@ function GiftForm({
               value={extra}
               onChange={setExtra}
               currency={OTHER[currency]}
+              ariaLabel={c.extraAmount[OTHER[currency]]}
               placeholder={c.amountPh[OTHER[currency]]}
             />
             <button type="button" onClick={() => setExtra(null)} className={cn(SOFT_BUTTON, "shrink-0 px-3")} aria-label={c.removeCurrency}>
@@ -470,8 +471,11 @@ function AmountField({
   currencyLabel,
   placeholder,
   invalid,
+  ariaLabel,
 }: {
   id: string;
+  /** Needed when no <label htmlFor> points at this field. */
+  ariaLabel?: string;
   value: string;
   onChange: (v: string) => void;
   currency: GiftCurrency;
@@ -484,6 +488,7 @@ function AmountField({
     <div className="flex w-full gap-2">
       <input
         id={id}
+        aria-label={ariaLabel}
         inputMode="numeric"
         autoComplete="off"
         value={value}

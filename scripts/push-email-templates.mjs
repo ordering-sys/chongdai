@@ -4,6 +4,7 @@
  *
  * Updates only these Auth settings on your project (nothing else is touched):
  *   - "Magic Link" and "Confirm signup" email subject + body (supabase/templates/otp-code.html)
+ *   - the sender name ("Chongdai"), used with custom SMTP
  *   - email OTP length (6) and expiry (600 s)
  *
  * Usage (PowerShell or bash), from the project root:
@@ -53,7 +54,7 @@ async function main() {
   if (!html.includes("{{ .Token }}")) fail("Template must contain {{ .Token }}.");
   if (html.includes("ConfirmationURL")) fail("Template must not contain {{ .ConfirmationURL }} (that sends a link).");
 
-  const subject = "លេខកូដ TheabKa · Your TheabKa code";
+  const subject = "លេខកូដ Chongdai · Your Chongdai code";
   const body = {
     mailer_subjects_magic_link: subject,
     mailer_templates_magic_link_content: html,
@@ -61,6 +62,9 @@ async function main() {
     mailer_templates_confirmation_content: html,
     mailer_otp_length: 6,
     mailer_otp_exp: 600,
+    // Name shown as the sender ("Chongdai <no-reply@…>"). Only applies with custom SMTP;
+    // the address itself stays as configured in the dashboard (its domain must be verified).
+    smtp_sender_name: "Chongdai",
   };
 
   console.log(`Project: ${ref}`);
@@ -104,7 +108,7 @@ async function main() {
   }
   const check = (k) => (saved[k] === undefined ? "saved" : saved[k] === body[k] ? "ok" : `got ${JSON.stringify(saved[k])?.slice(0, 40)}`);
   console.log("Result:");
-  for (const k of ["mailer_subjects_magic_link", "mailer_subjects_confirmation", "mailer_otp_length", "mailer_otp_exp"]) {
+  for (const k of ["mailer_subjects_magic_link", "mailer_subjects_confirmation", "mailer_otp_length", "mailer_otp_exp", "smtp_sender_name"]) {
     console.log(`  ${k}: ${check(k)}`);
   }
   for (const k of ["mailer_templates_magic_link_content", "mailer_templates_confirmation_content"]) {

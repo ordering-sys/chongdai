@@ -44,12 +44,12 @@ export async function buildRsvpXlsx(info: ReportInfo): Promise<ArrayBuffer> {
   const { labels: l, rows } = info;
 
   const wb = new ExcelJS.Workbook();
-  wb.creator = "TheabKa";
+  wb.creator = "Chongdai";
   wb.created = new Date();
   const ws = wb.addWorksheet("RSVP", {
     properties: { defaultRowHeight: 22 },
     pageSetup: { paperSize: 9, orientation: "portrait", fitToPage: true, fitToWidth: 1, fitToHeight: 0, margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.3, footer: 0.3 } },
-    headerFooter: { oddFooter: "&L&8TheabKa&R&8&P / &N" },
+    headerFooter: { oddFooter: "&L&8Chongdai&R&8&P / &N" },
   });
 
   ws.columns = [

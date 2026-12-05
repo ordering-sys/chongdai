@@ -1,10 +1,11 @@
-import { getInvitedGuest, getPublishedBySlug, listLiveSlugs, type EndedInvitation } from "@/lib/data/server";
+import { getInvitedGuest, getMusicTrackUrl, getPublishedBySlug, listLiveSlugs, type EndedInvitation } from "@/lib/data/server";
 import type { InvitedGuest } from "@/modules/guest/lib/greeting";
 import { sampleInvitation, type Invitation, type Photo, type Tier } from "@/lib/mock-data";
 
 /**
  * The landing page's "see a sample" link (/i/dara-sophea). It isn't in the database,
- * so it's served from the static demo data, with the built-in "Special Someone" song.
+ * so it's served from the static demo data. Its song is the "special-someone" track's url
+ * from the music_tracks table.
  * Six placeholder photos live in public/sample/.
  */
 const SAMPLE = {
@@ -34,7 +35,10 @@ export async function findPublished(slug: string): Promise<FoundInvitation | und
     return { ended: false, invitation: found.draft, photos: found.draft.photos, demo: false, tier: found.tier, rsvpsOpen: found.rsvpsOpen };
   }
   // The sample shows everything Premium has.
-  if (slug === sampleInvitation.slug) return { ended: false, ...SAMPLE, demo: true, tier: "premium", rsvpsOpen: true };
+  if (slug === sampleInvitation.slug) {
+    const musicUrl = await getMusicTrackUrl("special-someone").catch(() => null);
+    return { ended: false, ...SAMPLE, invitation: { ...SAMPLE.invitation, musicUrl }, demo: true, tier: "premium", rsvpsOpen: true };
+  }
   return undefined;
 }
 

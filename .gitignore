@@ -66,3 +66,11 @@ next-env.d.ts
 
 # Bakong test QR written by npm run bakong:check
 bakong-test-qr.png
+
+# Notes written by the unslop-anything design review skill (local only)
+.unslop-anything/
+
+# Logs and caches
+*.log
+.eslintcache
+.turbo/

@@ -1,16 +1,16 @@
-# TheabKa: prompt for a UI mockup and prototype
+# Chongdai: prompt for a UI mockup and prototype
 
 Copy everything inside the box below and paste it into a design or prototyping AI tool, such as v0, Lovable, Bolt, Figma Make, Google Stitch or Claude. It's written so the tool builds a clickable prototype with sample data. To get only static mockups, change the first line to "Design high-fidelity mobile mockups".
 
 ---
 
 ```text
-Build a clickable, mobile-first web prototype for "TheabKa", a Cambodian digital invitation app. Hosts make a wedding or engagement invitation in Khmer and English, share one link, and collect RSVPs. Guests open the link in a phone browser, with no app and no account. Hosts pay once per invitation by KHQR when they publish. Use realistic sample data and make every button and link go somewhere.
+Build a clickable, mobile-first web prototype for "Chongdai", a Cambodian digital invitation app. Hosts make a wedding or engagement invitation in Khmer and English, share one link, and collect RSVPs. Guests open the link in a phone browser, with no app and no account. Hosts pay once per invitation by KHQR when they publish. Use realistic sample data and make every button and link go somewhere.
 
 ## 1. Product summary
 - Users: (a) Host, a couple or family planning a wedding or engagement in Cambodia. (b) Guest, who opens the link from Telegram or Facebook Messenger on a phone.
 - Core loop: pick a template, edit details, preview, pay by KHQR, share the link, guests RSVP, host watches the RSVP list.
-- Pricing: Basic $5 (20,000 ៛) and Premium $15 (60,000 ៛), paid once per invitation. Building and previewing are free.
+- Pricing: Basic $9 (36,000 ៛) and Premium $25 (100,000 ៛), paid once per invitation. Building and previewing are free.
 - Languages: Khmer first, with English beside it. A KH/EN toggle in the header switches the app interface. The invitation itself always shows both languages.
 
 ## 2. Style direction

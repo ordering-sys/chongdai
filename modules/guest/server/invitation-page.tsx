@@ -24,7 +24,7 @@ export async function invitationMetadata(slug: string, code?: string): Promise<M
   const found = await findPublished(slug);
   // Private event pages shouldn't show up in search results.
   const robots = { index: false, follow: false };
-  if (!found) return { title: { absolute: "TheabKa ធៀបការ" }, robots };
+  if (!found) return { title: { absolute: "Chongdai ចងដៃ" }, robots };
   if (found.ended) return { title: { absolute: titleFor(found.invitation) }, robots };
   const inv = found.invitation;
   const guest = code ? await findInvitedGuest(slug, code, found.demo) : undefined;
@@ -36,7 +36,7 @@ export async function invitationMetadata(slug: string, code?: string): Promise<M
   return {
     title: { absolute: title },
     description,
-    openGraph: { title, description, url: path, type: "website", siteName: "TheabKa ធៀបការ", locale: "km_KH" },
+    openGraph: { title, description, url: path, type: "website", siteName: "Chongdai ចងដៃ", locale: "km_KH" },
     twitter: { card: "summary_large_image", title, description },
     robots,
   };

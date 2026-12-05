@@ -106,6 +106,7 @@ export function Select<T extends string>({ value, onChange, options, labelledBy,
       </button>
 
       {open && (
+        // unslop-anything-ignore focus-removed -- focus stays on the listbox; the active option is highlighted
         <ul
           ref={list}
           role="listbox"
@@ -118,6 +119,7 @@ export function Select<T extends string>({ value, onChange, options, labelledBy,
           {options.map((o, i) => {
             const isSelected = o.value === value;
             return (
+              // unslop-anything-ignore clickable-div -- ARIA listbox option; the <ul> handles the keyboard
               <li
                 key={o.value || "none"}
                 id={`${id}-opt-${i}`}

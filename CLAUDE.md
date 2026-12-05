@@ -1,4 +1,4 @@
-# TheabKa
+# Chongdai
 
 @AGENTS.md
 
@@ -19,6 +19,7 @@ Where the spec and a prototype disagree, follow the prototype and say so (e.g. t
 
 All 9 screens and the extra states are built, plus data retention, RSVP limits, Basic → Premium upgrades, personal guest links and the gift ledger. UI code reads and writes data only through `lib/store.ts`, which is backed by Supabase only (`lib/data/`, `lib/auth/`, `app/api/`); `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are required (there is no localStorage fallback). Never import `lib/data` directly from components.
 
+- Invitation layouts: each template names a layout in `theme.layout` (`TEMPLATE_LAYOUTS` in `lib/mock-data.ts`: `classic`, `pavilion`, `royal-frame`, `palm-scroll`, `gilded-card`, `photo-story`, `modern-minimal`). Layouts live in `modules/guest/components/layouts/<id>/` and arrange the shared blocks in `modules/guest/components/sections/`; `InvitationBody` picks one. A new layout needs its id in `TEMPLATE_LAYOUTS`, a folder, a `case` in `layouts/index.tsx`, and a migration setting `theme.layout`. Every layout keeps the `data-preview-section` markers (card, schedule, gallery, venue).
 - Server-side guest lookups go through `modules/guest/server/published.ts`; both guest routes render `InvitationPageView` from `modules/guest/server/invitation-page.tsx`.
 - Storage buckets (`photos`, `music`, `gift-qr`) are private. Database columns hold refs (`storage://<bucket>/<path>`, see `lib/data/storage-refs.ts`), turned into signed URLs on read. Upload size and type limits are in `lib/data/limits.ts`; the buckets enforce the same rules.
 - After a host saves a live invitation, call the `refreshPublishedInvitation` server action (`lib/data/actions.ts`) so guests see the edit at once.
@@ -28,7 +29,8 @@ All 9 screens and the extra states are built, plus data retention, RSVP limits, 
 - Templates, plans and music tracks are static in `lib/mock-data.ts` (the database seeds the same ids). Its sample couple and RSVPs are only demo content for the landing page and editor placeholders, never a host's data. The sample invitation is `/i/dara-sophea`, with a sample personal link at `/i/dara-sophea/sample`.
 - Schema, RLS, storage and database functions live in `supabase/migrations/` (apply them in order; never edit an applied one, add a new migration). `lib/supabase/database.types.ts` is hand-written to match them; update it with every migration.
 - Docs: setup steps in `docs/supabase-setup.md`, env vars in `docs/environment.md`.
-- Built-in songs: only `public/music/special-someone.mp3` exists; `sarika`, `lotus`, `mangala` and `golden` still need licensed audio files.
+- Built-in songs: the `music_tracks` table is the source of truth. Each `url` is a direct link to an audio file (e.g. an `.mp3` on a public bucket or CDN), not a local path and not a YouTube page. The editor lists and previews them from the database, new drafts start with the first active track, and the sample invitation plays the `special-someone` track. `musicTracks` in `lib/mock-data.ts` is only a static reference.
+- Venue map: `components/ui/VenueMap.tsx` (Leaflet, OpenStreetMap tiles, no API key). Hosts paste a Google Maps link (parsed in `lib/maps-link.ts`; short `maps.app.goo.gl` links are resolved by `/api/maps/resolve`, Google hosts only) and fine-tune by tapping or dragging the pin. Guests see the same map read-only.
 - shadcn/ui and PostHog are not installed.
 
 Code layout (modular, by feature):
@@ -79,7 +81,7 @@ There is no test runner yet.
 
 ## Product rules
 
-- Pricing: Basic $5 (20,000 ៛), Premium $15 (60,000 ៛), paid once per invitation at publish. A live Basic invitation can upgrade to Premium by paying the difference ($10 / 40,000 ៛); the link stays the same. Building, previewing and editing after publishing are free. Always show both USD and riel.
+- Pricing: Basic $9 (36,000 ៛), Premium $25 (100,000 ៛), paid once per invitation at publish. A live Basic invitation can upgrade to Premium by paying the difference ($16 / 64,000 ៛); the link stays the same. Building, previewing and editing after publishing are free. Always show both USD and riel.
 - What each plan includes lives in `PLANS` (`lib/mock-data.ts`) and the `plans` table; keep them in sync, and with the pricing cards in `modules/landing/content.ts`:
 
   | | Basic | Premium |

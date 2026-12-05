@@ -4,15 +4,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { EASE, SPRING } from "@/components/motion/Motion";
+import { EASE } from "@/components/motion/Motion";
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { TierBadge } from "@/components/ui/Badge";
 import { BackIcon, CheckIcon, ChevronRightIcon, CloseIcon, EyeIcon, LockIcon } from "@/components/ui/Icons";
 import { DETAIL_STEP, draftCheckable, missingDetails } from "@/modules/payments/lib/invitation-checks";
 import { stepStatuses } from "@/modules/editor/lib/step-status";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
-import { Lotus } from "@/components/invitation/TemplateArt";
-import { InvitationCover, PhoneFrame } from "@/components/invitation/InvitationCover";
+import { PhoneFrame } from "@/components/invitation/InvitationCover";
+import { InvitationBody } from "@/modules/guest/components/InvitationBody";
 import { PreviewDialog } from "@/components/invitation/PreviewDialog";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
@@ -30,6 +29,11 @@ const SECTIONS: React.ComponentType<SectionProps>[] = [
   CoupleSection, DateSection, VenueSection, ScheduleSection, PhotosSection, MusicSection, GiftSection,
 ];
 
+/** Where the side preview scrolls for each step (Couple, Date, Venue, Schedule, Photos, Music, Gift). Music: the cover. */
+const PREVIEW_TARGET: ("card" | "venue" | "schedule" | "gallery" | "end" | null)[] = ["card", "card", "venue", "schedule", "gallery", null, "end"];
+/** The invitation is laid out for a 390 px phone; the frame's screen is 280 px wide. */
+const PREVIEW_ZOOM = 280 / 390;
+
 const BACK = "/app";
 const payHref = (id: string) => `/app/${id}/pay`;
 const dashHref = (id: string) => `/app/${id}/dashboard`;
@@ -46,6 +50,39 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
   const firstRender = useRef(true);
 
   const template = getTemplate(draft.templateId) ?? templates[0];
+
+  // Side preview (xl): scroll the invitation to the part the current step edits.
+  const previewScroll = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = previewScroll.current;
+    if (!box) return;
+    const target = PREVIEW_TARGET[step];
+    let top = 0;
+    if (target === "end") top = box.scrollHeight;
+    else if (target) {
+      const el = box.querySelector(`[data-preview-section="${target}"]`);
+      if (el) top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 8;
+    }
+    box.scrollTo({ top, behavior: scrollBehavior() });
+  }, [step]);
+
+  // Full-screen preview (phones and tablets): open at the part the current step edits, not at the top.
+  const dialogBody = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!previewOpen) return;
+    const target = PREVIEW_TARGET[step];
+    if (!target) return;
+    const id = requestAnimationFrame(() => {
+      const root = dialogBody.current;
+      if (!root) return;
+      const box = root.parentElement; // PreviewDialog's scrolling container
+      if (!box) return;
+      if (target === "end") return box.scrollTo({ top: box.scrollHeight });
+      const el = root.querySelector(`[data-preview-section="${target}"]`);
+      if (el) box.scrollTo({ top: el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 8 });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [previewOpen, step]);
   const price = formatPrice(template.priceUsd, lang);
   const Section = SECTIONS[step];
   // Photos over the plan limit (after switching to a Basic template) never reach guests.
@@ -62,11 +99,8 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
   const statuses = stepStatuses(draft, !isLive);
   // First thing each step still needs (steps with nothing missing aren't in the map).
   const missingByStep = new Map(statuses.flatMap((s, i) => (s.needs.length ? [[i, s.needs[0]] as const] : [])));
-  /** "Add both names" or "Add both names +1" when the step needs more than one thing. */
-  const needLabel = (i: number) => {
-    const needs = statuses[i].needs;
-    return c.incomplete.labels[needs[0]].action + (needs.length > 1 ? ` +${formatNumber(needs.length - 1, lang)}` : "");
-  };
+  /** The first thing the step still needs, e.g. "Add both names". */
+  const needLabel = (i: number) => c.incomplete.labels[statuses[i].needs[0]].action;
   const doneCount = statuses.filter((s) => s.state === "complete").length;
   const [showMissing, setShowMissing] = useState(false);
   const blockedLabel = c.incomplete.blocked(formatNumber(missing.length, lang));
@@ -81,11 +115,19 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
   }, [step]);
 
   const router = useRouter();
-  /** The next screen reads the saved invitation, so finish saving before navigating. */
+  const saveErrorRef = useRef<HTMLDivElement>(null);
+  /**
+   * The next screen reads the saved invitation, so finish saving before navigating.
+   * If the save failed, stay here and show the error: leaving would show stale details
+   * (or, for a live invitation, let the host think guests see the edit).
+   */
   async function leave(e: React.MouseEvent, href: string) {
     e.preventDefault();
-    await flush();
-    router.push(href);
+    if (await flush()) {
+      router.push(href);
+      return;
+    }
+    requestAnimationFrame(() => saveErrorRef.current?.scrollIntoView({ block: "center", behavior: scrollBehavior() }));
   }
 
   /** Publish buttons stay focusable while blocked, so a click can explain what's missing. */
@@ -93,7 +135,7 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
     if (ready) return leave(e, doneHref);
     e.preventDefault();
     setShowMissing(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
   }
 
   const goTo = (i: number) => {
@@ -102,10 +144,6 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
     window.scrollTo({ top: 0 });
   };
 
-  // Keep the active mobile tab in view when Next/Back changes the step.
-  useEffect(() => {
-    document.querySelector(`[data-tab="${step}"]`)?.scrollIntoView({ inline: "nearest", block: "nearest" });
-  }, [step]);
 
   const stepLabel = `${c.step} ${formatNumber(step + 1, lang)} ${c.of} ${formatNumber(SECTIONS.length, lang)}`;
   // Khmer names when the UI is Khmer, else English; given names only, like the rest of the host app.
@@ -117,20 +155,27 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
 
   return (
     <div className="flex min-h-dvh flex-col">
-      {/* Header: compact on mobile, full bar on desktop */}
       <header className="sticky top-0 z-20 border-b border-line bg-white">
-        <div className="mx-auto flex max-w-[1440px] items-center gap-1.5 px-3 py-2 lg:gap-3 lg:px-6 lg:py-2.5">
+        <div className="mx-auto flex max-w-[1280px] items-center gap-1.5 px-3 py-2 lg:gap-3 lg:px-6 lg:py-2.5">
           <Link href={BACK} aria-label={c.backToDashboard} className="flex size-11 shrink-0 items-center justify-center rounded-full text-charcoal hover:bg-sand">
             <BackIcon size={22} />
           </Link>
           <div className="min-w-0 grow">
-            <div className="truncate text-[15px] leading-[1.6] font-bold lg:text-base">
-              <span className="lg:hidden">{c.title}</span>
-              <span className={cn("hidden lg:inline", !coupleName && "text-muted")}>{coupleName || c.untitled}</span>
+            <div className={cn("truncate text-[15px] leading-[1.6] font-bold lg:text-base", !coupleName && "text-muted")}>{coupleName || c.untitled}</div>
+            <div className="flex min-w-0 items-center gap-1.5 text-xs leading-[1.6]">
+              <SaveIndicator status={status} />
+              {/* The template in use, with a way to change it (drafts only). */}
+              <span aria-hidden className="hidden text-muted sm:inline">·</span>
+              <span className="hidden min-w-0 truncate text-muted sm:inline">
+                {c.template}: {lang === "km" ? template.nameKm : template.nameEn}
+              </span>
+              {!isLive && (
+                <Link href={`/app/new?from=${draft.id}&back=edit`} className="hidden shrink-0 font-semibold text-maroon underline-offset-2 hover:underline sm:inline">
+                  {c.changeTemplate}
+                </Link>
+              )}
             </div>
-            <SaveIndicator status={status} />
           </div>
-          {/* Same 44px height and corners as the buttons beside it. */}
           <LanguageToggle flags className="h-11 shrink-0 rounded-card" />
           {/* The side preview only fits from xl; below that the button opens it full-screen. */}
           <Button variant="secondary" size="sm" className="min-h-11 px-3 text-[13px] xl:hidden" onClick={() => setPreviewOpen(true)}>
@@ -141,9 +186,10 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
             href={doneHref}
             onClick={tryPublish}
             size="sm"
+            variant={step === last ? "secondary" : undefined}
             aria-disabled={!ready || undefined}
             title={ready ? undefined : blockedLabel}
-            className={cn("hidden lg:inline-flex", !ready && "bg-maroon/45 hover:bg-maroon/55")}
+            className="hidden lg:inline-flex"
           >
             {!ready && <LockIcon size={15} />}
             {isLive ? c.done : (
@@ -155,179 +201,107 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
           </ButtonLink>
         </div>
 
-        {/* Mobile tabs */}
-        <nav aria-label={c.sectionsLabel} className="flex gap-1.5 overflow-x-auto px-3 pt-0.5 pb-2 lg:hidden">
-          {c.sections.map((label, i) => {
-            const need = missingByStep.get(i);
-            const done = statuses[i].state === "complete";
-            const current = i === step;
-            return (
-              <button
-                key={label}
-                type="button"
-                onClick={() => goTo(i)}
-                data-tab={i}
-                aria-current={current ? "step" : undefined}
-                className={cn(
-                  "relative flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold transition-colors",
-                  current
-                    ? "text-white"
-                    : need
-                      ? "border-[1.5px] border-maroon/35 bg-rose-soft pl-2 text-maroon"
-                      : done
-                        ? "bg-jade-soft text-jade-ink"
-                        : "bg-sand text-ink-soft",
-                  current && need && "pl-2",
-                )}
-              >
-                {current && (
-                  <motion.span layoutId="editor-tab-mobile" transition={SPRING} aria-hidden className="absolute inset-0 rounded-full bg-maroon" />
-                )}
-                {/* Same "!" badge as the desktop stepper */}
-                {need && (
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "relative flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
-                      current ? "bg-gold-light text-charcoal" : "bg-maroon text-white",
-                    )}
+        {/* Desktop: the seven steps across the top */}
+        <nav aria-label={c.sectionsLabel} className="mx-auto hidden max-w-[1280px] px-6 pt-1 pb-3 lg:block">
+          <ol className="grid grid-cols-7 gap-2">
+            {c.sections.map((label, i) => {
+              const need = missingByStep.has(i);
+              const done = statuses[i].state === "complete";
+              const current = i === step;
+              return (
+                <li key={label} className="min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => goTo(i)}
+                    aria-current={current ? "step" : undefined}
+                    className="group flex w-full cursor-pointer flex-col gap-2 rounded-[10px] pt-1 pb-1.5 text-left"
                   >
-                    !
-                  </span>
-                )}
-                {done && <CheckIcon size={14} className="relative" />}
-                <span className="relative">{label}</span>
-                {need && <span className="sr-only">. {c.incomplete.stepMissing}</span>}
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Mobile: what the current step still needs (the desktop stepper shows this under each step). */}
-        {missingByStep.has(step) && (
-          <div role="status" className="flex items-center gap-2 border-t border-maroon/15 bg-rose-soft px-4 py-2 text-xs font-semibold text-maroon lg:hidden">
-            <span aria-hidden className="flex size-5 shrink-0 items-center justify-center rounded-full bg-maroon text-[11px] font-bold text-white">!</span>
-            <span className="leading-[1.6]">{needLabel(step)}</span>
-          </div>
-        )}
-      </header>
-
-      <div className="mx-auto flex w-full max-w-[1440px] grow gap-6 lg:p-6">
-        {/* Desktop: vertical stepper card + the template in use */}
-        <div className="sticky top-24 hidden h-fit w-60 shrink-0 flex-col gap-3 lg:flex">
-          <nav aria-label={c.sectionsLabel} className="overflow-hidden rounded-card bg-white shadow-card">
-            <div className="border-b border-line px-4 pt-3.5 pb-3">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-xs font-semibold text-muted">{c.progress(formatNumber(doneCount, lang), formatNumber(SECTIONS.length, lang))}</span>
-                <span className="text-xs font-bold text-jade-ink">{formatNumber(Math.round((doneCount / SECTIONS.length) * 100), lang)}%</span>
-              </div>
-              <div aria-hidden className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-sand-light">
-                <motion.div
-                  className="h-full rounded-full bg-jade"
-                  initial={false}
-                  animate={{ width: `${(doneCount / SECTIONS.length) * 100}%` }}
-                  transition={{ duration: 0.4, ease: EASE }}
-                />
-              </div>
-            </div>
-
-            <ol className="relative p-2">
-              {c.sections.map((label, i) => {
-                const need = missingByStep.get(i);
-                const done = statuses[i].state === "complete";
-                const current = i === step;
-                return (
-                  <li key={label} className="relative">
-                    {/* Connector from this circle to the next one */}
-                    {i < last && (
-                      <span aria-hidden className={cn("absolute top-9.5 -bottom-2.5 left-5.75 w-0.5 rounded-full", done ? "bg-jade/50" : "bg-line")} />
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => goTo(i)}
-                      aria-current={current ? "step" : undefined}
-                      className={cn(
-                        "relative flex w-full cursor-pointer items-start gap-3 rounded-[10px] px-2.5 py-2.5 text-left text-sm font-semibold transition-colors",
-                        current ? "text-maroon" : done || need ? "text-charcoal hover:bg-sand-light" : "text-muted hover:bg-sand-light hover:text-charcoal",
-                      )}
-                    >
-                      {current && (
-                        <motion.span layoutId="editor-tab-desktop" transition={SPRING} aria-hidden className="absolute inset-0 rounded-[10px] bg-rose-soft/60" />
-                      )}
+                    <span aria-hidden className={cn("h-1 rounded-full transition-colors", current ? "bg-maroon" : done ? "bg-jade" : need ? "bg-alert/30" : "bg-line")} />
+                    <span className="flex min-w-0 items-center gap-2">
                       <span
+                        aria-hidden
                         className={cn(
-                          "relative flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors",
+                          "flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold",
                           current
-                            ? "bg-maroon text-white ring-4 ring-maroon/15"
+                            ? "bg-maroon text-white"
                             : need
-                              ? "border-[1.5px] border-maroon/40 bg-rose-soft text-maroon"
+                              ? "border-[1.5px] border-alert/40 bg-alert-soft text-alert"
                               : done
                                 ? "bg-jade text-white"
                                 : "border-[1.5px] border-line-strong bg-white text-muted",
                         )}
                       >
-                        {done ? <CheckIcon size={13} /> : need && !current ? "!" : formatNumber(i + 1, lang)}
+                        {done ? <CheckIcon size={12} /> : need && !current ? "!" : formatNumber(i + 1, lang)}
                       </span>
-                      <span className="relative min-w-0 grow pt-0.5">
-                        <span className="block leading-[1.6]">{label}</span>
-                        {need && (
-                          <span className="mt-0.5 flex items-center gap-1 text-xs font-medium text-maroon">
-                            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-maroon" />
+                      <span className="flex min-w-0 flex-col">
+                        <span className={cn("truncate text-[13px] leading-[1.6] font-semibold group-hover:underline", current ? "text-maroon" : "text-charcoal")}>{label}</span>
+                        {need ? (
+                          <span className="truncate text-[11px] leading-[1.6] font-medium text-alert">
                             <span className="sr-only">{c.incomplete.stepMissing}: </span>
                             {needLabel(i)}
                           </span>
-                        )}
+                        ) : done ? (
+                          <span className="truncate text-[11px] leading-[1.6] text-jade-ink">{c.stepDone}</span>
+                        ) : null}
                       </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
 
-            {/* Overall status for drafts: what's left, or ready. */}
-            {!isLive && (
-              <button
-                type="button"
-                onClick={() => (ready ? undefined : goTo(DETAIL_STEP[missing[0]]))}
-                disabled={ready}
-                className={cn(
-                  "flex w-full items-center gap-2 border-t px-4 py-3 text-left text-xs font-semibold transition-colors",
-                  ready ? "cursor-default border-jade/20 bg-jade-soft text-jade-ink" : "cursor-pointer border-maroon/15 bg-rose-soft text-maroon hover:bg-rose-soft/70",
-                )}
-              >
-                <span aria-hidden className={cn("flex size-6 shrink-0 items-center justify-center rounded-full bg-white", ready ? "text-jade-ink" : "text-maroon")}>
-                  {ready ? <CheckIcon size={13} /> : <span className="font-bold">!</span>}
-                </span>
-                <span className="grow leading-[1.6]">
-                  {ready ? c.incomplete.allSet : c.incomplete.attention(formatNumber(missingByStep.size, lang))}
-                </span>
-                {!ready && <ChevronRightIcon size={14} />}
-              </button>
-            )}
+        {/* Mobile: step count, one segment per step (tap to jump), and what's left */}
+        <div className="flex items-center gap-2.5 px-4 pb-1 lg:hidden">
+          <span className="shrink-0 text-xs font-semibold text-maroon">{stepLabel}</span>
+          <nav aria-label={c.sectionsLabel} className="grid min-w-0 grow grid-cols-7 gap-1">
+            {c.sections.map((label, i) => {
+              const need = missingByStep.has(i);
+              const done = statuses[i].state === "complete";
+              const current = i === step;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => goTo(i)}
+                  aria-current={current ? "step" : undefined}
+                  aria-label={`${label}${need ? `. ${c.incomplete.stepMissing}` : done ? `. ${c.stepDone}` : ""}`}
+                  className="flex h-11 cursor-pointer items-center"
+                >
+                  <span aria-hidden className={cn("h-1.5 w-full rounded-full", current ? "bg-maroon" : done ? "bg-jade" : need ? "bg-alert/30" : "bg-line")} />
+                </button>
+              );
+            })}
           </nav>
-
-          <div className="flex items-center gap-3 rounded-card bg-white p-3 shadow-card">
-            {/* Mini cover in the template's own palette (data, so inline styles). */}
-            <span aria-hidden className="h-15 w-11.5 shrink-0 rounded-md p-0.5 ring-1 ring-line" style={{ background: template.theme.bg }}>
-              <span className="flex h-full items-center justify-center rounded-sm border" style={{ borderColor: template.theme.accent }}>
-                <Lotus size={18} color={template.theme.accent} strokeWidth={1.4} />
-              </span>
-            </span>
-            <div className="min-w-0">
-              <div className="text-[11px] font-semibold text-muted">{c.template}</div>
-              <div className="truncate text-sm font-bold">{lang === "km" ? template.nameKm : template.nameEn}</div>
-              <TierBadge tier={template.tier} className="mt-0.5 text-[11px]" />
-            </div>
-          </div>
+          {!isLive && !ready && (
+            <button
+              type="button"
+              onClick={() => goTo(DETAIL_STEP[missing[0]])}
+              className="flex min-h-8 shrink-0 cursor-pointer items-center rounded-full bg-alert-soft px-2.5 text-[11px] font-semibold text-alert"
+            >
+              {c.toDo(formatNumber(missingByStep.size, lang))}
+            </button>
+          )}
         </div>
+        {/* Mobile: what the current step still needs */}
+        {missingByStep.has(step) && (
+          <div role="status" className="flex items-center gap-2 border-t border-alert/15 bg-alert-soft px-4 py-2 text-xs font-semibold text-alert lg:hidden">
+            <span aria-hidden className="flex size-5 shrink-0 items-center justify-center rounded-full bg-alert text-[11px] font-bold text-white">!</span>
+            <span className="leading-[1.6]">{needLabel(step)}</span>
+          </div>
+        )}
+      </header>
 
-        <main className="flex min-w-0 grow flex-col px-4 pt-4 pb-28 lg:px-0 lg:pt-0 lg:pb-0">
-          <div className="mb-4 lg:mb-5">
-            <div className={cn("text-xs font-bold text-gold-deep", lang === "en" && "tracking-[0.06em]")}>{stepLabel}</div>
-            <h1 ref={headingRef} tabIndex={-1} className="text-xl leading-[1.6] font-bold outline-none lg:text-[28px]">
+      <div className="mx-auto flex w-full max-w-[1280px] grow gap-10 px-4 pt-5 pb-28 lg:px-6 lg:pt-8">
+        <main className="flex min-w-0 grow flex-col">
+          <div className="mb-4 lg:mb-6">
+            <div className="text-xs font-bold tracking-wide text-maroon uppercase">{stepLabel}</div>
+            {/* unslop-anything-ignore focus-removed -- focused by code on step change, not by Tab */}
+            <h1 ref={headingRef} tabIndex={-1} className="mt-0.5 text-xl leading-[1.6] font-bold outline-none lg:text-[30px]">
               {c.sections[step]}
             </h1>
-            <p className="mt-0.5 text-[13px] text-muted lg:text-sm">{c.hints[step]}</p>
+            <p className="mt-0.5 text-[13px] leading-[1.7] text-muted lg:text-[15px]">{c.hints[step]}</p>
           </div>
 
           {/* Shown after a blocked Publish click; disappears once everything is filled in. */}
@@ -344,9 +318,6 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
               >
                 <div className="mb-4 rounded-card border border-maroon/25 bg-rose-soft p-4">
                   <div className="flex items-start gap-3">
-                    <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-maroon">
-                      <LockIcon size={17} />
-                    </span>
                     <div className="min-w-0 grow">
                       <h2 className="text-sm leading-[1.6] font-bold text-maroon">{c.incomplete.title}</h2>
                       <p className="text-[13px] text-ink-soft">{c.incomplete.body}</p>
@@ -364,7 +335,6 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
                     {missing.map((m) => (
                       <li key={m} className="flex items-center justify-between gap-3 rounded-[10px] bg-white px-3 py-1">
                         <span className="flex min-w-0 items-center gap-2 text-sm">
-                          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-maroon" />
                           <span className="leading-[1.7]">{c.incomplete.labels[m].item}</span>
                         </span>
                         <button
@@ -382,77 +352,101 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
               </motion.div>
             )}
           </AnimatePresence>
-          {/* Fixed minimum height: short steps and the empty moment between slides don't make
-              the Back/Next row jump up and down when switching steps. */}
+
           <div className="min-h-[24rem] lg:min-h-[30rem]">
-          <AnimatePresence mode="wait" initial={false} custom={direction}>
             <motion.div
               key={step}
               custom={direction}
               variants={{
                 enter: (d: number) => ({ opacity: 0, x: d * 28 }),
                 center: { opacity: 1, x: 0 },
-                exit: (d: number) => ({ opacity: 0, x: d * -28 }),
               }}
               initial="enter"
               animate="center"
-              exit="exit"
-              transition={{ duration: 0.25, ease: EASE }}
+              transition={{ duration: 0.18, ease: EASE }}
             >
               <Section draft={draft} update={update} tier={template.tier} />
             </motion.div>
-          </AnimatePresence>
           </div>
-          {status === "error" && <p role="alert" className="mt-3 text-[13px] text-maroon">{c.saveFailed}</p>}
-
-          {/* Step navigation: sticky bar on mobile, inline on desktop */}
-          <div className="fixed inset-x-0 bottom-0 z-10 flex gap-2.5 border-t border-line bg-white px-4 pt-3 pb-[max(1.125rem,env(safe-area-inset-bottom))] lg:static lg:mt-6 lg:items-center lg:justify-between lg:border-t lg:bg-transparent lg:px-0 lg:pt-5 lg:pb-0">
-            {step > 0 ? (
-              <Button variant="secondary" className="flex-1 lg:flex-none" onClick={() => goTo(step - 1)}>
-                <BackIcon size={16} />
-                {c.back}
+          {status === "error" && (
+            <div ref={saveErrorRef} role="alert" className="mt-3 flex flex-col gap-2.5 rounded-card border border-maroon/25 bg-rose-soft p-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-[13px] leading-[1.7] text-maroon">{c.saveFailed}</p>
+              <Button variant="secondary" size="sm" className="shrink-0" onClick={() => void flush()}>
+                {c.saveRetry}
               </Button>
-            ) : (
-              <span className="hidden lg:block" />
-            )}
-            {step < last ? (
-              <Button className="flex-[2] lg:flex-none" onClick={() => goTo(step + 1)}>
-                <span className="lg:hidden">{c.next}</span>
-                <span className="hidden lg:inline">{c.nextTo(c.sections[step + 1])}</span>
-                <ChevronRightIcon size={16} />
-              </Button>
-            ) : (
-              <ButtonLink
-                href={doneHref}
-                onClick={tryPublish}
-                aria-disabled={!ready || undefined}
-                title={ready ? undefined : blockedLabel}
-                className={cn("flex-[2] lg:flex-none", !ready && "bg-maroon/45 hover:bg-maroon/55")}
-              >
-                {!ready && <LockIcon size={15} />}
-                {isLive ? c.done : c.toPay}
-                {ready && <ChevronRightIcon size={16} />}
-                {!ready && <span className="sr-only">. {blockedLabel}</span>}
-              </ButtonLink>
-            )}
-          </div>
+            </div>
+          )}
         </main>
 
         {/* Desktop live preview */}
-        <aside aria-label={c.livePreview} className="sticky top-24 hidden h-fit shrink-0 flex-col items-center gap-3 xl:flex">
+        <aside aria-label={c.livePreview} className="sticky top-40 hidden max-h-[calc(100dvh-14rem)] shrink-0 flex-col items-center gap-3 self-start overflow-y-auto xl:flex">
           <div className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink-soft shadow-card">
-            <span aria-hidden className="size-1.5 rounded-full bg-jade motion-safe:animate-pulse" />
             {c.livePreview}
           </div>
-          <PhoneFrame>
-            <InvitationCover invitation={previewDraft} photos={shownPhotos} compact />
+          <PhoneFrame className="h-[min(600px,calc(100dvh-18rem))]">
+            <div ref={previewScroll} aria-hidden inert className="h-full overflow-y-auto overscroll-contain bg-white">
+              <div style={{ zoom: PREVIEW_ZOOM, width: 390 }}>
+                <InvitationBody invitation={previewDraft} photos={shownPhotos} template={template} url={`/i/${draft.slug}`} />
+              </div>
+            </div>
           </PhoneFrame>
+          {PREVIEW_TARGET[step] === "end" && <p className="max-w-[300px] text-center text-xs leading-[1.7] text-muted">{c.giftPreviewNote}</p>}
         </aside>
       </div>
 
-      <PreviewDialog open={previewOpen} onClose={() => setPreviewOpen(false)} invitation={previewDraft} photos={shownPhotos} label={c.livePreview} closeLabel={c.closePreview} />
+      {/* Step navigation: one bar along the bottom on every screen size */}
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-white/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-[1280px] items-center gap-2.5 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:gap-4 lg:px-6">
+          <Button variant="secondary" className="flex-1 lg:flex-none" onClick={() => goTo(step - 1)} disabled={step === 0}>
+            <BackIcon size={16} />
+            {c.back}
+          </Button>
+          <p className="hidden grow text-center text-[13px] leading-[1.6] text-muted lg:block">
+            {c.progress(formatNumber(doneCount, lang), formatNumber(SECTIONS.length, lang))}
+            {!isLive && (
+              <>
+                {" · "}
+                {ready ? (
+                  <span className="text-jade-ink">{c.incomplete.allSet}</span>
+                ) : (
+                  <button type="button" onClick={() => goTo(DETAIL_STEP[missing[0]])} className="cursor-pointer font-semibold text-alert hover:underline">
+                    {c.incomplete.attention(formatNumber(missingByStep.size, lang))}
+                  </button>
+                )}
+              </>
+            )}
+          </p>
+          {step < last ? (
+            <Button className="flex-[2] lg:flex-none" onClick={() => goTo(step + 1)}>
+              <span className="lg:hidden">{c.next}</span>
+              <span className="hidden lg:inline">{c.nextTo(c.sections[step + 1])}</span>
+              <ChevronRightIcon size={16} />
+            </Button>
+          ) : (
+            <ButtonLink
+              href={doneHref}
+              onClick={tryPublish}
+              aria-disabled={!ready || undefined}
+              title={ready ? undefined : blockedLabel}
+              className="flex-[2] lg:flex-none"
+            >
+              {!ready && <LockIcon size={15} />}
+              {isLive ? c.done : c.toPay}
+              {ready && <ChevronRightIcon size={16} />}
+              {!ready && <span className="sr-only">. {blockedLabel}</span>}
+            </ButtonLink>
+          )}
+        </div>
+      </div>
+
+      <PreviewDialog open={previewOpen} onClose={() => setPreviewOpen(false)} invitation={previewDraft} photos={shownPhotos} label={c.livePreview} closeLabel={c.closePreview} body={<div ref={dialogBody}><InvitationBody invitation={previewDraft} photos={shownPhotos} template={template} url={`/i/${draft.slug}`} /></div>} />
     </div>
   );
+}
+
+/** Smooth scrolling, unless the person asked for reduced motion (the CSS rule doesn't reach JS scrolling). */
+function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 }
 
 function SaveIndicator({ status }: { status: SaveStatus }) {

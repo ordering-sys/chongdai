@@ -6,14 +6,14 @@ Status: version 1 built (migration `20261125090000_gift_ledger.sql`). Plan: Prem
 
 At a Cambodian wedding, guests give cash in envelopes (ចំណងដៃ). Family members at the gift table write down every envelope in a notebook: who gave it and how much. The couple keeps that notebook for years, so that when the giver's own family holds a wedding they can give back at least the same amount.
 
-The Gift Ledger replaces that notebook with a list on the invitation dashboard. It is a record only: the host types in what they received. TheabKa never receives, holds or moves gift money, the same as the existing gift KHQR section.
+The Gift Ledger replaces that notebook with a list on the invitation dashboard. It is a record only: the host types in what they received. Chongdai never receives, holds or moves gift money, the same as the existing gift KHQR section.
 
 ## 2. Plan placement
 
 The ledger is a Premium feature. There is no new plan and no new template.
 
 - It builds on the Premium guest list (`invitation_guests`): an entry can point to an invited guest, so the host doesn't type the name again.
-- Two plans and one upgrade price ($10 / 40,000 ៛) stay simple. A third plan would add pricing cards, `plans` rows, upgrade combinations and legal copy.
+- Two plans and one upgrade price ($16 / 64,000 ៛) stay simple. A third plan would add pricing cards, `plans` rows, upgrade combinations and legal copy.
 - It gives Basic hosts a reason to upgrade after the wedding, when the existing Premium features no longer matter to them.
 
 Basic hosts see the ledger tab locked, with a Premium badge and the existing upgrade button (same pattern as the "Invited by name" tab). Premium hosts never see a badge.
@@ -152,7 +152,7 @@ The ledger links money amounts to named people, so it's the most sensitive data 
 
 **Possible later change:** keep only the ledger longer (for example 2 years), because the real use is giving back years later. That would need, all together: `modules/retention/lib/policy.ts`, a new retention migration, the privacy policy and terms in `modules/legal/content.ts`, `LEGAL_UPDATED` in `lib/company.ts`, and the data retention rules in CLAUDE.md. Decide this before launch if it will be a selling point.
 
-**Privacy policy and terms (version 1):** add that hosts may record gifts they received, that this data is visible only to the host, that TheabKa does not handle or verify gift money, and that it is deleted with the invitation.
+**Privacy policy and terms (version 1):** add that hosts may record gifts they received, that this data is visible only to the host, that Chongdai does not handle or verify gift money, and that it is deleted with the invitation.
 
 ## 9. Code changes (checklist)
 

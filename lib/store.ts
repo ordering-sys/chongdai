@@ -13,6 +13,7 @@ import type {
   GiftEntry,
   InvitationGuest,
   KhqrCharge,
+  MusicTrack,
   NewGiftEntry,
   NewInvitationGuest,
   Photo,
@@ -22,7 +23,7 @@ import type {
   UploadResult,
 } from "@/lib/data/types";
 
-export type { Draft, GiftEntry, InvitationGuest, KhqrCharge, NewGiftEntry, NewInvitationGuest, PaymentStatusResult, Rsvp, Session };
+export type { Draft, GiftEntry, InvitationGuest, KhqrCharge, MusicTrack, NewGiftEntry, NewInvitationGuest, PaymentStatusResult, Rsvp, Session };
 export type { UploadError } from "@/lib/data/types";
 
 // ── Session ──────────────────────────────────────────────────────────────
@@ -58,6 +59,11 @@ export async function saveDraft(draft: Draft): Promise<boolean> {
 
 export async function createDraft(templateId: string): Promise<Draft> {
   return real.createDraft(templateId);
+}
+
+/** Delete an unpublished draft and its uploaded files. Live invitations can't be deleted. */
+export async function deleteDraft(id: string): Promise<boolean> {
+  return real.deleteDraft(id);
 }
 
 export async function changeTemplate(id: string, templateId: string): Promise<Draft | undefined> {
@@ -156,6 +162,11 @@ export async function uploadPhoto(invitationId: string, file: File, position: nu
 
 export async function uploadGiftQr(invitationId: string, file: File): Promise<UploadResult<{ url: string }>> {
   return real.uploadGiftQr(invitationId, file);
+}
+
+/** Built-in songs from the music_tracks table: each url is a direct link to an audio file. */
+export async function listMusicTracks(): Promise<MusicTrack[]> {
+  return real.listMusicTracks();
 }
 
 export async function uploadMusic(invitationId: string, file: File): Promise<UploadResult<{ name: string; musicUrl: string }>> {

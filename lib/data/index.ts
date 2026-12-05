@@ -289,6 +289,8 @@ export async function createDraft(templateId: string): Promise<Draft> {
   const userId = await currentUserId();
   if (!userId) throw new Error("not_signed_in");
   const s = blankInvitationContent;
+  // Built-in songs live at URLs in music_tracks; start with the first active one.
+  const { data: firstTrack } = await db().from("music_tracks").select("url").eq("active", true).order("position").limit(1).maybeSingle();
   const { data, error } = await db()
     .from("invitations")
     .insert({
@@ -308,7 +310,7 @@ export async function createDraft(templateId: string): Promise<Draft> {
       lat: s.lat,
       lng: s.lng,
       schedule: s.schedule,
-      music_url: s.musicUrl,
+      music_url: firstTrack?.url ?? null,
       music_muted_default: s.musicMutedDefault,
       gift_note_km: s.giftNoteKm,
       gift_note_en: s.giftNoteEn,
@@ -317,6 +319,8 @@ export async function createDraft(templateId: string): Promise<Draft> {
     .single();
   if (error || !data) {
     // Keep the Postgres/PostgREST code (e.g. 42501 permission denied) so the cause is visible.
+    // Database trigger (draft_limit migration): at most 5 drafts per host.
+    if (error?.message === "draft_limit") throw new Error("draft_limit");
     console.error("createDraft failed", error);
     throw new Error(error ? `${error.code ?? "db"}: ${error.message}` : "create_failed");
   }
@@ -359,7 +363,7 @@ export async function listInvitations(userId?: string): Promise<Draft[]> {
 
 /** Count an invitation open. Counted once per browser tab session. Never throws. */
 export async function addView(invitationId: string): Promise<void> {
-  const key = `theabka.viewed.${invitationId}`;
+  const key = `chongdai.viewed.${invitationId}`;
   try {
     if (window.sessionStorage.getItem(key)) return;
     window.sessionStorage.setItem(key, "1");
@@ -594,7 +598,7 @@ export async function listTemplates(): Promise<Template[]> {
 }
 
 export async function listMusicTracks(): Promise<MusicTrack[]> {
-  const { data } = await db().from("music_tracks").select("*").order("position");
+  const { data } = await db().from("music_tracks").select("*").eq("active", true).order("position");
   return (data ?? []).map(rowToMusicTrack);
 }
 

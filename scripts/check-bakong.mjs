@@ -53,11 +53,11 @@ else bad("BAKONG_API_TOKEN is missing", "get it from the Bakong Open API portal 
 if (apiUrl && /^https:\/\//.test(apiUrl)) ok(`BAKONG_API_URL = ${apiUrl}`);
 else bad("BAKONG_API_URL is missing or not https", "use https://api-bakong.nbc.gov.kh");
 
-const merchantName = env.BAKONG_MERCHANT_NAME?.trim() || "TheabKa";
+const merchantName = env.BAKONG_MERCHANT_NAME?.trim() || "Chongdai";
 const merchantCity = env.BAKONG_MERCHANT_CITY?.trim() || "Phnom Penh";
 info(`Merchant name on the QR: "${merchantName}", city: "${merchantCity}"`);
 if (/[^\x20-\x7E]/.test(merchantName) || merchantName.length > 25) {
-  bad("BAKONG_MERCHANT_NAME must be Latin letters, max 25 characters", "e.g. BAKONG_MERCHANT_NAME=TheabKa");
+  bad("BAKONG_MERCHANT_NAME must be Latin letters, max 25 characters", "e.g. BAKONG_MERCHANT_NAME=Chongdai");
 }
 if (env.BAKONG_MERCHANT_ID?.trim()) info("Merchant account (BAKONG_MERCHANT_ID is set)");
 else info("Individual account (no BAKONG_MERCHANT_ID)");
@@ -155,7 +155,7 @@ function finish() {
 /** Load the app's TypeScript KHQR builder (no build step needed). */
 async function loadKhqr() {
   const ts = require("typescript");
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "theabka-khqr-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "chongdai-khqr-"));
   for (const f of ["khqr", "parse"]) {
     const src = fs.readFileSync(path.join(root, "modules/payments/server", `${f}.ts`), "utf8").replace(/from "\.\/(\w+)"/g, 'from "./$1.mjs"');
     const js = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;

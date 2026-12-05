@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { BackIcon, ChevronRightIcon, DownloadIcon, GiftIcon, LockIcon, PlusIcon, TrashIcon } from "@/components/ui/Icons";
 import { JasmineDivider, KbachCorners } from "@/components/invitation/Kbach";
 import { TopBar } from "@/components/ui/TopBar";
+import { Select } from "@/components/ui/Select";
 import { useToast } from "@/components/ui/Toast";
 import { inputClass } from "@/components/ui/field";
 import { cn } from "@/lib/cn";
@@ -32,10 +33,11 @@ import { GiftEntrySheet } from "./GiftEntrySheet";
 import { SOFT_BUTTON } from "./RowMenu";
 import { MaskedAmount, TotalsToggle } from "./GiftTotals";
 import { useGiftTotalsHidden } from "@/modules/dashboard/hooks/useGiftTotalsHidden";
+import { LoadingBlock } from "@/components/ui/Spinner";
 
 /** Lines on one page of the book, like a printed gift ledger. */
 const LINES_PER_PAGE = 12;
-const CURRENCY_KEY = "theabka.giftCurrency";
+const CURRENCY_KEY = "chongdai.giftCurrency";
 /** Two pages side by side from Tailwind's `lg` breakpoint. */
 const WIDE_QUERY = "(min-width: 1024px)";
 
@@ -106,6 +108,37 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
   const first = wide ? requested - (requested % 2) : requested;
   const visible = Array.from({ length: step }, (_, i) => first + i).filter((p) => p < pageCount || (wide && p === first + 1));
 
+  // Keyboard, like leafing through a book: ←/→ turn the page (or spread), N writes a new gift.
+  // Ignored while typing in a field or with a dialog open. Latest values via a ref, so the
+  // listener is added once.
+  const keys = { first, step, pageCount, busy: sheetOpen || confirmOpen, canAdd: access.enabled && !readOnly && entries !== null, openAdd };
+  const pagesRef = useRef<HTMLElement>(null);
+  /** Phones: Prev/Next sit under a tall page, so bring the new page's first line into view. */
+  function turnPage(p: number) {
+    setPageReq(p);
+    if (window.matchMedia(WIDE_QUERY).matches) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    pagesRef.current?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+  }
+  const keysRef = useRef(keys);
+  useEffect(() => {
+    keysRef.current = keys;
+  });
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const k = keysRef.current;
+      const el = e.target as HTMLElement;
+      if (k.busy || e.altKey || e.ctrlKey || e.metaKey || el.closest("input, textarea, select, [contenteditable], [role=listbox], dialog")) return;
+      if (e.key === "ArrowLeft" && k.first > 0) setPageReq(Math.max(0, k.first - k.step));
+      else if (e.key === "ArrowRight" && k.first + k.step < k.pageCount) setPageReq(k.first + k.step);
+      else if ((e.key === "n" || e.key === "N") && k.canAdd) k.openAdd();
+      else return;
+      e.preventDefault();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const short = (s: string) => s.split(" ").at(-1) || s;
   const fmt = (n: number) => formatNumber(n, lang);
   const fmtDate = (d: string) => (lang === "km" ? formatKhmerDate(d) : formatEnglishDate(d));
@@ -114,9 +147,7 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
     return (
       <Shell inv={inv} session={session}>
         <div className="mx-auto flex max-w-[480px] flex-col items-center gap-2 rounded-card bg-white px-6 py-10 text-center shadow-card">
-          <span aria-hidden className="flex size-12 items-center justify-center rounded-full bg-gold-soft text-gold-ink">
-            <GiftIcon size={22} />
-          </span>
+          <GiftIcon size={28} className="text-gold-ink" />
           {access.canUpgrade ? (
             <>
               <h1 className="mt-1 flex items-center gap-2 text-base leading-[1.6] font-bold">
@@ -182,6 +213,13 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
     setSheetOpen(false);
     setRemoving(e);
     setConfirmOpen(true);
+  }
+
+  /** Delete is asked from the edit sheet: cancelling goes back to it, with the line still open. */
+  function cancelDelete() {
+    if (deleting) return;
+    setConfirmOpen(false);
+    setSheetOpen(true);
   }
 
   async function confirmRemove() {
@@ -251,19 +289,19 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
           {/* Label plate with the totals: riel and dollars side by side, never added together. */}
           <dl className="mx-auto mt-4 grid max-w-[560px] grid-cols-3 divide-x divide-gold/30 rounded-card bg-ivory px-1 py-2.5 text-charcoal shadow-card">
             <div className="min-w-0 px-2">
-              <dt className="truncate text-[11px] font-semibold text-muted lg:text-xs">{g.totals.khr}</dt>
+              <dt className="line-clamp-2 text-[11px] leading-[1.6] font-semibold text-muted lg:text-xs">{g.totals.khr}</dt>
               <dd className="truncate text-[15px] leading-[1.6] font-bold text-gold-ink lg:text-xl">
                 <MaskedAmount hidden={totalsHidden}>{formatKhr(totals.khr, lang)}</MaskedAmount>
               </dd>
             </div>
             <div className="min-w-0 px-2">
-              <dt className="truncate text-[11px] font-semibold text-muted lg:text-xs">{g.totals.usd}</dt>
+              <dt className="line-clamp-2 text-[11px] leading-[1.6] font-semibold text-muted lg:text-xs">{g.totals.usd}</dt>
               <dd className="truncate text-[15px] leading-[1.6] font-bold text-jade-ink lg:text-xl">
                 <MaskedAmount hidden={totalsHidden}>{formatUsdCents(totals.usdCents, lang)}</MaskedAmount>
               </dd>
             </div>
             <div className="min-w-0 px-2">
-              <dt className="truncate text-[11px] font-semibold text-muted lg:text-xs">{g.totals.givers}</dt>
+              <dt className="line-clamp-2 text-[11px] leading-[1.6] font-semibold text-muted lg:text-xs">{g.totals.givers}</dt>
               <dd className="truncate text-[15px] leading-[1.6] font-bold lg:text-xl">{fmt(totals.givers)}</dd>
             </div>
           </dl>
@@ -347,14 +385,14 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
 
       {/* ── The pages ─────────────────────────────────────────── */}
       {entries === null && !loadError ? (
-        <div aria-busy className="h-[520px] motion-safe:animate-pulse rounded-card bg-ivory shadow-card" />
+        <LoadingBlock className="h-[520px] rounded-card bg-ivory shadow-card" />
       ) : loadError ? (
         <div role="alert" className="flex flex-col items-center gap-3 rounded-card bg-white px-6 py-10 text-center shadow-card">
           <p className="max-w-90 text-sm leading-[1.7] text-muted">{g.loadFailed}</p>
           <button type="button" onClick={() => setReload((n) => n + 1)} className={SOFT_BUTTON}>{g.retry}</button>
         </div>
       ) : (
-        <section aria-label={g.title}>
+        <section ref={pagesRef} aria-label={g.title} className="scroll-mt-20">
           {searching && (
             <p role="status" className="mb-2 text-sm leading-[1.6] font-semibold text-ink-soft">
               {filtered.length ? b.results(fmt(filtered.length)) : g.noMatch}
@@ -377,6 +415,7 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
                   position={wide ? (i === 0 ? "left" : "right") : "single"}
                   blank={p >= pageCount}
                   totalsHidden={totalsHidden}
+                  onFirstLine={p === 0 && !hasEntries && !readOnly ? openAdd : undefined}
                 />
               ))}
             </div>
@@ -386,7 +425,7 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
           <nav aria-label={b.page(fmt(first + 1), fmt(pageCount))} className="mt-4 flex items-center justify-between gap-3">
             <button
               type="button"
-              onClick={() => setPageReq(Math.max(0, first - step))}
+              onClick={() => turnPage(Math.max(0, first - step))}
               disabled={first === 0}
               aria-label={b.prev}
               className={cn(SOFT_BUTTON, "px-3 disabled:cursor-not-allowed disabled:opacity-40")}
@@ -394,12 +433,32 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
               <BackIcon size={18} />
               <span className="hidden sm:inline">{b.prev}</span>
             </button>
-            <p className="text-sm leading-[1.6] font-semibold text-ink-soft" aria-live="polite">
-              {b.page(fmt(first + 1) + (wide && first + 1 < pageCount ? `–${fmt(first + 2)}` : ""), fmt(pageCount))}
-            </p>
+            {/* Few pages: plain text. Many: a picker, so page 3 of 25 is one tap away. */}
+            {pageCount <= step ? (
+              <p className="text-sm leading-[1.6] font-semibold text-ink-soft" aria-live="polite">
+                {b.page(fmt(first + 1) + (wide && first + 1 < pageCount ? `–${fmt(first + 2)}` : ""), fmt(pageCount))}
+              </p>
+            ) : (
+              <div className="min-w-0 grow sm:max-w-60">
+                <span id="gift-page-label" className="sr-only">{b.goToPage}</span>
+                <Select
+                  labelledBy="gift-page-label"
+                  value={String(first)}
+                  onChange={(v) => turnPage(Number(v))}
+                  options={Array.from({ length: Math.ceil(pageCount / step) }, (_, i) => {
+                    const start = i * step;
+                    const end = Math.min(start + step, pageCount);
+                    return {
+                      value: String(start),
+                      label: b.page(fmt(start + 1) + (end - start > 1 ? `–${fmt(end)}` : ""), fmt(pageCount)),
+                    };
+                  })}
+                />
+              </div>
+            )}
             <button
               type="button"
-              onClick={() => setPageReq(Math.min(pageCount - 1, first + step))}
+              onClick={() => turnPage(Math.min(pageCount - 1, first + step))}
               disabled={first + step >= pageCount}
               aria-label={b.next}
               className={cn(SOFT_BUTTON, "px-3 disabled:cursor-not-allowed disabled:opacity-40")}
@@ -411,6 +470,7 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
 
           <p className="mt-3 text-xs leading-[1.7] text-muted">
             {!readOnly && hasEntries && <>{b.tapToEdit} </>}
+            {!readOnly && <span className="hidden lg:inline">{b.keysHint} </span>}
             {!readOnly && access.purgeOn && g.keepNote(fmtDate(access.purgeOn))}
           </p>
         </section>
@@ -430,12 +490,10 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
       />
 
       {/* Confirm deleting a gift (replaces the browser's confirm box). */}
-      <BottomSheet open={confirmOpen} onClose={() => !deleting && setConfirmOpen(false)} label={g.removeTitle} closeLabel={g.cancel} dialogOnDesktop>
+      <BottomSheet open={confirmOpen} onClose={cancelDelete} label={g.removeTitle} closeLabel={g.cancel} dialogOnDesktop>
         {removing && (
           <div className="flex flex-col items-center gap-2 text-center">
-            <span aria-hidden className="flex size-14 items-center justify-center rounded-full bg-rose-soft text-maroon">
-              <TrashIcon size={24} />
-            </span>
+            <TrashIcon size={28} className="text-maroon" />
             <h2 className="mt-1 text-lg leading-[1.6] font-bold">{g.removeTitle}</h2>
             <div className="w-full rounded-card bg-ivory px-3 py-2.5">
               <p lang="km" className="text-[15px] leading-[1.7] font-semibold text-charcoal">{giftNameKm(removing)}</p>
@@ -443,7 +501,7 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
             </div>
             <p className="text-sm leading-[1.7] text-muted">{g.removeBody}</p>
             <div className="mt-3 grid w-full grid-cols-2 gap-2.5">
-              <button type="button" onClick={() => setConfirmOpen(false)} disabled={deleting} className={cn(SOFT_BUTTON, "min-h-12 text-[15px] leading-[1.6]")}>
+              <button type="button" onClick={cancelDelete} disabled={deleting} className={cn(SOFT_BUTTON, "min-h-12 text-[15px] leading-[1.6]")}>
                 {g.cancel}
               </button>
               <Button onClick={confirmRemove} disabled={deleting} className="leading-[1.6]">
@@ -464,11 +522,11 @@ function Shell({ inv, session, children }: { inv: Draft; session: Session; child
   return (
     <div className="min-h-dvh">
       <header className="sticky top-0 z-10 border-b border-line bg-white px-3 py-2 lg:px-6">
-        <div className="mx-auto max-w-[1200px]">
+        <div className="mx-auto max-w-[1200px] xl:max-w-[1360px]">
           <TopBar backHref={`/app/${inv.id}/dashboard`} title={b.title} flags end={<AccountMenu session={session} />} />
         </div>
       </header>
-      <main className="mx-auto flex max-w-[1200px] flex-col gap-3.5 px-4 pt-3.5 pb-12 lg:gap-5 lg:px-6 lg:pt-6">{children}</main>
+      <main className="mx-auto flex max-w-[1200px] flex-col gap-3.5 xl:max-w-[1360px] px-4 pt-3.5 pb-12 lg:gap-5 lg:px-6 lg:pt-6">{children}</main>
     </div>
   );
 }
@@ -486,7 +544,10 @@ function BookPage({
   position,
   blank,
   totalsHidden,
+  onFirstLine,
 }: {
+  /** An empty book: the first ruled line becomes "Write down the first gift". */
+  onFirstLine?: () => void;
   index: number;
   rows: GiftEntry[];
   lineNo: Map<string, number>;
@@ -503,10 +564,11 @@ function BookPage({
   const { lang } = useLanguage();
   const fmt = (n: number) => formatNumber(n, lang);
   const page = giftTotals(rows);
-  const fillers = LINES_PER_PAGE - rows.length;
-  // No | Name | Riel | USD on phones; No | Name | Side | Gift/note | Riel | USD on wide pages.
-  const grid = "grid grid-cols-[2rem_minmax(0,1fr)_5.25rem_3.75rem] lg:grid-cols-[2.25rem_minmax(0,1fr)_4rem_minmax(0,0.85fr)_5.5rem_4rem]";
-  const line = "h-15 border-b border-gold/30";
+  const fillers = LINES_PER_PAGE - rows.length - (onFirstLine ? 1 : 0);
+  // No | Name | Riel | USD on phones; No | Name (side under it) | Gift/note | Riel | USD on wide pages.
+  const grid = "grid grid-cols-[2rem_minmax(0,1fr)_5.25rem_3.75rem] lg:grid-cols-[2.25rem_minmax(0,1.5fr)_minmax(0,1fr)_5.5rem_4rem]";
+  // min-h, not h: at large text sizes a line grows instead of clipping its second row.
+  const line = "min-h-15 border-b border-gold/30 py-1";
 
   return (
     <div
@@ -521,7 +583,6 @@ function BookPage({
       <div aria-hidden className={cn(grid, "border-b-[3px] border-double border-maroon/50 pb-1.5 text-[11.5px] leading-[1.6] font-bold text-maroon lg:text-xs")}>
         <span className="text-center">{b.cols.no}</span>
         <span className="border-l border-maroon/30 pl-2">{b.cols.name}</span>
-        <span className="hidden pl-1 lg:block">{b.cols.side}</span>
         <span className="hidden pl-1 lg:block">{b.cols.details}</span>
         <span className="pr-1 text-right">{b.cols.khr}</span>
         <span className="pr-1 text-right">{b.cols.usd}</span>
@@ -543,9 +604,12 @@ function BookPage({
                 <span className="truncate text-[11.5px] leading-[1.6] text-muted lg:hidden">
                   {[sideText, what, e.note].filter(Boolean).join(" · ")}
                 </span>
-                {e.nameEn.trim() && <span lang="en" className="hidden truncate text-[11.5px] leading-[1.6] text-muted lg:block">{giftNameEn(e)}</span>}
+                {(e.nameEn.trim() || sideText) && (
+                  <span className="hidden truncate text-[11.5px] leading-[1.6] text-muted lg:block">
+                    {[e.nameEn.trim() ? giftNameEn(e) : "", sideText].filter(Boolean).join(" · ")}
+                  </span>
+                )}
               </span>
-              <span className="hidden self-center truncate pl-1 text-[13px] leading-[1.6] text-ink-soft lg:block">{sideText}</span>
               <span className="hidden min-w-0 flex-col justify-center pl-1 lg:flex">
                 <span className={cn("truncate text-[13px] leading-[1.6]", e.description ? "font-semibold text-gold-ink" : "text-ink-soft")}>{what}</span>
                 {e.note && <span className="truncate text-[11.5px] leading-[1.6] text-muted">{e.note}</span>}
@@ -560,15 +624,26 @@ function BookPage({
             <button
               key={e.id}
               type="button"
-             
               onClick={() => onEdit(e)}
-              aria-label={`${giftNameKm(e)} ${formatGiftAmount(e, lang) || e.description}`}
+              aria-label={[giftNameKm(e), sideText, formatGiftAmount(e, lang) || e.description].filter(Boolean).join(", ")}
               className={cn(grid, line, "w-full cursor-pointer text-left transition-colors hover:bg-gold-soft/40 focus-visible:bg-gold-soft/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold")}
             >
               {cells}
             </button>
           );
         })}
+        {onFirstLine && (
+          <button
+            type="button"
+            onClick={onFirstLine}
+            className={cn(grid, line, "w-full cursor-pointer text-left transition-colors hover:bg-gold-soft/40 focus-visible:bg-gold-soft/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold")}
+          >
+            <span className="flex items-center justify-center self-center text-maroon"><PlusIcon size={16} /></span>
+            <span className="col-span-3 flex items-center border-l border-maroon/30 pl-2 text-[15px] leading-[1.6] font-semibold text-maroon lg:col-span-4">
+              {g.book.firstLine}
+            </span>
+          </button>
+        )}
         {/* Unwritten lines, so every page looks like a page of the book. */}
         {Array.from({ length: fillers }, (_, i) => (
           <div key={`blank-${i}`} aria-hidden className={cn(grid, line)}>
@@ -581,7 +656,7 @@ function BookPage({
       {/* Page foot: totals for this page and the page number */}
       <div className={cn(grid, "mt-1 border-t-[3px] border-double border-maroon/50 pt-1.5 text-[13px] leading-[1.6]")}>
         <span />
-        <span className="border-l border-transparent pl-2 font-bold text-maroon lg:col-span-3">{blank ? "" : b.pageTotal}</span>
+        <span className="border-l border-transparent pl-2 font-bold text-maroon lg:col-span-2">{blank ? "" : b.pageTotal}</span>
         <span className="truncate pr-1 text-right font-bold text-gold-ink tabular-nums">
           {!blank && page.khr ? <MaskedAmount hidden={totalsHidden}>{fmt(page.khr)}</MaskedAmount> : ""}
         </span>

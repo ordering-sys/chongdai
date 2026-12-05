@@ -1,22 +1,25 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "motion/react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { EASE, Reveal, SPRING, Stagger, StaggerItem, fadeUp } from "@/components/motion/Motion";
 import { ButtonLink } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Header";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import { Badge } from "@/components/ui/Badge";
 import {
-  ArrowUpIcon, CheckIcon, ChevronRightIcon, ClockIcon, CloseIcon, FacebookIcon, GiftIcon, GridIcon, MailIcon, MenuIcon, PhoneIcon, PinIcon, PlayIcon, PlusIcon, SendIcon, UserIcon,
+  ArrowUpIcon, CheckIcon, ChevronRightIcon, ClockIcon, CloseIcon, FacebookIcon, GiftIcon, GridIcon, MailIcon, MenuIcon, PhoneIcon, PinIcon, PlusIcon, MessengerIcon, SendIcon, TelegramIcon, UserIcon,
 } from "@/components/ui/Icons";
 import { PhoneMock, TemplateThumb } from "@/components/invitation/TemplateArt";
 import { cn } from "@/lib/cn";
-import { COMPANY } from "@/lib/company";
+import { COMPANY, isPlaceholder } from "@/lib/company";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { formatPrice } from "@/lib/khmer";
-import { PLANS, templates, type EventType } from "@/lib/mock-data";
+import { PLANS, sampleInvitation, templates, type Template } from "@/lib/mock-data";
+import { PreviewDialog } from "@/components/invitation/PreviewDialog";
+import { InvitationBody } from "@/modules/guest/components/InvitationBody";
 import { landingContent } from "@/modules/landing/content";
 import { useSession } from "@/modules/auth/components/RequireSession";
 import { useStartHref } from "@/modules/landing/hooks/useStartHref";
@@ -62,8 +65,6 @@ function LandingHeader() {
   const [open, setOpen] = useState(false);
   const scrolled = useScrolled(8);
   const active = useActiveSection(nav.map(([href]) => href.slice(1)));
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
 
   // Close the mobile menu on Escape and when the screen grows to desktop.
   useEffect(() => {
@@ -139,13 +140,11 @@ function LandingHeader() {
               loading && "invisible",
             )}
           >
-            <span className="flex size-7 items-center justify-center rounded-full bg-gold-soft text-maroon transition-colors group-hover:bg-maroon group-hover:text-white">
-              <account.Icon size={15} strokeWidth={2.2} />
-            </span>
+            <account.Icon size={18} strokeWidth={2} />
             <span className="lg:hidden xl:inline">{account.label}</span>
           </Link>
           <ButtonLink href={start} size="sm" className="group hidden whitespace-nowrap lg:inline-flex">
-            <span className="flex size-5 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:rotate-90">
+            <span className="flex size-5 items-center justify-center rounded-full bg-white/20">
               <PlusIcon size={13} strokeWidth={2.6} />
             </span>
             {c.create}
@@ -161,9 +160,9 @@ function LandingHeader() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={open ? "close" : "menu"}
-                initial={{ opacity: 0, rotate: -45 }}
-                animate={{ opacity: 1, rotate: 0 }}
-                exit={{ opacity: 0, rotate: 45 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 transition={{ duration: 0.15 }}
                 className="flex"
               >
@@ -174,12 +173,6 @@ function LandingHeader() {
         </div>
       </div>
 
-      {/* Reading progress along the bottom edge. */}
-      <motion.div
-        aria-hidden
-        style={{ scaleX: progress }}
-        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-linear-to-r from-gold to-maroon"
-      />
 
       <AnimatePresence>
         {open && (
@@ -217,7 +210,6 @@ function LandingHeader() {
                         )}
                       >
                         {label}
-                        <span aria-hidden className={cn("size-1.5 rounded-full", on ? "bg-gold" : "bg-transparent")} />
                       </a>
                     </StaggerItem>
                   );
@@ -276,16 +268,9 @@ function useActiveSection(ids: readonly string[]) {
   return active;
 }
 
-/** A soft, slowly drifting colour glow for section backgrounds. Decorative only. */
-function Glow({ className, drift = 24, duration = 14 }: { className?: string; drift?: number; duration?: number }) {
-  return (
-    <motion.div
-      aria-hidden
-      animate={{ x: [0, drift, -drift / 2, 0], y: [0, -drift / 2, drift, 0], scale: [1, 1.08, 0.96, 1] }}
-      transition={{ duration, ease: "easeInOut", repeat: Infinity }}
-      className={cn("pointer-events-none absolute rounded-full blur-3xl", className)}
-    />
-  );
+/** A soft, still colour glow for section backgrounds. Decorative only. */
+function Glow({ className }: { className?: string }) {
+  return <div aria-hidden className={cn("pointer-events-none absolute rounded-full blur-3xl", className)} />;
 }
 
 /** A short gold rule that draws itself in under a section title. */
@@ -306,13 +291,21 @@ function GoldRule({ center = false, className }: { center?: boolean; className?:
   );
 }
 
-/** Primary button with a light sweep passing over it now and then. */
-function ShimmerButton({ className, children, ...props }: React.ComponentProps<typeof ButtonLink>) {
+/**
+ * Slow, endless bob and sway for the hero's background logos, starting after their fade-in.
+ * drift (1 or -1) mirrors the sway so the two logos move out of step. Still when the
+ * device asks for reduced motion.
+ */
+function FloatingMark({ drift, delay, children }: { drift: 1 | -1; delay: number; children: React.ReactNode }) {
+  const reduce = useReducedMotion();
+  if (reduce) return <>{children}</>;
   return (
-    <ButtonLink className={cn("relative overflow-hidden", className)} {...props}>
-      <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-transparent via-white/25 to-transparent motion-safe:animate-shimmer" />
-      <span className="relative">{children as React.ReactNode}</span>
-    </ButtonLink>
+    <motion.div
+      animate={{ y: [0, -12, 0, 6, 0], x: [0, 4 * drift, 0, -3 * drift, 0], rotate: [0, 5 * drift, 0, -4 * drift, 0] }}
+      transition={{ duration: 7 + (drift > 0 ? 1.5 : 0), ease: "easeInOut", repeat: Infinity, delay }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
@@ -322,33 +315,42 @@ function Hero() {
   const create = useContent(landingContent).create;
   const { lang } = useLanguage();
 
-  // Scroll parallax: the phone (envelope on desktop) drifts up slower than the page.
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const phoneY = useTransform(scrollYProgress, [0, 1], [0, 90]);
-  const glowY = useTransform(scrollYProgress, [0, 1], [0, 140]);
-
   return (
-    <div ref={ref} className="relative overflow-hidden">
-      <motion.div style={{ y: glowY }} aria-hidden className="pointer-events-none absolute inset-0">
-        <Glow className="-top-24 -left-24 size-[320px] bg-gold-soft/80 lg:-top-32 lg:-left-32 lg:size-[560px] lg:bg-gold-soft" />
-        <Glow className="top-1/3 -right-20 size-[300px] bg-rose-soft lg:top-1/4 lg:right-[4%] lg:size-[500px]" drift={32} duration={18} />
-      </motion.div>
+    <div className="relative overflow-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[url('/landing/hero-bg.svg')] bg-cover bg-position-[70%_center] opacity-70 lg:bg-center lg:opacity-100"
+      />
 
       <section className="relative mx-auto flex max-w-[1200px] flex-col items-center gap-6 px-5 pt-7 pb-2 lg:flex-row lg:gap-8 lg:px-6 lg:py-[72px]">
-        <Stagger onMount stagger={0.12} delay={0.1} className="min-w-0 text-center lg:flex-[1_1_480px] lg:text-left">
-          <StaggerItem variant="popIn" className="inline-flex items-center gap-2 rounded-full bg-gold-soft px-3 py-1 text-xs font-semibold text-gold-ink lg:px-3.5 lg:py-1.5 lg:text-[13px]">
-            <span aria-hidden className="relative flex size-2">
-              <span className="absolute inset-0 rounded-full bg-gold motion-safe:animate-ping" />
-              <span className="relative size-2 rounded-full bg-gold" />
-            </span>
-            {c.badge}
-          </StaggerItem>
+        <Stagger onMount stagger={0.12} delay={0.1} className="relative isolate min-w-0 text-center lg:flex-[1_1_480px] lg:text-left">
+          {/* Telegram and Messenger marks behind the text: where hosts send the invitation. */}
+          <motion.div
+            aria-hidden
+            className="pointer-events-none absolute -top-10 -left-10 -z-10 lg:-top-20 lg:-left-24"
+            initial={{ opacity: 0, scale: 0.8, rotate: -12 }}
+            animate={{ opacity: 0.3, scale: 1, rotate: -12 }}
+            transition={{ duration: 0.9, ease: EASE, delay: 0.6 }}
+          >
+            <FloatingMark drift={-1} delay={1.5}>
+              <TelegramIcon className="size-20 lg:size-32" />
+            </FloatingMark>
+          </motion.div>
+          <motion.div
+            aria-hidden
+            className="pointer-events-none absolute -right-4 -bottom-6 -z-10 lg:right-0 lg:-bottom-16"
+            initial={{ opacity: 0, scale: 0.8, rotate: 10 }}
+            animate={{ opacity: 0.3, scale: 1, rotate: 10 }}
+            transition={{ duration: 0.9, ease: EASE, delay: 0.75 }}
+          >
+            <FloatingMark drift={1} delay={2.2}>
+              <MessengerIcon className="size-[72px] lg:size-28" />
+            </FloatingMark>
+          </motion.div>
           <StaggerItem
             as="h1"
-            variant="blurUp"
             className={cn(
-              "mt-3.5 mb-2 font-normal text-balance text-maroon lg:mt-[18px] lg:mb-3.5",
+              "mb-2 font-normal text-balance text-maroon lg:mb-3.5",
               // Khmer keeps the tall line height so stacked vowels and subscripts don't clip;
               // English Playfair reads better set tight and larger.
               lang === "km"
@@ -360,21 +362,14 @@ function Hero() {
           </StaggerItem>
           <StaggerItem as="p" className="mb-5 text-[15px] text-ink-soft lg:mb-7 lg:max-w-[540px] lg:text-lg">{c.sub}</StaggerItem>
           <StaggerItem className="flex flex-col gap-2.5 lg:flex-row lg:gap-3">
-            <ShimmerButton href={start} fullWidth className="lg:min-h-[50px] lg:w-auto lg:px-6">{create}</ShimmerButton>
+            <ButtonLink href={start} fullWidth className="lg:min-h-[50px] lg:w-auto lg:px-6">{create}</ButtonLink>
             <ButtonLink href={SAMPLE_INVITE} variant="secondary" fullWidth className="lg:hidden">{c.sample}</ButtonLink>
-            <ButtonLink href="#how" variant="secondary" className="group hidden min-h-[50px] px-6 lg:inline-flex">
-              <span className="flex size-6 items-center justify-center rounded-full bg-maroon text-white transition-transform duration-300 group-hover:scale-110">
-                <PlayIcon size={12} />
-              </span>
-              {c.seeHow}
-            </ButtonLink>
+            <ButtonLink href={SAMPLE_INVITE} variant="secondary" className="hidden min-h-[50px] px-6 lg:inline-flex">{c.sample}</ButtonLink>
           </StaggerItem>
           <Stagger as="ul" onMount stagger={0.1} delay={0.75} className="mt-8 hidden flex-wrap gap-6 text-sm text-ink-soft lg:flex">
             {c.trust.map((item) => (
               <StaggerItem as="li" key={item} className="flex items-center gap-2">
-                <span className="flex size-6 items-center justify-center rounded-full bg-jade-soft">
-                  <CheckIcon size={14} className="text-jade-ink" />
-                </span>
+                <CheckIcon size={16} className="shrink-0 text-tick" />
                 {item}
               </StaggerItem>
             ))}
@@ -384,40 +379,19 @@ function Hero() {
         <div className="relative flex justify-center py-6 lg:flex-[1_1_460px] lg:py-0">
           {/* Stage sized to the phone (envelope on desktop), so the halo and glow centre on it. */}
           <div className="relative">
-            {/* Warm gold glow behind the phone (desktop only). */}
-            <Glow className="top-1/2 left-1/2 -mt-[190px] -ml-[190px] hidden size-[380px] bg-gold/20 lg:block" drift={12} duration={16} />
-            {/* Slow-turning gold halo behind the phone. */}
-            <motion.div
-              aria-hidden
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1, rotate: 360 }}
-              transition={{
-                opacity: { duration: 1, delay: 0.4 },
-                scale: { duration: 1, ease: EASE, delay: 0.4 },
-                rotate: { duration: 60, ease: "linear", repeat: Infinity },
-              }}
-              className="pointer-events-none absolute top-1/2 left-1/2 -mt-[150px] -ml-[150px] size-[300px] rounded-full border border-dashed border-gold/50 lg:-mt-[210px] lg:-ml-[210px] lg:size-[420px]"
-            />
 
-            <motion.div style={{ y: phoneY }} className="relative">
-              <motion.div
-                initial={{ opacity: 0, y: 40, rotate: -3 }}
-                animate={{ opacity: 1, y: 0, rotate: 0 }}
-                transition={{ duration: 0.8, ease: EASE, delay: 0.25 }}
-              >
-                {/* Gentle idle float once it has landed. */}
-                <motion.div
-                  animate={{ y: [0, -8, 0], rotate: [0, 0.6, 0] }}
-                  transition={{ duration: 5, ease: "easeInOut", repeat: Infinity, delay: 1.1 }}
-                >
-                  <Link href={SAMPLE_INVITE} aria-label={c.sample} className="block transition-transform active:scale-[0.98] lg:hidden">
-                    <PhoneMock />
-                  </Link>
-                  <div className="hidden lg:block">
-                    <EnvelopeMock />
-                  </div>
-                </motion.div>
-              </motion.div>
+            <motion.div
+              className="relative"
+              initial={{ opacity: 0, y: 40, rotate: -3 }}
+              animate={{ opacity: 1, y: 0, rotate: 0 }}
+              transition={{ duration: 0.8, ease: EASE, delay: 0.25 }}
+            >
+              <Link href={SAMPLE_INVITE} aria-label={c.sample} className="block transition-transform active:scale-[0.98] lg:hidden">
+                <PhoneMock />
+              </Link>
+              <Link href={SAMPLE_INVITE} aria-label={c.sample} className="hidden rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold lg:block">
+                <EnvelopeMock />
+              </Link>
             </motion.div>
           </div>
         </div>
@@ -426,49 +400,38 @@ function Hero() {
   );
 }
 
+/** Top offsets of the tilted template columns (desktop), so they sit staggered. */
+const COLUMN_OFFSETS = [120, 20, 180];
+
 function Templates() {
   const c = useContent(landingContent).templates;
   const { lang, t } = useLanguage();
-  const [filter, setFilter] = useState<"all" | EventType>("all");
-  const shown = templates.filter((tpl) => filter === "all" || tpl.eventType === filter);
-  const filters = [
-    ["all", c.all],
-    ["wedding", t.eventType.wedding],
-    ["engagement", t.eventType.engagement],
-  ] as const;
+  const [preview, setPreview] = useState<Template | null>(null);
+  const shown = templates;
+  const start = useStartHref();
+  const create = useContent(landingContent).create;
+  const cheapest = formatPrice(Math.min(...templates.map((tpl) => tpl.priceUsd)), lang);
+  const fromPrice = c.fromPrice.replace("{usd}", cheapest.usd).replace("{riel}", cheapest.riel);
+  // Desktop field: deal the templates into staggered columns.
+  const columns = COLUMN_OFFSETS.map((_, ci) => shown.filter((_, i) => i % COLUMN_OFFSETS.length === ci));
 
   return (
-    <section id="templates" className="mx-auto max-w-[1200px] scroll-mt-20 py-7 lg:px-6 lg:py-[72px]">
-      <Reveal className="mb-3 flex flex-wrap items-baseline justify-between gap-4 px-5 lg:mb-6 lg:items-end lg:px-0">
+    <section id="templates" className="scroll-mt-20 py-7 lg:py-[72px]">
+      <div className="mx-auto max-w-[1200px] lg:grid lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:px-6">
+      <Reveal className="mb-3 flex flex-col gap-4 px-5 lg:mb-0 lg:px-0">
         <div>
-          <h2 className="text-lg font-bold lg:text-[32px] lg:leading-[1.6]">{c.title}</h2>
+          <h2 className="text-lg font-bold lg:font-moul lg:text-[40px] lg:leading-[1.6] lg:font-normal lg:text-maroon">{c.title}</h2>
           <GoldRule className="hidden lg:block" />
-          <p className="mt-2 hidden text-muted lg:block">{c.sub}</p>
+          <p className="mt-3 hidden text-lg text-ink-soft lg:block">{c.sub}</p>
         </div>
-        <Link href="/app/new" className="text-[13px] font-semibold text-maroon lg:hidden">{c.seeAll}</Link>
-        <div className="hidden gap-2 lg:flex" role="group" aria-label={c.title}>
-          {filters.map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={filter === value}
-              onClick={() => setFilter(value)}
-              className={cn(
-                "relative min-h-11 cursor-pointer rounded-full border-[1.5px] px-4 text-sm font-semibold transition-colors",
-                filter === value ? "border-charcoal text-white" : "border-line-strong bg-white text-charcoal hover:border-charcoal",
-              )}
-            >
-              {filter === value && (
-                <motion.span layoutId="tpl-filter" transition={SPRING} className="absolute -inset-[1.5px] rounded-full bg-charcoal" />
-              )}
-              <span className="relative">{label}</span>
-            </button>
-          ))}
+        <div className="mt-2 hidden items-center gap-4 lg:flex">
+          <ButtonLink href={start} className="min-h-[50px] px-6">{create}</ButtonLink>
+          <span className="text-sm text-ink-soft">{fromPrice}</span>
         </div>
       </Reveal>
 
-      {/* Mobile: horizontal scroller. Desktop: filtered grid. */}
-      <Stagger as="ul" className="flex gap-3 overflow-x-auto px-5 pb-2 lg:grid lg:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] lg:gap-5 lg:overflow-visible lg:px-0">
+      {/* Mobile: horizontal scroller. */}
+      <Stagger as="ul" className="flex gap-3 overflow-x-auto px-5 pb-2 lg:hidden">
         <AnimatePresence mode="popLayout" initial={false}>
         {shown.map((tpl) => {
           const price = formatPrice(tpl.priceUsd, lang);
@@ -478,13 +441,15 @@ function Templates() {
               layout
               variants={fadeUp}
               exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.2 } }}
-              whileHover={{ y: -6 }}
               transition={SPRING}
               className="w-[130px] shrink-0 lg:w-auto"
             >
-              <Link
-                href={`/app/new?template=${tpl.id}`}
-                className="group flex flex-col gap-1.5 text-charcoal no-underline transition-shadow duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:gap-3 lg:rounded-2xl lg:bg-white lg:p-2.5 lg:shadow-card lg:hover:shadow-lift"
+              {/* Opens the template's preview right here: no sign-in needed just to look. */}
+              <button
+                type="button"
+                onClick={() => setPreview(tpl)}
+                aria-label={`${c.preview}: ${lang === "km" ? tpl.nameKm : tpl.nameEn} · ${t.tier[tpl.tier]} · ${price.both}`}
+                className="group flex w-full cursor-pointer flex-col text-left gap-1.5 text-charcoal no-underline transition-shadow duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:gap-3 lg:rounded-2xl lg:bg-white lg:p-2.5 lg:shadow-card lg:hover:shadow-lift"
               >
                 <TemplateThumb template={tpl} size="md" className="h-[180px] shadow-card lg:hidden" />
                 <div className="relative hidden overflow-hidden rounded-lg lg:block">
@@ -495,7 +460,7 @@ function Templates() {
                     aria-hidden
                     className="absolute inset-x-4 bottom-4 flex translate-y-3 items-center justify-center gap-1.5 rounded-full bg-charcoal/85 py-2.5 text-sm font-semibold text-white opacity-0 backdrop-blur-sm transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
                   >
-                    {c.use}
+                    {c.preview}
                     <ChevronRightIcon size={16} />
                   </span>
                 </div>
@@ -512,12 +477,98 @@ function Templates() {
                     <div className="text-xs text-muted">{price.riel}</div>
                   </div>
                 </div>
-              </Link>
+              </button>
             </motion.li>
           );
         })}
         </AnimatePresence>
       </Stagger>
+
+      {/* Desktop: the templates as a tilted field of columns that drift up and down
+          (alternating), fading out at every edge instead of ending at a hard border.
+          Hover pauses the drift; reduced motion keeps it still. */}
+      <Reveal className="group/field relative hidden h-[680px] overflow-hidden mask-[linear-gradient(to_bottom,transparent,black_16%,black_84%,transparent),linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] mask-intersect lg:block">
+        {/* Centred in the field and rotated around its own middle, so every column stays in view. */}
+        <div className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 -rotate-[10deg] items-start gap-5">
+          {columns.map((col, ci) => (
+            <div key={ci} className="w-42.5 xl:w-55" style={{ marginTop: COLUMN_OFFSETS[ci] }}>
+            <ul
+              className={cn(
+                "flex flex-col gap-5 pb-5 group-hover/field:[animation-play-state:paused] group-focus-within/field:[animation-play-state:paused]",
+                ci % 2 === 0 ? "motion-safe:animate-drift-up" : "motion-safe:animate-drift-down",
+              )}
+              style={{ animationDuration: `${24 + ci * 4}s` }}
+            >
+              {/* Two copies of the column so the loop is seamless; the second is hidden from AT and Tab. */}
+              <AnimatePresence initial={false}>
+                {[...col, ...col].map((tpl, i) => {
+                  const price = formatPrice(tpl.priceUsd, lang);
+                  const copy = i >= col.length;
+                  return (
+                    <motion.li
+                      key={`${tpl.id}-${copy ? "b" : "a"}`}
+                      inert={copy}
+                      aria-hidden={copy || undefined}
+                      initial={{ opacity: 0, y: 24 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.2 } }}
+                      transition={SPRING}
+                      className="transition-transform duration-300 hover:-translate-y-1.5"
+                    >
+        <button
+          type="button"
+          onClick={() => setPreview(tpl)}
+          aria-label={`${c.preview}: ${lang === "km" ? tpl.nameKm : tpl.nameEn} · ${t.tier[tpl.tier]} · ${price.both}`}
+          className="group flex w-full cursor-pointer flex-col text-left gap-1.5 text-charcoal no-underline transition-shadow duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:gap-3 lg:rounded-lg"
+        >
+          <TemplateThumb template={tpl} size="md" className="h-[180px] shadow-card lg:hidden" />
+          <div className="relative hidden overflow-hidden rounded-lg shadow-card transition-shadow duration-300 group-hover:shadow-lift lg:block">
+            {/* Light templates get a faint inner edge so they don't melt into the white card. */}
+            <TemplateThumb template={tpl} size="lg" className="aspect-[4/5] rounded-lg ring-1 ring-charcoal/5 ring-inset" />
+            {/* Hover / focus call to action rising from the bottom of the artwork. */}
+            <span
+              aria-hidden
+              className="absolute inset-x-4 bottom-4 flex translate-y-3 items-center justify-center gap-1.5 rounded-full bg-charcoal/85 py-2.5 text-sm font-semibold text-white opacity-0 backdrop-blur-sm transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+            >
+              {c.preview}
+              <ChevronRightIcon size={16} />
+            </span>
+          </div>
+        </button>
+                    </motion.li>
+                  );
+                })}
+              </AnimatePresence>
+            </ul>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+      </div>
+
+      <PreviewDialog
+        open={preview !== null}
+        onClose={() => setPreview(null)}
+        invitation={{ ...sampleInvitation, templateId: preview?.id ?? sampleInvitation.templateId }}
+        photos={[]}
+        label={preview ? `${c.preview} · ${lang === "km" ? preview.nameKm : preview.nameEn}` : c.preview}
+        closeLabel={c.closePreview}
+        body={preview && (
+          <div inert>
+            <InvitationBody invitation={{ ...sampleInvitation, templateId: preview.id }} photos={[]} template={preview} url={SAMPLE_INVITE} />
+          </div>
+        )}
+        footer={preview && (
+          <div className="flex flex-col gap-2">
+            <div className="flex justify-between gap-2 text-sm">
+              <span className="font-semibold">{lang === "km" ? preview.nameKm : preview.nameEn} · {t.tier[preview.tier]}</span>
+              <span className="font-bold whitespace-nowrap">{formatPrice(preview.priceUsd, lang).both}</span>
+            </div>
+            {/* Choosing is where sign-in belongs: /app/new?template= signs in, then creates the draft. */}
+            <ButtonLink href={`/app/new?template=${preview.id}`} fullWidth className="min-h-[52px]">{c.use}</ButtonLink>
+          </div>
+        )}
+      />
     </section>
   );
 }
@@ -526,34 +577,31 @@ const guestIcons = [ClockIcon, MailIcon, PinIcon, GiftIcon];
 
 function ForGuests() {
   const c = useContent(landingContent).guests;
-  const { lang } = useLanguage();
   return (
-    <section className="relative hidden overflow-hidden bg-maroon text-ivory lg:block">
-      <Glow className="-top-32 -left-24 size-[420px] bg-gold/20" drift={40} duration={20} />
-      <Glow className="-right-24 -bottom-40 size-[460px] bg-maroon-dark" drift={30} duration={16} />
-      <div className="relative mx-auto flex max-w-[1200px] items-center gap-12 px-6 py-[72px]">
+    <section className="relative overflow-hidden bg-maroon text-ivory">
+      <Glow className="-top-32 -left-24 size-[420px] bg-gold/20" />
+      <Glow className="-right-24 -bottom-40 size-[460px] bg-maroon-dark" />
+      <div className="relative mx-auto flex max-w-[1200px] flex-col gap-6 px-5 py-9 lg:flex-row lg:items-center lg:gap-12 lg:px-6 lg:py-[72px]">
         <Reveal className="min-w-0 flex-[1_1_420px]">
-          <div className={cn("text-[13px] font-bold text-gold-light", lang === "en" && "tracking-[0.1em]")}>{c.kicker}</div>
-          <h2 className="mt-1.5 text-[32px] leading-[1.6] font-bold">{c.title}</h2>
+          <div className="text-[13px] font-bold text-gold-light">{c.kicker}</div>
+          <h2 className="mt-1.5 text-xl leading-[1.6] font-bold lg:text-[32px]">{c.title}</h2>
           <GoldRule className="mb-4" />
-          <p className="mb-6 text-base opacity-90">{c.sub}</p>
-          <ShimmerButton href={SAMPLE_INVITE} variant="gold" className="min-h-[50px] px-6">{c.openSample}</ShimmerButton>
+          <p className="mb-5 text-[15px] opacity-90 lg:mb-6 lg:text-base">{c.sub}</p>
+          <ButtonLink href={SAMPLE_INVITE} variant="gold" className="min-h-[50px] w-full px-6 lg:w-auto">{c.openSample}</ButtonLink>
         </Reveal>
-        <Stagger as="ul" stagger={0.1} delay={0.15} className="grid flex-[1_1_480px] grid-cols-2 gap-4">
+        <Stagger as="ul" stagger={0.1} delay={0.15} className="grid grid-cols-2 gap-2.5 lg:flex-[1_1_480px] lg:gap-4">
           {c.features.map((f, i) => {
             const Icon = guestIcons[i];
             return (
               <StaggerItem
                 as="li"
                 key={f.title}
-                whileHover={{ y: -4, backgroundColor: "rgba(255,255,255,0.14)" }}
-                className="group rounded-[14px] border border-gold/50 bg-white/8 p-[18px] backdrop-blur-sm"
+                whileHover={{ backgroundColor: "rgba(255,255,255,0.14)" }}
+                className="group rounded-[14px] border border-gold/50 bg-white/8 p-3.5 lg:p-[18px]"
               >
-                <span className="flex size-11 items-center justify-center rounded-xl bg-gold/15 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
-                  <Icon size={24} className="text-gold-light" />
-                </span>
+                <Icon size={24} className="text-gold-light" />
                 <div className="mt-2 font-bold">{f.title}</div>
-                <div className="text-sm opacity-85">{f.sub}</div>
+                <div className="text-[13px] opacity-85 lg:text-sm">{f.sub}</div>
               </StaggerItem>
             );
           })}
@@ -580,8 +628,7 @@ function Pricing() {
       <Stagger stagger={0.12} className="flex flex-col gap-4 lg:flex-row lg:items-stretch lg:justify-center lg:gap-6">
         {/* Basic */}
         <StaggerItem
-          whileHover={{ y: -6 }}
-          className="flex flex-col rounded-card border border-line bg-white p-5 shadow-card transition-colors duration-300 hover:border-gold/60 lg:min-w-0 lg:flex-1 lg:rounded-2xl lg:p-8"
+          className="flex flex-col rounded-card border border-line bg-white p-5 shadow-card lg:min-w-0 lg:flex-1 lg:rounded-2xl lg:p-8"
         >
           <PlanHeader name={t.tier.basic} tagline={c.basicTagline} price={basic} once={c.once} taglineClass="text-muted" priceClass="text-maroon" />
           <div aria-hidden className="my-5 h-px bg-line" />
@@ -593,19 +640,13 @@ function Pricing() {
 
         {/* Premium */}
         <StaggerItem
-          whileHover={{ y: -6 }}
-          className="group relative flex flex-col overflow-hidden rounded-card bg-maroon p-5 text-ivory shadow-[0_6px_20px_rgba(122,31,43,0.25)] ring-1 ring-gold/40 lg:min-w-0 lg:flex-1 lg:rounded-2xl lg:p-8"
+          className="relative flex flex-col overflow-hidden rounded-card bg-maroon p-5 text-ivory shadow-[0_6px_20px_rgba(122,31,43,0.25)] ring-1 ring-gold/40 lg:min-w-0 lg:flex-1 lg:rounded-2xl lg:p-8"
         >
-          {/* Soft gold glow in the corner and a light sweep across the card on hover. */}
+          {/* Soft gold glow in the corner. */}
           <span aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-gold/20 blur-3xl" />
-          <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-full skew-x-[-20deg] bg-linear-to-r from-transparent via-white/10 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-[300%]" />
-          <motion.div
-            animate={{ scale: [1, 1.06, 1] }}
-            transition={{ duration: 2.4, ease: "easeInOut", repeat: Infinity, repeatDelay: 1.2 }}
-            className="absolute top-4 right-4 rounded-full bg-gold px-3 py-1 text-[11px] font-bold text-charcoal lg:top-6 lg:right-6 lg:text-xs"
-          >
+          <div className="absolute top-4 right-4 rounded-full bg-gold px-3 py-1 text-[11px] font-bold text-charcoal lg:top-6 lg:right-6 lg:text-xs">
             {c.popular}
-          </motion.div>
+          </div>
           <div className="relative flex grow flex-col">
             <PlanHeader name={t.tier.premium} tagline={c.premiumTagline} price={premium} once={c.once} taglineClass="pr-28 text-ivory/75" priceClass="text-gold-light" />
             <div aria-hidden className="my-5 h-px bg-ivory/15" />
@@ -621,7 +662,6 @@ function Pricing() {
 
         {/* Custom: no fixed price, contact us to discuss */}
         <StaggerItem
-          whileHover={{ y: -6 }}
           className="flex flex-col rounded-card bg-sand-light p-5 ring-1 ring-gold/50 lg:min-w-0 lg:flex-1 lg:rounded-2xl lg:p-8"
         >
           <div>
@@ -636,12 +676,14 @@ function Pricing() {
           <Checklist items={[c.custom.everything]} tick="jade" strong />
           <p className="mt-5 mb-2.5 text-xs font-semibold text-gold-ink">{c.plus}</p>
           <Checklist items={c.custom.items} tick="jade" />
-          <div className="mt-auto pt-6">
-            <ButtonLink href={contactHref} variant="secondary" fullWidth>
-              <MailIcon size={16} />
-              {c.custom.cta}
-            </ButtonLink>
-          </div>
+          {!isPlaceholder(COMPANY.email) && (
+            <div className="mt-auto pt-6">
+              <ButtonLink href={contactHref} variant="secondary" fullWidth>
+                <MailIcon size={16} />
+                {c.custom.cta}
+              </ButtonLink>
+            </div>
+          )}
         </StaggerItem>
       </Stagger>
 
@@ -649,7 +691,7 @@ function Pricing() {
       <Reveal as="ul" className="mt-6 flex flex-col items-center gap-2 text-sm text-ink-soft lg:mt-8 lg:flex-row lg:flex-wrap lg:justify-center lg:gap-x-8">
         {c.trust.map((item) => (
           <li key={item} className="flex items-center gap-2">
-            <CheckIcon size={16} className="shrink-0 text-jade-ink" />
+            <CheckIcon size={16} className="shrink-0 text-tick" />
             {item}
           </li>
         ))}
@@ -766,14 +808,14 @@ function FinalCta() {
   const c = useContent(landingContent);
   const { lang } = useLanguage();
   return (
-    <section className="mx-auto hidden max-w-[1200px] px-6 pb-[72px] lg:block">
-      <Reveal variant="popIn" className="relative overflow-hidden rounded-[20px] border border-gold-light bg-gold-soft px-8 py-12 text-center">
-        <Glow className="-top-20 -left-16 size-[280px] bg-white/70" drift={36} duration={16} />
-        <Glow className="-right-16 -bottom-24 size-[300px] bg-gold-light/40" drift={28} duration={19} />
+    <section className="mx-auto max-w-[1200px] px-5 pt-2 pb-9 lg:px-6 lg:pt-0 lg:pb-[72px]">
+      <Reveal variant="popIn" className="relative overflow-hidden rounded-[20px] border border-gold-light bg-gold-soft px-5 py-9 text-center lg:px-8 lg:py-12">
+        <Glow className="-top-20 -left-16 size-[280px] bg-white/70" />
+        <Glow className="-right-16 -bottom-24 size-[300px] bg-gold-light/40" />
         <div className="relative">
-          <h2 className={cn("mb-2 text-[26px] leading-[1.7] text-maroon", lang === "km" ? "font-moul font-normal" : "font-serif font-bold")}>{c.cta.title}</h2>
+          <h2 className={cn("mb-2 text-xl leading-[1.7] text-maroon lg:text-[26px]", lang === "km" ? "font-moul font-normal" : "font-serif font-bold")}>{c.cta.title}</h2>
           <p className="mb-6 text-ink-soft">{c.cta.sub}</p>
-          <ShimmerButton href={start} className="min-h-[50px] px-6">{c.create}</ShimmerButton>
+          <ButtonLink href={start} className="min-h-[50px] px-6">{c.create}</ButtonLink>
         </div>
       </Reveal>
     </section>
@@ -789,11 +831,11 @@ function Footer() {
     ["#pricing", c.nav.pricing],
     ["#faq", c.nav.faq],
   ] as const;
-  // TODO: replace with the real Telegram and Facebook page links.
+  // TODO: put the real Telegram and Facebook page links here; "Follow us" stays hidden until one is set.
   const socials = [
-    { href: "https://t.me/", label: "Telegram", Icon: SendIcon },
-    { href: "https://facebook.com/", label: "Facebook", Icon: FacebookIcon },
-  ];
+    { href: "", label: "Telegram", Icon: SendIcon },
+    { href: "", label: "Facebook", Icon: FacebookIcon },
+  ].filter((s) => s.href);
   const link = "flex min-h-11 items-center text-footer no-underline transition-colors hover:text-gold-light lg:min-h-9";
   const heading = "mb-2 text-xs font-semibold text-gold";
 
@@ -805,10 +847,17 @@ function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr] lg:gap-10">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-1">
-            <div className="text-lg leading-[1.7] text-gold lg:text-xl">
-              <span lang="km" className="font-moul">ធៀបការ</span> <span lang="en" className="font-serif font-bold">TheabKa</span>
-            </div>
+            <Image
+              src="/brand/logo-horizontal-on-dark.svg"
+              alt="ចងដៃ Chongdai"
+              width={384}
+              height={136}
+              unoptimized
+              className="-ml-1.5 h-auto w-[180px] lg:w-[210px]"
+            />
             <p className="mt-2 max-w-[300px] text-footer-muted">{c.hero.badge}</p>
+            {socials.length > 0 && (
+            <>
             <p className="mt-5 mb-2.5 text-xs font-semibold text-gold">{c.footer.follow}</p>
             <div className="flex gap-2.5">
               {socials.map(({ href, label, Icon }) => (
@@ -823,6 +872,8 @@ function Footer() {
                 </a>
               ))}
             </div>
+            </>
+            )}
           </div>
 
           {/* Product links */}
@@ -848,18 +899,23 @@ function Footer() {
           <div className="col-span-2 lg:col-span-1">
             <p className={heading}>{c.footer.contact}</p>
             <ul className="flex flex-col">
-              <li>
-                <a href={`mailto:${COMPANY.email}`} lang="en" className={cn(link, "gap-2.5")}>
-                  <MailIcon size={16} className="shrink-0 text-gold" />
-                  {COMPANY.email}
-                </a>
-              </li>
-              <li>
-                <a href={`tel:${COMPANY.phone}`} lang="en" className={cn(link, "gap-2.5")}>
-                  <PhoneIcon size={16} className="shrink-0 text-gold" />
-                  {COMPANY.phone}
-                </a>
-              </li>
+              {/* Placeholders in lib/company.ts stay hidden until real details are filled in. */}
+              {!isPlaceholder(COMPANY.email) && (
+                <li>
+                  <a href={`mailto:${COMPANY.email}`} lang="en" className={cn(link, "gap-2.5")}>
+                    <MailIcon size={16} className="shrink-0 text-gold" />
+                    {COMPANY.email}
+                  </a>
+                </li>
+              )}
+              {!isPlaceholder(COMPANY.phone) && (
+                <li>
+                  <a href={`tel:${COMPANY.phone}`} lang="en" className={cn(link, "gap-2.5")}>
+                    <PhoneIcon size={16} className="shrink-0 text-gold" />
+                    {COMPANY.phone}
+                  </a>
+                </li>
+              )}
               <li className="flex min-h-11 items-center gap-2.5 lg:min-h-9">
                 <PinIcon size={16} className="shrink-0 text-gold" />
                 {lang === "km" ? COMPANY.cityKm : COMPANY.cityEn}
@@ -870,7 +926,7 @@ function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-5 text-xs text-footer-muted lg:mt-12 lg:flex-row lg:items-center lg:justify-between lg:text-[13px]">
-          <div lang="en">© 2026 TheabKa · {COMPANY.name}</div>
+          <div lang="en">© 2026 Chongdai{isPlaceholder(COMPANY.name) ? "" : ` · ${COMPANY.name}`}</div>
           <div className="flex items-center justify-between gap-5">
             <span>{c.footer.made}</span>
             <a href="#top" className="flex min-h-11 items-center gap-1.5 font-semibold text-gold-light no-underline transition-colors hover:text-gold">

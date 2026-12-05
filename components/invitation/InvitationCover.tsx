@@ -23,7 +23,7 @@ export function InvitationCover({ invitation: inv, photos = [], compact, classNa
   const cover = photos.find((p) => p.id === inv.coverPhotoId) ?? photos[0];
   const groomShort = inv.groomEn.split(" ").at(-1) || inv.groomEn;
   const brideShort = inv.brideEn.split(" ").at(-1) || inv.brideEn;
-  const pavilion = template.theme.decor === "pavilion";
+  const pavilion = template.theme.layout === "pavilion";
 
   return (
     <div

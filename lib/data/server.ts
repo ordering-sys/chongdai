@@ -45,6 +45,14 @@ export type PublishedLookup =
   | { ended: false; draft: Draft; onlineUntil: string; tier: Tier; rsvpsOpen: boolean }
   | { ended: true; invitation: EndedInvitation };
 
+/** A built-in song's url from music_tracks, or null. Cached; songs rarely change. */
+export async function getMusicTrackUrl(id: string): Promise<string | null> {
+  "use cache";
+  cacheLife("hours");
+  const { data } = await getSupabasePublicServerClient().from("music_tracks").select("url").eq("id", id).eq("active", true).maybeSingle();
+  return data?.url ?? null;
+}
+
 /**
  * A published invitation by its public slug, for /i/[slug] and its OG image.
  * Returns undefined for unknown slugs and drafts (call notFound()), and

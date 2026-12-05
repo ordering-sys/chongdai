@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { PinIcon } from "@/components/ui/Icons";
 import { useToast } from "@/components/ui/Toast";
@@ -16,7 +17,7 @@ export function AddToCalendar({ invitation, url }: { invitation: Invitation; url
   function download() {
     const blob = new Blob([buildIcs(invitation, url)], { type: "text/calendar;charset=utf-8" });
     const href = URL.createObjectURL(blob);
-    const a = Object.assign(document.createElement("a"), { href, download: `theabka-${invitation.slug}.ics` });
+    const a = Object.assign(document.createElement("a"), { href, download: `chongdai-${invitation.slug}.ics` });
     a.click();
     // Some browsers start the download asynchronously; revoke afterwards.
     setTimeout(() => URL.revokeObjectURL(href), 1000);
@@ -55,10 +56,10 @@ export function DirectionsLink({ invitation }: { invitation: Invitation }) {
 export function MadeWith() {
   const c = useContent(guestContent);
   return (
-    <div className="px-4 pt-[22px] pb-2 text-center text-xs text-muted">
-      {c.madeWith}{" "}
-      <Link href="/" className="text-maroon no-underline">
-        <span lang="km" className="font-moul">ធៀបការ</span> <span lang="en">TheabKa</span>
+    <div className="flex items-center justify-center gap-1.5 px-4 pt-[22px] pb-2 text-xs text-muted">
+      {c.madeWith}
+      <Link href="/" aria-label="ចងដៃ Chongdai" className="flex min-h-11 items-center">
+        <Image src="/brand/logo-horizontal-on-light.svg" alt="" width={384} height={136} unoptimized className="h-8 w-auto" />
       </Link>
     </div>
   );

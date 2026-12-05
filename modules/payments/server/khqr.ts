@@ -12,7 +12,7 @@ import { toMajorString } from "./parse";
 import type { PaymentCurrency } from "./types";
 
 export type KhqrInput = {
-  /** Bakong account ID, e.g. "theabka@aclb". */
+  /** Bakong account ID, e.g. "chongdai@aclb". */
   accountId: string;
   /** Set for a merchant account (KHQR tag 30); omit for an individual account (tag 29). */
   merchantId?: string;
@@ -65,7 +65,7 @@ export function buildKhqr(input: KhqrInput): string {
     field("53", CURRENCY_CODE[input.currency]),
     field("54", toMajorString(input.amount, input.currency)),
     field("58", "KH"),
-    field("59", ascii(input.merchantName, 25) || "TheabKa"),
+    field("59", ascii(input.merchantName, 25) || "Chongdai"),
     field("60", ascii(input.merchantCity, 15) || "Phnom Penh"),
     field("62", field("01", ascii(input.billNumber, 25))),
     // Creation and expiry (ms since epoch); KHQR apps refuse a dynamic code after it expires.

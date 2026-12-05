@@ -31,7 +31,7 @@ export function InvitationEnded({ invitation: inv }: { invitation: EndedInvitati
           </p>
         )}
         <h1 className="mt-2">
-          <span lang="km" className="block text-xl leading-[1.8] font-bold text-gold-light">ធៀបការនេះបានបញ្ចប់ហើយ</span>
+          <span lang="km" className="block font-moul text-xl leading-[1.9] font-normal text-gold-light">លិខិតអញ្ជើញនេះបានបញ្ចប់ហើយ</span>
           <span lang="en" className="mt-1 block font-serif text-lg italic">This invitation has ended.</span>
         </h1>
         <p className="text-sm opacity-90">
@@ -39,7 +39,7 @@ export function InvitationEnded({ invitation: inv }: { invitation: EndedInvitati
           <span lang="en" className="mt-1 block">Thank you for celebrating with the couple. This page no longer shows the event details.</span>
         </p>
         <Link href="/" className="mt-2 flex min-h-12 items-center rounded-card bg-gold px-5 font-semibold text-charcoal no-underline hover:bg-gold-light">
-          <span lang="km">ទៅទំព័រដើម</span>&nbsp;·&nbsp;<span lang="en">Go to TheabKa</span>
+          <span lang="km">ទៅទំព័រដើម</span>&nbsp;·&nbsp;<span lang="en">Go to Chongdai</span>
         </Link>
       </Reveal>
     </main>

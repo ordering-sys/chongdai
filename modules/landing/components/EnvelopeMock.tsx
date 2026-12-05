@@ -155,7 +155,7 @@ export function EnvelopeMock() {
             </motion.span>
           ))}
 
-        {/* Gold seal with ទ (Theab): holds the flap shut, pulses as the envelope opens. */}
+        {/* Gold seal with the logo mark: holds the flap shut, pulses as the envelope opens. */}
         <motion.div
           initial={{ scale: 1 }}
           animate={{ scale: [1, 1.14, 1] }}
@@ -164,8 +164,10 @@ export function EnvelopeMock() {
         >
           {/* Light glinting across the gold now and then (CSS, so it stops under "reduce motion"). */}
           <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-transparent via-white/55 to-transparent motion-safe:animate-shimmer [animation-delay:3s]" />
-          <div className="relative flex size-[60px] items-center justify-center rounded-full border border-maroon-dark/45">
-            <span lang="km" className="font-moul text-[22px] leading-none text-maroon-dark">ទ</span>
+          {/* The site logo mark, pressed into the gold as a maroon disc. */}
+          <div className="relative size-[60px] overflow-hidden rounded-full shadow-[inset_0_0_0_1px_rgba(90,20,30,0.45),0_1px_2px_rgba(255,255,255,0.35)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/app-icon-maroon.svg" alt="" width={60} height={60} className="size-full" />
           </div>
         </motion.div>
       </div>

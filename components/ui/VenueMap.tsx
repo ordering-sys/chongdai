@@ -1,0 +1,95 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import "leaflet/dist/leaflet.css";
+import type { Map as LeafletMap, Marker } from "leaflet";
+import { cn } from "@/lib/cn";
+
+/** Maroon pin (matches PinIcon), anchored at its tip. */
+const PIN_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="#7A1F2B" stroke="white" stroke-width="1.2" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6" fill="white" stroke="none"/></svg>`;
+
+const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+
+type Props = {
+  lat: number;
+  lng: number;
+  /** Editor: tap the map or drag the pin. Without it the map is a read-only preview. */
+  onMove?: (lat: number, lng: number) => void;
+  zoom?: number;
+  className?: string;
+  label?: string;
+};
+
+/**
+ * Real street map (Leaflet + OpenStreetMap tiles, no API key). Leaflet needs `window`, so it
+ * loads after mount; the box keeps its size meanwhile so nothing jumps.
+ */
+export function VenueMap({ lat, lng, onMove, zoom = 16, className, label }: Props) {
+  const box = useRef<HTMLDivElement>(null);
+  const map = useRef<LeafletMap | null>(null);
+  const marker = useRef<Marker | null>(null);
+  const moveRef = useRef(onMove);
+  useEffect(() => {
+    moveRef.current = onMove;
+  });
+  const editable = Boolean(onMove);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const L = await import("leaflet");
+      if (cancelled || !box.current || map.current) return;
+      const m = L.map(box.current, {
+        center: [lat, lng],
+        zoom,
+        scrollWheelZoom: false,
+        dragging: editable,
+        touchZoom: editable,
+        doubleClickZoom: editable,
+        boxZoom: false,
+        keyboard: editable,
+        zoomControl: editable,
+        attributionControl: false,
+      });
+      L.tileLayer(TILES, { attribution: ATTRIBUTION, maxZoom: 19, referrerPolicy: "strict-origin-when-cross-origin" }).addTo(m);
+      L.control.attribution({ prefix: false }).addTo(m); // OSM requires the credit line
+      const icon = L.divIcon({ html: PIN_SVG, className: "", iconSize: [34, 34], iconAnchor: [17, 33] });
+      const pin = L.marker([lat, lng], { icon, draggable: editable, keyboard: false }).addTo(m);
+      if (editable) {
+        const send = (p: { lat: number; lng: number }) => moveRef.current?.(+p.lat.toFixed(6), +p.lng.toFixed(6));
+        pin.on("dragend", () => send(pin.getLatLng()));
+        m.on("click", (e) => send(e.latlng));
+      }
+      map.current = m;
+      marker.current = pin;
+    })();
+    return () => {
+      cancelled = true;
+      map.current?.remove();
+      map.current = null;
+      marker.current = null;
+    };
+    // Built once; position changes are applied below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editable]);
+
+  // Follow outside changes (a pasted link) without rebuilding the map.
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !marker.current) return;
+    const cur = marker.current.getLatLng();
+    if (cur.lat === lat && cur.lng === lng) return;
+    marker.current.setLatLng([lat, lng]);
+    if (!m.getBounds().pad(-0.2).contains([lat, lng])) m.setView([lat, lng], Math.max(m.getZoom(), 15));
+  }, [lat, lng]);
+
+  return (
+    <div
+      ref={box}
+      role={label ? "img" : undefined}
+      aria-label={label}
+      className={cn("relative z-0 overflow-hidden bg-map-land", className)}
+    />
+  );
+}

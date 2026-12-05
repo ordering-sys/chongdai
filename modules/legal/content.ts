@@ -15,7 +15,9 @@ const uiEn = {
     terms: "Questions about these terms:",
   },
   read: { privacy: "Read the Privacy Policy", terms: "Read the Terms of Service" },
-  home: "Back to TheabKa",
+  home: "Back to Chongdai",
+  contents: "On this page",
+  newTab: "(opens in a new tab)",
 };
 
 const uiKm: typeof uiEn = {
@@ -27,7 +29,9 @@ const uiKm: typeof uiEn = {
     terms: "សម្រាប់សំណួរអំពីលក្ខខណ្ឌទាំងនេះ៖",
   },
   read: { privacy: "អានគោលការណ៍ឯកជនភាព", terms: "អានលក្ខខណ្ឌប្រើប្រាស់" },
-  home: "ត្រឡប់ទៅ TheabKa",
+  home: "ត្រឡប់ទៅ Chongdai",
+  contents: "មាតិកា",
+  newTab: "(បើកក្នុងផ្ទាំងថ្មី)",
 };
 
 export const legalUi = { km: uiKm, en: uiEn };
@@ -38,7 +42,7 @@ const GOOGLE_POLICY = "https://developers.google.com/terms/api-services-user-dat
 
 const privacyEn: LegalDoc = {
   title: "Privacy Policy",
-  intro: `This policy explains what information TheabKa ("we") collects when you use our service, how we use it, and the choices you have. TheabKa is run by ${COMPANY.name}, ${COMPANY.cityEn}, Cambodia.`,
+  intro: `This policy explains what information Chongdai ("we") collects when you use our service, how we use it, and the choices you have. Chongdai is run by ${COMPANY.name}, ${COMPANY.cityEn}, Cambodia.`,
   sections: [
     {
       heading: "Information we collect",
@@ -71,7 +75,7 @@ const privacyEn: LegalDoc = {
         "When you choose Continue with Google, Google shares your name, email address and Google account ID with us. We use them only to create your account, sign you in and show your name in the app.",
         "We don't use Google user data for advertising, we don't sell it, and we don't share it with anyone except the service providers listed below that run the app. No person reads it, except to fix a problem you ask us about, for security, or where the law requires it.",
         {
-          text: "TheabKa's use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.",
+          text: "Chongdai's use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.",
           link: { label: "Google API Services User Data Policy", href: GOOGLE_POLICY },
         },
       ],
@@ -109,7 +113,7 @@ const privacyEn: LegalDoc = {
     {
       heading: "Service providers",
       body: [
-        "We use these providers to run TheabKa. They process data only on our instructions:",
+        "We use these providers to run Chongdai. They process data only on our instructions:",
         {
           list: [
             "Supabase: database, file storage and sign-in.",
@@ -161,7 +165,7 @@ const privacyEn: LegalDoc = {
     {
       heading: "Children",
       body: [
-        "TheabKa is for adults planning their own events. You must be 18 or older to create an account. We don't knowingly collect information from children under 13.",
+        "Chongdai is for adults planning their own events. You must be 18 or older to create an account. We don't knowingly collect information from children under 13.",
       ],
     },
     {
@@ -175,28 +179,28 @@ const privacyEn: LegalDoc = {
 
 const privacyKm: LegalDoc = {
   title: "គោលការណ៍ឯកជនភាព",
-  intro: `គោលការណ៍នេះពន្យល់អំពីព័ត៌មានដែល TheabKa («យើង») ប្រមូល នៅពេលអ្នកប្រើសេវាកម្មរបស់យើង របៀបដែលយើងប្រើព័ត៌មាននោះ និងជម្រើសដែលអ្នកមាន។ TheabKa ដំណើរការដោយ ${COMPANY.name} ${COMPANY.cityKm} ប្រទេសកម្ពុជា។`,
+  intro: `គោលការណ៍នេះពន្យល់អំពីព័ត៌មានដែល Chongdai («យើង») ប្រមូល នៅពេលអ្នកប្រើសេវាកម្មរបស់យើង របៀបដែលយើងប្រើព័ត៌មាននោះ និងជម្រើសដែលអ្នកមាន។ Chongdai ដំណើរការដោយ ${COMPANY.name} ${COMPANY.cityKm} ប្រទេសកម្ពុជា។`,
   sections: [
     {
       heading: "ព័ត៌មានដែលយើងប្រមូល",
       body: [
-        "ពីម្ចាស់កម្មវិធី (អ្នកបង្កើតធៀបការ)៖",
+        "ពីម្ចាស់កម្មវិធី (អ្នកបង្កើតលិខិតអញ្ជើញ)៖",
         {
           list: [
             "អាសយដ្ឋានអ៊ីមែលរបស់អ្នក សម្រាប់ចូលគណនី។",
             "ប្រសិនបើអ្នកចូលគណនីតាម Google៖ ឈ្មោះ អាសយដ្ឋានអ៊ីមែល និងលេខសម្គាល់គណនី Google របស់អ្នក។ យើងមិនទទួលបានពាក្យសម្ងាត់ Google បញ្ជីទំនាក់ទំនង ឯកសារ ឬទិន្នន័យ Google ផ្សេងទៀតរបស់អ្នកទេ។",
             "ភាសាដែលអ្នកជ្រើសរើស (ខ្មែរ ឬអង់គ្លេស)។",
-            "ខ្លឹមសារធៀបការដែលអ្នកបញ្ចូល៖ ឈ្មោះកូនកំលោះ កូនក្រមុំ និងមាតាបិតា កាលបរិច្ឆេទ ម៉ោង និងកម្មវិធី ឈ្មោះទីកន្លែង អាសយដ្ឋាន និងទីតាំងលើផែនទី រូបថត តន្ត្រីដែលអ្នកបង្ហោះ និងរូប KHQR ព្រមទាំងកំណត់ចំណាំសម្រាប់ចំណងដៃ។",
+            "ខ្លឹមសារលិខិតអញ្ជើញដែលអ្នកបញ្ចូល៖ ឈ្មោះកូនកំលោះ កូនក្រមុំ និងមាតាបិតា កាលបរិច្ឆេទ ម៉ោង និងកម្មវិធី ឈ្មោះទីកន្លែង អាសយដ្ឋាន និងទីតាំងលើផែនទី រូបថត តន្ត្រីដែលអ្នកបង្ហោះ និងរូប KHQR ព្រមទាំងកំណត់ចំណាំសម្រាប់ចំណងដៃ។",
             "កំណត់ត្រាការបង់ប្រាក់៖ កញ្ចប់ ចំនួនទឹកប្រាក់ រូបិយប័ណ្ណ លេខយោង និងស្ថានភាពនៃការបង់ប្រាក់។ អ្នកបង់ប្រាក់ដោយស្កេន KHQR ក្នុងកម្មវិធីធនាគាររបស់អ្នកផ្ទាល់ ដូច្នេះយើងមិនដែលទទួលបានព័ត៌មានចូលគណនីធនាគារ លេខកាត ឬសមតុល្យគណនីរបស់អ្នកទេ។",
             "សម្រាប់កញ្ចប់ពិសេស៖ ឈ្មោះ និងគោរមងាររបស់ភ្ញៀវដែលអ្នកអញ្ជើញតាមឈ្មោះ។ សូមបញ្ចូលតែអ្នកដែលអ្នកពិតជាអញ្ជើញប៉ុណ្ណោះ។",
             "សម្រាប់កញ្ចប់ពិសេស៖ ចំណងដៃដែលអ្នកជ្រើសកត់ត្រាក្នុងបញ្ជីចំណងដៃ៖ អ្នកណាជូន ចំនួនទឹកប្រាក់ ឬអំណោយ ខាងប្រុស ឬខាងស្រី និងកំណត់ចំណាំរបស់អ្នក។ នេះជាកំណត់ត្រាដែលអ្នកវាយបញ្ចូលដោយខ្លួនឯង យើងមិនទទួល មិនពិនិត្យ ឬមិនផ្ទេរប្រាក់ចំណងដៃទេ។",
           ],
         },
-        "ពីភ្ញៀវ (អ្នកបើកមើលធៀបការ)៖",
+        "ពីភ្ញៀវ (អ្នកបើកមើលលិខិតអញ្ជើញ)៖",
         {
           list: [
-            "ប្រសិនបើអ្នកឆ្លើយតបធៀបការ៖ ឈ្មោះរបស់អ្នក ថាតើអ្នកនឹងចូលរួមឬអត់ ចំនួនអ្នកដែលមកជាមួយ និងសារដែលអ្នកសរសេរ។",
-            "យើងរាប់ចំនួនដងដែលធៀបការត្រូវបានបើក ប៉ុន្តែមិនកត់ត្រាថាអ្នកណាជាអ្នកបើកទេ លើកលែងតែតំណធៀបការផ្ទាល់ឈ្មោះ៖ ពេលនោះយើងកត់ត្រាពេលដែលតំណនោះត្រូវបានបើកលើកដំបូង ដើម្បីឱ្យម្ចាស់កម្មវិធីដឹងថាអ្នកបានទទួល។ អ្នកណាដែលទទួលតំណនោះបន្ត នឹងឃើញឈ្មោះរបស់អ្នកនៅលើវា។",
+            "ប្រសិនបើអ្នកឆ្លើយតបលិខិតអញ្ជើញ៖ ឈ្មោះរបស់អ្នក ថាតើអ្នកនឹងចូលរួមឬអត់ ចំនួនអ្នកដែលមកជាមួយ និងសារដែលអ្នកសរសេរ។",
+            "យើងរាប់ចំនួនដងដែលលិខិតអញ្ជើញត្រូវបានបើក ប៉ុន្តែមិនកត់ត្រាថាអ្នកណាជាអ្នកបើកទេ លើកលែងតែតំណលិខិតអញ្ជើញផ្ទាល់ឈ្មោះ៖ ពេលនោះយើងកត់ត្រាពេលដែលតំណនោះត្រូវបានបើកលើកដំបូង ដើម្បីឱ្យម្ចាស់កម្មវិធីដឹងថាអ្នកបានទទួល។ អ្នកណាដែលទទួលតំណនោះបន្ត នឹងឃើញឈ្មោះរបស់អ្នកនៅលើវា។",
           ],
         },
         "យើងមិនប្រើកម្មវិធីតាមដានសម្រាប់ការផ្សាយពាណិជ្ជកម្ម ឬការវិភាគទេ។ យើងប្រើខូគី (cookie) មួយ ដើម្បីរក្សាការចូលគណនីរបស់ម្ចាស់កម្មវិធី ហើយកម្មវិធីរុករករបស់អ្នករក្សាទុកភាសាដែលអ្នកជ្រើសរើស។",
@@ -208,7 +212,7 @@ const privacyKm: LegalDoc = {
         "នៅពេលអ្នកជ្រើសរើស «បន្តជាមួយ Google» Google ចែករំលែកឈ្មោះ អាសយដ្ឋានអ៊ីមែល និងលេខសម្គាល់គណនី Google របស់អ្នកមកយើង។ យើងប្រើព័ត៌មាននេះតែដើម្បីបង្កើតគណនី ចូលគណនី និងបង្ហាញឈ្មោះរបស់អ្នកក្នុងកម្មវិធីប៉ុណ្ណោះ។",
         "យើងមិនប្រើទិន្នន័យអ្នកប្រើប្រាស់ Google សម្រាប់ការផ្សាយពាណិជ្ជកម្ម មិនលក់ និងមិនចែករំលែកវាជាមួយអ្នកណាឡើយ លើកលែងតែអ្នកផ្ដល់សេវាដែលដំណើរការកម្មវិធីនេះ ដូចមានរាយខាងក្រោម។ គ្មាននរណាម្នាក់អានទិន្នន័យនេះទេ លើកលែងតែដើម្បីដោះស្រាយបញ្ហាដែលអ្នកស្នើសុំ ដើម្បីសុវត្ថិភាព ឬតាមការតម្រូវរបស់ច្បាប់។",
         {
-          text: "ការប្រើប្រាស់ និងការផ្ទេរព័ត៌មានដែល TheabKa ទទួលបានពី Google APIs គោរពតាមគោលការណ៍ទិន្នន័យអ្នកប្រើប្រាស់នៃសេវា Google API រួមទាំងតម្រូវការប្រើប្រាស់មានកំណត់ (Limited Use)។",
+          text: "ការប្រើប្រាស់ និងការផ្ទេរព័ត៌មានដែល Chongdai ទទួលបានពី Google APIs គោរពតាមគោលការណ៍ទិន្នន័យអ្នកប្រើប្រាស់នៃសេវា Google API រួមទាំងតម្រូវការប្រើប្រាស់មានកំណត់ (Limited Use)។",
           link: { label: "Google API Services User Data Policy", href: GOOGLE_POLICY },
         },
       ],
@@ -219,9 +223,9 @@ const privacyKm: LegalDoc = {
         {
           list: [
             "ដើម្បីឱ្យអ្នកចូលគណនី និងរក្សាសុវត្ថិភាពគណនីរបស់អ្នក។",
-            "ដើម្បីបង្កើត បង្ហាញ និងផ្ទុកធៀបការរបស់អ្នកនៅតំណរបស់វា។",
-            "ដើម្បីបង្ហាញការឆ្លើយតបរបស់ភ្ញៀវ និងចំនួនដងដែលធៀបការរបស់អ្នកត្រូវបានបើក។",
-            "ដើម្បីដំណើរការការបង់ប្រាក់ និងផ្សព្វផ្សាយធៀបការរបស់អ្នក។",
+            "ដើម្បីបង្កើត បង្ហាញ និងផ្ទុកលិខិតអញ្ជើញរបស់អ្នកនៅតំណរបស់វា។",
+            "ដើម្បីបង្ហាញការឆ្លើយតបរបស់ភ្ញៀវ និងចំនួនដងដែលលិខិតអញ្ជើញរបស់អ្នកត្រូវបានបើក។",
+            "ដើម្បីដំណើរការការបង់ប្រាក់ និងផ្សព្វផ្សាយលិខិតអញ្ជើញរបស់អ្នក។",
             "ដើម្បីផ្ញើលេខកូដចូលគណនី និងសារសំខាន់ៗអំពីគណនី ឬការបង់ប្រាក់របស់អ្នក។",
             "ដើម្បីការពារការរំលោភបំពាន និងដោះស្រាយបញ្ហា។",
           ],
@@ -234,9 +238,9 @@ const privacyKm: LegalDoc = {
       body: [
         {
           list: [
-            "ធៀបការដែលបានផ្សព្វផ្សាយគឺជាសាធារណៈ៖ អ្នកណាដែលមានតំណ អាចមើលឃើញអ្វីៗទាំងអស់នៅលើវា រួមទាំងរូបថត ទីកន្លែង និងរូប KHQR ចំណងដៃ។ សូមបញ្ចូលតែព័ត៌មានដែលអ្នកពេញចិត្តឱ្យភ្ញៀវមើល និងចែករំលែកប៉ុណ្ណោះ។",
-            "ធៀបការព្រាង មានតែអ្នកទេដែលអាចមើលឃើញ។",
-            "ការឆ្លើយតបរបស់ភ្ញៀវ មានតែម្ចាស់ធៀបការនោះ និងយើងប៉ុណ្ណោះដែលអាចមើលឃើញ។",
+            "លិខិតអញ្ជើញដែលបានផ្សព្វផ្សាយគឺជាសាធារណៈ៖ អ្នកណាដែលមានតំណ អាចមើលឃើញអ្វីៗទាំងអស់នៅលើវា រួមទាំងរូបថត ទីកន្លែង និងរូប KHQR ចំណងដៃ។ សូមបញ្ចូលតែព័ត៌មានដែលអ្នកពេញចិត្តឱ្យភ្ញៀវមើល និងចែករំលែកប៉ុណ្ណោះ។",
+            "លិខិតអញ្ជើញព្រាង មានតែអ្នកទេដែលអាចមើលឃើញ។",
+            "ការឆ្លើយតបរបស់ភ្ញៀវ មានតែម្ចាស់លិខិតអញ្ជើញនោះ និងយើងប៉ុណ្ណោះដែលអាចមើលឃើញ។",
             "បញ្ជីចំណងដៃរបស់អ្នក មានតែអ្នក និងយើងប៉ុណ្ណោះដែលអាចមើលឃើញ។ ភ្ញៀវមិនដែលឃើញវាទេ។",
             "អ្នកផ្ដល់សេវាដែលដំណើរការកម្មវិធីឱ្យយើង (ខាងក្រោម)។",
           ],
@@ -246,7 +250,7 @@ const privacyKm: LegalDoc = {
     {
       heading: "អ្នកផ្ដល់សេវា",
       body: [
-        "យើងប្រើអ្នកផ្ដល់សេវាទាំងនេះ ដើម្បីដំណើរការ TheabKa។ ពួកគេដំណើរការទិន្នន័យតាមការណែនាំរបស់យើងតែប៉ុណ្ណោះ៖",
+        "យើងប្រើអ្នកផ្ដល់សេវាទាំងនេះ ដើម្បីដំណើរការ Chongdai។ ពួកគេដំណើរការទិន្នន័យតាមការណែនាំរបស់យើងតែប៉ុណ្ណោះ៖",
         {
           list: [
             "Supabase៖ មូលដ្ឋានទិន្នន័យ ការផ្ទុកឯកសារ និងការចូលគណនី។",
@@ -265,12 +269,12 @@ const privacyKm: LegalDoc = {
         {
           list: [
             "គណនីរបស់អ្នកនៅបើក រហូតដល់អ្នកស្នើឱ្យលុប។",
-            `ធៀបការដែលបានផ្សព្វផ្សាយ នៅលើបណ្ដាញរយៈពេល ${toKhmerNumerals(PLANS.basic.onlineMonths)} ខែ បន្ទាប់ពីថ្ងៃកម្មវិធី សម្រាប់កញ្ចប់មូលដ្ឋាន ឬ ${toKhmerNumerals(PLANS.premium.onlineMonths)} ខែ សម្រាប់កញ្ចប់ពិសេស។ រយៈពេលនេះរាប់ចាប់ពីថ្ងៃកម្មវិធី ប៉ុន្តែមិនយឺតជាង ${toKhmerNumerals(12)} ខែ បន្ទាប់ពីថ្ងៃដែលអ្នកផ្សព្វផ្សាយឡើយ។`,
+            `លិខិតអញ្ជើញដែលបានផ្សព្វផ្សាយ នៅលើបណ្ដាញរយៈពេល ${toKhmerNumerals(PLANS.basic.onlineMonths)} ខែ បន្ទាប់ពីថ្ងៃកម្មវិធី សម្រាប់កញ្ចប់មូលដ្ឋាន ឬ ${toKhmerNumerals(PLANS.premium.onlineMonths)} ខែ សម្រាប់កញ្ចប់ពិសេស។ រយៈពេលនេះរាប់ចាប់ពីថ្ងៃកម្មវិធី ប៉ុន្តែមិនយឺតជាង ${toKhmerNumerals(12)} ខែ បន្ទាប់ពីថ្ងៃដែលអ្នកផ្សព្វផ្សាយឡើយ។`,
             "សម្រាប់កញ្ចប់ផ្ទាល់ខ្លួន យើងព្រមព្រៀងរយៈពេលនៅលើបណ្ដាញជាមួយអ្នកជាលាយលក្ខណ៍អក្សរ មុនពេលអ្នកបង់ប្រាក់។ ចំណុចផ្សេងទៀតក្នុងផ្នែកនេះ អនុវត្តដូចគ្នា នៅពេលរយៈពេលនោះបញ្ចប់។",
-            `បន្ទាប់មក តំណនឹងបង្ហាញតែឈ្មោះគូស្វាមីភរិយា កាលបរិច្ឆេទ និងសារថាធៀបការបានបញ្ចប់។ ${toKhmerNumerals(PURGE_GRACE_DAYS)} ថ្ងៃក្រោយមក យើងលុបរូបថត តន្ត្រី រូប KHQR ចំណងដៃ ព័ត៌មានកម្មវិធី ការឆ្លើយតបរបស់ភ្ញៀវ បញ្ជីភ្ញៀវ បញ្ជីចំណងដៃ និងចំនួនដងដែលបានបើកមើល។ យើងរក្សាទុកតែឈ្មោះ កាលបរិច្ឆេទ និងតំណ ដើម្បីឱ្យតំណនៅតែបង្ហាញថាធៀបការបានបញ្ចប់។`,
-            `ធៀបការព្រាងដែលមិនទាន់បង់ប្រាក់ ហើយអ្នកមិនបានកែសម្រួលរយៈពេល ${toKhmerNumerals(DRAFT_IDLE_MONTHS)} ខែ នឹងត្រូវលុប រួមទាំងរូបថត និងតន្ត្រីរបស់វា។`,
+            `បន្ទាប់មក តំណនឹងបង្ហាញតែឈ្មោះគូស្វាមីភរិយា កាលបរិច្ឆេទ និងសារថាលិខិតអញ្ជើញបានបញ្ចប់។ ${toKhmerNumerals(PURGE_GRACE_DAYS)} ថ្ងៃក្រោយមក យើងលុបរូបថត តន្ត្រី រូប KHQR ចំណងដៃ ព័ត៌មានកម្មវិធី ការឆ្លើយតបរបស់ភ្ញៀវ បញ្ជីភ្ញៀវ បញ្ជីចំណងដៃ និងចំនួនដងដែលបានបើកមើល។ យើងរក្សាទុកតែឈ្មោះ កាលបរិច្ឆេទ និងតំណ ដើម្បីឱ្យតំណនៅតែបង្ហាញថាលិខិតអញ្ជើញបានបញ្ចប់។`,
+            `លិខិតអញ្ជើញព្រាងដែលមិនទាន់បង់ប្រាក់ ហើយអ្នកមិនបានកែសម្រួលរយៈពេល ${toKhmerNumerals(DRAFT_IDLE_MONTHS)} ខែ នឹងត្រូវលុប រួមទាំងរូបថត និងតន្ត្រីរបស់វា។`,
             `យើងលុបការបង់ប្រាក់ដែលមិនបានបញ្ចប់ បន្ទាប់ពី ${toKhmerNumerals(PAYMENT_DETAIL_DAYS)} ថ្ងៃ។ សម្រាប់ការបង់ប្រាក់ដែលបានបញ្ចប់ យើងរក្សាទុកចំនួនទឹកប្រាក់ កញ្ចប់ កាលបរិច្ឆេទ និងលេខយោង តាមរយៈពេលដែលច្បាប់គណនេយ្យ និងពន្ធដារតម្រូវ ហើយលុបព័ត៌មានលម្អិតផ្សេងទៀតពីអ្នកផ្ដល់សេវាបង់ប្រាក់ បន្ទាប់ពី ${toKhmerNumerals(PAYMENT_DETAIL_DAYS)} ថ្ងៃ។`,
-            "នៅពេលអ្នកស្នើឱ្យលុបគណនី យើងលុបធៀបការ រូបថត តន្ត្រី ការឆ្លើយតបរបស់ភ្ញៀវ និងបញ្ជីចំណងដៃ។ យើងរក្សាទុកកំណត់ត្រាការបង់ប្រាក់ ដោយលែងភ្ជាប់ជាមួយគណនីរបស់អ្នក តាមតម្រូវការគណនេយ្យ និងពន្ធដារ។",
+            "នៅពេលអ្នកស្នើឱ្យលុបគណនី យើងលុបលិខិតអញ្ជើញ រូបថត តន្ត្រី ការឆ្លើយតបរបស់ភ្ញៀវ និងបញ្ជីចំណងដៃ។ យើងរក្សាទុកកំណត់ត្រាការបង់ប្រាក់ ដោយលែងភ្ជាប់ជាមួយគណនីរបស់អ្នក តាមតម្រូវការគណនេយ្យ និងពន្ធដារ។",
             `ទិន្នន័យដែលបានលុប អាចនៅសល់ក្នុងច្បាប់បម្រុងទុក (backup) របស់យើង រហូតដល់ ${toKhmerNumerals(30)} ថ្ងៃ មុនពេលត្រូវសរសេរជាន់លើ។`,
           ],
         },
@@ -281,10 +285,10 @@ const privacyKm: LegalDoc = {
       body: [
         {
           list: [
-            "អ្នកអាចមើល និងកែប្រែខ្លឹមសារធៀបការរបស់អ្នក ក្នុងផ្ទាំងកែសម្រួលបានគ្រប់ពេល។",
-            "អ្នកអាចមើលការឆ្លើយតបរបស់ភ្ញៀវ នៅលើផ្ទាំងគ្រប់គ្រងធៀបការរបស់អ្នក រហូតដល់ពេលវាត្រូវលុប។ ជាមួយកញ្ចប់ពិសេស អ្នកក៏អាចទាញយកវាជាឯកសារបានដែរ។",
+            "អ្នកអាចមើល និងកែប្រែខ្លឹមសារលិខិតអញ្ជើញរបស់អ្នក ក្នុងផ្ទាំងកែសម្រួលបានគ្រប់ពេល។",
+            "អ្នកអាចមើលការឆ្លើយតបរបស់ភ្ញៀវ នៅលើផ្ទាំងគ្រប់គ្រងលិខិតអញ្ជើញរបស់អ្នក រហូតដល់ពេលវាត្រូវលុប។ ជាមួយកញ្ចប់ពិសេស អ្នកក៏អាចទាញយកវាជាឯកសារបានដែរ។",
             "អ្នកអាចស្នើសុំច្បាប់ចម្លងទិន្នន័យរបស់អ្នក ស្នើឱ្យកែតម្រូវ ឬស្នើឱ្យលុបគណនីរបស់អ្នក។ សូមផ្ញើអ៊ីមែលមកយើង ពីអាសយដ្ឋានអ៊ីមែលនៃគណនីរបស់អ្នក។",
-            "ភ្ញៀវដែលចង់លុបការឆ្លើយតបរបស់ខ្លួន អាចស្នើទៅម្ចាស់ធៀបការ ឬផ្ញើអ៊ីមែលមកយើង ជាមួយតំណធៀបការនោះ។",
+            "ភ្ញៀវដែលចង់លុបការឆ្លើយតបរបស់ខ្លួន អាចស្នើទៅម្ចាស់លិខិតអញ្ជើញ ឬផ្ញើអ៊ីមែលមកយើង ជាមួយតំណលិខិតអញ្ជើញនោះ។",
           ],
         },
       ],
@@ -292,13 +296,13 @@ const privacyKm: LegalDoc = {
     {
       heading: "សុវត្ថិភាព",
       body: [
-        "យើងប្រើការតភ្ជាប់ដែលបានអ៊ិនគ្រីប (HTTPS) និងច្បាប់កំណត់សិទ្ធិក្នុងមូលដ្ឋានទិន្នន័យ ដើម្បីឱ្យម្ចាស់កម្មវិធីម្នាក់ៗមើលឃើញតែធៀបការ និងការឆ្លើយតបរបស់ភ្ញៀវរបស់ខ្លួនប៉ុណ្ណោះ។ គ្មានប្រព័ន្ធណាមានសុវត្ថិភាពទាំងស្រុងនោះទេ ដូច្នេះសូមរក្សាសុវត្ថិភាពគណនីអ៊ីមែលរបស់អ្នក។",
+        "យើងប្រើការតភ្ជាប់ដែលបានអ៊ិនគ្រីប (HTTPS) និងច្បាប់កំណត់សិទ្ធិក្នុងមូលដ្ឋានទិន្នន័យ ដើម្បីឱ្យម្ចាស់កម្មវិធីម្នាក់ៗមើលឃើញតែលិខិតអញ្ជើញ និងការឆ្លើយតបរបស់ភ្ញៀវរបស់ខ្លួនប៉ុណ្ណោះ។ គ្មានប្រព័ន្ធណាមានសុវត្ថិភាពទាំងស្រុងនោះទេ ដូច្នេះសូមរក្សាសុវត្ថិភាពគណនីអ៊ីមែលរបស់អ្នក។",
       ],
     },
     {
       heading: "កុមារ",
       body: [
-        `TheabKa សម្រាប់មនុស្សពេញវ័យដែលរៀបចំកម្មវិធីផ្ទាល់ខ្លួន។ អ្នកត្រូវមានអាយុយ៉ាងហោចណាស់ ${toKhmerNumerals(18)} ឆ្នាំ ដើម្បីបង្កើតគណនី។ យើងមិនប្រមូលព័ត៌មានពីកុមារអាយុក្រោម ${toKhmerNumerals(13)} ឆ្នាំដោយចេតនាទេ។`,
+        `Chongdai សម្រាប់មនុស្សពេញវ័យដែលរៀបចំកម្មវិធីផ្ទាល់ខ្លួន។ អ្នកត្រូវមានអាយុយ៉ាងហោចណាស់ ${toKhmerNumerals(18)} ឆ្នាំ ដើម្បីបង្កើតគណនី។ យើងមិនប្រមូលព័ត៌មានពីកុមារអាយុក្រោម ${toKhmerNumerals(13)} ឆ្នាំដោយចេតនាទេ។`,
       ],
     },
     {
@@ -321,7 +325,7 @@ const premiumKm = formatPrice(PLANS.premium.priceUsd, "km");
 
 const termsEn: LegalDoc = {
   title: "Terms of Service",
-  intro: `These terms apply when you use TheabKa, run by ${COMPANY.name}. By creating an account or publishing an invitation, you agree to them.`,
+  intro: `These terms apply when you use Chongdai, run by ${COMPANY.name}. By creating an account or publishing an invitation, you agree to them.`,
   sections: [
     {
       heading: "Your account",
@@ -362,7 +366,7 @@ const termsEn: LegalDoc = {
             "You keep ownership of the photos, music, names and text you add.",
             "You allow us to store, copy and show that content only to run your invitation and the service.",
             "Only upload content you have the right to use. Don't upload someone else's music or photos without their permission.",
-            "Don't use TheabKa for anything illegal, misleading, hateful or sexual, or to collect other people's information without their consent.",
+            "Don't use Chongdai for anything illegal, misleading, hateful or sexual, or to collect other people's information without their consent.",
           ],
         },
         "We may remove content or take an invitation offline if it breaks these terms or the law.",
@@ -371,7 +375,7 @@ const termsEn: LegalDoc = {
     {
       heading: "Gifts",
       body: [
-        "The gift section shows the KHQR image you upload. Guests send money straight to your bank account. TheabKa never receives, holds or transfers gift money and is not responsible for those payments. Check that your KHQR image is correct.",
+        "The gift section shows the KHQR image you upload. Guests send money straight to your bank account. Chongdai never receives, holds or transfers gift money and is not responsible for those payments. Check that your KHQR image is correct.",
         "With Premium, you can keep a gift ledger of the gifts you received. It holds only what you type in. We don't check it against any payment, and it is deleted with the rest of the invitation's content, so download it if you want to keep it.",
       ],
     },
@@ -385,19 +389,19 @@ const termsEn: LegalDoc = {
     {
       heading: "Availability",
       body: [
-        `We work to keep TheabKa running, but it may sometimes be unavailable for maintenance or because of problems outside our control. A published invitation stays online for ${PLANS.basic.onlineMonths} months after the event date with Basic, or ${PLANS.premium.onlineMonths} months with Premium (for a Custom plan, the period we agree with you in writing), unless you ask us to remove it or it breaks these terms. After that its content is deleted as described in our Privacy Policy.`,
+        `We work to keep Chongdai running, but it may sometimes be unavailable for maintenance or because of problems outside our control. A published invitation stays online for ${PLANS.basic.onlineMonths} months after the event date with Basic, or ${PLANS.premium.onlineMonths} months with Premium (for a Custom plan, the period we agree with you in writing), unless you ask us to remove it or it breaks these terms. After that its content is deleted as described in our Privacy Policy.`,
       ],
     },
     {
       heading: "Closing your account",
       body: [
-        "You can stop using TheabKa and ask us to delete your account at any time. We may suspend accounts that break these terms.",
+        "You can stop using Chongdai and ask us to delete your account at any time. We may suspend accounts that break these terms.",
       ],
     },
     {
       heading: "Limitation of liability",
       body: [
-        "TheabKa is provided as it is. As far as the law allows, we are not responsible for indirect losses, and our total responsibility to you for an invitation is limited to the amount you paid for it.",
+        "Chongdai is provided as it is. As far as the law allows, we are not responsible for indirect losses, and our total responsibility to you for an invitation is limited to the amount you paid for it.",
       ],
     },
     {
@@ -415,7 +419,7 @@ const termsEn: LegalDoc = {
 
 const termsKm: LegalDoc = {
   title: "លក្ខខណ្ឌប្រើប្រាស់",
-  intro: `លក្ខខណ្ឌទាំងនេះអនុវត្ត នៅពេលអ្នកប្រើ TheabKa ដែលដំណើរការដោយ ${COMPANY.name}។ ដោយបង្កើតគណនី ឬផ្សព្វផ្សាយធៀបការ អ្នកយល់ព្រមតាមលក្ខខណ្ឌទាំងនេះ។`,
+  intro: `លក្ខខណ្ឌទាំងនេះអនុវត្ត នៅពេលអ្នកប្រើ Chongdai ដែលដំណើរការដោយ ${COMPANY.name}។ ដោយបង្កើតគណនី ឬផ្សព្វផ្សាយលិខិតអញ្ជើញ អ្នកយល់ព្រមតាមលក្ខខណ្ឌទាំងនេះ។`,
   sections: [
     {
       heading: "គណនីរបស់អ្នក",
@@ -424,7 +428,7 @@ const termsKm: LegalDoc = {
           list: [
             `អ្នកត្រូវមានអាយុយ៉ាងហោចណាស់ ${toKhmerNumerals(18)} ឆ្នាំ។`,
             "សូមប្រើអាសយដ្ឋានអ៊ីមែលពិត ដែលអ្នកគ្រប់គ្រង។ អ្នកទទួលខុសត្រូវចំពោះសកម្មភាពក្នុងគណនីរបស់អ្នក ដូច្នេះសូមរក្សាសុវត្ថិភាពគណនីអ៊ីមែលរបស់អ្នក។",
-            "គណនីមួយអាចបង្កើតធៀបការបានច្រើន។",
+            "គណនីមួយអាចបង្កើតលិខិតអញ្ជើញបានច្រើន។",
           ],
         },
       ],
@@ -432,20 +436,20 @@ const termsKm: LegalDoc = {
     {
       heading: "តម្លៃ និងការបង់ប្រាក់",
       body: [
-        "ការបង្កើត ការមើលជាមុន និងការកែសម្រួលធៀបការ គឺឥតគិតថ្លៃ។ អ្នកបង់ប្រាក់តែម្ដងសម្រាប់ធៀបការនីមួយៗ នៅពេលផ្សព្វផ្សាយ៖",
+        "ការបង្កើត ការមើលជាមុន និងការកែសម្រួលលិខិតអញ្ជើញ គឺឥតគិតថ្លៃ។ អ្នកបង់ប្រាក់តែម្ដងសម្រាប់លិខិតអញ្ជើញនីមួយៗ នៅពេលផ្សព្វផ្សាយ៖",
         {
           list: [
             `មូលដ្ឋាន៖ ${basicKm.usd} (${basicKm.riel}) រូបថតរហូតដល់ ${toKhmerNumerals(PLANS.basic.maxPhotos)} សន្លឹក។`,
             `ពិសេស៖ ${premiumKm.usd} (${premiumKm.riel}) រូបថតរហូតដល់ ${toKhmerNumerals(PLANS.premium.maxPhotos)} សន្លឹក និងតន្ត្រីផ្ទាល់ខ្លួន។`,
           ],
         },
-        "អ្នកបង់ប្រាក់តាម KHQR។ ធៀបការនឹងត្រូវផ្សព្វផ្សាយ នៅពេលការបង់ប្រាក់ត្រូវបានបញ្ជាក់។ ការកែសម្រួលក្រោយផ្សព្វផ្សាយ ឥតគិតថ្លៃ។ ការបង់ប្រាក់មួយដង សម្រាប់ធៀបការតែមួយប៉ុណ្ណោះ ហើយមិនអាចផ្ទេរទៅធៀបការផ្សេងបានទេ។",
+        "អ្នកបង់ប្រាក់តាម KHQR។ លិខិតអញ្ជើញនឹងត្រូវផ្សព្វផ្សាយ នៅពេលការបង់ប្រាក់ត្រូវបានបញ្ជាក់។ ការកែសម្រួលក្រោយផ្សព្វផ្សាយ ឥតគិតថ្លៃ។ ការបង់ប្រាក់មួយដង សម្រាប់លិខិតអញ្ជើញតែមួយប៉ុណ្ណោះ ហើយមិនអាចផ្ទេរទៅលិខិតអញ្ជើញផ្សេងបានទេ។",
       ],
     },
     {
       heading: "ការសងប្រាក់វិញ",
       body: [
-        `ប្រសិនបើអ្នកបានបង់ប្រាក់ ប៉ុន្តែធៀបការមិនបានផ្សព្វផ្សាយ ដោយសារបញ្ហាពីខាងយើង សូមទាក់ទងយើងក្នុងរយៈពេល ${toKhmerNumerals(30)} ថ្ងៃ យើងនឹងដោះស្រាយ ឬសងប្រាក់ជូនអ្នកវិញ។ នៅពេលធៀបការបានផ្សព្វផ្សាយហើយ ការបង់ប្រាក់មិនអាចសងវិញបានទេ លើកលែងតែច្បាប់តម្រូវ។`,
+        `ប្រសិនបើអ្នកបានបង់ប្រាក់ ប៉ុន្តែលិខិតអញ្ជើញមិនបានផ្សព្វផ្សាយ ដោយសារបញ្ហាពីខាងយើង សូមទាក់ទងយើងក្នុងរយៈពេល ${toKhmerNumerals(30)} ថ្ងៃ យើងនឹងដោះស្រាយ ឬសងប្រាក់ជូនអ្នកវិញ។ នៅពេលលិខិតអញ្ជើញបានផ្សព្វផ្សាយហើយ ការបង់ប្រាក់មិនអាចសងវិញបានទេ លើកលែងតែច្បាប់តម្រូវ។`,
       ],
     },
     {
@@ -454,44 +458,44 @@ const termsKm: LegalDoc = {
         {
           list: [
             "អ្នកនៅតែជាម្ចាស់រូបថត តន្ត្រី ឈ្មោះ និងអត្ថបទដែលអ្នកបញ្ចូល។",
-            "អ្នកអនុញ្ញាតឱ្យយើងរក្សាទុក ចម្លង និងបង្ហាញខ្លឹមសារនោះ តែដើម្បីដំណើរការធៀបការរបស់អ្នក និងសេវាកម្មនេះប៉ុណ្ណោះ។",
+            "អ្នកអនុញ្ញាតឱ្យយើងរក្សាទុក ចម្លង និងបង្ហាញខ្លឹមសារនោះ តែដើម្បីដំណើរការលិខិតអញ្ជើញរបស់អ្នក និងសេវាកម្មនេះប៉ុណ្ណោះ។",
             "សូមបង្ហោះតែខ្លឹមសារដែលអ្នកមានសិទ្ធិប្រើ។ កុំបង្ហោះតន្ត្រី ឬរូបថតរបស់អ្នកដទៃ ដោយគ្មានការអនុញ្ញាតពីពួកគេ។",
-            "កុំប្រើ TheabKa សម្រាប់អ្វីដែលខុសច្បាប់ បំភាន់ ញុះញង់ឱ្យស្អប់ ឬអាសអាភាស ឬដើម្បីប្រមូលព័ត៌មានអ្នកដទៃ ដោយគ្មានការយល់ព្រម។",
+            "កុំប្រើ Chongdai សម្រាប់អ្វីដែលខុសច្បាប់ បំភាន់ ញុះញង់ឱ្យស្អប់ ឬអាសអាភាស ឬដើម្បីប្រមូលព័ត៌មានអ្នកដទៃ ដោយគ្មានការយល់ព្រម។",
           ],
         },
-        "យើងអាចលុបខ្លឹមសារ ឬបិទធៀបការ ប្រសិនបើវាបំពានលក្ខខណ្ឌទាំងនេះ ឬច្បាប់។",
+        "យើងអាចលុបខ្លឹមសារ ឬបិទលិខិតអញ្ជើញ ប្រសិនបើវាបំពានលក្ខខណ្ឌទាំងនេះ ឬច្បាប់។",
       ],
     },
     {
       heading: "ចំណងដៃ",
       body: [
-        "ផ្នែកចំណងដៃបង្ហាញរូប KHQR ដែលអ្នកបង្ហោះ។ ភ្ញៀវផ្ញើប្រាក់ចូលគណនីធនាគាររបស់អ្នកដោយផ្ទាល់។ TheabKa មិនដែលទទួល រក្សាទុក ឬផ្ទេរប្រាក់ចំណងដៃទេ ហើយមិនទទួលខុសត្រូវចំពោះការទូទាត់ទាំងនោះឡើយ។ សូមពិនិត្យថារូប KHQR របស់អ្នកត្រឹមត្រូវ។",
-        "ជាមួយកញ្ចប់ពិសេស អ្នកអាចកត់ត្រាចំណងដៃដែលអ្នកទទួលបាន ក្នុងបញ្ជីចំណងដៃ។ វាមានតែអ្វីដែលអ្នកវាយបញ្ចូលប៉ុណ្ណោះ។ យើងមិនផ្ទៀងផ្ទាត់វាជាមួយការទូទាត់ណាមួយទេ ហើយវានឹងត្រូវលុបរួមជាមួយខ្លឹមសារផ្សេងទៀតរបស់ធៀបការ ដូច្នេះសូមទាញយកទុក ប្រសិនបើអ្នកចង់រក្សាវា។",
+        "ផ្នែកចំណងដៃបង្ហាញរូប KHQR ដែលអ្នកបង្ហោះ។ ភ្ញៀវផ្ញើប្រាក់ចូលគណនីធនាគាររបស់អ្នកដោយផ្ទាល់។ Chongdai មិនដែលទទួល រក្សាទុក ឬផ្ទេរប្រាក់ចំណងដៃទេ ហើយមិនទទួលខុសត្រូវចំពោះការទូទាត់ទាំងនោះឡើយ។ សូមពិនិត្យថារូប KHQR របស់អ្នកត្រឹមត្រូវ។",
+        "ជាមួយកញ្ចប់ពិសេស អ្នកអាចកត់ត្រាចំណងដៃដែលអ្នកទទួលបាន ក្នុងបញ្ជីចំណងដៃ។ វាមានតែអ្វីដែលអ្នកវាយបញ្ចូលប៉ុណ្ណោះ។ យើងមិនផ្ទៀងផ្ទាត់វាជាមួយការទូទាត់ណាមួយទេ ហើយវានឹងត្រូវលុបរួមជាមួយខ្លឹមសារផ្សេងទៀតរបស់លិខិតអញ្ជើញ ដូច្នេះសូមទាញយកទុក ប្រសិនបើអ្នកចង់រក្សាវា។",
       ],
     },
     {
       heading: "ព័ត៌មានភ្ញៀវ",
       body: [
         "ការឆ្លើយតបរបស់ភ្ញៀវ គឺសម្រាប់កម្មវិធីរបស់អ្នកតែប៉ុណ្ណោះ។ កុំលក់ ឬប្រើវាដើម្បីផ្ញើសាររំខាន (spam)។",
-        `សម្រាប់កញ្ចប់មូលដ្ឋាន ធៀបការមួយទទួល RSVP បានរហូតដល់ ${toKhmerNumerals(PLANS.basic.maxRsvps)}។ RSVP មួយ គឺទម្រង់មួយដែលភ្ញៀវផ្ញើ សម្រាប់មនុស្សរហូតដល់ ${toKhmerNumerals(10)} នាក់។ បន្ទាប់មក ភ្ញៀវនឹងឃើញថាការឆ្លើយតបតាមអនឡាញបានបិទ។ កញ្ចប់ពិសេសគ្មានកំណត់ RSVP ទេ។ អ្នកអាចដំឡើងធៀបការកញ្ចប់មូលដ្ឋានដែលបានផ្សព្វផ្សាយ ទៅកញ្ចប់ពិសេស ដោយបង់តែប្រាក់លើស។`,
+        `សម្រាប់កញ្ចប់មូលដ្ឋាន លិខិតអញ្ជើញមួយទទួល RSVP បានរហូតដល់ ${toKhmerNumerals(PLANS.basic.maxRsvps)}។ RSVP មួយ គឺទម្រង់មួយដែលភ្ញៀវផ្ញើ សម្រាប់មនុស្សរហូតដល់ ${toKhmerNumerals(10)} នាក់។ បន្ទាប់មក ភ្ញៀវនឹងឃើញថាការឆ្លើយតបតាមអនឡាញបានបិទ។ កញ្ចប់ពិសេសគ្មានកំណត់ RSVP ទេ។ អ្នកអាចដំឡើងលិខិតអញ្ជើញកញ្ចប់មូលដ្ឋានដែលបានផ្សព្វផ្សាយ ទៅកញ្ចប់ពិសេស ដោយបង់តែប្រាក់លើស។`,
       ],
     },
     {
       heading: "ភាពអាចប្រើបាននៃសេវាកម្ម",
       body: [
-        `យើងខិតខំរក្សាឱ្យ TheabKa ដំណើរការជានិច្ច ប៉ុន្តែពេលខ្លះវាអាចមិនដំណើរការ ដោយសារការថែទាំ ឬបញ្ហាក្រៅពីការគ្រប់គ្រងរបស់យើង។ ធៀបការដែលបានផ្សព្វផ្សាយ នៅលើបណ្ដាញរយៈពេល ${toKhmerNumerals(PLANS.basic.onlineMonths)} ខែ បន្ទាប់ពីថ្ងៃកម្មវិធី សម្រាប់កញ្ចប់មូលដ្ឋាន ឬ ${toKhmerNumerals(PLANS.premium.onlineMonths)} ខែ សម្រាប់កញ្ចប់ពិសេស (សម្រាប់កញ្ចប់ផ្ទាល់ខ្លួន គឺរយៈពេលដែលយើងព្រមព្រៀងជាមួយអ្នកជាលាយលក្ខណ៍អក្សរ) លើកលែងតែអ្នកស្នើឱ្យដកចេញ ឬវាបំពានលក្ខខណ្ឌទាំងនេះ។ បន្ទាប់មក ខ្លឹមសាររបស់វានឹងត្រូវលុប ដូចមានចែងក្នុងគោលការណ៍ឯកជនភាពរបស់យើង។`,
+        `យើងខិតខំរក្សាឱ្យ Chongdai ដំណើរការជានិច្ច ប៉ុន្តែពេលខ្លះវាអាចមិនដំណើរការ ដោយសារការថែទាំ ឬបញ្ហាក្រៅពីការគ្រប់គ្រងរបស់យើង។ លិខិតអញ្ជើញដែលបានផ្សព្វផ្សាយ នៅលើបណ្ដាញរយៈពេល ${toKhmerNumerals(PLANS.basic.onlineMonths)} ខែ បន្ទាប់ពីថ្ងៃកម្មវិធី សម្រាប់កញ្ចប់មូលដ្ឋាន ឬ ${toKhmerNumerals(PLANS.premium.onlineMonths)} ខែ សម្រាប់កញ្ចប់ពិសេស (សម្រាប់កញ្ចប់ផ្ទាល់ខ្លួន គឺរយៈពេលដែលយើងព្រមព្រៀងជាមួយអ្នកជាលាយលក្ខណ៍អក្សរ) លើកលែងតែអ្នកស្នើឱ្យដកចេញ ឬវាបំពានលក្ខខណ្ឌទាំងនេះ។ បន្ទាប់មក ខ្លឹមសាររបស់វានឹងត្រូវលុប ដូចមានចែងក្នុងគោលការណ៍ឯកជនភាពរបស់យើង។`,
       ],
     },
     {
       heading: "ការបិទគណនី",
       body: [
-        "អ្នកអាចឈប់ប្រើ TheabKa និងស្នើឱ្យលុបគណនីរបស់អ្នកបានគ្រប់ពេល។ យើងអាចផ្អាកគណនីដែលបំពានលក្ខខណ្ឌទាំងនេះ។",
+        "អ្នកអាចឈប់ប្រើ Chongdai និងស្នើឱ្យលុបគណនីរបស់អ្នកបានគ្រប់ពេល។ យើងអាចផ្អាកគណនីដែលបំពានលក្ខខណ្ឌទាំងនេះ។",
       ],
     },
     {
       heading: "ការកំណត់ការទទួលខុសត្រូវ",
       body: [
-        "TheabKa ត្រូវបានផ្ដល់ជូនតាមស្ថានភាពដែលវាមាន។ ក្នុងកម្រិតដែលច្បាប់អនុញ្ញាត យើងមិនទទួលខុសត្រូវចំពោះការខូចខាតដោយប្រយោលទេ ហើយការទទួលខុសត្រូវសរុបរបស់យើងចំពោះធៀបការនីមួយៗ មិនលើសពីចំនួនទឹកប្រាក់ដែលអ្នកបានបង់សម្រាប់ធៀបការនោះឡើយ។",
+        "Chongdai ត្រូវបានផ្ដល់ជូនតាមស្ថានភាពដែលវាមាន។ ក្នុងកម្រិតដែលច្បាប់អនុញ្ញាត យើងមិនទទួលខុសត្រូវចំពោះការខូចខាតដោយប្រយោលទេ ហើយការទទួលខុសត្រូវសរុបរបស់យើងចំពោះលិខិតអញ្ជើញនីមួយៗ មិនលើសពីចំនួនទឹកប្រាក់ដែលអ្នកបានបង់សម្រាប់លិខិតអញ្ជើញនោះឡើយ។",
       ],
     },
     {

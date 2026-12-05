@@ -133,7 +133,7 @@ async function createCharge({ request, invitationId, userId, currency, kind, pla
       reference,
       amount,
       currency,
-      description: kind === "upgrade" ? "TheabKa upgrade to premium" : `TheabKa ${plan.tier} invitation`,
+      description: kind === "upgrade" ? "Chongdai upgrade to premium" : `Chongdai ${plan.tier} invitation`,
       expiresAt,
       callbackUrl: `${siteUrl}/api/payments/webhook`,
     });
@@ -175,7 +175,7 @@ async function createCharge({ request, invitationId, userId, currency, kind, pla
     amountKhr: plan.khr,
     expiresAt: charge.expiresAt.toISOString(),
     sandbox: adapter.id === "sandbox",
-    merchantName: charge.merchantName ?? "TheabKa",
+    merchantName: charge.merchantName ?? "Chongdai",
   };
   return NextResponse.json(result, { status: 201, headers: { "cache-control": "no-store" } });
 }

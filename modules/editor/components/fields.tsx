@@ -64,8 +64,8 @@ export function CardHeader({ icon, title, tone = "maroon", aside }: { icon: Reac
       <span
         aria-hidden
         className={cn(
-          "flex size-10 shrink-0 items-center justify-center rounded-[10px]",
-          tone === "maroon" ? "bg-rose-soft text-maroon" : "bg-gold-soft text-gold-ink",
+          "flex shrink-0",
+          tone === "maroon" ? "text-maroon" : "text-gold-ink",
         )}
       >
         {icon}

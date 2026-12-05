@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
-import { formatEnglishDate, formatKhmerDate, toKhmerNumerals } from "@/lib/khmer";
+import { formatEnglishDate, formatKhmerDate, khmerDateParts, toKhmerNumerals } from "@/lib/khmer";
 import { sampleInvitation as inv, type Template } from "@/lib/mock-data";
 import { JasmineDivider, KbachCorners } from "./Kbach";
 import { BlossomCanopy } from "./PavilionArt";
+import { PALM_FIBRES, PALM_PAPER, ScrollRoller } from "./PalmScrollArt";
+import { GildedFrame } from "./GildedCardArt";
 
 /** Lotus ornament. Invitation artwork only, never host-app chrome. */
 export function Lotus({ size = 28, color, strokeWidth = 1.4 }: { size?: number; color?: string; strokeWidth?: number }) {
@@ -44,12 +46,35 @@ export function TemplateThumb({
     <div className={cn("rounded-lg", s.pad, className)} style={{ background: bg, ...style }} aria-hidden>
       <div
         className="relative flex h-full flex-col items-center justify-center gap-0.5 rounded-md border p-1.5 text-center"
-        style={{ borderColor: accent, color: fg }}
+        style={{ borderColor: accent, color: fg, ...(template.theme.layout === "palm-scroll" && { background: `${PALM_FIBRES}, ${PALM_PAPER}` }) }}
       >
-        {template.theme.decor === "pavilion" && (
+        {/* Palm-Leaf Scroll (paper set on the box above): a roller at the top and bottom. */}
+        {template.theme.layout === "palm-scroll" && (
+          <>
+            <ScrollRoller small color={accent} className="absolute inset-x-0 -top-0.5" />
+            <ScrollRoller small color={accent} className="absolute inset-x-0 -bottom-0.5" />
+          </>
+        )}
+        {/* Photo Story: a dark fade from the bottom, as over a full-width photo. */}
+        {template.theme.layout === "photo-story" && (
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 rounded-b-md bg-linear-to-t from-black/35 to-transparent" />
+        )}
+        {/* Modern Minimal: the day of the month as a large faint numeral in the corner. */}
+        {template.theme.layout === "modern-minimal" && (
+          <span aria-hidden lang="km" className="pointer-events-none absolute top-0.5 left-1.5 text-[2.6em] leading-none font-semibold opacity-15" style={{ color: accent }}>
+            {khmerDateParts(inv.eventDate).day}
+          </span>
+        )}
+        {/* Royal Frame: a second ruled border inside the first. */}
+        {template.theme.layout === "royal-frame" && (
+          <span aria-hidden className="pointer-events-none absolute inset-[3px] rounded-[4px] border opacity-70" style={{ borderColor: accent }} />
+        )}
+        {/* Gilded Card: square double rule with corner flourishes. */}
+        {template.theme.layout === "gilded-card" && <GildedFrame color={accent} tight />}
+        {template.theme.layout === "pavilion" && (
           <BlossomCanopy sparse={size === "sm"} className="absolute inset-x-0 top-0 h-2/5 w-full overflow-hidden rounded-t-md" />
         )}
-        {size === "lg" && template.theme.decor !== "pavilion" && <KbachCorners color={accent} />}
+        {size === "lg" && template.theme.layout !== "pavilion" && template.theme.layout !== "gilded-card" && <KbachCorners color={accent} />}
         {s.lotus > 0 && <Lotus size={s.lotus} color={accent} />}
         <div lang="km" className={cn("font-moul leading-[1.9]", size === "lg" && "mt-1", s.head)} style={{ color: accent }}>
           {size === "sm" ? "សិរីមង្គល" : headingKm(template)}

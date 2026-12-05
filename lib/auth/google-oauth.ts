@@ -16,7 +16,7 @@ export const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 export const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 
 /** Short-lived cookie holding state, nonce and the return path between the two routes. */
-export const FLOW_COOKIE = "theabka_google_oauth";
+export const FLOW_COOKIE = "chongdai_google_oauth";
 export const FLOW_COOKIE_PATH = "/auth/google";
 export const FLOW_MAX_AGE = 600; // seconds
 

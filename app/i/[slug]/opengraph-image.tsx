@@ -5,7 +5,7 @@ import { formatEnglishDate } from "@/lib/khmer";
 import { getTemplate, templates } from "@/lib/mock-data";
 import { findPublished, publishedSlugs } from "@/modules/guest/server/published";
 
-export const alt = "TheabKa invitation";
+export const alt = "Chongdai invitation";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -57,7 +57,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             {inv && template.eventType === "engagement" ? "ENGAGEMENT" : "WEDDING INVITATION"}
           </div>
           <div style={{ fontFamily: "Playfair", fontStyle: "italic", fontSize: 104, lineHeight: 1.15, marginTop: 10 }}>
-            {inv ? `${short(inv.groomEn)} & ${short(inv.brideEn)}` : "TheabKa"}
+            {inv ? `${short(inv.groomEn)} & ${short(inv.brideEn)}` : "Chongdai"}
           </div>
           {inv && (
             <>

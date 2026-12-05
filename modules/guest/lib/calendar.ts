@@ -43,9 +43,9 @@ export function buildIcs(inv: Invitation, url: string) {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//TheabKa//Invitation//EN",
+    "PRODID:-//Chongdai//Invitation//EN",
     "BEGIN:VEVENT",
-    `UID:${inv.id}@theabka`,
+    `UID:${inv.id}@chongdai`,
     `DTSTAMP:${icsDate(new Date())}`,
     `DTSTART:${icsDate(start)}`,
     `DTEND:${icsDate(end)}`,

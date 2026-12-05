@@ -30,18 +30,21 @@ export function useDraft(initial: Draft) {
     latest.current = draft;
   }, [draft]);
 
-  const flush = useCallback(() => {
+  /** Saves pending edits. Resolves true when everything is saved, false when a save failed. */
+  const flush = useCallback((): Promise<boolean> => {
     clearTimeout(timer.current);
-    if (!dirty.current) return queue.current;
-    dirty.current = false;
-    const snapshot = latest.current;
-    queue.current = queue.current.then(async () => {
-      const ok = await saveDraft(snapshot).catch(() => false);
-      // Failed: stay dirty so the next change, pagehide or unmount retries it.
-      if (!ok) dirty.current = true;
-      setStatus(!ok ? "error" : dirty.current ? "saving" : "saved");
-    });
-    return queue.current;
+    if (dirty.current) {
+      dirty.current = false;
+      const snapshot = latest.current;
+      setStatus("saving");
+      queue.current = queue.current.then(async () => {
+        const ok = await saveDraft(snapshot).catch(() => false);
+        // Failed: stay dirty so a retry, the next change, going back online, pagehide or unmount saves it.
+        if (!ok) dirty.current = true;
+        setStatus(!ok ? "error" : dirty.current ? "saving" : "saved");
+      });
+    }
+    return queue.current.then(() => !dirty.current);
   }, []);
 
   const update = useCallback(
@@ -58,9 +61,13 @@ export function useDraft(initial: Draft) {
   // Save pending edits if the tab closes or the editor unmounts.
   useEffect(() => {
     const onHide = () => void flush();
+    // Back online after a failed save: try again without waiting for the next keystroke.
+    const onOnline = () => dirty.current && void flush();
     window.addEventListener("pagehide", onHide);
+    window.addEventListener("online", onOnline);
     return () => {
       window.removeEventListener("pagehide", onHide);
+      window.removeEventListener("online", onOnline);
       void flush();
     };
   }, [flush]);

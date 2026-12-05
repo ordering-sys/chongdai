@@ -35,7 +35,7 @@ function config() {
     apiUrl: apiUrl.replace(/\/$/, ""),
     merchantId: process.env.BAKONG_MERCHANT_ID?.trim() || undefined,
     acquiringBank: process.env.BAKONG_ACQUIRING_BANK?.trim() || undefined,
-    merchantName: process.env.BAKONG_MERCHANT_NAME?.trim() || "TheabKa",
+    merchantName: process.env.BAKONG_MERCHANT_NAME?.trim() || "Chongdai",
     merchantCity: process.env.BAKONG_MERCHANT_CITY?.trim() || "Phnom Penh",
   };
 }

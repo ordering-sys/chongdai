@@ -1,6 +1,6 @@
 # Environment variables
 
-TheabKa reads its settings from a `.env` file in the project root. Next.js loads it automatically when you run `npm run dev` or `npm run build`.
+Chongdai reads its settings from a `.env` file in the project root. Next.js loads it automatically when you run `npm run dev` or `npm run build`.
 
 The file is git-ignored (`.gitignore` has `.env*`), so your keys stay on your computer. Never commit it, and never paste its contents into a chat, issue or screenshot.
 
@@ -36,7 +36,7 @@ PAYMENT_CONFIRM_WEBHOOKS=false
 BAKONG_ACCOUNT_ID=
 BAKONG_API_TOKEN=
 BAKONG_API_URL=https://api-bakong.nbc.gov.kh
-BAKONG_MERCHANT_NAME=TheabKa
+BAKONG_MERCHANT_NAME=Chongdai
 BAKONG_MERCHANT_CITY=Phnom Penh
 BAKONG_MERCHANT_ID=
 BAKONG_ACQUIRING_BANK=
@@ -51,7 +51,7 @@ CRON_SECRET=
 
 | Variable | Needed | What it is |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Always | The public address of the site, without a trailing slash. Share links, QR codes, calendar files and link previews (Open Graph) use it. Locally: `http://localhost:3000`. In production: your real domain, such as `https://theabka.com`. If it's wrong, links shared on Telegram point to the wrong place. |
+| `NEXT_PUBLIC_SITE_URL` | Always | The public address of the site, without a trailing slash. Share links, QR codes, calendar files and link previews (Open Graph) use it. Locally: `http://localhost:3000`. In production: your real domain, such as `https://chongdai.com`. If it's wrong, links shared on Telegram point to the wrong place. |
 
 ### Supabase
 
@@ -91,10 +91,10 @@ From Google Cloud Console → **APIs & Services → Credentials →** your OAuth
 
 | Variable | Secret? | What it is |
 |---|---|---|
-| `BAKONG_ACCOUNT_ID` | No | Your Bakong account ID, such as `theabka@aclb`. |
+| `BAKONG_ACCOUNT_ID` | No | Your Bakong account ID, such as `chongdai@aclb`. |
 | `BAKONG_API_TOKEN` | **Yes** | Your API token. It expires, so renew it in the Bakong developer portal before it does, or payments stay "waiting". |
 | `BAKONG_API_URL` | No | The Bakong API base URL: `https://api-bakong.nbc.gov.kh`. |
-| `BAKONG_MERCHANT_NAME` | No | Name shown on the customer's KHQR scan and on the pay sheet, such as `TheabKa`. Latin letters only, up to 25 characters. |
+| `BAKONG_MERCHANT_NAME` | No | Name shown on the customer's KHQR scan and on the pay sheet, such as `Chongdai`. Latin letters only, up to 25 characters. |
 | `BAKONG_MERCHANT_CITY` | No | City shown on the KHQR, such as `Phnom Penh`. Up to 15 characters. |
 | `BAKONG_MERCHANT_ID` | No | Only for a Bakong **merchant** account: your merchant ID. Leave it empty for an individual account. |
 | `BAKONG_ACQUIRING_BANK` | No | Only for a merchant account: the bank that holds it, such as `ACLEDA Bank`. |

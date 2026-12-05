@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE, Stagger, StaggerItem } from "@/components/motion/Motion";
+import { ButtonLink } from "@/components/ui/Button";
 import { CheckIcon, ChevronRightIcon, EyeIcon } from "@/components/ui/Icons";
 import { TemplateThumb } from "@/components/invitation/TemplateArt";
 import { MockQr } from "@/components/invitation/MockQr";
@@ -10,8 +11,9 @@ import { PreviewDialog } from "@/components/invitation/PreviewDialog";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { formatNumber, formatPrice } from "@/lib/khmer";
-import { getRsvpStats, rsvps, sampleInvitation as inv, sampleViewCount, templates } from "@/lib/mock-data";
+import { PLANS, getRsvpStats, rsvps, sampleInvitation as inv, sampleViewCount, templates } from "@/lib/mock-data";
 import { landingContent } from "@/modules/landing/content";
+import { useStartHref } from "@/modules/landing/hooks/useStartHref";
 
 /**
  * Mobile "How it works": an accordion where each step opens a compact version of
@@ -21,6 +23,7 @@ export function HowItWorksMobile() {
   const c = useContent(landingContent).how;
   const { lang } = useLanguage();
   const [open, setOpen] = useState<number | null>(0);
+  const start = useStartHref();
 
   return (
     <Stagger as="ol" stagger={0.09} className="flex flex-col gap-2.5 lg:hidden">
@@ -75,6 +78,7 @@ export function HowItWorksMobile() {
                     {i === 2 && <MobilePay />}
                     {i === 3 && <MobileShare />}
                     <p className="rounded-card bg-ivory px-3.5 py-2.5 text-[13px] text-ink-soft">{s.note}</p>
+                    {i === c.steps.length - 1 && <ButtonLink href={start} fullWidth>{c.start}</ButtonLink>}
                   </div>
                 </motion.div>
               )}
@@ -148,7 +152,7 @@ function MobileDetails() {
 function MobilePay() {
   const c = useContent(landingContent).how;
   const { lang } = useLanguage();
-  const price = formatPrice(15, lang);
+  const price = formatPrice(PLANS.basic.priceUsd, lang);
   return (
     <div className="flex flex-col items-center gap-3.5">
       <div className="w-[180px] overflow-hidden rounded-[14px] border border-line">
@@ -157,7 +161,7 @@ function MobilePay() {
           <span className="text-lg font-bold">{price.usd}.00</span>
           <span className="text-xs text-muted">{price.riel}</span>
         </div>
-        <MockQr className="px-4 pt-2 pb-3.5" />
+        <MockQr logo className="px-4 pt-2 pb-3.5" />
       </div>
       <ul className="flex w-full flex-col gap-2">
         {c.payPoints.map((p) => (
@@ -184,7 +188,7 @@ function MobileShare() {
   ];
   return (
     <>
-      <div className="truncate rounded-card bg-sand-light px-3.5 py-2.5 text-sm font-semibold">theabka.com/i/{inv.slug}</div>
+      <div className="truncate rounded-card bg-sand-light px-3.5 py-2.5 text-sm font-semibold">chongdai.com/i/{inv.slug}</div>
       <div className="grid grid-cols-2 gap-2">
         {stats.map((st) => (
           <div key={st.label} className="rounded-card border border-line px-3 py-2">

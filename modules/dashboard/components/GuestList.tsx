@@ -16,7 +16,9 @@ import { addGuests, deleteGuest, listGuests, markGuestSent, updateGuest, type Dr
 import { inviteUrl } from "@/lib/use-client";
 import { dashboardContent } from "@/modules/dashboard/content";
 import { RowMenu, SOFT_BUTTON } from "./RowMenu";
+import { LoadFailed } from "./LoadFailed";
 import { GUEST_COMPANIONS, GUEST_TITLES, guestNameEn, guestNameKm, inviteMessage, type GuestCompanion, type GuestTitle } from "@/modules/guest/lib/greeting";
+import { LoadingBlock } from "@/components/ui/Spinner";
 
 type Props = {
   invitation: Draft;
@@ -53,14 +55,24 @@ export function GuestList({ invitation: inv, rsvps, enabled, canUpgrade, embedde
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
+  // A failed load is shown as an error with a retry, never as an empty guest list.
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [reload, setReload] = useState(0);
   useEffect(() => {
     if (!enabled) return;
     let alive = true;
-    listGuests(inv.id).then((list) => alive && setGuests(list), () => alive && setGuests([]));
+    listGuests(inv.id).then(
+      (list) => {
+        if (!alive) return;
+        setGuests(list);
+        setLoadFailed(false);
+      },
+      () => alive && setLoadFailed(true),
+    );
     return () => {
       alive = false;
     };
-  }, [inv.id, enabled]);
+  }, [inv.id, enabled, reload]);
 
   if (!enabled && !canUpgrade) return null;
 
@@ -68,9 +80,7 @@ export function GuestList({ invitation: inv, rsvps, enabled, canUpgrade, embedde
     // Basic: what the feature does, and the way to get it.
     return (
       <div className="flex flex-col items-center gap-2 border-t border-line px-6 py-8 text-center">
-        <span aria-hidden className="flex size-12 items-center justify-center rounded-full bg-gold-soft text-gold-ink">
-          <UserIcon size={22} />
-        </span>
+        <UserIcon size={28} className="text-gold-ink" />
         <h3 className="mt-1 flex items-center gap-2 text-base leading-[1.6] font-bold">
           {c.emptyTitle}
           <Badge tone="gold">{t.tier.premium}</Badge>
@@ -296,14 +306,22 @@ export function GuestList({ invitation: inv, rsvps, enabled, canUpgrade, embedde
         )}
       </div>
 
-      {guests === null ? (
-        <div aria-busy className="mx-3.5 mb-4 h-16 motion-safe:animate-pulse rounded-card bg-sand lg:mx-5" />
+      {loadFailed ? (
+        <LoadFailed
+          message={c.loadFailed}
+          retry={c.retry}
+          onRetry={() => {
+            setLoadFailed(false);
+            setReload((n) => n + 1);
+          }}
+          className="border-t border-line"
+        />
+      ) : guests === null ? (
+        <LoadingBlock className="h-24" />
       ) : guests.length === 0 ? (
         // Empty state: one main action, no form until the host asks for it.
         <div className="flex flex-col items-center gap-2 border-t border-line px-6 py-8 text-center">
-          <span aria-hidden className="flex size-12 items-center justify-center rounded-full bg-gold-soft text-gold-ink">
-            <UserIcon size={22} />
-          </span>
+          <UserIcon size={28} className="text-gold-ink" />
           <h3 className="mt-1 text-base leading-[1.6] font-bold">{c.emptyTitle}</h3>
           <p className="max-w-90 text-sm leading-[1.7] text-muted">{c.sub}</p>
           <Button onClick={() => openSheet("one")} className="mt-2">
@@ -478,9 +496,7 @@ export function GuestList({ invitation: inv, rsvps, enabled, canUpgrade, embedde
       >
         {removing && (
           <div className="flex flex-col items-center gap-2 text-center">
-            <span aria-hidden className="flex size-14 items-center justify-center rounded-full bg-rose-soft text-maroon">
-              <TrashIcon size={24} />
-            </span>
+            <TrashIcon size={28} className="text-maroon" />
             <h2 className="mt-1 text-lg leading-[1.6] font-bold">{c.removeTitle}</h2>
             <div className="w-full rounded-card bg-ivory px-3 py-2.5">
               <p lang="km" className="text-[15px] leading-[1.7] font-semibold text-charcoal">{guestNameKm(removing)}</p>

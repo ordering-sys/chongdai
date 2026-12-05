@@ -23,7 +23,7 @@ export const sandboxAdapter: PaymentAdapter = {
       // Deliberately not a valid KHQR, so no banking app can send real money to it.
       qrPayload: `SANDBOX-KHQR|${input.reference}|${input.amount}|${input.currency}`,
       expiresAt: input.expiresAt,
-      merchantName: "TheabKa (test)",
+      merchantName: "Chongdai (test)",
     };
   },
 

@@ -7,8 +7,8 @@ import { useCallback, useSyncExternalStore } from "react";
  * dashboard's Gifts tab), e.g. while someone else holds the phone at the gift table.
  * Remembered on this device and shared by every screen that shows the totals.
  */
-const KEY = "theabka.giftTotalsHidden";
-const EVENT = "theabka:gift-totals-hidden";
+const KEY = "chongdai.giftTotalsHidden";
+const EVENT = "chongdai:gift-totals-hidden";
 // Used when storage is blocked, so the switch still works for this visit.
 let memory = false;
 

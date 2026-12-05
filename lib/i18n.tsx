@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { dictionaries, type Dictionary, type Lang } from "./dictionary";
 
-const STORAGE_KEY = "theabka.lang";
+const STORAGE_KEY = "chongdai.lang";
 
 type LanguageContextValue = {
   lang: Lang;

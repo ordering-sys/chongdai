@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * Artwork for the "pavilion" template decor (Blush Pavilion): a blossom canopy,
+ * Artwork for the "pavilion" template layout (Blush Pavilion): a blossom canopy,
  * fluted ivory pillars, a gold monogram crest, a garden pavilion in gold line
  * art and a balustrade. Invitation pages and template previews only, never
  * host-app chrome. Everything is decorative (aria-hidden).

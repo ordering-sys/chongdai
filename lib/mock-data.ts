@@ -20,8 +20,8 @@ export type InvitationStatus = "draft" | "live";
  * null means unlimited (the database still caps Premium at 2,000 against abuse, plans.max_rsvps).
  */
 export const PLANS = {
-  basic: { priceUsd: 5, priceKhr: 20_000, maxPhotos: 3, customMusic: false, onlineMonths: 3, openingAnimation: false, guestListDownload: false, maxRsvps: 150, personalLinks: false, giftLedger: false },
-  premium: { priceUsd: 15, priceKhr: 60_000, maxPhotos: 6, customMusic: true, onlineMonths: 6, openingAnimation: true, guestListDownload: true, maxRsvps: null, personalLinks: true, giftLedger: true },
+  basic: { priceUsd: 9, priceKhr: 36_000, maxPhotos: 3, customMusic: false, onlineMonths: 3, openingAnimation: false, guestListDownload: false, maxRsvps: 150, personalLinks: false, giftLedger: false },
+  premium: { priceUsd: 25, priceKhr: 100_000, maxPhotos: 6, customMusic: true, onlineMonths: 6, openingAnimation: true, guestListDownload: true, maxRsvps: null, personalLinks: true, giftLedger: true },
 } as const satisfies Record<
   Tier,
   {
@@ -54,35 +54,44 @@ export type Template = {
   tier: Tier;
   priceUsd: number;
   thumbnailUrl: string | null;
-  theme: { bg: string; fg: string; accent: string; ctaFg: string; decor?: TemplateDecor };
+  theme: { bg: string; fg: string; accent: string; ctaFg: string; layout: TemplateLayout };
 };
 
 /**
- * Extra artwork a template draws on top of its colours (stored in the theme JSON).
+ * The page layout a template uses (theme.layout in the database). Each id has a
+ * layout in modules/guest/components/layouts/; templates may share one.
+ * "classic": full-height cover, then an invitation card and section cards.
  * "pavilion": blossom canopy, ivory pillars, gold crest and garden pavilion (Blush Pavilion).
+ * "royal-frame": the whole page inside one double kbach border, symmetric, like a printed card.
+ * "palm-scroll": one narrow palm-leaf sheet between two rollers, no cards, unrolls on open.
+ * "gilded-card": an ivory A5 card, double square gold rule with corner flourishes, navy ink (Gilded Card).
+ * "photo-story": full-width photo chapters (couple, day, place) with the details on white between them.
+ * "modern-minimal": large type, white space, a huge Khmer day numeral, hairline dividers, almost no ornament.
  */
-export type TemplateDecor = "pavilion";
+export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal"] as const;
+export type TemplateLayout = (typeof TEMPLATE_LAYOUTS)[number];
 
 const t = (
   id: string, nameKm: string, nameEn: string, eventType: EventType, tier: Tier,
-  bg: string, fg: string, accent: string, ctaFg: string, decor?: TemplateDecor,
+  bg: string, fg: string, accent: string, ctaFg: string, layout: TemplateLayout = "classic",
 ): Template => ({
   id, nameKm, nameEn, eventType, tier,
   priceUsd: PLANS[tier].priceUsd,
   thumbnailUrl: null,
-  theme: decor ? { bg, fg, accent, ctaFg, decor } : { bg, fg, accent, ctaFg },
+  theme: { bg, fg, accent, ctaFg, layout },
 });
 
 export const templates: Template[] = [
-  t("royal", "ក្រហមរាជ", "Royal Maroon", "wedding", "premium", "#7A1F2B", "#FBF6EE", "#C9A24B", "#2B2B2B"),
+  t("royal", "ក្រហមរាជ", "Royal Maroon", "wedding", "premium", "#7A1F2B", "#FBF6EE", "#C9A24B", "#2B2B2B", "royal-frame"),
   t("lotus", "ផ្កាឈូកមាស", "Golden Lotus", "wedding", "premium", "#FBF6EE", "#2B2B2B", "#8A6A1F", "#FFFFFF"),
-  t("jasmine", "ផ្កាម្លិះ", "Jasmine", "wedding", "basic", "#FFFFFF", "#2B2B2B", "#4C7564", "#FFFFFF"),
-  t("angkor", "អង្គរពេលព្រលប់", "Angkor Dusk", "wedding", "premium", "#3B2A4A", "#F6EEDD", "#D9B866", "#2B2B2B"),
-  t("ivory", "ភ្លុកបុរាណ", "Classic Ivory", "wedding", "basic", "#F4ECDD", "#2B2B2B", "#7A1F2B", "#FFFFFF"),
-  t("rumduol", "រំដួល", "Rumduol", "engagement", "basic", "#F3E3C3", "#2B2B2B", "#7A4A12", "#FFFFFF"),
-  t("jade", "សួនមរកត", "Jade Garden", "engagement", "premium", "#3F6B5B", "#F6EEDD", "#E3C277", "#2B2B2B"),
+  t("jasmine", "ផ្កាម្លិះ", "Jasmine", "wedding", "basic", "#FFFFFF", "#2B2B2B", "#4C7564", "#FFFFFF", "modern-minimal"),
+  t("angkor", "អង្គរពេលព្រលប់", "Angkor Dusk", "wedding", "premium", "#3B2A4A", "#F6EEDD", "#D9B866", "#2B2B2B", "royal-frame"),
+  t("ivory", "ភ្លុកបុរាណ", "Classic Ivory", "wedding", "basic", "#F4ECDD", "#2B2B2B", "#7A1F2B", "#FFFFFF", "palm-scroll"),
+  t("rumduol", "រំដួល", "Rumduol", "engagement", "basic", "#F3E3C3", "#2B2B2B", "#7A4A12", "#FFFFFF", "palm-scroll"),
+  t("jade", "សួនមរកត", "Jade Garden", "engagement", "premium", "#3F6B5B", "#F6EEDD", "#E3C277", "#2B2B2B", "photo-story"),
   t("rose", "កុលាបសូត្រ", "Silk Rose", "engagement", "basic", "#F2DCD7", "#2B2B2B", "#8E3B46", "#FFFFFF"),
   t("pavilion", "ពន្លាពណ៌ផ្កាឈូក", "Blush Pavilion", "wedding", "premium", "#F7D7D3", "#2B2B2B", "#7A5A16", "#FFFFFF", "pavilion"),
+  t("gilded", "លិខិតមាស", "Gilded Card", "wedding", "premium", "#FBF7EE", "#1F2A44", "#B08D3C", "#FFFFFF", "gilded-card"),
 ];
 
 export type ScheduleItem = { id?: string; time: string; titleKm: string; titleEn: string };
@@ -164,8 +173,8 @@ export const sampleInvitation: Invitation = {
     { time: "17:00", titleKm: "ពិធីជប់លៀងអាពាហ៍ពិពាហ៍", titleEn: "Wedding reception" },
   ],
   coverPhotoId: "photo_s1",
-  // The only built-in song with an audio file so far (public/music/).
-  musicUrl: "/music/special-someone.mp3",
+  // Demo only; the sample page loads the real song url from music_tracks.
+  musicUrl: null,
   musicMutedDefault: false,
   giftQrUrl: "/sample/khqr.svg",
   giftNoteKm: "អរគុណសម្រាប់ការជូនពរ។",
@@ -178,7 +187,7 @@ export const sampleInvitation: Invitation = {
 /**
  * What a brand-new invitation starts with: the host's own details are empty
  * (the editor shows the sample couple as placeholder hints). The map pin starts
- * in Phnom Penh, "Special Someone" is selected (the built-in song whose file exists), and the gift note is the
+ * in Phnom Penh, and the gift note is the
  * generic thank-you, since those are fine for most hosts as they are.
  */
 export const blankInvitationContent = {

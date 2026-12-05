@@ -12,4 +12,7 @@ export const COMPANY = {
 } as const;
 
 /** Date the privacy policy and terms were last changed (YYYY-MM-DD). Update it with every edit. */
-export const LEGAL_UPDATED = "2026-11-25";
+export const LEGAL_UPDATED = "2026-12-03";
+
+/** True while a COMPANY value is still a "[PLACEHOLDER]": hide it rather than show or link it. */
+export const isPlaceholder = (value: string) => value.includes("[");

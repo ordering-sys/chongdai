@@ -104,19 +104,26 @@ export function formatTime(time: string, lang: Lang): string {
 /** Fixed display rate. Prices in the spec use 4,000 ៛ per dollar. */
 export const KHR_PER_USD = 4000;
 
-/** "$15" */
+/** "$25" */
 export function formatUsd(usd: number): string {
   return Number.isInteger(usd) ? `$${usd}` : `$${usd.toFixed(2)}`;
 }
 
-/** km "៦០,០០០ ៛" / en "60,000 ៛" */
+/** km "១០០,០០០ ៛" / en "100,000 ៛" */
 export function formatRiel(khr: number, lang: Lang = "km"): string {
   return `${formatNumber(khr, lang)} ៛`;
 }
 
-/** Both currencies, as every price must show: "$15 · ៦០,០០០ ៛" */
+/** Both currencies, as every price must show: "$25 · ១០០,០០០ ៛" */
 export function formatPrice(usd: number, lang: Lang = "km") {
   const u = formatUsd(usd);
   const r = formatRiel(Math.round(usd * KHR_PER_USD), lang);
   return { usd: u, riel: r, both: `${u} · ${r}` };
+}
+
+/** The pieces of a Khmer date, for layouts that set them apart: { day: "១៣", weekday: "ថ្ងៃអាទិត្យ", monthYear: "ខែធ្នូ ឆ្នាំ២០២៦" }. */
+export function khmerDateParts(date: string | Date) {
+  if (!date) return { day: "", weekday: "", monthYear: "" };
+  const { y, m, d, weekday } = parts(date);
+  return { day: toKhmerNumerals(d), weekday: `ថ្ងៃ${KHMER_WEEKDAYS[weekday]}`, monthYear: `ខែ${KHMER_MONTHS[m]} ឆ្នាំ${toKhmerNumerals(y)}` };
 }

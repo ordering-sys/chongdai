@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
 import { motion } from "motion/react";
-import { EASE, Reveal, Stagger, StaggerItem, popIn } from "@/components/motion/Motion";
-import { InvitationCover } from "@/components/invitation/InvitationCover";
+import { Reveal, Stagger, StaggerItem, popIn } from "@/components/motion/Motion";
+import { InvitationCover, PhoneFrame } from "@/components/invitation/InvitationCover";
+import { InvitationBody } from "@/modules/guest/components/InvitationBody";
 import { PreviewDialog } from "@/components/invitation/PreviewDialog";
 import { ShareBar } from "@/modules/share/components/ShareBar";
 import { BottomSheet } from "@/components/ui/BottomSheet";
@@ -19,18 +20,22 @@ import { PLANS, UPGRADE_PRICE, getTemplate, templates, type Tier } from "@/lib/m
 import { Badge } from "@/components/ui/Badge";
 import { getDraft, getPaymentStatus, startPayment as startCharge, type Draft, type KhqrCharge } from "@/lib/store";
 import { inviteUrl } from "@/lib/use-client";
+import { saveImage } from "@/lib/save-image";
 import { DETAIL_STEP, draftCheckable, missingDetails } from "@/modules/payments/lib/invitation-checks";
 import { missingLabels } from "@/modules/payments/lib/missing-labels";
+import { LoadingBlock } from "@/components/ui/Spinner";
 
 const content = {
   en: {
     title: "Preview and pay", fullPreview: "Open full-screen preview", closePreview: "Close preview", choosePlan: "Your plan",
-    basicNote: "3 photos", premNote: "6 photos + own music", planFromTemplate: "The plan comes from your template.", changeTemplate: "Change template",
+    basicNote: "3 photos", premNote: "6 photos + own music", planFromTemplate: "The plan comes from your template.",
+    otherPlan: "Switch by choosing another template",
     template: "Template", plan: "Plan", link: "Link", total: "Total", onceNote: "Pay once. Editing after publishing is free.",
     pay: "Pay with KHQR", scanTitle: "Scan to pay", waiting: "Waiting for payment…", expiresIn: "Code expires in",
     scanHint: "Scan with ABA, ACLEDA, Wing or any KHQR app", demoExpire: "Test mode: see an expired payment",
     saveQr: "Save QR image", samePhone: "Paying on this phone? Save the image, then choose it from your banking app's scan screen.",
     expTitle: "Payment code expired", expBody: "You were not charged. Make a new code to try again.", newCode: "Get a new code",
+    expChecking: "Checking with your bank… If you paid just now, it will show here in a moment.",
     live: "Your invitation is live!", liveSub: "Share this link with your guests", toDash: "Go to dashboard", viewGuest: "View as a guest",
     alreadyLive: "This invitation is already live",
     sandboxNote: "Test mode: no money moves. Payment completes by itself in a few seconds.",
@@ -41,33 +46,37 @@ const content = {
     missing: missingLabels.en,
     qrAlt: "KHQR payment code", alreadyLiveSub: "Your edits are published as soon as they save. There's nothing to pay.", close: "Close",
     upgradeTitle: "Upgrade to Premium", upgradeSub: "Your link stays the same. Pay only the difference.",
-    upgradeItems: ["Up to 6 photos", "Your own song", "Premium designs", "Opening animation", "Personal invitation for each guest", "Guest list download", "Gift ledger", "Unlimited guest replies", "Data retention for 6 months"],
+    upgradeItems: ["Up to 6 photos", "Your own song", "Premium designs", "Opening animation", "Personal invitation for each guest", "Guest list download", "Gift ledger", "Unlimited guest replies", "Online for 6 months after the event"],
     upgradePay: "Upgrade with KHQR", upgraded: "You're on Premium now!", upgradedSub: "Every Premium feature is on for this invitation.",
   },
   km: {
-    title: "មើល និងបង់ប្រាក់", fullPreview: "មើលធៀបការពេញអេក្រង់", closePreview: "បិទការមើលជាមុន", choosePlan: "កញ្ចប់របស់អ្នក",
-    basicNote: "រូប ៣", premNote: "រូប ៦ + តន្ត្រីផ្ទាល់", planFromTemplate: "កញ្ចប់កំណត់តាមគំរូដែលអ្នកជ្រើស។", changeTemplate: "ប្ដូរគំរូ",
+    title: "មើល និងបង់ប្រាក់", fullPreview: "មើលលិខិតអញ្ជើញពេញអេក្រង់", closePreview: "បិទការមើលជាមុន", choosePlan: "កញ្ចប់របស់អ្នក",
+    basicNote: "រូប ៣", premNote: "រូប ៦ + តន្ត្រីផ្ទាល់", planFromTemplate: "កញ្ចប់កំណត់តាមគំរូដែលអ្នកជ្រើស។",
+    otherPlan: "ប្ដូរដោយជ្រើសគំរូផ្សេង",
     template: "គំរូ", plan: "កញ្ចប់", link: "តំណ", total: "សរុប", onceNote: "បង់តែម្ដង។ ការកែសម្រួលក្រោយផ្សព្វផ្សាយ ឥតគិតថ្លៃ។",
     pay: "បង់តាម KHQR", scanTitle: "ស្កេនដើម្បីបង់ប្រាក់", waiting: "កំពុងរង់ចាំការបង់ប្រាក់…", expiresIn: "លេខកូដផុតកំណត់ក្នុង",
     scanHint: "ស្កេនដោយ ABA, ACLEDA, Wing ឬកម្មវិធី KHQR ណាមួយ", demoExpire: "របៀបសាកល្បង៖ មើលការបង់ប្រាក់ផុតកំណត់",
     saveQr: "រក្សាទុករូប QR", samePhone: "បង់នៅលើទូរសព្ទនេះ? រក្សាទុករូបភាព រួចជ្រើសវាពីផ្ទាំងស្កេនក្នុងកម្មវិធីធនាគាររបស់អ្នក។",
     expTitle: "លេខកូដបង់ប្រាក់ផុតកំណត់", expBody: "មិនមានការកាត់ប្រាក់ទេ។ សូមបង្កើតលេខកូដថ្មី។", newCode: "បង្កើតលេខកូដថ្មី",
-    live: "ធៀបការរបស់អ្នករួចរាល់ហើយ!", liveSub: "ចែករំលែកតំណនេះទៅភ្ញៀវរបស់អ្នក", toDash: "ទៅផ្ទាំងគ្រប់គ្រង", viewGuest: "មើលជាភ្ញៀវ",
-    alreadyLive: "ធៀបការនេះផ្សព្វផ្សាយរួចហើយ",
+    expChecking: "កំពុងពិនិត្យជាមួយធនាគាររបស់អ្នក… បើអ្នកទើបតែបង់ វានឹងបង្ហាញនៅទីនេះបន្តិចទៀត។",
+    live: "លិខិតអញ្ជើញរបស់អ្នករួចរាល់ហើយ!", liveSub: "ចែករំលែកតំណនេះទៅភ្ញៀវរបស់អ្នក", toDash: "ទៅផ្ទាំងគ្រប់គ្រង", viewGuest: "មើលជាភ្ញៀវ",
+    alreadyLive: "លិខិតអញ្ជើញនេះផ្សព្វផ្សាយរួចហើយ",
     sandboxNote: "របៀបសាកល្បង៖ មិនមានការកាត់ប្រាក់ពិតទេ។ ការបង់ប្រាក់នឹងបញ្ចប់ដោយស្វ័យប្រវត្តិក្នុងពីរបីវិនាទី។",
     startFailed: "មិនអាចបង្កើតលេខកូដបង់ប្រាក់បានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។",
     providerDown: "ការបង់ប្រាក់តាមបាគងមិនអាចប្រើបានទេពេលនេះ។ មិនមានការកាត់ប្រាក់ទេ។ សូមព្យាយាមម្ដងទៀតនៅពេលក្រោយ។",
     incompleteFailed: "នៅខ្វះព័ត៌មានខ្លះ។ សូមបិទផ្ទាំងនេះ ហើយបំពេញវាជាមុនសិន។",
-    incompleteTitle: "សូមបំពេញធៀបការជាមុនសិន", incompleteBody: "សូមបន្ថែមព័ត៌មានទាំងនេះ មុនពេលបង់ប្រាក់៖", add: "បន្ថែម",
+    incompleteTitle: "សូមបំពេញលិខិតអញ្ជើញជាមុនសិន", incompleteBody: "សូមបន្ថែមព័ត៌មានទាំងនេះ មុនពេលបង់ប្រាក់៖", add: "បន្ថែម",
     missing: missingLabels.km,
     qrAlt: "កូដបង់ប្រាក់ KHQR", alreadyLiveSub: "ការកែប្រែរបស់អ្នកត្រូវបានផ្សព្វផ្សាយភ្លាមៗពេលរក្សាទុក។ មិនចាំបាច់បង់ប្រាក់ទេ។", close: "បិទ",
     upgradeTitle: "ដំឡើងទៅកញ្ចប់ពិសេស", upgradeSub: "តំណរបស់អ្នកនៅដដែល។ បង់តែប្រាក់លើសប៉ុណ្ណោះ។",
-    upgradeItems: ["រូបថតរហូតដល់ ៦ សន្លឹក", "បទចម្រៀងផ្ទាល់ខ្លួន", "គំរូពិសេស", "ចលនាបើកធៀប", "ធៀបការផ្ទាល់ឈ្មោះភ្ញៀវម្នាក់ៗ", "ទាញយកបញ្ជីភ្ញៀវ", "បញ្ជីចំណងដៃ", "ទទួលការឆ្លើយតបពីភ្ញៀវ គ្មានកំណត់", "រក្សាទុកទិន្នន័យរយៈពេល ៦ ខែ"],
-    upgradePay: "ដំឡើងតាម KHQR", upgraded: "អ្នកប្រើកញ្ចប់ពិសេសហើយ!", upgradedSub: "មុខងារពិសេសទាំងអស់ បានបើកសម្រាប់ធៀបការនេះ។",
+    upgradeItems: ["រូបថតរហូតដល់ ៦ សន្លឹក", "បទចម្រៀងផ្ទាល់ខ្លួន", "គំរូពិសេស", "ចលនាបើកធៀប", "លិខិតអញ្ជើញផ្ទាល់ឈ្មោះភ្ញៀវម្នាក់ៗ", "ទាញយកបញ្ជីភ្ញៀវ", "បញ្ជីចំណងដៃ", "ទទួលការឆ្លើយតបពីភ្ញៀវ គ្មានកំណត់", "នៅលើបណ្ដាញ ៦ ខែក្រោយថ្ងៃកម្មវិធី"],
+    upgradePay: "ដំឡើងតាម KHQR", upgraded: "អ្នកប្រើកញ្ចប់ពិសេសហើយ!", upgradedSub: "មុខងារពិសេសទាំងអស់ បានបើកសម្រាប់លិខិតអញ្ជើញនេះ។",
   },
 };
 
 const POLL_MS = 2000;
+/** After a code's expiry, keep checking this long for a payment the bank confirms late. */
+const LATE_PAYMENT_MS = 2 * 60_000;
 
 type SheetState = "closed" | "waiting" | "paid" | "expired";
 
@@ -82,6 +91,9 @@ export function PayScreen({ initial }: { initial: Draft }) {
   const [qrImage, setQrImage] = useState<string | null>(null);
   // Why creating the code failed: picks the message in the sheet.
   const [failed, setFailed] = useState<false | "network" | "provider" | "incomplete">(false);
+  // The countdown can reach zero before the server has the last word; only then say "not charged".
+  const [expiryConfirmed, setExpiryConfirmed] = useState(false);
+  const missingRef = useRef<HTMLDivElement>(null);
   const payTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const attempt = useRef(0);
 
@@ -93,6 +105,7 @@ export function PayScreen({ initial }: { initial: Draft }) {
   const priceUsd = upgradeMode ? UPGRADE_PRICE.usd : PLANS[tier].priceUsd;
   const price = formatPrice(priceUsd, lang);
   const photos = draft.photos.slice(0, PLANS[tier].maxPhotos);
+  const invitationBody = <InvitationBody invitation={draft} photos={photos} template={template} url={`/i/${draft.slug}`} />;
   const link = inviteUrl(draft.slug).replace(/^https?:\/\//, "");
   const names = `${draft.groomEn.split(" ").at(-1)} & ${draft.brideEn.split(" ").at(-1)}`;
 
@@ -114,22 +127,34 @@ export function PayScreen({ initial }: { initial: Draft }) {
     [],
   );
 
-  /** Poll the payment until the server (webhook or provider status check) marks it paid or expired. */
-  function poll(paymentId: string, run: number) {
+  /**
+   * Poll the payment until the server (webhook or provider status check) marks it paid or expired.
+   * Keeps going after the sheet is closed: the host may pay in their banking app and close the
+   * code before it confirms. A late "paid" reopens the sheet on the success state.
+   * Stops for good a while after the code's expiry, when it can no longer be paid.
+   */
+  function poll(paymentId: string, run: number, stopAt: number) {
     payTimer.current = setTimeout(async () => {
       if (run !== attempt.current) return;
       const status = await getPaymentStatus(paymentId).catch(() => null);
       if (run !== attempt.current) return;
       if (status?.status === "paid") {
-        const fresh = await getDraft(draft.id).catch(() => undefined);
-        if (fresh) setDraft(fresh);
-        setSheet("paid");
-      } else if (status?.status === "expired") {
-        setSheet("expired");
+        await showLive();
+      } else if (status?.status === "expired" || Date.now() > stopAt) {
+        // Confirmed (or long past paying): now it's safe to say "you were not charged".
+        setExpiryConfirmed(true);
+        setSheet((s) => (s === "closed" ? "closed" : "expired"));
       } else {
-        poll(paymentId, run);
+        poll(paymentId, run, stopAt);
       }
     }, POLL_MS);
+  }
+
+  /** Reload the invitation and show the success state (also after a late payment or a refused second charge). */
+  async function showLive() {
+    const fresh = await getDraft(draft.id).catch(() => undefined);
+    if (fresh) setDraft(fresh);
+    setSheet("paid");
   }
 
   async function startPayment() {
@@ -138,6 +163,7 @@ export function PayScreen({ initial }: { initial: Draft }) {
     setCharge(null);
     setQrImage(null);
     setFailed(false);
+    setExpiryConfirmed(false);
     setSheet("waiting");
     try {
       const c = await startCharge(draft.id, { upgrade: upgradeMode });
@@ -145,10 +171,12 @@ export function PayScreen({ initial }: { initial: Draft }) {
       setCharge(c);
       setLeft(Math.max(0, Math.round((new Date(c.expiresAt).getTime() - Date.now()) / 1000)));
       setQrImage(await QRCode.toDataURL(c.qrPayload, { width: 600, margin: 1, errorCorrectionLevel: "M" }));
-      poll(c.paymentId, run);
+      poll(c.paymentId, run, new Date(c.expiresAt).getTime() + LATE_PAYMENT_MS);
     } catch (err) {
       if (run !== attempt.current) return;
       const code = err instanceof Error ? err.message : "";
+      // Already paid (for example in the banking app before the code was closed): show it, don't blame the connection.
+      if (code === "already_live" || code === "already_premium") return void showLive();
       setFailed(code === "provider_unavailable" || code === "provider_error" ? "provider" : code === "incomplete" ? "incomplete" : "network");
     }
   }
@@ -157,12 +185,12 @@ export function PayScreen({ initial }: { initial: Draft }) {
     clearTimeout(payTimer.current);
     attempt.current++;
     setLeft(0);
+    setExpiryConfirmed(true);
     setSheet("expired");
   }
 
+  /** Closing hides the code but keeps checking for the payment (see `poll`). */
   function closeSheet() {
-    clearTimeout(payTimer.current);
-    attempt.current++;
     setSheet("closed");
   }
 
@@ -173,31 +201,41 @@ export function PayScreen({ initial }: { initial: Draft }) {
   const missing = alreadyLive ? [] : missingDetails(draftCheckable(draft));
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col pb-28">
-      <div className="px-3 py-2">
+    // Desktop: the invitation on the left, plan, summary and Pay in the right column.
+    <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col pb-28 lg:grid lg:max-w-[1000px] lg:grid-cols-[minmax(0,1fr)_440px] lg:content-start lg:gap-x-12 lg:px-6 lg:pb-12">
+      <div className="px-3 py-2 lg:col-span-2 lg:px-0">
         <TopBar backHref={`/app/${draft.id}/edit`} title={c.title} />
       </div>
 
-      <div className="flex justify-center pt-1.5 pb-2">
-        <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.6, ease: EASE }}
-          className="h-[360px] w-[200px] rounded-[30px] bg-charcoal p-2"
-        >
-          <div className="h-full overflow-hidden rounded-[23px] [&>div]:p-4">
-            <InvitationCover invitation={draft} photos={photos} compact className="text-[0.85em]" />
-          </div>
-        </motion.div>
-      </div>
-      <div className="text-center">
-        <button type="button" onClick={() => setPreviewOpen(true)} className="inline-flex min-h-11 cursor-pointer items-center text-[13px] font-semibold text-maroon">
-          {c.fullPreview}
-        </button>
+      <div className="lg:sticky lg:top-6 lg:col-start-1 lg:row-span-2 lg:row-start-2 lg:self-start">
+        <div className="flex justify-center pt-1.5 pb-2">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+          >
+            {/* Phones: the cover in a small frame. Desktop: the whole invitation, scrollable, at 280/390 scale. */}
+            <div className="h-[360px] w-[200px] rounded-[30px] bg-charcoal p-2 lg:hidden">
+              <div className="h-full overflow-hidden rounded-[23px] [&>div]:p-4">
+                <InvitationCover invitation={draft} photos={photos} compact className="text-[0.85em]" />
+              </div>
+            </div>
+            <PhoneFrame className="hidden h-[min(600px,calc(100dvh-10rem))] lg:block">
+              <div inert className="h-full overflow-y-auto overscroll-contain bg-white">
+                <div style={{ zoom: 280 / 390, width: 390 }}>{invitationBody}</div>
+              </div>
+            </PhoneFrame>
+          </motion.div>
+        </div>
+        <div className="text-center">
+          <button type="button" onClick={() => setPreviewOpen(true)} className="inline-flex min-h-11 cursor-pointer items-center text-[13px] font-semibold text-maroon">
+            {c.fullPreview}
+          </button>
+        </div>
       </div>
 
       {upgradeMode ? (
-        <Reveal onMount delay={0.15} className="mx-4 mt-2 rounded-card bg-white p-4 shadow-card">
+        <Reveal onMount delay={0.15} className="mx-4 mt-2 rounded-card bg-white p-4 shadow-card lg:col-start-2 lg:row-start-2 lg:mx-0 lg:mt-1.5 lg:p-6">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-lg font-bold">{c.upgradeTitle}</h2>
             <Badge tone="gold">{t.tier.premium}</Badge>
@@ -218,17 +256,17 @@ export function PayScreen({ initial }: { initial: Draft }) {
           </div>
         </Reveal>
       ) : alreadyLive ? (
-        <Reveal onMount delay={0.15} className="mx-4 mt-2 flex flex-col items-center gap-2 rounded-card bg-white p-5 text-center shadow-card">
+        <Reveal onMount delay={0.15} className="mx-4 mt-2 flex flex-col items-center gap-2 rounded-card bg-white p-5 text-center shadow-card lg:col-start-2 lg:row-start-2 lg:mx-0 lg:mt-1.5">
           <motion.span variants={popIn} initial="hidden" animate="show" className="flex size-12 items-center justify-center rounded-full bg-jade text-white"><CheckIcon size={24} /></motion.span>
           <h2 className="text-lg font-bold">{c.alreadyLive}</h2>
           <p className="text-sm text-muted">{c.alreadyLiveSub}</p>
           <ButtonLink href={`/app/${draft.id}/dashboard`} fullWidth className="mt-2">{c.toDash}</ButtonLink>
         </Reveal>
       ) : (
-        <Stagger onMount delay={0.15} stagger={0.08} className="px-4 pt-2">
+        <Stagger onMount delay={0.15} stagger={0.08} className="px-4 pt-2 lg:col-start-2 lg:row-start-2 lg:px-0">
           {missing.length > 0 && (
             <StaggerItem>
-              <div role="alert" className="mb-3.5 rounded-card border border-maroon/25 bg-rose-soft p-3.5 text-sm">
+              <div ref={missingRef} role="alert" className="mb-3.5 scroll-mt-4 rounded-card border border-maroon/25 bg-rose-soft p-3.5 text-sm">
                 <h2 className="font-bold text-maroon">{c.incompleteTitle}</h2>
                 <p className="mt-0.5 text-[13px] text-ink-soft">{c.incompleteBody}</p>
                 <ul className="mt-1.5 flex flex-col">
@@ -245,30 +283,39 @@ export function PayScreen({ initial }: { initial: Draft }) {
             </StaggerItem>
           )}
           <StaggerItem as="h2" className="mb-2 text-sm font-bold">{c.choosePlan}</StaggerItem>
+          {/* The plan comes from the template: the current one is a summary, the other links to the template picker. */}
           <StaggerItem className="flex gap-2.5">
             {(["basic", "premium"] as const).map((p) => {
               const on = p === tier;
               const pp = formatPrice(PLANS[p].priceUsd, lang);
-              return (
-                <motion.div
-                  key={p}
-                  animate={{ scale: on ? 1 : 0.97 }}
-                  aria-current={on ? "true" : undefined}
-                  className={cn("flex-1 rounded-card border-2 p-3 text-left transition-colors", on ? "border-maroon bg-rose-soft/40" : "border-line bg-white text-ink-soft")}
-                >
+              const body = (
+                <>
                   <div className="flex items-center justify-between font-bold">
                     {t.tier[p]}
                     {on && <CheckIcon size={18} className="text-maroon" />}
                   </div>
                   <div className={cn("text-xl font-bold", on ? "text-maroon" : "text-charcoal")}>{pp.usd}</div>
                   <div className="text-xs text-muted">{pp.riel} · {p === "basic" ? c.basicNote : c.premNote}</div>
-                </motion.div>
+                </>
+              );
+              return on ? (
+                <div key={p} aria-current="true" className="flex-1 rounded-card border-2 border-maroon bg-rose-soft/40 p-3 text-left">
+                  {body}
+                </div>
+              ) : (
+                <Link
+                  key={p}
+                  href={`/app/new?from=${draft.id}`}
+                  className="flex-1 rounded-card border-2 border-dashed border-line-strong bg-white p-3 text-left text-ink-soft no-underline transition-colors hover:border-maroon/40"
+                >
+                  {body}
+                  <div className="mt-1 text-xs font-semibold text-maroon">{c.otherPlan}</div>
+                </Link>
               );
             })}
           </StaggerItem>
           <StaggerItem as="p" className="mt-1.5 text-xs text-muted">
-            {c.planFromTemplate}{" "}
-            <Link href={`/app/new?from=${draft.id}`} className="inline-flex min-h-11 items-center font-semibold text-maroon">{c.changeTemplate}</Link>
+            {c.planFromTemplate}
           </StaggerItem>
 
           <StaggerItem>
@@ -285,20 +332,28 @@ export function PayScreen({ initial }: { initial: Draft }) {
       )}
 
       {(!alreadyLive || upgradeMode) && (
-        <motion.div
-          initial={{ y: "110%" }}
-          animate={{ y: "0%" }}
-          transition={{ type: "spring", stiffness: 260, damping: 30, delay: 0.4 }}
-          className="fixed inset-x-0 bottom-0 z-10 mx-auto max-w-[480px] border-t border-line bg-white px-4 pt-3 pb-[max(1.125rem,env(safe-area-inset-bottom))]"
+        <div
+          // Phones: a bar pinned to the bottom. Desktop: inline under the summary.
+          className="fixed inset-x-0 bottom-0 z-10 mx-auto max-w-[480px] border-t border-line bg-white px-4 pt-3 pb-[max(1.125rem,env(safe-area-inset-bottom))] lg:static lg:col-start-2 lg:row-start-3 lg:mx-0 lg:mt-4 lg:w-full lg:max-w-none lg:border-0 lg:bg-transparent lg:p-0"
         >
-          <Button fullWidth className="min-h-[52px]" onClick={startPayment} disabled={missing.length > 0}>
+          {/* Stays focusable when details are missing: a tap shows the list of what to add. */}
+          <Button
+            fullWidth
+            className="min-h-[52px]"
+            aria-disabled={missing.length > 0 || undefined}
+            onClick={() => {
+              if (missing.length === 0) return void startPayment();
+              const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              missingRef.current?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+            }}
+          >
             <span className="rounded bg-khqr px-1.5 py-0.5 text-[11px] font-extrabold text-white">KHQR</span>
             {upgradeMode ? c.upgradePay : c.pay} {price.usd}
           </Button>
-        </motion.div>
+        </div>
       )}
 
-      <BottomSheet open={sheet !== "closed"} onClose={closeSheet} title={view === "waiting" || view === "expired" ? c.scanTitle : undefined} label={c.live} closeLabel={c.close}>
+      <BottomSheet dialogOnDesktop open={sheet !== "closed"} onClose={closeSheet} title={view === "waiting" || view === "expired" ? c.scanTitle : undefined} label={c.live} closeLabel={c.close}>
         {view === "waiting" && failed && (
           <div role="alert" className="flex flex-col items-center gap-2.5 py-6 text-center">
             <p className="text-sm text-maroon">
@@ -313,7 +368,7 @@ export function PayScreen({ initial }: { initial: Draft }) {
             <div className="w-[230px] overflow-hidden rounded-[14px] border border-line shadow-[0_4px_16px_rgba(43,43,43,0.08)]">
               <div className="bg-khqr p-2 text-center font-extrabold tracking-[0.08em] text-white">KHQR</div>
               <div lang="en" className="px-3.5 pt-2.5 pb-1 text-xs text-ink-soft">
-                {charge ? charge.merchantName : <span aria-hidden className="inline-block h-3 w-24 motion-safe:animate-pulse rounded bg-sand align-middle" />}
+                {charge ? charge.merchantName : "00a0"}
               </div>
               <div className="px-3.5 text-[22px] font-bold">
                 {charge?.currency === "KHR" ? (
@@ -333,7 +388,7 @@ export function PayScreen({ initial }: { initial: Draft }) {
                   // eslint-disable-next-line @next/next/no-img-element -- generated data URL
                   <img src={qrImage} alt={c.qrAlt} className="aspect-square w-full" />
                 ) : (
-                  <div aria-busy className="aspect-square w-full motion-safe:animate-pulse rounded-lg bg-sand" />
+                  <LoadingBlock className="aspect-square w-full" />
                 )}
               </div>
             </div>
@@ -348,14 +403,14 @@ export function PayScreen({ initial }: { initial: Draft }) {
             <p className="text-center text-xs text-muted">{c.scanHint}</p>
             {qrImage && charge && !charge.sandbox && (
               <>
-                <a
-                  href={qrImage}
-                  download={`theabka-khqr-${charge.paymentId.slice(0, 8)}.png`}
-                  className="inline-flex min-h-11 items-center justify-center rounded-card px-4 text-sm font-semibold text-maroon underline"
+                <button
+                  type="button"
+                  onClick={() => void saveImage(qrImage, `chongdai-khqr-${charge.paymentId.slice(0, 8)}`)}
+                  className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-card px-4 text-sm font-semibold text-maroon underline lg:hidden"
                 >
                   {c.saveQr}
-                </a>
-                <p className="-mt-1.5 text-center text-xs text-muted">{c.samePhone}</p>
+                </button>
+                <p className="-mt-1.5 text-center text-xs text-muted lg:hidden">{c.samePhone}</p>
               </>
             )}
             {charge?.sandbox && (
@@ -369,14 +424,14 @@ export function PayScreen({ initial }: { initial: Draft }) {
 
         {view === "expired" && (
           <div className="flex flex-col items-center gap-2.5 pt-5 pb-1.5 text-center" role="alert">
-            <span className="flex size-16 items-center justify-center rounded-full bg-rose-soft text-maroon">
+            <span className="flex text-maroon">
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 7v5l3 2" />
               </svg>
             </span>
             <h3 className="text-lg font-bold">{c.expTitle}</h3>
-            <p className="text-sm text-muted">{c.expBody}</p>
+            <p className="text-sm text-muted">{expiryConfirmed ? c.expBody : c.expChecking}</p>
             <Button fullWidth className="mt-1.5" onClick={startPayment}>{c.newCode}</Button>
           </div>
         )}
@@ -395,7 +450,7 @@ export function PayScreen({ initial }: { initial: Draft }) {
         )}
       </BottomSheet>
 
-      <PreviewDialog open={previewOpen} onClose={() => setPreviewOpen(false)} invitation={draft} photos={photos} label={c.fullPreview} closeLabel={c.closePreview} />
+      <PreviewDialog open={previewOpen} onClose={() => setPreviewOpen(false)} invitation={draft} photos={photos} label={c.fullPreview} closeLabel={c.closePreview} body={invitationBody} />
     </main>
   );
 }
