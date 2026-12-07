@@ -15,7 +15,7 @@ import { InvitationBody } from "@/modules/guest/components/InvitationBody";
 import { PreviewDialog } from "@/components/invitation/PreviewDialog";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
-import { formatNumber, formatPrice } from "@/lib/khmer";
+import { formatNumber } from "@/lib/khmer";
 import { PLANS, getTemplate, templates } from "@/lib/mock-data";
 import type { Draft } from "@/lib/store";
 import { editorContent } from "@/modules/editor/content";
@@ -24,6 +24,7 @@ import {
   type SectionProps,
 } from "./Sections";
 import { useDraft, type SaveStatus } from "@/modules/editor/hooks/useDraft";
+import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
 
 const SECTIONS: React.ComponentType<SectionProps>[] = [
   CoupleSection, DateSection, VenueSection, ScheduleSection, PhotosSection, MusicSection, GiftSection,
@@ -41,6 +42,7 @@ const dashHref = (id: string) => `/app/${id}/dashboard`;
 export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialStep?: number }) {
   const c = useContent(editorContent);
   const { lang } = useLanguage();
+  const plan = usePlanPrices();
   const { draft, update, status, flush } = useDraft(initial);
   const [step, setStep] = useState(() => Math.min(Math.max(0, Math.trunc(initialStep)), SECTIONS.length - 1));
   // 1 = moving forward, -1 = back: sets which way the section slides.
@@ -83,7 +85,7 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
     });
     return () => cancelAnimationFrame(id);
   }, [previewOpen, step]);
-  const price = formatPrice(template.priceUsd, lang);
+  const price = plan.priceOf(template.tier, lang);
   const Section = SECTIONS[step];
   // Photos over the plan limit (after switching to a Basic template) never reach guests.
   const shownPhotos = draft.photos.slice(0, PLANS[template.tier].maxPhotos);

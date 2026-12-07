@@ -11,11 +11,12 @@ import { MockQr } from "@/components/invitation/MockQr";
 import { PreviewDialog } from "@/components/invitation/PreviewDialog";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
-import { formatEnglishDate, formatKhmerDate, formatNumber, formatPrice } from "@/lib/khmer";
-import { PLANS, getRsvpStats, rsvps, sampleInvitation as inv, sampleViewCount, templates, type EventType } from "@/lib/mock-data";
+import { formatEnglishDate, formatKhmerDate, formatNumber } from "@/lib/khmer";
+import { getRsvpStats, rsvps, sampleInvitation as inv, sampleViewCount, templates, type EventType } from "@/lib/mock-data";
 import { landingContent } from "@/modules/landing/content";
 import { useStartHref } from "@/modules/landing/hooks/useStartHref";
 import { HowItWorksMobile } from "./HowItWorksMobile";
+import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
 
 /** How long each step stays up during autoplay. */
 const AUTOPLAY_MS = 6000;
@@ -27,10 +28,11 @@ const AUTOPLAY_MS = 6000;
 export function HowItWorks() {
   const c = useContent(landingContent).how;
   const { lang } = useLanguage();
+  const plan = usePlanPrices();
   const [step, setStep] = useState(0);
   const last = c.steps.length - 1;
   const start = useStartHref();
-  const basicPrice = formatPrice(PLANS.basic.priceUsd, lang);
+  const basicPrice = plan.priceOf("basic", lang);
 
   // Autoplay: advance every AUTOPLAY_MS while the section is on screen. Hover or focus
   // pauses it; any click on the walkthrough stops it for good; reduced motion disables it.
@@ -289,13 +291,14 @@ export function HowItWorks() {
 function PanelTemplates() {
   const c = useContent(landingContent);
   const { lang, t } = useLanguage();
+  const plan = usePlanPrices();
   const [filter, setFilter] = useState<"all" | EventType>("all");
   const [selectedId, setSelectedId] = useState(templates[0].id);
   const [previewOpen, setPreviewOpen] = useState(false);
   const shown = templates.filter((tpl) => filter === "all" || tpl.eventType === filter);
   const selected = templates.find((tpl) => tpl.id === selectedId) ?? templates[0];
   const selectedName = lang === "km" ? selected.nameKm : selected.nameEn;
-  const selectedPrice = formatPrice(selected.priceUsd, lang);
+  const selectedPrice = plan.priceOf(selected.tier, lang);
   const filters = [
     ["all", c.templates.all],
     ["wedding", t.eventType.wedding],
@@ -369,7 +372,7 @@ function PanelTemplates() {
                     type="button"
                     onClick={() => setSelectedId(tpl.id)}
                     aria-pressed={on}
-                    aria-label={`${name} · ${t.tier[tpl.tier]} · ${formatPrice(tpl.priceUsd, lang).both}`}
+                    aria-label={`${name} · ${t.tier[tpl.tier]} · ${plan.priceOf(tpl.tier, lang).both}`}
                     whileTap={{ scale: 0.97 }}
                     className="group flex w-full cursor-pointer flex-col gap-2 rounded-card text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
                   >
@@ -410,7 +413,7 @@ function PanelTemplates() {
           {(["basic", "premium"] as const).map((tier) => (
             <span key={tier} className="inline-flex items-center gap-1.5">
               <span aria-hidden className={cn("size-2 rounded-full", tier === "premium" ? "bg-gold" : "bg-line-strong")} />
-              {t.tier[tier]} {formatPrice(PLANS[tier].priceUsd, lang).both}
+              {t.tier[tier]} {plan.priceOf(tier, lang).both}
             </span>
           ))}
         </div>
@@ -457,13 +460,14 @@ function PanelDetails() {
 function PanelPay() {
   const c = useContent(landingContent).how;
   const { lang } = useLanguage();
+  const plan = usePlanPrices();
   return (
     <div className="flex flex-wrap items-center justify-center gap-8">
       <div className="w-[220px] overflow-hidden rounded-[14px] border border-line">
         <div className="bg-khqr p-2 text-center font-extrabold tracking-[0.08em] text-white">KHQR</div>
         <div className="flex items-baseline justify-between gap-2 px-3.5 pt-2">
-          <span className="text-[22px] font-bold">{formatPrice(PLANS.basic.priceUsd, lang).usd}.00</span>
-          <span className="text-xs text-muted">{formatPrice(PLANS.basic.priceUsd, lang).riel}</span>
+          <span className="text-[22px] font-bold">{plan.priceOf("basic", lang).usd}.00</span>
+          <span className="text-xs text-muted">{plan.priceOf("basic", lang).riel}</span>
         </div>
         <MockQr logo className="px-5 pt-2.5 pb-4" />
       </div>

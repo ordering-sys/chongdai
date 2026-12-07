@@ -12,10 +12,10 @@ import { TopBar } from "@/components/ui/TopBar";
 import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
-import { formatEnglishDate, formatKhmerDate, formatNumber, formatPrice, formatNumericDate, formatShortDate, toKhmerNumerals } from "@/lib/khmer";
+import { formatEnglishDate, formatKhmerDate, formatNumber, formatNumericDate, formatShortDate, toKhmerNumerals } from "@/lib/khmer";
 import { buildRsvpReportHtml, type ReportInfo } from "@/modules/dashboard/lib/rsvp-export";
 import { buildRsvpXlsx } from "@/modules/dashboard/lib/rsvp-xlsx";
-import { PLANS, UPGRADE_PRICE, getRsvpStats, getTemplate, templates, type Rsvp } from "@/lib/mock-data";
+import { PLANS, getRsvpStats, getTemplate, templates, type Rsvp } from "@/lib/mock-data";
 import { getRsvps, getViewCount, type Draft, type Session } from "@/lib/store";
 import { AccountMenu } from "./AccountMenu";
 import { GiftLedger } from "./GiftLedger";
@@ -26,6 +26,7 @@ import { retentionState } from "@/modules/retention/lib/policy";
 import { giftLedgerAccess } from "@/modules/dashboard/lib/gift-ledger";
 import { inputClass } from "@/components/ui/field";
 import { LoadingBlock } from "@/components/ui/Spinner";
+import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
 
 type Filter = "all" | "yes" | "no";
 type SortKey = "name" | "status" | "people" | "date";
@@ -34,6 +35,7 @@ type Tab = "replies" | "guests";
 export function InvitationDashboard({ invitation: inv, session }: { invitation: Draft; session: Session }) {
   const c = useContent(dashboardContent).detail;
   const { lang, t } = useLanguage();
+  const plan = usePlanPrices();
   const { showToast } = useToast();
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
@@ -117,7 +119,7 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
   const rsvpUsed = all?.length ?? 0;
   const rsvpFull = rsvpMax !== null && rsvpUsed >= rsvpMax;
   const rsvpNear = rsvpMax !== null && !rsvpFull && rsvpUsed >= rsvpMax * 0.8;
-  const upgradePrice = formatPrice(UPGRADE_PRICE.usd, lang);
+  const upgradePrice = plan.upgradeOf(lang);
   // "Invited by name" tab: Premium uses it; Basic sees it with a lock and an upgrade button.
   const guestsEnabled = !!inv.paidTier && PLANS[inv.paidTier].personalLinks && retention.kind === "online";
   const guestsCanUpgrade = inv.paidTier === "basic" && retention.kind === "online";

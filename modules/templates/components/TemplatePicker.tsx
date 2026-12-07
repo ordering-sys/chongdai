@@ -12,11 +12,11 @@ import { TopBar } from "@/components/ui/TopBar";
 import { Lotus, TemplateThumb } from "@/components/invitation/TemplateArt";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
-import { formatPrice } from "@/lib/khmer";
 import Link from "next/link";
 import { sampleInvitation as sample, templates, type EventType, type Template } from "@/lib/mock-data";
 import { changeTemplate, createDraft, getDraft, type Session } from "@/lib/store";
 import { AccountMenu } from "@/modules/dashboard/components/AccountMenu";
+import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
 
 type Draft = NonNullable<Awaited<ReturnType<typeof getDraft>>>;
 
@@ -30,6 +30,7 @@ const BACK = "/app";
 export function TemplatePicker({ session }: { session: Session }) {
   const c = useContent(content);
   const { lang, t } = useLanguage();
+  const plan = usePlanPrices();
   const [filter, setFilter] = useState<"all" | EventType>("all");
 
   // ?template=<id> (from the landing page): create the draft straight away and open the
@@ -124,7 +125,7 @@ export function TemplatePicker({ session }: { session: Session }) {
               <motion.button
                 type="button"
                 onClick={() => setSelected(tpl)}
-                aria-label={`${name} · ${t.tier[tpl.tier]} · ${formatPrice(tpl.priceUsd, lang).both}`}
+                aria-label={`${name} · ${t.tier[tpl.tier]} · ${plan.priceOf(tpl.tier, lang).both}`}
                 whileTap={{ scale: 0.97 }}
                 className="group flex w-full cursor-pointer flex-col gap-2 rounded-card bg-white p-2 text-left shadow-card transition-[box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
@@ -133,11 +134,11 @@ export function TemplatePicker({ session }: { session: Session }) {
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-x-1 px-0.5">
                   <span className="min-w-0 truncate text-sm font-semibold">{name}</span>
-                  <span className="text-[13px] font-bold text-maroon">{formatPrice(tpl.priceUsd, lang).usd}</span>
+                  <span className="text-[13px] font-bold text-maroon">{plan.priceOf(tpl.tier, lang).usd}</span>
                 </div>
                 <div className="flex items-center justify-between gap-1 px-0.5 pb-0.5">
                   <TierBadge tier={tpl.tier} className="text-[11px]" />
-                  <span className="text-[11px] text-muted">{formatPrice(tpl.priceUsd, lang).riel}</span>
+                  <span className="text-[11px] text-muted">{plan.priceOf(tpl.tier, lang).riel}</span>
                 </div>
               </motion.button>
             </li>
@@ -163,6 +164,7 @@ export function TemplatePicker({ session }: { session: Session }) {
 function TemplatePreview({ template, onClose, onStep }: { template: Template | null; onClose: () => void; onStep: (dir: 1 | -1) => void }) {
   const c = useContent(content);
   const { lang, t } = useLanguage();
+  const plan = usePlanPrices();
   const router = useRouter();
   const ref = useRef<HTMLDialogElement>(null);
   const [creating, setCreating] = useState(false);
@@ -224,7 +226,7 @@ function TemplatePreview({ template, onClose, onStep }: { template: Template | n
   }
 
   const theme = template?.theme;
-  const price = template ? formatPrice(template.priceUsd, lang) : null;
+  const price = template ? plan.priceOf(template.tier, lang) : null;
 
   return (
     <dialog

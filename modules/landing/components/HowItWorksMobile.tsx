@@ -10,10 +10,11 @@ import { MockQr } from "@/components/invitation/MockQr";
 import { PreviewDialog } from "@/components/invitation/PreviewDialog";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
-import { formatNumber, formatPrice } from "@/lib/khmer";
-import { PLANS, getRsvpStats, rsvps, sampleInvitation as inv, sampleViewCount, templates } from "@/lib/mock-data";
+import { formatNumber } from "@/lib/khmer";
+import { getRsvpStats, rsvps, sampleInvitation as inv, sampleViewCount, templates } from "@/lib/mock-data";
 import { landingContent } from "@/modules/landing/content";
 import { useStartHref } from "@/modules/landing/hooks/useStartHref";
+import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
 
 /**
  * Mobile "How it works": an accordion where each step opens a compact version of
@@ -94,6 +95,7 @@ export function HowItWorksMobile() {
 function MobileTemplates() {
   const c = useContent(landingContent).how;
   const { lang, t } = useLanguage();
+  const plan = usePlanPrices();
   const [previewId, setPreviewId] = useState<string | null>(null);
 
   return (
@@ -106,7 +108,7 @@ function MobileTemplates() {
               <button
                 type="button"
                 onClick={() => setPreviewId(tpl.id)}
-                aria-label={`${c.preview}: ${name} · ${t.tier[tpl.tier]} · ${formatPrice(tpl.priceUsd, lang).both}`}
+                aria-label={`${c.preview}: ${name} · ${t.tier[tpl.tier]} · ${plan.priceOf(tpl.tier, lang).both}`}
                 className="flex w-full cursor-pointer flex-col gap-1.5 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold active:scale-[0.97]"
               >
                 <span className="relative block">
@@ -152,7 +154,8 @@ function MobileDetails() {
 function MobilePay() {
   const c = useContent(landingContent).how;
   const { lang } = useLanguage();
-  const price = formatPrice(PLANS.basic.priceUsd, lang);
+  const plan = usePlanPrices();
+  const price = plan.priceOf("basic", lang);
   return (
     <div className="flex flex-col items-center gap-3.5">
       <div className="w-[180px] overflow-hidden rounded-[14px] border border-line">

@@ -4,11 +4,13 @@
  */
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { Session } from "@/lib/data/types";
-export type AuthResult = { ok: true } | { ok: false; error: "invalid_email" | "invalid_code" | "rate_limited" | "failed" };
+export type AuthResult = { ok: true } | { ok: false; error: "invalid_email" | "invalid_code" | "rate_limited" | "email_failed" | "failed" };
 
 function mapAuthError(message: string, status?: number): AuthResult {
   const m = message.toLowerCase();
   if (status === 429 || m.includes("rate") || m.includes("security purposes")) return { ok: false, error: "rate_limited" };
+  // Supabase reached, but its mail server (custom SMTP) refused: "Error sending magic link / confirmation email".
+  if (m.includes("sending") && m.includes("email")) return { ok: false, error: "email_failed" };
   if (m.includes("expired") || m.includes("invalid") || m.includes("token")) return { ok: false, error: "invalid_code" };
   return { ok: false, error: "failed" };
 }
@@ -40,6 +42,7 @@ export async function sendEmailOtp(email: string): Promise<AuthResult> {
     email: address,
     options: { shouldCreateUser: true },
   });
+  if (error) console.error("sendEmailOtp failed:", error.status, error.message);
   return error ? mapAuthError(error.message, error.status) : { ok: true };
 }
 
@@ -77,6 +80,7 @@ export async function signInWithGoogle(next = "/app"): Promise<AuthResult> {
     provider: "google",
     options: { redirectTo, queryParams: { prompt: "select_account" } },
   });
+  if (error) console.error("signInWithGoogle failed:", error.status, error.message);
   return error ? mapAuthError(error.message, error.status) : { ok: true };
 }
 

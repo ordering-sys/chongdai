@@ -196,6 +196,17 @@ export type PaymentRow = {
   updated_at: string;
 };
 
+export type AdminAuditRow = {
+  id: number;
+  admin_email: string;
+  action: string;
+  target_type: "payment" | "invitation" | "plan" | "template" | "music_track";
+  target_id: string;
+  reason: string | null;
+  details: Json;
+  created_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -226,6 +237,7 @@ export type Database = {
         Omit<PaymentRow, "id" | "status" | "paid_at" | "raw" | "qr_payload" | "kind" | "created_at" | "updated_at"> &
           Partial<PaymentRow>
       >;
+      admin_audit_log: Table<AdminAuditRow, Omit<AdminAuditRow, "id" | "created_at" | "details" | "reason"> & Partial<AdminAuditRow>>;
     };
     Views: { [_ in never]: never };
     Functions: {

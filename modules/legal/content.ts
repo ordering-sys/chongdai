@@ -1,6 +1,7 @@
 import { PLANS } from "@/lib/mock-data";
+import { formatPlanPrice, type PlanPrices } from "@/modules/plans/prices";
 import { COMPANY } from "@/lib/company";
-import { formatPrice, toKhmerNumerals } from "@/lib/khmer";
+import { toKhmerNumerals } from "@/lib/khmer";
 import type { LegalDoc } from "@/modules/legal/components/LegalPage";
 import { DRAFT_IDLE_MONTHS, PAYMENT_DETAIL_DAYS, PURGE_GRACE_DAYS } from "@/modules/retention/lib/policy";
 
@@ -91,6 +92,7 @@ const privacyEn: LegalDoc = {
             "To process payments and publish your invitation.",
             "To send sign-in codes and important messages about your account or payments.",
             "To prevent abuse and fix problems.",
+            "To keep a record of every change our staff make to an account, invitation or payment (such as confirming a payment by hand or taking an invitation offline): who made it, when, and why.",
           ],
         },
         "We don't sell personal information, and we don't use it for advertising.",
@@ -105,6 +107,7 @@ const privacyEn: LegalDoc = {
             "Draft invitations are visible only to you.",
             "Guest replies are visible only to the host of that invitation and to us.",
             "Your gift ledger is visible only to you and to us. Guests never see it.",
+            "\"Us\" means a small number of authorised Chongdai staff, who use an internal admin console to give support, confirm payments and enforce our terms. They can see account, invitation and payment details, but never your Google password or bank details, which we don't receive.",
             "The service providers that run the app for us (below).",
           ],
         },
@@ -159,7 +162,7 @@ const privacyEn: LegalDoc = {
     {
       heading: "Security",
       body: [
-        "We use encrypted connections (HTTPS) and access rules in our database, so each host can see only their own invitations and guest replies. No system is perfectly secure, so please keep your email account safe.",
+        "We use encrypted connections (HTTPS) and access rules in our database, so each host can see only their own invitations and guest replies. Only authorised staff can use our admin console, and every change they make is logged with a reason. No system is perfectly secure, so please keep your email account safe.",
       ],
     },
     {
@@ -228,6 +231,7 @@ const privacyKm: LegalDoc = {
             "ដើម្បីដំណើរការការបង់ប្រាក់ និងផ្សព្វផ្សាយលិខិតអញ្ជើញរបស់អ្នក។",
             "ដើម្បីផ្ញើលេខកូដចូលគណនី និងសារសំខាន់ៗអំពីគណនី ឬការបង់ប្រាក់របស់អ្នក។",
             "ដើម្បីការពារការរំលោភបំពាន និងដោះស្រាយបញ្ហា។",
+            "ដើម្បីកត់ត្រារាល់ការផ្លាស់ប្ដូរដែលបុគ្គលិករបស់យើងធ្វើលើគណនី លិខិតអញ្ជើញ ឬការបង់ប្រាក់ (ដូចជាការបញ្ជាក់ការបង់ប្រាក់ដោយដៃ ឬការបិទលិខិតអញ្ជើញ)៖ អ្នកណាជាអ្នកធ្វើ ពេលណា និងហេតុអ្វី។",
           ],
         },
         "យើងមិនលក់ព័ត៌មានផ្ទាល់ខ្លួន ហើយមិនប្រើវាសម្រាប់ការផ្សាយពាណិជ្ជកម្មទេ។",
@@ -242,6 +246,7 @@ const privacyKm: LegalDoc = {
             "លិខិតអញ្ជើញព្រាង មានតែអ្នកទេដែលអាចមើលឃើញ។",
             "ការឆ្លើយតបរបស់ភ្ញៀវ មានតែម្ចាស់លិខិតអញ្ជើញនោះ និងយើងប៉ុណ្ណោះដែលអាចមើលឃើញ។",
             "បញ្ជីចំណងដៃរបស់អ្នក មានតែអ្នក និងយើងប៉ុណ្ណោះដែលអាចមើលឃើញ។ ភ្ញៀវមិនដែលឃើញវាទេ។",
+            "«យើង» សំដៅលើបុគ្គលិក Chongdai មួយចំនួនតូចដែលមានការអនុញ្ញាត ដែលប្រើប្រព័ន្ធគ្រប់គ្រងផ្ទៃក្នុង ដើម្បីផ្ដល់ជំនួយ បញ្ជាក់ការបង់ប្រាក់ និងអនុវត្តលក្ខខណ្ឌរបស់យើង។ ពួកគេអាចមើលឃើញព័ត៌មានគណនី លិខិតអញ្ជើញ និងការបង់ប្រាក់ ប៉ុន្តែមិនដែលឃើញពាក្យសម្ងាត់ Google ឬព័ត៌មានធនាគាររបស់អ្នកទេ ព្រោះយើងមិនទទួលព័ត៌មានទាំងនោះ។",
             "អ្នកផ្ដល់សេវាដែលដំណើរការកម្មវិធីឱ្យយើង (ខាងក្រោម)។",
           ],
         },
@@ -296,7 +301,7 @@ const privacyKm: LegalDoc = {
     {
       heading: "សុវត្ថិភាព",
       body: [
-        "យើងប្រើការតភ្ជាប់ដែលបានអ៊ិនគ្រីប (HTTPS) និងច្បាប់កំណត់សិទ្ធិក្នុងមូលដ្ឋានទិន្នន័យ ដើម្បីឱ្យម្ចាស់កម្មវិធីម្នាក់ៗមើលឃើញតែលិខិតអញ្ជើញ និងការឆ្លើយតបរបស់ភ្ញៀវរបស់ខ្លួនប៉ុណ្ណោះ។ គ្មានប្រព័ន្ធណាមានសុវត្ថិភាពទាំងស្រុងនោះទេ ដូច្នេះសូមរក្សាសុវត្ថិភាពគណនីអ៊ីមែលរបស់អ្នក។",
+        "យើងប្រើការតភ្ជាប់ដែលបានអ៊ិនគ្រីប (HTTPS) និងច្បាប់កំណត់សិទ្ធិក្នុងមូលដ្ឋានទិន្នន័យ ដើម្បីឱ្យម្ចាស់កម្មវិធីម្នាក់ៗមើលឃើញតែលិខិតអញ្ជើញ និងការឆ្លើយតបរបស់ភ្ញៀវរបស់ខ្លួនប៉ុណ្ណោះ។ មានតែបុគ្គលិកដែលមានការអនុញ្ញាតទេ ដែលអាចប្រើប្រព័ន្ធគ្រប់គ្រងរបស់យើង ហើយរាល់ការផ្លាស់ប្ដូរដែលពួកគេធ្វើ ត្រូវបានកត់ត្រាទុកជាមួយមូលហេតុ។ គ្មានប្រព័ន្ធណាមានសុវត្ថិភាពទាំងស្រុងនោះទេ ដូច្នេះសូមរក្សាសុវត្ថិភាពគណនីអ៊ីមែលរបស់អ្នក។",
       ],
     },
     {
@@ -318,10 +323,12 @@ export const privacyContent = { km: privacyKm, en: privacyEn };
 
 /* ─── Terms of Service ───────────────────────────────────────────────── */
 
-const basicEn = formatPrice(PLANS.basic.priceUsd, "en");
-const premiumEn = formatPrice(PLANS.premium.priceUsd, "en");
-const basicKm = formatPrice(PLANS.basic.priceUsd, "km");
-const premiumKm = formatPrice(PLANS.premium.priceUsd, "km");
+/** Terms quote the live plan prices, so they are built per request from public.plans. */
+export function termsContent(prices: PlanPrices) {
+const basicEn = formatPlanPrice(prices.basic, "en");
+const premiumEn = formatPlanPrice(prices.premium, "en");
+const basicKm = formatPlanPrice(prices.basic, "km");
+const premiumKm = formatPlanPrice(prices.premium, "km");
 
 const termsEn: LegalDoc = {
   title: "Terms of Service",
@@ -350,6 +357,7 @@ const termsEn: LegalDoc = {
           ],
         },
         "You pay by KHQR. The invitation is published when the payment is confirmed. Editing after you publish is free. A payment covers one invitation only and can't be moved to another invitation.",
+        "We may change our prices. A new price applies only to payments made after the change: an invitation you have already paid for keeps its plan.",
       ],
     },
     {
@@ -369,7 +377,7 @@ const termsEn: LegalDoc = {
             "Don't use Chongdai for anything illegal, misleading, hateful or sexual, or to collect other people's information without their consent.",
           ],
         },
-        "We may remove content or take an invitation offline if it breaks these terms or the law.",
+        "We may remove content or take an invitation offline if it breaks these terms or the law. We record the reason each time, and you can contact us if you think we made a mistake.",
       ],
     },
     {
@@ -444,6 +452,7 @@ const termsKm: LegalDoc = {
           ],
         },
         "អ្នកបង់ប្រាក់តាម KHQR។ លិខិតអញ្ជើញនឹងត្រូវផ្សព្វផ្សាយ នៅពេលការបង់ប្រាក់ត្រូវបានបញ្ជាក់។ ការកែសម្រួលក្រោយផ្សព្វផ្សាយ ឥតគិតថ្លៃ។ ការបង់ប្រាក់មួយដង សម្រាប់លិខិតអញ្ជើញតែមួយប៉ុណ្ណោះ ហើយមិនអាចផ្ទេរទៅលិខិតអញ្ជើញផ្សេងបានទេ។",
+        "យើងអាចផ្លាស់ប្ដូរតម្លៃ។ តម្លៃថ្មីអនុវត្តតែចំពោះការបង់ប្រាក់ដែលធ្វើឡើងក្រោយការផ្លាស់ប្ដូរប៉ុណ្ណោះ៖ លិខិតអញ្ជើញដែលអ្នកបានបង់ប្រាក់រួចហើយ នៅតែរក្សាគម្រោងដដែល។",
       ],
     },
     {
@@ -463,7 +472,7 @@ const termsKm: LegalDoc = {
             "កុំប្រើ Chongdai សម្រាប់អ្វីដែលខុសច្បាប់ បំភាន់ ញុះញង់ឱ្យស្អប់ ឬអាសអាភាស ឬដើម្បីប្រមូលព័ត៌មានអ្នកដទៃ ដោយគ្មានការយល់ព្រម។",
           ],
         },
-        "យើងអាចលុបខ្លឹមសារ ឬបិទលិខិតអញ្ជើញ ប្រសិនបើវាបំពានលក្ខខណ្ឌទាំងនេះ ឬច្បាប់។",
+        "យើងអាចលុបខ្លឹមសារ ឬបិទលិខិតអញ្ជើញ ប្រសិនបើវាបំពានលក្ខខណ្ឌទាំងនេះ ឬច្បាប់។ យើងកត់ត្រាមូលហេតុរាល់ពេល ហើយអ្នកអាចទាក់ទងយើង ប្រសិនបើអ្នកគិតថាយើងធ្វើខុស។",
       ],
     },
     {
@@ -511,4 +520,5 @@ const termsKm: LegalDoc = {
   ],
 };
 
-export const termsContent = { km: termsKm, en: termsEn };
+return { km: termsKm, en: termsEn };
+}

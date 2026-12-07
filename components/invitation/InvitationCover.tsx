@@ -2,7 +2,7 @@
 import { cn } from "@/lib/cn";
 import { formatEnglishDate, formatKhmerDate, formatTime } from "@/lib/khmer";
 import { getTemplate, templates, type Invitation, type Photo } from "@/lib/mock-data";
-import { BlossomCanopy, PAVILION_SKY } from "./PavilionArt";
+import { PavilionCanvaCard } from "./PavilionCanvaCover";
 import { Lotus, headingKm } from "./TemplateArt";
 
 type Props = {
@@ -25,12 +25,13 @@ export function InvitationCover({ invitation: inv, photos = [], compact, classNa
   const brideShort = inv.brideEn.split(" ").at(-1) || inv.brideEn;
   const pavilion = template.theme.layout === "pavilion";
 
+  if (pavilion) return <PavilionCoverCard invitation={inv} className={className} />;
+
   return (
     <div
       className={cn("relative flex h-full flex-col items-center overflow-y-auto text-center", compact ? "p-6" : "p-8", className)}
-      style={{ background: pavilion ? PAVILION_SKY : bg, color: fg }}
+      style={{ background: bg, color: fg }}
     >
-      {pavilion && <BlossomCanopy className={cn("absolute inset-x-0 top-0 w-full", compact ? "h-[110px]" : "h-[140px]")} />}
       <div aria-hidden className={cn("pointer-events-none absolute rounded-[20px] border", compact ? "inset-3.5" : "inset-4")} style={{ borderColor: accent }} />
       <div className="relative my-auto flex w-full flex-col items-center py-2">
         {cover ? (
@@ -81,6 +82,19 @@ export function InvitationCover({ invitation: inv, photos = [], compact, classNa
         </div>
       </div>
     </div>
+  );
+}
+
+/** Blush Pavilion opening card: the Canva cover, the same as guests see it. */
+function PavilionCoverCard({ invitation: inv, className }: { invitation: Invitation; className?: string }) {
+  return (
+    <PavilionCanvaCard
+      groomEn={inv.groomEn}
+      brideEn={inv.brideEn}
+      eventDate={inv.eventDate}
+      sizes="320px"
+      className={cn("h-full", className)}
+    />
   );
 }
 

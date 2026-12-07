@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 import { formatEnglishDate, formatKhmerDate, khmerDateParts, toKhmerNumerals } from "@/lib/khmer";
 import { sampleInvitation as inv, type Template } from "@/lib/mock-data";
 import { JasmineDivider, KbachCorners } from "./Kbach";
-import { BlossomCanopy } from "./PavilionArt";
+import { PavilionCanvaCard } from "./PavilionCanvaCover";
 import { PALM_FIBRES, PALM_PAPER, ScrollRoller } from "./PalmScrollArt";
 import { GildedFrame } from "./GildedCardArt";
 
@@ -42,6 +42,7 @@ export function TemplateThumb({
 }: { template: Template; size?: ThumbSize; className?: string; style?: CSSProperties }) {
   const s = thumbSizes[size];
   const { bg, fg, accent } = template.theme;
+  if (template.theme.layout === "pavilion") return <PavilionThumb size={size} className={className} style={style} />;
   return (
     <div className={cn("rounded-lg", s.pad, className)} style={{ background: bg, ...style }} aria-hidden>
       <div
@@ -71,10 +72,7 @@ export function TemplateThumb({
         )}
         {/* Gilded Card: square double rule with corner flourishes. */}
         {template.theme.layout === "gilded-card" && <GildedFrame color={accent} tight />}
-        {template.theme.layout === "pavilion" && (
-          <BlossomCanopy sparse={size === "sm"} className="absolute inset-x-0 top-0 h-2/5 w-full overflow-hidden rounded-t-md" />
-        )}
-        {size === "lg" && template.theme.layout !== "pavilion" && template.theme.layout !== "gilded-card" && <KbachCorners color={accent} />}
+        {size === "lg" && template.theme.layout !== "gilded-card" && <KbachCorners color={accent} />}
         {s.lotus > 0 && <Lotus size={s.lotus} color={accent} />}
         <div lang="km" className={cn("font-moul leading-[1.9]", size === "lg" && "mt-1", s.head)} style={{ color: accent }}>
           {size === "sm" ? "សិរីមង្គល" : headingKm(template)}
@@ -84,6 +82,21 @@ export function TemplateThumb({
         <div lang="km" className={s.date}>{shortDate}</div>
       </div>
     </div>
+  );
+}
+
+/** Blush Pavilion card: the Canva cover artwork with the sample couple's names and date. */
+function PavilionThumb({ size, className, style }: { size: ThumbSize; className?: string; style?: CSSProperties }) {
+  return (
+    <PavilionCanvaCard
+      groomEn={inv.groomEn}
+      brideEn={inv.brideEn}
+      eventDate={inv.eventDate}
+      variant={size === "lg" ? "full" : "thumb"}
+      sizes="(min-width: 1024px) 320px, 200px"
+      className={cn("rounded-lg", className)}
+      style={style}
+    />
   );
 }
 

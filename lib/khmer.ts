@@ -114,10 +114,10 @@ export function formatRiel(khr: number, lang: Lang = "km"): string {
   return `${formatNumber(khr, lang)} ៛`;
 }
 
-/** Both currencies, as every price must show: "$25 · ១០០,០០០ ៛" */
-export function formatPrice(usd: number, lang: Lang = "km") {
+/** Both currencies, as every price must show: "$25 · ១០០,០០០ ៛". Pass `khr` to show a set riel price instead of converting. */
+export function formatPrice(usd: number, lang: Lang = "km", khr?: number) {
   const u = formatUsd(usd);
-  const r = formatRiel(Math.round(usd * KHR_PER_USD), lang);
+  const r = formatRiel(khr ?? Math.round(usd * KHR_PER_USD), lang);
   return { usd: u, riel: r, both: `${u} · ${r}` };
 }
 

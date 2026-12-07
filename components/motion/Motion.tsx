@@ -83,7 +83,28 @@ export const blurUp: Variants = {
   show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, ease: EASE } },
 };
 
-const VARIANTS = { fadeUp, fadeIn, popIn, zoomOut, blurUp };
+/** Long expo-out curve for the guest invitation's slower, Lenis-like entrances. */
+export const EASE_EXPO = [0.16, 1, 0.3, 1] as const;
+
+/** A long, soft rise from further down: the invitation's default entrance. */
+export const rise: Variants = {
+  hidden: { opacity: 0, y: 56 },
+  show: { opacity: 1, y: 0, transition: { duration: 1.2, ease: EASE_EXPO } },
+};
+
+/** Text slides up from behind an invisible line, the way headings appear on lenis.dev. */
+export const maskUp: Variants = {
+  hidden: { opacity: 0, y: "60%", clipPath: "inset(0% 0% 100% 0%)" },
+  show: { opacity: 1, y: "0%", clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.1, ease: EASE_EXPO } },
+};
+
+/** Grows out from the centre, for divider lines and rules. */
+export const drawX: Variants = {
+  hidden: { opacity: 0, scaleX: 0.2 },
+  show: { opacity: 1, scaleX: 1, transition: { duration: 1.3, ease: EASE_EXPO } },
+};
+
+const VARIANTS = { fadeUp, fadeIn, popIn, zoomOut, blurUp, rise, maskUp, drawX };
 type VariantName = keyof typeof VARIANTS;
 
 /** Fades (and lifts) its content in once it scrolls into view. */

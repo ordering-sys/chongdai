@@ -16,8 +16,10 @@ import type { Invitation, Template } from "@/lib/mock-data";
 import { addRsvp, addView, markGuestOpened } from "@/lib/store";
 import { defaultPartySize, guestNameEn, guestNameKm, type InvitedGuest } from "@/modules/guest/lib/greeting";
 import { guestContent } from "@/modules/guest/content";
+import { OPEN_SHEET_EVENT, type GuestSheet } from "@/modules/guest/lib/open-sheet";
 import { DoorsOpenContext } from "./reveal";
 import { useMusic } from "@/modules/guest/hooks/useMusic";
+import { useSmoothScroll } from "@/modules/guest/hooks/useSmoothScroll";
 import { inputClass } from "@/components/ui/field";
 import { BlossomCanopy, DoorArch, PAVILION_SEAL } from "@/components/invitation/PavilionArt";
 import { GildedFrame } from "@/components/invitation/GildedCardArt";
@@ -73,12 +75,24 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   const [sheet, setSheet] = useState<"rsvp" | "gift" | null>(null);
+  // Lenis-style smooth scrolling, held still behind the doors and under an open sheet.
+  useSmoothScroll(doors !== "gone" || sheet !== null);
   // An audio file (built-in song or upload); `broken` (missing file, expired link) hides the button.
   const songUrl = inv.musicUrl && !inv.musicUrl.startsWith("custom:") ? inv.musicUrl : null;
   const music = useMusic(songUrl);
   const playing = music.playing;
   const hasMusic = !!songUrl && !music.broken;
   const hasGift = !!inv.giftQrUrl;
+
+  // Layouts can open the RSVP or gift sheet from their own buttons (e.g. Blush Pavilion's reply page).
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const which = (e as CustomEvent<GuestSheet>).detail;
+      if (which === "rsvp" || (which === "gift" && hasGift)) setSheet(which);
+    };
+    window.addEventListener(OPEN_SHEET_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_SHEET_EVENT, onOpen);
+  }, [hasGift]);
 
   // Lock page scroll while the doors cover it.
   useEffect(() => {

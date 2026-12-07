@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import QRCode from "qrcode";
+import { qrWithLogo } from "@/modules/payments/lib/qrWithLogo";
 import { motion } from "motion/react";
 import { Reveal, Stagger, StaggerItem, popIn } from "@/components/motion/Motion";
 import { InvitationCover, PhoneFrame } from "@/components/invitation/InvitationCover";
@@ -15,8 +15,8 @@ import { CheckIcon } from "@/components/ui/Icons";
 import { TopBar } from "@/components/ui/TopBar";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
-import { formatPrice, formatRiel, toKhmerNumerals } from "@/lib/khmer";
-import { PLANS, UPGRADE_PRICE, getTemplate, templates, type Tier } from "@/lib/mock-data";
+import { formatRiel, toKhmerNumerals } from "@/lib/khmer";
+import { PLANS, getTemplate, templates, type Tier } from "@/lib/mock-data";
 import { Badge } from "@/components/ui/Badge";
 import { getDraft, getPaymentStatus, startPayment as startCharge, type Draft, type KhqrCharge } from "@/lib/store";
 import { inviteUrl } from "@/lib/use-client";
@@ -24,6 +24,7 @@ import { saveImage } from "@/lib/save-image";
 import { DETAIL_STEP, draftCheckable, missingDetails } from "@/modules/payments/lib/invitation-checks";
 import { missingLabels } from "@/modules/payments/lib/missing-labels";
 import { LoadingBlock } from "@/components/ui/Spinner";
+import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
 
 const content = {
   en: {
@@ -83,6 +84,7 @@ type SheetState = "closed" | "waiting" | "paid" | "expired";
 export function PayScreen({ initial }: { initial: Draft }) {
   const c = useContent(content);
   const { lang, t } = useLanguage();
+  const plan = usePlanPrices();
   const [draft, setDraft] = useState(initial);
   const [sheet, setSheet] = useState<SheetState>("closed");
   const [left, setLeft] = useState(0);
@@ -102,8 +104,8 @@ export function PayScreen({ initial }: { initial: Draft }) {
   const alreadyLive = initial.status === "live";
   // A live Basic invitation can pay the difference to become Premium (fixed when the page opens).
   const [upgradeMode] = useState(alreadyLive && initial.paidTier === "basic" && !initial.purgedAt);
-  const priceUsd = upgradeMode ? UPGRADE_PRICE.usd : PLANS[tier].priceUsd;
-  const price = formatPrice(priceUsd, lang);
+  const priceUsd = upgradeMode ? plan.upgrade.usd : plan.prices[tier].usd;
+  const price = upgradeMode ? plan.upgradeOf(lang) : plan.priceOf(tier, lang);
   const photos = draft.photos.slice(0, PLANS[tier].maxPhotos);
   const invitationBody = <InvitationBody invitation={draft} photos={photos} template={template} url={`/i/${draft.slug}`} />;
   const link = inviteUrl(draft.slug).replace(/^https?:\/\//, "");
@@ -170,7 +172,7 @@ export function PayScreen({ initial }: { initial: Draft }) {
       if (run !== attempt.current) return;
       setCharge(c);
       setLeft(Math.max(0, Math.round((new Date(c.expiresAt).getTime() - Date.now()) / 1000)));
-      setQrImage(await QRCode.toDataURL(c.qrPayload, { width: 600, margin: 1, errorCorrectionLevel: "M" }));
+      setQrImage(await qrWithLogo(c.qrPayload));
       poll(c.paymentId, run, new Date(c.expiresAt).getTime() + LATE_PAYMENT_MS);
     } catch (err) {
       if (run !== attempt.current) return;
@@ -287,7 +289,7 @@ export function PayScreen({ initial }: { initial: Draft }) {
           <StaggerItem className="flex gap-2.5">
             {(["basic", "premium"] as const).map((p) => {
               const on = p === tier;
-              const pp = formatPrice(PLANS[p].priceUsd, lang);
+              const pp = plan.priceOf(p, lang);
               const body = (
                 <>
                   <div className="flex items-center justify-between font-bold">

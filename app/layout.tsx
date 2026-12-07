@@ -3,6 +3,8 @@ import { fontVariables } from "./fonts";
 import { LanguageProvider } from "@/lib/i18n";
 import { ToastProvider } from "@/components/ui/Toast";
 import { MotionProvider } from "@/components/motion/Motion";
+import { PlanPricesProvider } from "@/modules/plans/PlanPricesProvider";
+import { getPlanPrices } from "@/modules/plans/server";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,13 +22,16 @@ export const viewport: Viewport = {
   themeColor: "#7A1F2B",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const prices = await getPlanPrices();
   return (
     <html lang="km" className={`${fontVariables} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-white text-charcoal">
         <LanguageProvider>
           <MotionProvider>
-            <ToastProvider>{children}</ToastProvider>
+            <ToastProvider>
+              <PlanPricesProvider prices={prices}>{children}</PlanPricesProvider>
+            </ToastProvider>
           </MotionProvider>
         </LanguageProvider>
       </body>

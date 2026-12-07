@@ -16,8 +16,7 @@ import { PhoneMock, TemplateThumb } from "@/components/invitation/TemplateArt";
 import { cn } from "@/lib/cn";
 import { COMPANY, isPlaceholder } from "@/lib/company";
 import { useContent, useLanguage } from "@/lib/i18n";
-import { formatPrice } from "@/lib/khmer";
-import { PLANS, sampleInvitation, templates, type Template } from "@/lib/mock-data";
+import { sampleInvitation, templates, type Template } from "@/lib/mock-data";
 import { PreviewDialog } from "@/components/invitation/PreviewDialog";
 import { InvitationBody } from "@/modules/guest/components/InvitationBody";
 import { landingContent } from "@/modules/landing/content";
@@ -25,6 +24,7 @@ import { useSession } from "@/modules/auth/components/RequireSession";
 import { useStartHref } from "@/modules/landing/hooks/useStartHref";
 import { EnvelopeMock } from "./EnvelopeMock";
 import { HowItWorks } from "./HowItWorks";
+import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
 
 const SAMPLE_INVITE = "/i/dara-sophea";
 
@@ -406,11 +406,12 @@ const COLUMN_OFFSETS = [120, 20, 180];
 function Templates() {
   const c = useContent(landingContent).templates;
   const { lang, t } = useLanguage();
+  const plan = usePlanPrices();
   const [preview, setPreview] = useState<Template | null>(null);
   const shown = templates;
   const start = useStartHref();
   const create = useContent(landingContent).create;
-  const cheapest = formatPrice(Math.min(...templates.map((tpl) => tpl.priceUsd)), lang);
+  const cheapest = plan.priceOf(plan.cheapestTier, lang);
   const fromPrice = c.fromPrice.replace("{usd}", cheapest.usd).replace("{riel}", cheapest.riel);
   // Desktop field: deal the templates into staggered columns.
   const columns = COLUMN_OFFSETS.map((_, ci) => shown.filter((_, i) => i % COLUMN_OFFSETS.length === ci));
@@ -434,7 +435,7 @@ function Templates() {
       <Stagger as="ul" className="flex gap-3 overflow-x-auto px-5 pb-2 lg:hidden">
         <AnimatePresence mode="popLayout" initial={false}>
         {shown.map((tpl) => {
-          const price = formatPrice(tpl.priceUsd, lang);
+          const price = plan.priceOf(tpl.tier, lang);
           return (
             <motion.li
               key={tpl.id}
@@ -502,7 +503,7 @@ function Templates() {
               {/* Two copies of the column so the loop is seamless; the second is hidden from AT and Tab. */}
               <AnimatePresence initial={false}>
                 {[...col, ...col].map((tpl, i) => {
-                  const price = formatPrice(tpl.priceUsd, lang);
+                  const price = plan.priceOf(tpl.tier, lang);
                   const copy = i >= col.length;
                   return (
                     <motion.li
@@ -562,7 +563,7 @@ function Templates() {
           <div className="flex flex-col gap-2">
             <div className="flex justify-between gap-2 text-sm">
               <span className="font-semibold">{lang === "km" ? preview.nameKm : preview.nameEn} · {t.tier[preview.tier]}</span>
-              <span className="font-bold whitespace-nowrap">{formatPrice(preview.priceUsd, lang).both}</span>
+              <span className="font-bold whitespace-nowrap">{plan.priceOf(preview.tier, lang).both}</span>
             </div>
             {/* Choosing is where sign-in belongs: /app/new?template= signs in, then creates the draft. */}
             <ButtonLink href={`/app/new?template=${preview.id}`} fullWidth className="min-h-[52px]">{c.use}</ButtonLink>
@@ -615,8 +616,9 @@ function Pricing() {
   const start = useStartHref();
   const c = useContent(landingContent).pricing;
   const { lang, t } = useLanguage();
-  const basic = formatPrice(PLANS.basic.priceUsd, lang);
-  const premium = formatPrice(PLANS.premium.priceUsd, lang);
+  const plan = usePlanPrices();
+  const basic = plan.priceOf("basic", lang);
+  const premium = plan.priceOf("premium", lang);
   const contactHref = `mailto:${COMPANY.email}?subject=${encodeURIComponent("Custom invitation")}`;
   return (
     <section id="pricing" className="mx-auto max-w-[1200px] scroll-mt-20 px-5 py-7 lg:px-6 lg:py-[72px]">
