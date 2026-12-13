@@ -34,6 +34,11 @@ export function SapphireOrnament({
   return <img src={SAPPHIRE.art(name)} alt="" aria-hidden draggable={false} className={cn("pointer-events-none select-none", className)} style={{ width, height: "auto", ...style }} />;
 }
 
+/** Cuts the top crest or the bottom medallion crest from the one crests image. */
+export function crestStyle(pos: "top" | "bottom"): CSSProperties {
+  return { backgroundImage: `url(${SAPPHIRE.art("crests")})`, backgroundSize: "100% auto", backgroundPosition: `center ${pos}`, backgroundRepeat: "no-repeat" };
+}
+
 /**
  * The gold crest above and the medallion crest below a `relative` card, cut from
  * the one crests image so neither is stretched. They overhang the card's edges.
@@ -43,7 +48,7 @@ export function SapphireCrests() {
     <span
       aria-hidden
       className={cn("pointer-events-none absolute left-1/2 z-10 aspect-[640/200] w-[112%] -translate-x-1/2", pos === "top" ? "-top-16" : "-bottom-16")}
-      style={{ backgroundImage: `url(${SAPPHIRE.art("crests")})`, backgroundSize: "100% auto", backgroundPosition: `center ${pos}`, backgroundRepeat: "no-repeat" }}
+      style={crestStyle(pos)}
     />
   );
   return (
