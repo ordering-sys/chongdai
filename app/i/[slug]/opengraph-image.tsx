@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { EVENT_TYPES, eventType } from "@/lib/event-types";
 import { formatEnglishDate } from "@/lib/khmer";
 import { getTemplate, templates } from "@/lib/mock-data";
 import { findPublished, publishedSlugs } from "@/modules/guest/server/published";
@@ -54,7 +55,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             <path d="M12 12c-3-2-6-2-8 0 3 2 6 2 8 0z" />
           </svg>
           <div style={{ fontFamily: "Sans", fontSize: 28, letterSpacing: 6, color: accent, marginTop: 18 }}>
-            {inv && template.eventType === "engagement" ? "ENGAGEMENT" : "WEDDING INVITATION"}
+            {(inv ? eventType(template.eventType).headingEn : EVENT_TYPES.wedding.headingEn).toUpperCase()}
           </div>
           <div style={{ fontFamily: "Playfair", fontStyle: "italic", fontSize: 104, lineHeight: 1.15, marginTop: 10 }}>
             {inv ? `${short(inv.groomEn)} & ${short(inv.brideEn)}` : "Chongdai"}

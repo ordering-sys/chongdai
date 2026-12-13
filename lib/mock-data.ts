@@ -8,7 +8,8 @@
  * The prototypes use Sunday 13 December 2026, so we do too.
  */
 
-export type EventType = "wedding" | "engagement";
+import type { EventType } from "./event-types";
+export type { EventType } from "./event-types";
 export type Tier = "basic" | "premium";
 export type InvitationStatus = "draft" | "live";
 

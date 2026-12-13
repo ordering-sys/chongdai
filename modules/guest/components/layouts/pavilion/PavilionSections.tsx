@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- photos and the KHQR come from Supabase Storage (signed URLs) */
+import { eventType } from "@/lib/event-types";
 import type { ReactNode } from "react";
 import { headingKm } from "@/components/invitation/TemplateArt";
 import { VenueMap } from "@/components/ui/VenueMap";
@@ -36,13 +37,12 @@ const panel = "rounded-2xl border border-gold/60 bg-ivory/75 shadow-[0_6px_18px_
  */
 export function PavilionSections({ invitation: inv, photos, template, url, guest }: LayoutProps) {
   const gallery = galleryPhotos(inv, photos);
-  const wedding = template.eventType === "wedding";
   return (
     <>
       {/* data-preview-section markers let the editor's side preview scroll to the part being edited. */}
       <div data-preview-section="card" />
       <PavilionPage>
-        <PageHeading km={headingKm(template)} en={wedding ? "Wedding Invitation" : "Engagement Invitation"} />
+        <PageHeading km={headingKm(template)} en={eventType(template.eventType).headingEn} />
         {guest && <GuestGreeting guest={guest} accent="#B07F3C" />}
         <Parents invitation={inv} />
         <GuestReveal className="mt-4">

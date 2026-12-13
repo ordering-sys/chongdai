@@ -1,5 +1,6 @@
 "use client";
 
+import { EVENT_TYPE_IDS, eventType } from "@/lib/event-types";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
@@ -69,11 +70,10 @@ export function TemplatePicker({ session }: { session: Session }) {
     );
   }
   const shown = templates.filter((tpl) => filter === "all" || tpl.eventType === filter);
-  const filters = [
+  const filters: ReadonlyArray<readonly ["all" | EventType, string]> = [
     ["all", c.all],
-    ["wedding", t.eventType.wedding],
-    ["engagement", t.eventType.engagement],
-  ] as const;
+    ...EVENT_TYPE_IDS.map((id) => [id, lang === "km" ? eventType(id).km : eventType(id).en] as const),
+  ];
 
   return (
     <div className="min-h-dvh">

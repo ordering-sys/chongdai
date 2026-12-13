@@ -1,3 +1,4 @@
+import { EVENT_TYPES } from "./event-types";
 export type Lang = "km" | "en";
 
 /**
@@ -18,7 +19,7 @@ const en = {
   },
   status: { draft: "Draft", live: "Live", paid: "Paid" },
   tier: { basic: "Basic", premium: "Premium" },
-  eventType: { wedding: "Wedding", engagement: "Engagement" },
+  eventType: { wedding: EVENT_TYPES.wedding.en as string, engagement: EVENT_TYPES.engagement.en as string },
   rsvp: { attending: "Attending", notAttending: "Not attending", people: "people" },
 };
 
@@ -38,7 +39,7 @@ const km: Dictionary = {
   },
   status: { draft: "ព្រាង", live: "ផ្សាយហើយ", paid: "បានបង់" },
   tier: { basic: "មូលដ្ឋាន", premium: "ពិសេស" },
-  eventType: { wedding: "អាពាហ៍ពិពាហ៍", engagement: "ភ្ជាប់ពាក្យ" },
+  eventType: { wedding: EVENT_TYPES.wedding.km, engagement: EVENT_TYPES.engagement.km },
   rsvp: { attending: "ចូលរួម", notAttending: "មិនចូលរួម", people: "នាក់" },
 };
 

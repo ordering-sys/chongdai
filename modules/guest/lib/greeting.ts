@@ -1,3 +1,4 @@
+import { eventType, type EventType } from "@/lib/event-types";
 /**
  * Personal invitation greetings (Premium "special guests"). Pure, safe on client and server.
  * Title and companion keys match the check constraints on invitation_guests.
@@ -52,11 +53,10 @@ export function defaultPartySize(g: Pick<InvitedGuest, "companion">): number {
 export function inviteMessage(
   g: Pick<InvitedGuest, "title" | "nameKm" | "nameEn" | "companion">,
   couple: { km: string; en: string },
-  eventType: "wedding" | "engagement",
+  type: EventType,
   url: string,
 ): string {
-  const km = eventType === "wedding" ? "ពិធីមង្គលការ" : "ពិធីភ្ជាប់ពាក្យ";
-  const en = eventType === "wedding" ? "wedding" : "engagement";
+  const { ceremonyKm: km, ceremonyEn: en } = eventType(type);
   return [
     `សូមគោរពអញ្ជើញ ${guestNameKm(g)} ចូលរួម${km}របស់ ${couple.km}។`,
     `Dear ${guestNameEn(g)}, you're invited to the ${en} of ${couple.en}.`,

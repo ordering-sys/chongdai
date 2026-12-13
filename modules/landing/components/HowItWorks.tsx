@@ -1,5 +1,6 @@
 "use client";
 
+import { EVENT_TYPE_IDS, eventType } from "@/lib/event-types";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion } from "motion/react";
 import { EASE, Reveal, SPRING } from "@/components/motion/Motion";
@@ -299,11 +300,10 @@ function PanelTemplates() {
   const selected = templates.find((tpl) => tpl.id === selectedId) ?? templates[0];
   const selectedName = lang === "km" ? selected.nameKm : selected.nameEn;
   const selectedPrice = plan.priceOf(selected.tier, lang);
-  const filters = [
+  const filters: ReadonlyArray<readonly ["all" | EventType, string]> = [
     ["all", c.templates.all],
-    ["wedding", t.eventType.wedding],
-    ["engagement", t.eventType.engagement],
-  ] as const;
+    ...EVENT_TYPE_IDS.map((id) => [id, lang === "km" ? eventType(id).km : eventType(id).en] as const),
+  ];
 
   return (
     <div className="flex gap-7">

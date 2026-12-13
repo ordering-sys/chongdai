@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { CheckIcon, CloseIcon, GiftIcon, MailIcon } from "@/components/ui/Icons";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import { cn } from "@/lib/cn";
+import { eventType } from "@/lib/event-types";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { formatNumber } from "@/lib/khmer";
 import { saveImage } from "@/lib/save-image";
@@ -255,7 +256,7 @@ function PlainCover({ invitation: inv, template, guest, onOpen }: { invitation: 
       <span aria-hidden className="pointer-events-none absolute inset-4 rounded-card border" style={{ borderColor: accent }} />
       {guest && <CoverGreeting guest={guest} accent={accent} />}
       <span lang="km" className="font-moul text-base leading-[1.9]" style={{ color: accent }}>
-        {template.eventType === "wedding" ? "សិរីមង្គលអាពាហ៍ពិពាហ៍" : "ពិធីភ្ជាប់ពាក្យ"}
+        {eventType(template.eventType).headingKm}
       </span>
       <span lang="km" className="font-moul text-xl leading-[1.9]">
         {inv.groomKm} &amp; {inv.brideKm}
@@ -352,7 +353,7 @@ function Doors({ invitation: inv, template, guest, opening, onOpen }: { invitati
       >
         {guest && <CoverGreeting guest={guest} accent={accent} />}
         <span lang="km" className="font-moul text-base leading-[1.9]" style={{ color: accent }}>
-          {template.eventType === "wedding" ? "សិរីមង្គលអាពាហ៍ពិពាហ៍" : "ពិធីភ្ជាប់ពាក្យ"}
+          {eventType(template.eventType).headingKm}
         </span>
         <span
           className="flex size-24 items-center justify-center rounded-full border-4"

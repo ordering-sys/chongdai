@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- sample photos are SVGs; real ones come from Supabase Storage */
+import { eventType } from "@/lib/event-types";
 import type { ReactNode } from "react";
 import { headingKm } from "@/components/invitation/TemplateArt";
 import { SAPPHIRE, SapphireCrests, SapphireOrnament, SapphirePattern } from "@/components/invitation/SapphireArt";
@@ -25,7 +26,7 @@ export function SapphireNightLayout({ invitation: inv, photos, template, url, gu
   const { bg, fg, accent } = template.theme;
   const cover = coverPhoto(inv, photos);
   const gallery = galleryPhotos(inv, photos);
-  const eventEn = template.eventType === "wedding" ? "Wedding" : "Engagement";
+  const eventEn = eventType(template.eventType).en;
 
   return (
     <div className="relative overflow-hidden pb-28 text-center" style={{ background: bg, color: fg }}>

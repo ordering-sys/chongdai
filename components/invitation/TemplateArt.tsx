@@ -1,3 +1,4 @@
+import { eventType } from "@/lib/event-types";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { formatEnglishDate, formatKhmerDate, khmerDateParts, toKhmerNumerals } from "@/lib/khmer";
@@ -19,7 +20,7 @@ export function Lotus({ size = 28, color, strokeWidth = 1.4 }: { size?: number; 
 }
 
 export function headingKm(template: Template) {
-  return template.eventType === "wedding" ? "សិរីមង្គលអាពាហ៍ពិពាហ៍" : "ពិធីភ្ជាប់ពាក្យ";
+  return eventType(template.eventType).headingKm;
 }
 
 const shortNamesEn = `${inv.groomEn.split(" ").at(-1)} & ${inv.brideEn.split(" ").at(-1)}`;

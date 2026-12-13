@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- sample photos are SVGs; real ones come from Supabase Storage */
+import { eventType } from "@/lib/event-types";
 import { formatEnglishDate, khmerDateParts } from "@/lib/khmer";
 import { MadeWith } from "../../islands";
 import { GuestReveal, GuestStagger, GuestStaggerItem } from "../../reveal";
@@ -27,9 +28,8 @@ export function ModernMinimalLayout({ invitation: inv, photos, template, url, gu
   const cover = coverPhoto(inv, photos);
   const date = khmerDateParts(inv.eventDate);
   const hasGallery = galleryPhotos(inv, photos).length > 0;
-  const event = template.eventType === "wedding"
-    ? { km: "សិរីមង្គលអាពាហ៍ពិពាហ៍", en: "Wedding" }
-    : { km: "ពិធីភ្ជាប់ពាក្យ", en: "Engagement" };
+  const type = eventType(template.eventType);
+  const event = { km: type.headingKm, en: type.en };
 
   return (
     <div className="px-7 pt-14 pb-28" style={{ background: bg, color: fg }}>
