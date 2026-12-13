@@ -23,6 +23,7 @@ import { useSmoothScroll } from "@/modules/guest/hooks/useSmoothScroll";
 import { inputClass } from "@/components/ui/field";
 import { BlossomCanopy, DoorArch, PAVILION_SEAL } from "@/components/invitation/PavilionArt";
 import { GildedFrame } from "@/components/invitation/GildedCardArt";
+import { SapphireCrests } from "@/components/invitation/SapphireArt";
 
 /**
  * `demo`: the built-in sample invitation. Views and RSVPs aren't saved, and a "Sample" pill links home.
@@ -125,13 +126,15 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
   }
 
   const opened = doors !== "closed";
+  /** Sapphire Night dresses the action bar and both sheets in its own navy and gold. */
+  const navy = template.theme.layout === "sapphire-night";
 
   return (
     <DoorsOpenContext.Provider value={opened}>
     {/* Wide screens: the template's own colour around the column, so the invitation sits on its paper
         (a soft tint of the accent for white templates). Phones never see it. */}
     <div className="min-h-dvh" style={{ background: template.theme.bg.toUpperCase() === "#FFFFFF" ? `${template.theme.accent}14` : template.theme.bg }}>
-    <div className="relative mx-auto min-h-dvh max-w-[480px] bg-white ring-1 ring-line">
+    <div className={cn("relative mx-auto min-h-dvh max-w-[480px] ring-1 ring-line", navy ? "bg-[#0E1F3A]" : "bg-white")}>
       {/* unslop-anything-ignore focus-removed -- focused by code when the doors open, not by Tab */}
       <main id="invitation" tabIndex={-1} className="outline-none" inert={doors !== "gone"}>{children}</main>
 
@@ -185,26 +188,40 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
 
       {/* Sticky action bar: slides up right after the doors open. */}
       <motion.div
-        className="fixed inset-x-0 bottom-0 z-20 mx-auto flex max-w-[480px] gap-2.5 border-t border-line bg-white px-4 pt-3 pb-[max(1.125rem,env(safe-area-inset-bottom))]"
+        className={cn(
+          "fixed inset-x-0 bottom-0 z-20 mx-auto flex max-w-[480px] gap-2.5 border-t px-4 pt-3 pb-[max(1.125rem,env(safe-area-inset-bottom))]",
+          navy ? "border-gold bg-[#0E1F3A]/95 backdrop-blur-sm" : "border-line bg-white",
+        )}
         inert={doors !== "gone"}
         initial={false}
         animate={{ y: opened ? "0%" : "110%" }}
         transition={{ type: "spring", stiffness: 260, damping: 30, delay: opened ? 0.3 : 0 }}
       >
-        <Button className={cn("min-h-[52px]", hasGift ? "flex-[2]" : "flex-1")} onClick={() => setSheet("rsvp")}>
+        {/* Sapphire Night: a gold reply button with navy ink, as on its Canva cover; the gift button outlined in gold. */}
+        <Button variant={navy ? "gold" : "primary"} className={cn("min-h-[52px]", hasGift ? "flex-[2]" : "flex-1")} onClick={() => setSheet("rsvp")}>
           <MailIcon size={18} />
           {c.rsvp}
         </Button>
-        {hasGift && (
+        {hasGift && (navy ? (
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.97 }}
+            onClick={() => setSheet("gift")}
+            className="flex min-h-[52px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-card border-[1.5px] border-gold bg-[#16305A] px-4 text-[15px] font-semibold text-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          >
+            <GiftIcon size={18} />
+            {c.gift}
+          </motion.button>
+        ) : (
           <Button variant="gold" className="min-h-[52px] flex-1" onClick={() => setSheet("gift")}>
             <GiftIcon size={18} />
             {c.gift}
           </Button>
-        )}
+        ))}
       </motion.div>
 
-      <RsvpSheet open={sheet === "rsvp"} onClose={() => setSheet((s) => (s === "rsvp" ? null : s))} invitation={inv} demo={demo} rsvpsOpen={rsvpsOpen} guest={guest} onGift={hasGift ? () => setSheet("gift") : undefined} />
-      {hasGift && <GiftSheet open={sheet === "gift"} onClose={() => setSheet((s) => (s === "gift" ? null : s))} invitation={inv} />}
+      <RsvpSheet open={sheet === "rsvp"} onClose={() => setSheet((s) => (s === "rsvp" ? null : s))} invitation={inv} demo={demo} rsvpsOpen={rsvpsOpen} guest={guest} onGift={hasGift ? () => setSheet("gift") : undefined} navy={navy} />
+      {hasGift && <GiftSheet open={sheet === "gift"} onClose={() => setSheet((s) => (s === "gift" ? null : s))} invitation={inv} navy={navy} />}
 
       {doors !== "gone" &&
         (openingAnimation ? (
@@ -372,10 +389,34 @@ function readFlag(key: string): boolean {
   }
 }
 
+/** Colours of the RSVP and gift sheets: the app's light sheet, or Sapphire Night's navy and gold (its Canva RSVP page). */
+const SHEET_LIGHT = {
+  body: "text-ink-soft", label: "text-ink-soft", muted: "text-muted", error: "text-maroon",
+  input: inputClass,
+  yesOn: "border-jade bg-jade-soft text-jade-ink", noOn: "border-maroon bg-rose-soft text-maroon", choiceOff: "border-line-strong bg-white text-charcoal",
+  stepper: "border-line-strong bg-white text-maroon",
+  notice: "bg-gold-soft text-gold-ink", alert: "bg-rose-soft text-maroon",
+  thanksBadge: "bg-gold-soft text-maroon", thanksKm: "text-maroon", quiet: "",
+  note: "bg-ivory", save: "bg-maroon text-white hover:bg-maroon-dark",
+};
+const SHEET_NAVY: typeof SHEET_LIGHT = {
+  body: "text-[#F6EBD0]", label: "text-gold-light", muted: "text-[#A9B6CC]", error: "text-[#F2A7A7]",
+  input:
+    "w-full min-w-0 rounded-card border-[1.5px] border-[#3A5480] bg-[#16305A] text-[#F6EBD0] outline-none transition-[border-color,box-shadow] duration-150 " +
+    "placeholder:text-[#7D8BA6] focus:border-gold focus:ring-3 focus:ring-gold/30 aria-invalid:border-[#F2A7A7]",
+  yesOn: "border-gold bg-[#24406E] text-gold-light", noOn: "border-gold bg-[#24406E] text-gold-light", choiceOff: "border-[#3A5480] bg-[#16305A] text-[#F6EBD0]",
+  stepper: "border-[#3A5480] bg-[#16305A] text-gold-light",
+  notice: "border border-gold/40 bg-[#16305A] text-gold-light", alert: "border border-[#F2A7A7]/50 bg-[#16305A] text-[#F2A7A7]",
+  thanksBadge: "border border-gold/60 bg-[#16305A] text-gold-light", thanksKm: "text-gold-light",
+  quiet: "border-[1.5px] border-gold/60 bg-transparent text-gold-light",
+  note: "border border-gold/30 bg-[#16305A] text-[#F6EBD0]", save: "bg-gold text-[#0E1F3A] hover:bg-gold-light",
+};
+
 function RsvpSheet({
-  open, onClose, invitation: inv, demo, rsvpsOpen, guest, onGift,
-}: { open: boolean; onClose: () => void; invitation: Invitation; demo: boolean; rsvpsOpen: boolean; guest?: InvitedGuest; onGift?: () => void }) {
+  open, onClose, invitation: inv, demo, rsvpsOpen, guest, onGift, navy = false,
+}: { open: boolean; onClose: () => void; invitation: Invitation; demo: boolean; rsvpsOpen: boolean; guest?: InvitedGuest; onGift?: () => void; navy?: boolean }) {
   const c = useContent(guestContent);
+  const t = navy ? SHEET_NAVY : SHEET_LIGHT;
   const { lang } = useLanguage();
   // A personal link pre-fills the guest's own name (they can still change it).
   const [name, setName] = useState(guest?.nameKm ?? "");
@@ -446,6 +487,7 @@ function RsvpSheet({
       open={open}
       onClose={close}
       dialogOnDesktop
+      tone={navy ? "navy" : "light"}
       title={sentName ? undefined : closed ? c.rsvpClosedTitle : c.rsvpTitle}
       label={c.thanksLabel}
       closeLabel={c.close}
@@ -465,29 +507,42 @@ function RsvpSheet({
               <path d="M12 2c3 4 3 8 0 12-3-4-3-8 0-12z" fill={p.color} />
             </svg>
           ))}
-          <motion.div variants={popIn} initial="hidden" animate="show" className="flex size-[84px] items-center justify-center rounded-full bg-gold-soft text-maroon">
+          <motion.div variants={popIn} initial="hidden" animate="show" className={cn("flex size-[84px] items-center justify-center rounded-full", t.thanksBadge)}>
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
               <path d="M12 3c2 3 2 6 0 9-2-3-2-6 0-9z" />
               <path d="M12 12c3-2 6-2 8 0-3 2-6 2-8 0z" />
               <path d="M12 12c-3-2-6-2-8 0 3 2 6 2 8 0z" />
             </svg>
           </motion.div>
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.4, ease: EASE }} lang="km" className="font-moul text-xl leading-[1.9] text-maroon">សូមអរគុណ</motion.div>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.4, ease: EASE }} lang="km" className={cn("font-moul text-xl leading-[1.9]", t.thanksKm)}>សូមអរគុណ</motion.div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.4, ease: EASE }} lang="en" className="font-serif text-xl italic">Thank you, {sentName}!</motion.div>
-          <p className="max-w-[280px] text-sm text-muted">{attending ? c.thanksYes : c.thanksNo}</p>
-          <Button variant="secondary" className="mt-2.5 min-w-[200px]" onClick={close}>{c.backInv}</Button>
-          {onGift && <Button variant="gold" className="min-w-[200px]" onClick={onGift}>{c.sendGift}</Button>}
+          <p className={cn("max-w-[280px] text-sm", t.muted)}>{attending ? c.thanksYes : c.thanksNo}</p>
+          {navy ? (
+            <>
+              <button type="button" className={cn("mt-2.5 min-h-12 min-w-[200px] cursor-pointer rounded-card px-5 text-[15px] font-semibold", t.quiet)} onClick={close}>{c.backInv}</button>
+              {onGift && <Button variant="gold" className="min-w-[200px]" onClick={onGift}>{c.sendGift}</Button>}
+            </>
+          ) : (
+            <>
+              <Button variant="secondary" className="mt-2.5 min-w-[200px]" onClick={close}>{c.backInv}</Button>
+              {onGift && <Button variant="gold" className="min-w-[200px]" onClick={onGift}>{c.sendGift}</Button>}
+            </>
+          )}
         </div>
       ) : closed ? (
         <div role="status" className="flex flex-col gap-3 pb-2">
-          <p className="text-sm leading-[1.7] text-ink-soft">{c.rsvpClosed}</p>
-          <Button variant="secondary" fullWidth onClick={close}>{c.backInv}</Button>
+          <p className={cn("text-sm leading-[1.7]", t.body)}>{c.rsvpClosed}</p>
+          {navy ? (
+            <button type="button" className={cn("min-h-12 w-full cursor-pointer rounded-card px-5 text-[15px] font-semibold", t.quiet)} onClick={close}>{c.backInv}</button>
+          ) : (
+            <Button variant="secondary" fullWidth onClick={close}>{c.backInv}</Button>
+          )}
         </div>
       ) : (
         <form onSubmit={submit} noValidate className="flex flex-col gap-3">
-          {repliedBefore && <p className="rounded-card bg-gold-soft px-3 py-2 text-[13px] leading-[1.7] text-gold-ink">{c.alreadyReplied}</p>}
+          {repliedBefore && <p className={cn("rounded-card px-3 py-2 text-[13px] leading-[1.7]", t.notice)}>{c.alreadyReplied}</p>}
           <div>
-            <label htmlFor="rsvp-name" className="text-[13px] font-semibold text-ink-soft">{c.name}</label>
+            <label htmlFor="rsvp-name" className={cn("text-[13px] font-semibold", t.label)}>{c.name}</label>
             <input
               id="rsvp-name"
               value={name}
@@ -499,9 +554,9 @@ function RsvpSheet({
               required
               aria-invalid={touched && !nameOk}
               aria-describedby={touched && !nameOk ? "rsvp-name-err" : undefined}
-              className={cn(inputClass, "min-h-[50px] px-3 text-[15px]")}
+              className={cn(t.input, "min-h-[50px] px-3 text-[15px]")}
             />
-            {touched && !nameOk && <p id="rsvp-name-err" className="mt-1 text-[13px] text-maroon">{c.nameRequired}</p>}
+            {touched && !nameOk && <p id="rsvp-name-err" className={cn("mt-1 text-[13px]", t.error)}>{c.nameRequired}</p>}
           </div>
 
           <div role="group" aria-label={c.rsvpTitle} className="flex gap-2.5">
@@ -516,7 +571,7 @@ function RsvpSheet({
                   whileTap={{ scale: 0.96 }}
                   className={cn(
                     "flex min-h-16 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-card border-2 text-[15px] font-bold transition-colors",
-                    on ? (yes ? "border-jade bg-jade-soft text-jade-ink" : "border-maroon bg-rose-soft text-maroon") : "border-line-strong bg-white text-charcoal",
+                    on ? (yes ? t.yesOn : t.noOn) : t.choiceOff,
                   )}
                 >
                   <motion.span animate={on ? { scale: [1, 1.25, 1] } : { scale: 1 }} transition={{ duration: 0.35 }}>
@@ -539,15 +594,15 @@ function RsvpSheet({
                 className="overflow-hidden"
               >
                 <div className="flex items-center justify-between">
-                  <span id="party-label" className="text-sm font-semibold">{c.people}</span>
+                  <span id="party-label" className={cn("text-sm font-semibold", t.body)}>{c.people}</span>
                   <div className="flex items-center gap-3" role="group" aria-labelledby="party-label">
-                    <motion.button whileTap={{ scale: 0.9 }} type="button" onClick={() => setParty((n) => Math.max(1, n - 1))} aria-disabled={party <= 1} aria-label={c.fewer} className="size-12 cursor-pointer rounded-card border-[1.5px] border-line-strong bg-white text-[22px] text-maroon aria-disabled:opacity-40">−</motion.button>
+                    <motion.button whileTap={{ scale: 0.9 }} type="button" onClick={() => setParty((n) => Math.max(1, n - 1))} aria-disabled={party <= 1} aria-label={c.fewer} className={cn("size-12 cursor-pointer rounded-card border-[1.5px] text-[22px] aria-disabled:opacity-40", t.stepper)}>−</motion.button>
                     <output aria-live="polite" className="min-w-7 overflow-hidden text-center text-xl font-bold">
                       <motion.span key={party} className="inline-block" initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 500, damping: 30 }}>
                         {formatNumber(party, lang)}
                       </motion.span>
                     </output>
-                    <motion.button whileTap={{ scale: 0.9 }} type="button" onClick={() => setParty((n) => Math.min(10, n + 1))} aria-disabled={party >= 10} aria-label={c.more} className="size-12 cursor-pointer rounded-card border-[1.5px] border-line-strong bg-white text-[22px] text-maroon aria-disabled:opacity-40">+</motion.button>
+                    <motion.button whileTap={{ scale: 0.9 }} type="button" onClick={() => setParty((n) => Math.min(10, n + 1))} aria-disabled={party >= 10} aria-label={c.more} className={cn("size-12 cursor-pointer rounded-card border-[1.5px] text-[22px] aria-disabled:opacity-40", t.stepper)}>+</motion.button>
                   </div>
                 </div>
               </motion.div>
@@ -555,7 +610,7 @@ function RsvpSheet({
           </AnimatePresence>
 
           <div>
-            <label htmlFor="rsvp-msg" className="text-[13px] font-semibold text-ink-soft">{c.msg}</label>
+            <label htmlFor="rsvp-msg" className={cn("text-[13px] font-semibold", t.label)}>{c.msg}</label>
             <textarea
               id="rsvp-msg"
               value={message}
@@ -563,49 +618,60 @@ function RsvpSheet({
               placeholder={c.msgPh}
               rows={3}
               maxLength={500}
-              className={cn(inputClass, "min-h-[72px] resize-none px-3 py-2.5 text-[15px]")}
+              className={cn(t.input, "min-h-[72px] resize-none px-3 py-2.5 text-[15px]")}
             />
           </div>
           {sendError && (
-            <p role="alert" className="rounded-card bg-rose-soft px-3 py-2 text-[13px] text-maroon">
+            <p role="alert" className={cn("rounded-card px-3 py-2 text-[13px]", t.alert)}>
               {sendError === "busy" ? c.rsvpBusy : c.sendFailed}
             </p>
           )}
-          <Button type="submit" fullWidth disabled={sending} className="min-h-[52px]">{sending ? c.sending : c.send}</Button>
+          <Button type="submit" variant={navy ? "gold" : "primary"} fullWidth disabled={sending} className="min-h-[52px]">{sending ? c.sending : c.send}</Button>
         </form>
       )}
     </BottomSheet>
   );
 }
 
-function GiftSheet({ open, onClose, invitation: inv }: { open: boolean; onClose: () => void; invitation: Invitation }) {
+function GiftSheet({ open, onClose, invitation: inv, navy = false }: { open: boolean; onClose: () => void; invitation: Invitation; navy?: boolean }) {
   const c = useContent(guestContent);
+  const t = navy ? SHEET_NAVY : SHEET_LIGHT;
   return (
-    <BottomSheet dialogOnDesktop open={open} onClose={onClose} title={c.giftTitle} closeLabel={c.close}>
+    <BottomSheet dialogOnDesktop open={open} onClose={onClose} title={c.giftTitle} closeLabel={c.close} tone={navy ? "navy" : "light"}>
       <div className="flex flex-col items-center gap-2.5">
-        <img
-          src={inv.giftQrUrl!}
-          alt={c.qrAlt}
-          className="w-[250px] rounded-[14px] border border-line shadow-[0_4px_16px_rgba(43,43,43,0.08)]"
-        />
-        <p className="text-center text-[13px] text-muted">{c.scan}</p>
+        {navy ? (
+          // Sapphire Night: the QR on an ivory card between the gold crests, as on its Canva gift page.
+          <div className="relative mt-14 mb-14">
+            <SapphireCrests />
+            <div className="rounded-[14px] bg-ivory p-3 shadow-[0_0_0_2px_rgba(201,162,75,0.9)]">
+              <img src={inv.giftQrUrl!} alt={c.qrAlt} className="w-[230px] rounded-[8px]" />
+            </div>
+          </div>
+        ) : (
+          <img
+            src={inv.giftQrUrl!}
+            alt={c.qrAlt}
+            className="w-[250px] rounded-[14px] border border-line shadow-[0_4px_16px_rgba(43,43,43,0.08)]"
+          />
+        )}
+        <p className={cn("text-center text-[13px]", t.muted)}>{c.scan}</p>
         {(inv.giftNoteKm || inv.giftNoteEn) && (
-          <div className="w-full rounded-card bg-ivory px-3.5 py-2.5 text-center text-sm">
+          <div className={cn("w-full rounded-card px-3.5 py-2.5 text-center text-sm", t.note)}>
             {inv.giftNoteKm && <div lang="km">{inv.giftNoteKm}</div>}
-            {inv.giftNoteEn && <div lang="en" className="text-[13px] text-muted">{inv.giftNoteEn}</div>}
+            {inv.giftNoteEn && <div lang="en" className={cn("text-[13px]", t.muted)}>{inv.giftNoteEn}</div>}
           </div>
         )}
         <button
           type="button"
           onClick={() => void saveImage(inv.giftQrUrl!, `khqr-${inv.slug}`)}
-          className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-card bg-maroon px-5 text-[15px] font-semibold text-white hover:bg-maroon-dark"
+          className={cn("flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-card px-5 text-[15px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold", t.save)}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <path d="M12 3v12M7 10l5 5 5-5M4 21h16" />
           </svg>
           {c.save}
         </button>
-        <p className="text-center text-[11px] text-muted">{c.never}</p>
+        <p className={cn("text-center text-[11px]", t.muted)}>{c.never}</p>
       </div>
     </BottomSheet>
   );

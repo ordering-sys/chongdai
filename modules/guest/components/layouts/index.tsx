@@ -5,6 +5,7 @@ import { ModernMinimalLayout } from "./modern-minimal/ModernMinimalLayout";
 import { PalmScrollLayout } from "./palm-scroll/PalmScrollLayout";
 import { PhotoStoryLayout } from "./photo-story/PhotoStoryLayout";
 import { PavilionLayout } from "./pavilion/PavilionLayout";
+import { SapphireNightLayout } from "./sapphire-night/SapphireNightLayout";
 import { RoyalFrameLayout } from "./royal-frame/RoyalFrameLayout";
 import type { LayoutProps } from "./types";
 
@@ -25,6 +26,8 @@ export function layoutIdFor(template: Template): LayoutId {
 /** Renders the given layout. A switch, not a lookup table, so React sees static components. */
 export function InvitationLayout({ layout, ...props }: LayoutProps & { layout: LayoutId }) {
   switch (layout) {
+    case "sapphire-night":
+      return <SapphireNightLayout {...props} />;
     case "gilded-card":
       return <GildedCardLayout {...props} />;
     case "photo-story":

@@ -1,21 +1,16 @@
 import { getInvitedGuest, getMusicTrackUrl, getPublishedBySlug, listLiveSlugs, type EndedInvitation } from "@/lib/data/server";
 import type { InvitedGuest } from "@/modules/guest/lib/greeting";
-import { sampleInvitation, type Invitation, type Photo, type Tier } from "@/lib/mock-data";
+import { sampleInvitation, samplePhotos, type Invitation, type Photo, type Tier } from "@/lib/mock-data";
 
 /**
  * The landing page's "see a sample" link (/i/dara-sophea). It isn't in the database,
  * so it's served from the static demo data. Its song is the "special-someone" track's url
  * from the music_tracks table.
- * Six placeholder photos live in public/sample/.
+ * Its six example photos are `samplePhotos` (public/sample/couple-*.webp).
  */
 const SAMPLE = {
   invitation: sampleInvitation satisfies Invitation,
-  photos: [1, 2, 3, 4, 5, 6].map((n): Photo => ({
-    id: `photo_s${n}`,
-    invitationId: sampleInvitation.id,
-    url: `/sample/photo-${n}.svg`,
-    position: n - 1,
-  })),
+  photos: samplePhotos.map((p): Photo => ({ ...p, invitationId: sampleInvitation.id })),
 };
 
 export type FoundInvitation =

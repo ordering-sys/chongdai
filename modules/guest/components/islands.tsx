@@ -7,11 +7,13 @@ import { useToast } from "@/components/ui/Toast";
 import { buildIcs, directionsUrl } from "@/modules/guest/lib/calendar";
 import { useContent } from "@/lib/i18n";
 import type { Invitation } from "@/lib/mock-data";
+import { cn } from "@/lib/cn";
 import { guestContent } from "@/modules/guest/content";
 
 /** Small client pieces inside the server-rendered invitation (labels follow the KH/EN toggle). */
 
-export function AddToCalendar({ invitation, url }: { invitation: Invitation; url: string }) {
+/** `tone="navy"`: gold outline on navy, for Sapphire Night. */
+export function AddToCalendar({ invitation, url, tone = "light" }: { invitation: Invitation; url: string; tone?: "light" | "navy" }) {
   const c = useContent(guestContent);
   const { showToast } = useToast();
   function download() {
@@ -27,7 +29,10 @@ export function AddToCalendar({ invitation, url }: { invitation: Invitation; url
     <button
       type="button"
       onClick={download}
-      className="mx-auto mt-3.5 flex min-h-11 cursor-pointer items-center gap-2 rounded-card border-[1.5px] border-maroon bg-white px-5 text-[13px] font-semibold text-maroon hover:bg-sand-light"
+      className={cn(
+        "mx-auto mt-3.5 flex min-h-11 cursor-pointer items-center gap-2 rounded-card border-[1.5px] px-5 text-[13px] font-semibold",
+        tone === "navy" ? "border-gold/70 bg-transparent text-gold-light hover:bg-white/5" : "border-maroon bg-white text-maroon hover:bg-sand-light",
+      )}
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
         <rect x="3" y="5" width="18" height="16" rx="2" />
@@ -38,14 +43,17 @@ export function AddToCalendar({ invitation, url }: { invitation: Invitation; url
   );
 }
 
-export function DirectionsLink({ invitation }: { invitation: Invitation }) {
+export function DirectionsLink({ invitation, tone = "light" }: { invitation: Invitation; tone?: "light" | "navy" }) {
   const c = useContent(guestContent);
   return (
     <a
       href={directionsUrl(invitation)}
       target="_blank"
       rel="noreferrer"
-      className="mt-2.5 flex min-h-[46px] items-center justify-center gap-2 rounded-card bg-maroon px-5 text-[15px] font-semibold text-white no-underline hover:bg-maroon-dark"
+      className={cn(
+        "mt-2.5 flex min-h-[46px] items-center justify-center gap-2 rounded-card px-5 text-[15px] font-semibold no-underline",
+        tone === "navy" ? "bg-[#0E1F3A] text-gold-light hover:bg-[#16305A]" : "bg-maroon text-white hover:bg-maroon-dark",
+      )}
     >
       <PinIcon size={18} />
       {c.directions}
@@ -53,13 +61,13 @@ export function DirectionsLink({ invitation }: { invitation: Invitation }) {
   );
 }
 
-export function MadeWith() {
+export function MadeWith({ tone = "light" }: { tone?: "light" | "dark" }) {
   const c = useContent(guestContent);
   return (
-    <div className="flex items-center justify-center gap-1.5 px-4 pt-[22px] pb-2 text-xs text-muted">
+    <div className={cn("flex items-center justify-center gap-1.5 px-4 pt-[22px] pb-2 text-xs", tone === "dark" ? "text-white/60" : "text-muted")}>
       {c.madeWith}
       <Link href="/" aria-label="ចងដៃ Chongdai" className="flex min-h-11 items-center">
-        <Image src="/brand/logo-horizontal-on-light.svg" alt="" width={384} height={136} unoptimized className="h-8 w-auto" />
+        <Image src={tone === "dark" ? "/brand/logo-horizontal-on-dark.svg" : "/brand/logo-horizontal-on-light.svg"} alt="" width={384} height={136} unoptimized className="h-8 w-auto" />
       </Link>
     </div>
   );

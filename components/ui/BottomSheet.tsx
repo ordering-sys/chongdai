@@ -20,6 +20,11 @@ type BottomSheetProps = {
    * sheet sliding up from the bottom. Phones always get the sheet. Used for host forms.
    */
   dialogOnDesktop?: boolean;
+  /**
+   * Panel colours. "light" (default) is the app's white sheet. "navy" is for dark
+   * invitation templates (Sapphire Night): navy panel, gold title and close button.
+   */
+  tone?: "light" | "navy";
 };
 
 /** Must match Tailwind's `sm` breakpoint used in the classes below. */
@@ -31,7 +36,7 @@ const MODAL_QUERY = "(min-width: 640px)";
  * The panel springs in, and slides back down before the dialog closes.
  */
 export function BottomSheet({
-  open, onClose, title, label, closeLabel = "Close", children, className, dialogOnDesktop = false,
+  open, onClose, title, label, closeLabel = "Close", children, className, dialogOnDesktop = false, tone = "light",
 }: BottomSheetProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const [panel, animate] = useAnimate<HTMLDivElement>();
@@ -92,16 +97,17 @@ export function BottomSheet({
         ref={panel}
         style={{ y: "100%" }}
         className={cn(
-          "max-h-[90dvh] overflow-y-auto rounded-t-[22px] bg-white px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-sheet",
+          "max-h-[90dvh] overflow-y-auto rounded-t-[22px] px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-sheet",
           dialogOnDesktop && "sm:max-h-[85dvh] sm:rounded-[22px] sm:px-6 sm:pt-5 sm:pb-6",
+          tone === "navy" ? "border-t-2 border-gold bg-[#0E1F3A] text-[#F6EBD0]" : "bg-white",
           className,
         )}
       >
         {/* Grab handle: sheets only. */}
-        <div aria-hidden className={cn("mx-auto mb-3 h-1 w-10 rounded-full bg-line-strong", dialogOnDesktop && "sm:hidden")} />
+        <div aria-hidden className={cn("mx-auto mb-3 h-1 w-10 rounded-full", tone === "navy" ? "bg-gold/60" : "bg-line-strong", dialogOnDesktop && "sm:hidden")} />
         <div className="mb-3 flex items-center justify-between gap-3">
           {title ? (
-            <h2 id={titleId} className="text-lg font-bold">
+            <h2 id={titleId} className={tone === "navy" ? "font-moul text-[17px] leading-[1.9] text-gold-light" : "text-lg font-bold"}>
               {title}
             </h2>
           ) : (
@@ -112,7 +118,7 @@ export function BottomSheet({
             onClick={onClose}
             aria-label={closeLabel}
             whileTap={{ scale: 0.9, rotate: -90 }}
-            className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-sand-light text-charcoal"
+            className={cn("flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full", tone === "navy" ? "border border-gold/50 bg-[#16305A] text-gold-light" : "bg-sand-light text-charcoal")}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <path d="M6 6l12 12M18 6L6 18" />

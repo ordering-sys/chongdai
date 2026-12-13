@@ -4,7 +4,7 @@ import { DirectionsLink } from "../islands";
 import { hasMapPin } from "./helpers";
 
 /** Read-only map (when pinned), venue name and address in both languages, and directions. */
-export function VenueDetails({ invitation: inv }: { invitation: Invitation }) {
+export function VenueDetails({ invitation: inv, tone }: { invitation: Invitation; tone?: "light" | "navy" }) {
   return (
     <>
       {hasMapPin(inv) && (
@@ -18,7 +18,7 @@ export function VenueDetails({ invitation: inv }: { invitation: Invitation }) {
           {inv.venueAddressKm && inv.venueAddressEn && " · "}
           <span lang="en">{inv.venueAddressEn}</span>
         </div>
-        <DirectionsLink invitation={inv} />
+        <DirectionsLink invitation={inv} tone={tone} />
       </div>
     </>
   );

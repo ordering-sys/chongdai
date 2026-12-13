@@ -67,8 +67,9 @@ export type Template = {
  * "gilded-card": an ivory A5 card, double square gold rule with corner flourishes, navy ink (Gilded Card).
  * "photo-story": full-width photo chapters (couple, day, place) with the details on white between them.
  * "modern-minimal": large type, white space, a huge Khmer day numeral, hairline dividers, almost no ornament.
+ * "sapphire-night": deep navy, faint Khmer flower pattern, gold flourishes, ivory panels in crested gold frames (Sapphire Night).
  */
-export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal"] as const;
+export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night"] as const;
 export type TemplateLayout = (typeof TEMPLATE_LAYOUTS)[number];
 
 const t = (
@@ -92,6 +93,7 @@ export const templates: Template[] = [
   t("rose", "កុលាបសូត្រ", "Silk Rose", "engagement", "basic", "#F2DCD7", "#2B2B2B", "#8E3B46", "#FFFFFF"),
   t("pavilion", "ពន្លាពណ៌ផ្កាឈូក", "Blush Pavilion", "wedding", "premium", "#F7D7D3", "#2B2B2B", "#7A5A16", "#FFFFFF", "pavilion"),
   t("gilded", "លិខិតមាស", "Gilded Card", "wedding", "premium", "#FBF7EE", "#1F2A44", "#B08D3C", "#FFFFFF", "gilded-card"),
+  t("sapphire", "រាត្រីត្បូងនីល", "Sapphire Night", "engagement", "premium", "#0E1F3A", "#F6EBD0", "#C9A24B", "#2B2B2B", "sapphire-night"),
 ];
 
 export type ScheduleItem = { id?: string; time: string; titleKm: string; titleEn: string };
@@ -144,6 +146,17 @@ export const musicTracks: MusicTrack[] = [
 ];
 
 /** Demo invitation for the landing page, template art and editor placeholders. */
+/**
+ * The sample couple's six example photos (public/sample/couple-*.webp, cut from the
+ * Sapphire Night Canva design). Shown on /i/dara-sophea and in the template preview.
+ */
+export const samplePhotos: Photo[] = [1, 2, 3, 4, 5, 6].map((n) => ({
+  id: `photo_s${n}`,
+  invitationId: "inv_dara_sophea",
+  url: `/sample/couple-${n}.webp`,
+  position: n - 1,
+}));
+
 export const sampleInvitation: Invitation = {
   id: "inv_dara_sophea",
   userId: "user_dara",

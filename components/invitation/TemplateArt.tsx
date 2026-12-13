@@ -47,7 +47,7 @@ export function TemplateThumb({
     <div className={cn("rounded-lg", s.pad, className)} style={{ background: bg, ...style }} aria-hidden>
       <div
         className="relative flex h-full flex-col items-center justify-center gap-0.5 rounded-md border p-1.5 text-center"
-        style={{ borderColor: accent, color: fg, ...(template.theme.layout === "palm-scroll" && { background: `${PALM_FIBRES}, ${PALM_PAPER}` }) }}
+        style={{ borderColor: accent, color: fg, ...(template.theme.layout === "sapphire-night" && { backgroundImage: "linear-gradient(rgba(14,31,58,0.88), rgba(14,31,58,0.88)), url(/templates/sapphire/pattern.webp)", backgroundSize: "auto, 60px auto" }), ...(template.theme.layout === "palm-scroll" && { background: `${PALM_FIBRES}, ${PALM_PAPER}` }) }}
       >
         {/* Palm-Leaf Scroll (paper set on the box above): a roller at the top and bottom. */}
         {template.theme.layout === "palm-scroll" && (
