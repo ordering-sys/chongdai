@@ -1,0 +1,29 @@
+import { inputClass } from "@/components/ui/field";
+
+/** Colours of the RSVP and gift sheets: the app's light sheet, or navy and gold (a design's `chrome.tone`). */
+export const SHEET_LIGHT = {
+  body: "text-ink-soft", label: "text-ink-soft", muted: "text-muted", error: "text-maroon",
+  input: inputClass,
+  yesOn: "border-jade bg-jade-soft text-jade-ink", noOn: "border-maroon bg-rose-soft text-maroon", choiceOff: "border-line-strong bg-white text-charcoal",
+  stepper: "border-line-strong bg-white text-maroon",
+  notice: "bg-gold-soft text-gold-ink", alert: "bg-rose-soft text-maroon",
+  thanksBadge: "bg-gold-soft text-maroon", thanksKm: "text-maroon", quiet: "",
+  note: "bg-ivory", save: "bg-maroon text-white hover:bg-maroon-dark",
+};
+export const SHEET_NAVY: typeof SHEET_LIGHT = {
+  body: "text-[#F6EBD0]", label: "text-gold-light", muted: "text-[#A9B6CC]", error: "text-[#F2A7A7]",
+  input:
+    "w-full min-w-0 rounded-card border-[1.5px] border-[#3A5480] bg-[#16305A] text-[#F6EBD0] outline-none transition-[border-color,box-shadow] duration-150 " +
+    "placeholder:text-[#7D8BA6] focus:border-gold focus:ring-3 focus:ring-gold/30 aria-invalid:border-[#F2A7A7]",
+  yesOn: "border-gold bg-[#24406E] text-gold-light", noOn: "border-gold bg-[#24406E] text-gold-light", choiceOff: "border-[#3A5480] bg-[#16305A] text-[#F6EBD0]",
+  stepper: "border-[#3A5480] bg-[#16305A] text-gold-light",
+  notice: "border border-gold/40 bg-[#16305A] text-gold-light", alert: "border border-[#F2A7A7]/50 bg-[#16305A] text-[#F2A7A7]",
+  thanksBadge: "border border-gold/60 bg-[#16305A] text-gold-light", thanksKm: "text-gold-light",
+  quiet: "border-[1.5px] border-gold/60 bg-transparent text-gold-light",
+  note: "border border-gold/30 bg-[#16305A] text-[#F6EBD0]", save: "bg-gold text-[#0E1F3A] hover:bg-gold-light",
+};
+
+export type SheetTheme = typeof SHEET_LIGHT;
+
+/** The sheet colours for a design's `chrome.tone`. */
+export const sheetTheme = (navy: boolean): SheetTheme => (navy ? SHEET_NAVY : SHEET_LIGHT);

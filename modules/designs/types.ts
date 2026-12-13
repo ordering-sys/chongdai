@@ -27,6 +27,26 @@ export type ThumbSpec = {
   Custom?: ComponentType<{ size: ThumbSize; className?: string; style?: CSSProperties }>;
 };
 
+export type DoorSide = "left" | "right";
+
+/**
+ * The opening doors (Premium) for a design. Unset fields use the shared doors:
+ * flat panels in the template colour that slide apart, each with a ruled line,
+ * and a round seal with the couple's initials.
+ */
+export type DoorsSpec = {
+  /** Background of each door panel. */
+  panelBg?: (side: DoorSide, theme: Template["theme"]) => string;
+  /** Replaces the ruled line drawn on each panel. */
+  Panel?: ComponentType<{ side: DoorSide; accent: string }>;
+  /** Doors swing open on hinges (3D) instead of sliding apart. */
+  hinged?: boolean;
+  /** Drawn over the doors, e.g. a canopy; fades away as they open. Must be a client component. */
+  Overlay?: ComponentType<{ opening: boolean }>;
+  /** Colours of the seal and of the initials on it. */
+  seal?: (theme: Template["theme"]) => { background: string; borderColor: string; ink: string };
+};
+
 /**
  * One invitation design: what the rest of the app needs to know about it.
  * Each design folder's `index.ts` exports one, listed in `registry.ts`.
@@ -49,6 +69,8 @@ export type DesignManifest = {
     /** Frames the gift KHQR (drawn round an ivory card holding it). */
     GiftQrFrame?: ComponentType;
   };
+  /** The opening doors (Premium); the shared doors if unset. */
+  doors?: DoorsSpec;
   /** The opening card in previews (pay screen, editor preview); the shared one if unset. */
   CoverCard?: ComponentType<{ invitation: Invitation; className?: string }>;
 };

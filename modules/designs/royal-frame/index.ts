@@ -1,4 +1,5 @@
 import type { DesignManifest } from "../types";
+import { royalFrameDoors } from "./Doors";
 import { royalFrameThumb } from "./Thumb";
 
 export const royalFrame: DesignManifest = {
@@ -6,4 +7,5 @@ export const royalFrame: DesignManifest = {
   nameEn: "Royal Frame",
   eventTypes: ["wedding"],
   thumb: royalFrameThumb,
+  doors: royalFrameDoors,
 };

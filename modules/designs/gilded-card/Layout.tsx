@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { eventType } from "@/lib/event-types";
 import { formatEnglishDate, formatKhmerDate, formatTime } from "@/lib/khmer";
 import { AddToCalendar, MadeWith } from "@/modules/guest/components/islands";
@@ -64,12 +65,12 @@ export function GildedCardLayout({ invitation: inv, photos, template, url, guest
           {/* Date, time and venue in one ruled band, Khmer first in each column. */}
           <GildedBand accent={accent}>
             {[
-              <>
+              <Fragment key="date">
                 <span className={label} style={{ color: accent }}><span lang="km">ថ្ងៃ</span> · <span lang="en">Date</span></span>
                 <span lang="km" className="text-[13px] leading-[1.8] font-semibold">{formatKhmerDate(inv.eventDate)}</span>
                 <span lang="en" className="text-[11px] opacity-75">{formatEnglishDate(inv.eventDate)}</span>
-              </>,
-              <>
+              </Fragment>,
+              <Fragment key="time">
                 <span className={label} style={{ color: accent }}><span lang="km">ម៉ោង</span> · <span lang="en">Time</span></span>
                 {inv.startTime ? (
                   <>
@@ -79,12 +80,12 @@ export function GildedCardLayout({ invitation: inv, photos, template, url, guest
                 ) : (
                   <span className="text-[13px]">—</span>
                 )}
-              </>,
-              <>
+              </Fragment>,
+              <Fragment key="venue">
                 <span className={label} style={{ color: accent }}><span lang="km">ទីកន្លែង</span> · <span lang="en">Venue</span></span>
                 <span lang="km" className="text-[13px] leading-[1.8] font-semibold break-words">{inv.venueNameKm || inv.venueNameEn || "—"}</span>
                 {inv.venueNameEn && inv.venueNameKm && <span lang="en" className="text-[11px] break-words opacity-75">{inv.venueNameEn}</span>}
-              </>,
+              </Fragment>,
             ]}
           </GildedBand>
           <GildedRise delay={1}>

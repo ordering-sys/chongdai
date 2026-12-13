@@ -1,4 +1,5 @@
 import type { DesignManifest } from "../types";
+import { gildedCardDoors } from "./Doors";
 import { gildedCardThumb } from "./Thumb";
 
 export const gildedCard: DesignManifest = {
@@ -6,4 +7,5 @@ export const gildedCard: DesignManifest = {
   nameEn: "Gilded Card",
   eventTypes: ["wedding"],
   thumb: gildedCardThumb,
+  doors: gildedCardDoors,
 };

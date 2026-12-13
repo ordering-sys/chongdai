@@ -26,9 +26,10 @@ modules/designs/
   layouts.tsx       every design's page (InvitationLayout)
   shared/           TemplateThumb, InvitationCover, PreviewDialog
   <id>/
-    index.ts        manifest: id, name, eventTypes, thumb, optional chrome and CoverCard
+    index.ts        manifest: id, name, eventTypes, thumb, optional doors, chrome and CoverCard
     Layout.tsx      the guest invitation page
     Thumb.tsx       how its card looks in the picker and on the landing page
+    Doors.tsx       how its opening doors differ from the shared ones (optional, Premium)
     art.tsx         its ornaments (optional)
     README.md       where the artwork came from, notes (optional)
 public/templates/<id>/   its images
@@ -39,7 +40,8 @@ The pages are listed in `layouts.tsx`, apart from `registry.ts`, so screens that
 ## Rules
 
 - A design's files import shared blocks from `@/modules/guest/components/sections`, `islands` and `reveal`, and its own files with `./`. They never import another design's folder.
-- Shared files (`GuestShell`, `BottomSheet`, `sections/`) never check a design's id. A design that needs a different bar, sheet or QR frame says so in its manifest (`chrome`).
+- Shared files (`GuestShell`, `opening/Doors`, `sheets/`, `BottomSheet`, `sections/`) never check a design's id. A design that needs different doors says so in its manifest's `doors`; a different bar, sheets or QR frame in `chrome`.
+- A manifest is read on the server too, so `index.ts`, `Thumb.tsx` and `Doors.tsx` have no `"use client"`. A piece that needs the browser (motion, state) goes in its own `"use client"` file, like `pavilion/DoorsCanopy.tsx`.
 - Event wording (titles, the invitation sentence, labels) comes from `lib/event-types.ts`; never write `eventType === "wedding" ? … : …`.
 - Every layout keeps the `data-preview-section` markers (`card`, `schedule`, `gallery`, `venue`) so the editor's preview can scroll to them.
 - Khmer text needs a line height of at least 1.6.
@@ -57,3 +59,14 @@ The pages are listed in `layouts.tsx`, apart from `registry.ts`, so screens that
 1. Add an entry to `EVENT_TYPES` in `lib/event-types.ts` (labels, heading, ceremony, invitation sentence).
 2. Add a migration if the database checks the type, and update `lib/supabase/database.types.ts`.
 3. Add the type to the `eventTypes` of each design that suits it, and to the table above.
+
+## The guest page around a design
+
+```
+modules/guest/components/
+  GuestShell.tsx        doors state, music, language toggle, the RSVP / gift bar
+  opening/              PlainCover (Basic), Doors (Premium), CoverGreeting
+  sheets/               RsvpSheet, GiftSheet, sheet-theme (light / navy colours)
+  sections/             blocks designs share (names, schedule, photos, map)
+  islands.tsx, reveal.tsx
+```

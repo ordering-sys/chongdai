@@ -1,5 +1,6 @@
 import type { DesignManifest } from "../types";
 import { PavilionCoverCard } from "./Cover";
+import { pavilionDoors } from "./Doors";
 import { pavilionThumb } from "./Thumb";
 
 export const pavilion: DesignManifest = {
@@ -7,5 +8,6 @@ export const pavilion: DesignManifest = {
   nameEn: "Blush Pavilion",
   eventTypes: ["wedding"],
   thumb: pavilionThumb,
+  doors: pavilionDoors,
   CoverCard: PavilionCoverCard,
 };

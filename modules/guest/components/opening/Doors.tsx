@@ -1,0 +1,91 @@
+"use client";
+
+import { motion } from "motion/react";
+import { EASE } from "@/components/motion/Motion";
+import { cn } from "@/lib/cn";
+import { eventType } from "@/lib/event-types";
+import { useContent } from "@/lib/i18n";
+import type { Invitation, Template } from "@/lib/mock-data";
+import { getDesign } from "@/modules/designs/registry";
+import type { DoorSide } from "@/modules/designs/types";
+import { guestContent } from "@/modules/guest/content";
+import type { InvitedGuest } from "@/modules/guest/lib/greeting";
+import { CoverGreeting } from "./CoverGreeting";
+
+/** The shared ruled line on each door; a design can replace it with `doors.Panel`. */
+function DefaultPanel({ side, accent }: { side: DoorSide; accent: string }) {
+  return (
+    <span
+      className={cn("absolute inset-y-4 border", side === "left" ? "right-2 left-4 rounded-l-card" : "right-4 left-2 rounded-r-card")}
+      style={{ borderColor: accent }}
+    />
+  );
+}
+
+/**
+ * Premium's opening: two doors that slide (or swing) apart on tap, with the couple's
+ * initials on a seal. Each design can restyle them in its manifest's `doors`.
+ * The tap is the user gesture browsers need before music can start.
+ */
+export function Doors({ invitation: inv, template, guest, opening, onOpen }: { invitation: Invitation; template: Template; guest?: InvitedGuest; opening: boolean; onOpen: () => void }) {
+  const c = useContent(guestContent);
+  const { theme } = template;
+  const { bg, fg, accent } = theme;
+  const spec = getDesign(theme.layout).doors ?? {};
+  const Panel = spec.Panel ?? DefaultPanel;
+  const Overlay = spec.Overlay;
+  const hinged = spec.hinged ?? false;
+  const seal = spec.seal?.(theme) ?? { background: accent, borderColor: "var(--color-gold-light)", ink: bg };
+  const initial = (s: string) => (s.split(" ").at(-1) || s).charAt(0).toUpperCase();
+  const swing = (side: DoorSide) =>
+    hinged ? { rotateY: opening ? (side === "left" ? -105 : 105) : 0, opacity: opening ? 0.4 : 1 } : { x: opening ? (side === "left" ? "-100%" : "100%") : "0%" };
+  const transition = hinged ? { duration: 1.3, ease: [0.6, 0, 0.2, 1], delay: 0.35 } as const : { duration: 1, ease: [0.7, 0, 0.3, 1] } as const;
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      disabled={opening}
+      aria-label={c.open}
+      className={cn("fixed inset-0 z-40 mx-auto block max-w-[480px] cursor-pointer overflow-hidden", hinged && "[perspective:1400px]")}
+    >
+      {(["left", "right"] as const).map((side) => (
+        <motion.span
+          key={side}
+          className={cn("absolute inset-y-0 w-1/2", side === "left" ? "left-0 border-r" : "right-0 border-l", hinged && (side === "left" ? "origin-left" : "origin-right"))}
+          style={{ background: spec.panelBg?.(side, theme) ?? bg, borderColor: accent }}
+          initial={false}
+          animate={swing(side)}
+          transition={transition}
+        >
+          <Panel side={side} accent={accent} />
+        </motion.span>
+      ))}
+      {Overlay && <Overlay opening={opening} />}
+      <motion.span
+        className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 text-center"
+        style={{ color: fg }}
+        // No entrance: the server-rendered doors must be readable before JavaScript loads.
+        initial={false}
+        animate={opening ? (hinged ? { opacity: 0, scale: 1.25, y: -20 } : { opacity: 0, scale: 0.6 }) : { opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: EASE }}
+      >
+        {guest && <CoverGreeting guest={guest} accent={accent} />}
+        <span lang="km" className="font-moul text-base leading-[1.9]" style={{ color: accent }}>
+          {eventType(template.eventType).headingKm}
+        </span>
+        <span className="flex size-24 items-center justify-center rounded-full border-4" style={{ background: seal.background, borderColor: seal.borderColor }}>
+          <span lang="en" className="font-serif text-[30px] italic" style={{ color: seal.ink }}>
+            {initial(inv.groomEn)}&amp;{initial(inv.brideEn)}
+          </span>
+        </span>
+        <span lang="en" className="font-serif text-2xl italic">
+          {inv.groomEn.split(" ").at(-1)} &amp; {inv.brideEn.split(" ").at(-1)}
+        </span>
+        <span className="mt-[18px] rounded-full border px-[18px] py-2 text-sm" style={{ borderColor: accent }}>
+          <span lang="km">ចុចដើម្បីបើក</span> · <span lang="en">Tap or click to open</span>
+        </span>
+      </motion.span>
+    </button>
+  );
+}
