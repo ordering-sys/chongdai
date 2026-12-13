@@ -60,7 +60,7 @@ export type Template = {
 
 /**
  * The page layout a template uses (theme.layout in the database). Each id has a
- * layout in modules/guest/components/layouts/; templates may share one.
+ * design in modules/designs/<id>/ (see its README); templates may share one.
  * "classic": full-height cover, then an invitation card and section cards.
  * "pavilion": blossom canopy, ivory pillars, gold crest and garden pavilion (Blush Pavilion).
  * "royal-frame": the whole page inside one double kbach border, symmetric, like a printed card.

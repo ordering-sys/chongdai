@@ -24,7 +24,7 @@ import { useSmoothScroll } from "@/modules/guest/hooks/useSmoothScroll";
 import { inputClass } from "@/components/ui/field";
 import { BlossomCanopy, DoorArch, PAVILION_SEAL } from "@/modules/designs/pavilion/art";
 import { GildedFrame } from "@/modules/designs/gilded-card/art";
-import { SapphireCrests } from "@/modules/designs/sapphire-night/art";
+import { getDesign } from "@/modules/designs/registry";
 
 /**
  * `demo`: the built-in sample invitation. Views and RSVPs aren't saved, and a "Sample" pill links home.
@@ -127,8 +127,9 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
   }
 
   const opened = doors !== "closed";
-  /** Sapphire Night dresses the action bar and both sheets in its own navy and gold. */
-  const navy = template.theme.layout === "sapphire-night";
+  // The design's own look for the action bar and both sheets (manifest `chrome`).
+  const chrome = getDesign(template.theme.layout).chrome;
+  const navy = chrome?.tone === "navy";
 
   return (
     <DoorsOpenContext.Provider value={opened}>
@@ -222,7 +223,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
       </motion.div>
 
       <RsvpSheet open={sheet === "rsvp"} onClose={() => setSheet((s) => (s === "rsvp" ? null : s))} invitation={inv} demo={demo} rsvpsOpen={rsvpsOpen} guest={guest} onGift={hasGift ? () => setSheet("gift") : undefined} navy={navy} />
-      {hasGift && <GiftSheet open={sheet === "gift"} onClose={() => setSheet((s) => (s === "gift" ? null : s))} invitation={inv} navy={navy} />}
+      {hasGift && <GiftSheet open={sheet === "gift"} onClose={() => setSheet((s) => (s === "gift" ? null : s))} invitation={inv} navy={navy} QrFrame={chrome?.GiftQrFrame} />}
 
       {doors !== "gone" &&
         (openingAnimation ? (
@@ -390,7 +391,7 @@ function readFlag(key: string): boolean {
   }
 }
 
-/** Colours of the RSVP and gift sheets: the app's light sheet, or Sapphire Night's navy and gold (its Canva RSVP page). */
+/** Colours of the RSVP and gift sheets: the app's light sheet, or navy and gold (a design's `chrome.tone`). */
 const SHEET_LIGHT = {
   body: "text-ink-soft", label: "text-ink-soft", muted: "text-muted", error: "text-maroon",
   input: inputClass,
@@ -634,16 +635,16 @@ function RsvpSheet({
   );
 }
 
-function GiftSheet({ open, onClose, invitation: inv, navy = false }: { open: boolean; onClose: () => void; invitation: Invitation; navy?: boolean }) {
+function GiftSheet({ open, onClose, invitation: inv, navy = false, QrFrame }: { open: boolean; onClose: () => void; invitation: Invitation; navy?: boolean; QrFrame?: React.ComponentType }) {
   const c = useContent(guestContent);
   const t = navy ? SHEET_NAVY : SHEET_LIGHT;
   return (
     <BottomSheet dialogOnDesktop open={open} onClose={onClose} title={c.giftTitle} closeLabel={c.close} tone={navy ? "navy" : "light"}>
       <div className="flex flex-col items-center gap-2.5">
-        {navy ? (
-          // Sapphire Night: the QR on an ivory card between the gold crests, as on its Canva gift page.
+        {QrFrame ? (
+          // The design frames the QR (e.g. Sapphire Night's gold crests round an ivory card).
           <div className="relative mt-14 mb-14">
-            <SapphireCrests />
+            <QrFrame />
             <div className="rounded-[14px] bg-ivory p-3 shadow-[0_0_0_2px_rgba(201,162,75,0.9)]">
               <img src={inv.giftQrUrl!} alt={c.qrAlt} className="w-[230px] rounded-[8px]" />
             </div>

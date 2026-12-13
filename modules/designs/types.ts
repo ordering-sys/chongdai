@@ -40,6 +40,15 @@ export type DesignManifest = {
   /** Event types this design is made for (templates using it should be one of these). */
   eventTypes: readonly EventType[];
   thumb: ThumbSpec;
+  /**
+   * The guest page around the design: the RSVP / gift bar, both sheets and the page
+   * behind the column. Unset: the app's light look. `navy`: navy and gold.
+   */
+  chrome?: {
+    tone: "light" | "navy";
+    /** Frames the gift KHQR (drawn round an ivory card holding it). */
+    GiftQrFrame?: ComponentType;
+  };
   /** The opening card in previews (pay screen, editor preview); the shared one if unset. */
   CoverCard?: ComponentType<{ invitation: Invitation; className?: string }>;
 };

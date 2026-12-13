@@ -1,0 +1,59 @@
+# Invitation designs
+
+One folder per design. A **design** is the look of an invitation: its page, ornaments, thumbnail and images. A **template** is a row in the `templates` table (and `templates` in `lib/mock-data.ts`) with its own name, colours, plan and event type. It names its design in `theme.layout`, and several templates can share one design (Royal Maroon and Angkor Dusk both use `royal-frame`).
+
+## Designs
+
+| Design | Wedding | Engagement | Templates using it |
+| --- | --- | --- | --- |
+| `classic` | ✓ | ✓ | Golden Lotus, Silk Rose |
+| `palm-scroll` | ✓ | ✓ | Classic Ivory, Rumduol |
+| `royal-frame` | ✓ | | Royal Maroon, Angkor Dusk |
+| `modern-minimal` | ✓ | | Jasmine |
+| `pavilion` | ✓ | | Blush Pavilion |
+| `gilded-card` | ✓ | | Gilded Card |
+| `photo-story` | | ✓ | Jade Garden |
+| `sapphire-night` | ✓ | ✓ | Sapphire Night |
+
+Keep this table in step with each design's `eventTypes`.
+
+## Files
+
+```
+modules/designs/
+  types.ts          DesignManifest, ThumbSpec, LayoutProps
+  registry.ts       every design's manifest (DESIGNS, getDesign)
+  layouts.tsx       every design's page (InvitationLayout)
+  shared/           TemplateThumb, InvitationCover, PreviewDialog
+  <id>/
+    index.ts        manifest: id, name, eventTypes, thumb, optional chrome and CoverCard
+    Layout.tsx      the guest invitation page
+    Thumb.tsx       how its card looks in the picker and on the landing page
+    art.tsx         its ornaments (optional)
+    README.md       where the artwork came from, notes (optional)
+public/templates/<id>/   its images
+```
+
+The pages are listed in `layouts.tsx`, apart from `registry.ts`, so screens that only show thumbnails (the landing page) don't load every invitation page.
+
+## Rules
+
+- A design's files import shared blocks from `@/modules/guest/components/sections`, `islands` and `reveal`, and its own files with `./`. They never import another design's folder.
+- Shared files (`GuestShell`, `BottomSheet`, `sections/`) never check a design's id. A design that needs a different bar, sheet or QR frame says so in its manifest (`chrome`).
+- Event wording (titles, the invitation sentence, labels) comes from `lib/event-types.ts`; never write `eventType === "wedding" ? … : …`.
+- Every layout keeps the `data-preview-section` markers (`card`, `schedule`, `gallery`, `venue`) so the editor's preview can scroll to them.
+- Khmer text needs a line height of at least 1.6.
+
+## Add a design
+
+1. Copy a design folder that is close to the new one and rename it, e.g. `lotus-garden/`.
+2. Edit `index.ts` (id, name, `eventTypes`), `Layout.tsx` and `Thumb.tsx`. Put images in `public/templates/lotus-garden/`.
+3. Add `"lotus-garden"` to `TEMPLATE_LAYOUTS` in `lib/mock-data.ts`, then add the design to `registry.ts` and `layouts.tsx`. TypeScript fails until all three agree.
+4. Add a template that uses it: a migration in `supabase/migrations/` inserting the row with `theme.layout = "lotus-garden"`, and the same row in `templates` in `lib/mock-data.ts`.
+5. Add it to the table above.
+
+## Add an event type
+
+1. Add an entry to `EVENT_TYPES` in `lib/event-types.ts` (labels, heading, ceremony, invitation sentence).
+2. Add a migration if the database checks the type, and update `lib/supabase/database.types.ts`.
+3. Add the type to the `eventTypes` of each design that suits it, and to the table above.

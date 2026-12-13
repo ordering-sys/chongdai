@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * Artwork for the "sapphire-night" layout, exported from the template's Canva
- * design into public/templates/sapphire/ (transparent WebP). Decorative only.
+ * design into public/templates/sapphire-night/ (transparent WebP). Decorative only.
  */
 export const SAPPHIRE = {
   /** Page colours from the Canva design. */
@@ -13,7 +13,7 @@ export const SAPPHIRE = {
   goldLight: "#E8C872",
   muted: "#A9B6CC",
   art: (name: "cover-top" | "angkor-frame" | "flourish" | "divider" | "crests" | "round-frame" | "pattern") =>
-    `/templates/sapphire/${name}.webp`,
+    `/templates/sapphire-night/${name}.webp`,
 } as const;
 
 /** The faint Khmer flower pattern laid over a `relative` box. */
