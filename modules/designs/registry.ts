@@ -1,0 +1,30 @@
+import type { TemplateLayout } from "@/lib/mock-data";
+import type { DesignManifest } from "./types";
+import { classic } from "./classic";
+import { gildedCard } from "./gilded-card";
+import { modernMinimal } from "./modern-minimal";
+import { palmScroll } from "./palm-scroll";
+import { pavilion } from "./pavilion";
+import { photoStory } from "./photo-story";
+import { royalFrame } from "./royal-frame";
+import { sapphireNight } from "./sapphire-night";
+
+/**
+ * Every invitation design, by id (`theme.layout` in the templates table).
+ * `satisfies` makes TypeScript fail if a design in TEMPLATE_LAYOUTS is missing here.
+ * Each design's page is listed in `layouts.tsx`.
+ */
+export const DESIGNS = {
+  classic,
+  "palm-scroll": palmScroll,
+  "royal-frame": royalFrame,
+  "modern-minimal": modernMinimal,
+  pavilion,
+  "gilded-card": gildedCard,
+  "photo-story": photoStory,
+  "sapphire-night": sapphireNight,
+} satisfies Record<TemplateLayout, DesignManifest>;
+
+export function getDesign(id: TemplateLayout): DesignManifest {
+  return DESIGNS[id] ?? DESIGNS.classic;
+}

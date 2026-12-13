@@ -7,7 +7,7 @@ import { ShareBar } from "@/modules/share/components/ShareBar";
 import { Badge, StatusBadge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { ChevronRightIcon, ClockIcon, DownloadIcon, EditIcon, LockIcon, MailIcon, PinIcon, HeartIcon } from "@/components/ui/Icons";
-import { Lotus } from "@/components/invitation/TemplateArt";
+import { Lotus } from "@/components/invitation/Lotus";
 import { TopBar } from "@/components/ui/TopBar";
 import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";

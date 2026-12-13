@@ -22,9 +22,9 @@ import { DoorsOpenContext } from "./reveal";
 import { useMusic } from "@/modules/guest/hooks/useMusic";
 import { useSmoothScroll } from "@/modules/guest/hooks/useSmoothScroll";
 import { inputClass } from "@/components/ui/field";
-import { BlossomCanopy, DoorArch, PAVILION_SEAL } from "@/components/invitation/PavilionArt";
-import { GildedFrame } from "@/components/invitation/GildedCardArt";
-import { SapphireCrests } from "@/components/invitation/SapphireArt";
+import { BlossomCanopy, DoorArch, PAVILION_SEAL } from "@/modules/designs/pavilion/art";
+import { GildedFrame } from "@/modules/designs/gilded-card/art";
+import { SapphireCrests } from "@/modules/designs/sapphire-night/art";
 
 /**
  * `demo`: the built-in sample invitation. Views and RSVPs aren't saved, and a "Sample" pill links home.

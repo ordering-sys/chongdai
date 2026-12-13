@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Lotus } from "@/components/invitation/TemplateArt";
+import { Lotus } from "@/components/invitation/Lotus";
 import { Reveal } from "@/components/motion/Motion";
 import { formatEnglishDate, formatKhmerDate } from "@/lib/khmer";
 import type { EndedInvitation } from "@/lib/data/server";

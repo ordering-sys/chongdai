@@ -1,0 +1,33 @@
+import type { ComponentType } from "react";
+import type { TemplateLayout } from "@/lib/mock-data";
+import type { LayoutProps } from "./types";
+import { ClassicLayout } from "./classic/Layout";
+import { PalmScrollLayout } from "./palm-scroll/Layout";
+import { RoyalFrameLayout } from "./royal-frame/Layout";
+import { ModernMinimalLayout } from "./modern-minimal/Layout";
+import { PavilionLayout } from "./pavilion/Layout";
+import { GildedCardLayout } from "./gilded-card/Layout";
+import { PhotoStoryLayout } from "./photo-story/Layout";
+import { SapphireNightLayout } from "./sapphire-night/Layout";
+
+/**
+ * Every design's invitation page, by id. Kept apart from `registry.ts` so screens
+ * that only show thumbnails don't load every page. `satisfies` makes TypeScript
+ * fail if a design is missing.
+ */
+const LAYOUTS = {
+  classic: ClassicLayout,
+  "palm-scroll": PalmScrollLayout,
+  "royal-frame": RoyalFrameLayout,
+  "modern-minimal": ModernMinimalLayout,
+  pavilion: PavilionLayout,
+  "gilded-card": GildedCardLayout,
+  "photo-story": PhotoStoryLayout,
+  "sapphire-night": SapphireNightLayout,
+} satisfies Record<TemplateLayout, ComponentType<LayoutProps>>;
+
+/** Renders the template's design. */
+export function InvitationLayout(props: LayoutProps) {
+  const Layout = LAYOUTS[props.template.theme.layout] ?? LAYOUTS.classic;
+  return <Layout {...props} />;
+}

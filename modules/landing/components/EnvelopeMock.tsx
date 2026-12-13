@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { EASE } from "@/components/motion/Motion";
 import { KbachCorners, JasmineDivider } from "@/components/invitation/Kbach";
-import { Lotus } from "@/components/invitation/TemplateArt";
+import { Lotus } from "@/components/invitation/Lotus";
 import { formatEnglishDate, formatKhmerDate } from "@/lib/khmer";
 import { sampleInvitation as inv } from "@/lib/mock-data";
 

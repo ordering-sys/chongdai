@@ -1,9 +1,10 @@
-import { InvitationLayout, layoutIdFor, type LayoutProps } from "./layouts";
+import { InvitationLayout } from "@/modules/designs/layouts";
+import type { LayoutProps } from "@/modules/designs/types";
 
 /**
- * The guest invitation page. Picks the template's layout (see `layouts/`) and
- * renders it; every layout gets the same props.
+ * The guest invitation page: renders the template's design (`modules/designs/<id>/Layout.tsx`);
+ * every design gets the same props.
  */
 export function InvitationBody(props: LayoutProps) {
-  return <InvitationLayout layout={layoutIdFor(props.template)} {...props} />;
+  return <InvitationLayout {...props} />;
 }

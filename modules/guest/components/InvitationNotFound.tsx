@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Lotus } from "@/components/invitation/TemplateArt";
+import { Lotus } from "@/components/invitation/Lotus";
 import { Reveal } from "@/components/motion/Motion";
 
 /** 404 for guest links (States.dc.html). Both languages: guests may read only one. */

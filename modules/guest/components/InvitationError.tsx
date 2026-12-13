@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { Lotus } from "@/components/invitation/TemplateArt";
+import { Lotus } from "@/components/invitation/Lotus";
 
 /** Guest link failed to render (app/i/error.tsx). Same frame as InvitationNotFound; both languages. */
 export function InvitationError({ error, retry }: { error: unknown; retry: () => void }) {

@@ -10,9 +10,9 @@ import { BackIcon, CheckIcon, ChevronRightIcon, CloseIcon, EyeIcon, LockIcon } f
 import { DETAIL_STEP, draftCheckable, missingDetails } from "@/modules/payments/lib/invitation-checks";
 import { stepStatuses } from "@/modules/editor/lib/step-status";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
-import { PhoneFrame } from "@/components/invitation/InvitationCover";
+import { PhoneFrame } from "@/components/invitation/PhoneFrame";
 import { InvitationBody } from "@/modules/guest/components/InvitationBody";
-import { PreviewDialog } from "@/components/invitation/PreviewDialog";
+import { PreviewDialog } from "@/modules/designs/shared/PreviewDialog";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { formatNumber } from "@/lib/khmer";
