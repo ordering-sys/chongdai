@@ -394,9 +394,9 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
             <div
               ref={previewRef}
               aria-hidden
-              className="h-full overflow-x-hidden overflow-y-auto overscroll-contain bg-white [scrollbar-color:color-mix(in_srgb,var(--color-maroon)_35%,transparent)_transparent] [scrollbar-width:thin]"
+              className="h-full overflow-x-hidden overflow-y-auto overscroll-contain bg-white [container-type:size] [scrollbar-color:color-mix(in_srgb,var(--color-maroon)_35%,transparent)_transparent] [scrollbar-width:thin]"
             >
-              <div inert style={{ zoom: PREVIEW_ZOOM, width: 390 }}>
+              <div inert style={{ zoom: PREVIEW_ZOOM, width: 390, "--sn-zoom": PREVIEW_ZOOM } as React.CSSProperties}>
                 <InvitationBody invitation={previewDraft} photos={shownPhotos} template={template} url={`/i/${draft.slug}`} />
               </div>
             </div>

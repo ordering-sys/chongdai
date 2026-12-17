@@ -416,7 +416,7 @@ function TemplatePreview({ template, onClose, onStep }: { template: Template | n
                 key={template.id}
                 ref={previewScroll}
                 className={cn(
-                  "min-h-0 grow overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:thin]",
+                  "min-h-0 grow overflow-x-hidden overflow-y-auto overscroll-contain [container-type:size] [scrollbar-width:thin]",
                   "lg:[scrollbar-width:none]",
                 )}
                 style={{

@@ -236,18 +236,25 @@
 /* Sapphire Night's photo reel (SnPhotoReel). By default a plain column of
    photos. With scroll-driven animations the section pins while the guest scrolls,
    and each photo glides in from the right to rest at the centre, over a blurred
-   glow of itself. Its keyframes are written per photo count by the component. */
+   glow of itself. Its keyframes are written per photo count by the component.
+   Sized in `cqh`: the height of the screen it is shown on. That is the phone's own
+   screen on a guest page (with no container, `cqh` falls back to `svh`), and the
+   preview's scroller in the editor, picker and pay page (`[container-type:size]`). */
 .sn-reel-track { display: grid; gap: 1.25rem; width: 72%; margin-inline: auto; padding-bottom: 3rem; }
 .sn-reel-backdrop, .sn-reel-dots { display: none; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .sn-reel { --sn-gap: 1.25rem; height: calc(100svh + (var(--sn-n) - 1) * 75svh); view-timeline: --sn-reel block; }
+    .sn-reel {
+      /* One screen tall: `cqh` divided back by a preview's CSS zoom (`--sn-zoom`), which would otherwise shrink it. */
+      --sn-screen: calc(100cqh / var(--sn-zoom, 1));
+      --sn-gap: 1.25rem; height: calc(var(--sn-screen) * (1 + (var(--sn-n) - 1) * 0.75)); view-timeline: --sn-reel block;
+    }
     .sn-reel [data-kf] {
       animation-name: var(--sn-kf); animation-fill-mode: both; animation-timing-function: linear;
       animation-timeline: --sn-reel; animation-range: contain 0% contain 100%;
     }
     .sn-reel-pin {
-      position: sticky; top: 0; height: 100svh; overflow: hidden;
+      position: sticky; top: 0; height: var(--sn-screen); overflow: hidden;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.75rem;
       padding-block: 4.5rem 6.5rem; /* clear of the language buttons and the RSVP / Gift bar */
     }
@@ -268,7 +275,7 @@
     }
     .sn-reel-track {
       position: relative; display: flex; gap: var(--sn-gap); padding: 0;
-      width: min(66%, 300px, calc((100svh - 13rem) * 0.75)); margin: 0;
+      width: min(66%, 300px, calc((var(--sn-screen) - 13rem) * 0.75)); margin: 0;
     }
     .sn-reel-track > li { flex: 0 0 100%; }
     .sn-reel-dots { position: relative; display: flex; gap: 0.6rem; }

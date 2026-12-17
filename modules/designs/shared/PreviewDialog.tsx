@@ -32,7 +32,7 @@ export function PreviewDialog({
       {open && (
         <div className="relative mx-auto flex h-full max-w-[480px] flex-col animate-sheet-up">
           {body ? (
-            <div ref={scrollRef} className="min-h-0 grow overflow-y-auto overscroll-contain bg-white">{body}</div>
+            <div ref={scrollRef} className="min-h-0 grow overflow-y-auto overscroll-contain bg-white [container-type:size]">{body}</div>
           ) : (
             <div className="min-h-0 grow"><InvitationCover invitation={invitation} photos={photos} /></div>
           )}

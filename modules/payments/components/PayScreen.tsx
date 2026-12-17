@@ -231,9 +231,9 @@ export function PayScreen({ initial }: { initial: Draft }) {
               <div
                 ref={previewScroll}
                 aria-hidden
-                className="h-full overflow-x-hidden overflow-y-auto overscroll-contain bg-white [scrollbar-color:color-mix(in_srgb,var(--color-maroon)_35%,transparent)_transparent] [scrollbar-width:thin]"
+                className="h-full overflow-x-hidden overflow-y-auto overscroll-contain bg-white [container-type:size] [scrollbar-color:color-mix(in_srgb,var(--color-maroon)_35%,transparent)_transparent] [scrollbar-width:thin]"
               >
-                <div inert style={{ zoom: 280 / 390, width: 390 }}>{invitationBody}</div>
+                <div inert style={{ zoom: 280 / 390, width: 390, "--sn-zoom": 280 / 390 } as React.CSSProperties}>{invitationBody}</div>
               </div>
             </PhoneFrame>
           </motion.div>
