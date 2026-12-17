@@ -315,6 +315,34 @@ export function SnPageFireflies() {
   );
 }
 
+/** Where and how often shooting stars cross a sky; fixed so the server and browser agree. */
+const SHOOTING = [
+  { top: "14%", left: "70%", duration: "11s", delay: "-2s" },
+  { top: "34%", left: "92%", duration: "14s", delay: "-8.5s" },
+];
+
+/**
+ * Now and then a gold shooting star streaks down across the night (`sn-shoot`
+ * in app/globals.css). Covers a `relative` box, or where `className` places it.
+ */
+export function SnShootingStars({ className = "inset-0" }: { className?: string }) {
+  return (
+    <span aria-hidden className={cn("pointer-events-none absolute overflow-hidden", className)}>
+      {SHOOTING.map((s, i) => (
+        <span
+          key={i}
+          className="sn-shoot absolute block h-[1.5px] w-[110px] rounded-full"
+          style={{
+            top: s.top, left: s.left, animationDuration: s.duration, animationDelay: s.delay,
+            background: "linear-gradient(90deg, #FFF6DA, rgba(232,200,114,0.55) 25%, transparent)",
+            boxShadow: "0 0 6px rgba(255,236,190,0.6)",
+          }}
+        />
+      ))}
+    </span>
+  );
+}
+
 /** Fixed positions so the server and the browser draw the same stars. A few are four-point sparkles. */
 const STARS = Array.from({ length: 16 }, (_, i) => ({
   left: `${(i * 61 + 7) % 96}%`,

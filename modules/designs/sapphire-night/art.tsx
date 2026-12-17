@@ -32,40 +32,45 @@ export const STAR_DUST_SIZE = "240px 240px, 240px 240px, 240px 240px, 240px 240p
 
 /**
  * The page's night sky, laid over a `relative` box: deep navy deepening down the
- * page, a moon glow over the cover, slow drifting sapphire light (`.sn-aurora`
- * in app/globals.css) and fine star dust. Decorative, gradients only.
+ * page, a breathing moon glow over the cover, slow drifting sapphire light
+ * (`.sn-aurora` in app/globals.css) and fine star dust; the light and the dust
+ * scroll a little slower than the page (`.sn-depth`), so the sky has depth.
+ * Decorative, gradients only.
  */
 export function SapphireSky() {
+  // `overflow-clip`, not `hidden`: a hidden box is a scroll container, which would tie `.sn-depth` to it.
   return (
-    <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+    <span aria-hidden className="pointer-events-none absolute inset-0 overflow-clip">
       <span
         className="absolute inset-0"
         style={{ background: `linear-gradient(180deg, #16305A 0%, ${SAPPHIRE.navy} 14%, #0B1A33 38%, #0E1F3A 62%, #0A1730 84%, #08122A 100%)` }}
       />
       {/* Moon glow over the cover. */}
       <span
-        className="absolute inset-x-0 top-0 h-[1100px]"
+        className="sn-moon absolute inset-x-0 top-0 h-[1100px]"
         style={{ background: "radial-gradient(60% 520px at 50% 0%, rgba(255,240,205,0.16), rgba(232,200,114,0.06) 45%, transparent 75%)" }}
       />
-      {/* Drifting sapphire light down the page, side to side. */}
-      {[
-        { top: "2%", x: 18, color: "rgba(47,93,168,0.5)" },
-        { top: "11%", x: 82, color: "rgba(31,111,139,0.4)" },
-        { top: "20%", x: 18, color: "rgba(75,61,143,0.46)" },
-        { top: "29%", x: 82, color: "rgba(47,93,168,0.5)" },
-        { top: "38%", x: 18, color: "rgba(31,111,139,0.4)" },
-        { top: "47%", x: 82, color: "rgba(75,61,143,0.46)" },
-        { top: "56%", x: 18, color: "rgba(47,93,168,0.5)" },
-        { top: "65%", x: 82, color: "rgba(31,111,139,0.4)" },
-        { top: "74%", x: 18, color: "rgba(75,61,143,0.46)" },
-        { top: "83%", x: 82, color: "rgba(47,93,168,0.5)" },
-      ].map((a, i) => (
-        <span
-          key={i}
-          className="sn-aurora absolute inset-x-[-20%] h-[1100px]"
-          style={{ top: a.top, background: `radial-gradient(ellipse 62% 42% at ${a.x}% 50%, ${a.color}, transparent 72%)`, animationDelay: `${-i * 6}s` }}
-        />
-      ))}
+      {/* Drifting sapphire light down the page, side to side; it scrolls a little slower than the page, for depth. */}
+      <span className="sn-depth absolute inset-0" style={{ "--sn-depth": "18%" } as CSSProperties}>
+        {[
+          { top: "2%", x: 18, color: "rgba(47,93,168,0.5)" },
+          { top: "11%", x: 82, color: "rgba(31,111,139,0.4)" },
+          { top: "20%", x: 18, color: "rgba(75,61,143,0.46)" },
+          { top: "29%", x: 82, color: "rgba(47,93,168,0.5)" },
+          { top: "38%", x: 18, color: "rgba(31,111,139,0.4)" },
+          { top: "47%", x: 82, color: "rgba(75,61,143,0.46)" },
+          { top: "56%", x: 18, color: "rgba(47,93,168,0.5)" },
+          { top: "65%", x: 82, color: "rgba(31,111,139,0.4)" },
+          { top: "74%", x: 18, color: "rgba(75,61,143,0.46)" },
+          { top: "83%", x: 82, color: "rgba(47,93,168,0.5)" },
+        ].map((a, i) => (
+          <span
+            key={i}
+            className="sn-aurora absolute inset-x-[-20%] h-[1100px]"
+            style={{ top: a.top, background: `radial-gradient(ellipse 62% 42% at ${a.x}% 50%, ${a.color}, transparent 72%)`, animationDelay: `${-i * 6}s` }}
+          />
+        ))}
+      </span>
       {/* A faint band of denser stars across the sky, like the Milky Way. */}
       <span
         className="absolute inset-0 opacity-60"
@@ -79,7 +84,7 @@ export function SapphireSky() {
         className="absolute inset-x-0 bottom-0 h-[1300px]"
         style={{ background: "radial-gradient(85% 60% at 50% 100%, rgba(232,200,114,0.16), rgba(47,93,168,0.22) 45%, transparent 80%)" }}
       />
-      <span className="absolute inset-0 opacity-70" style={{ backgroundImage: STAR_DUST, backgroundSize: STAR_DUST_SIZE }} />
+      <span className="sn-depth absolute inset-0 opacity-70" style={{ backgroundImage: STAR_DUST, backgroundSize: STAR_DUST_SIZE, "--sn-depth": "8%" } as CSSProperties} />
     </span>
   );
 }

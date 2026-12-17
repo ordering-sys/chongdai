@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- sample photos are SVGs; real ones come from Supabase Storage */
 import { eventType } from "@/lib/event-types";
 import { SAPPHIRE, SapphireSky, SnScroll } from "./art";
-import { SnBand, SnCoverArch, SnCoverPetals, SnCrestIn, SnDivider, SnRisingLilies, SnFramedCard, SnFilmPhoto, SnInviteCard, SnPhotoReel, SnPageFireflies, SnCalmScroll, SnRoundFrame, SnScheduleItem, SnShine, SnStars } from "./motion";
+import { SnBand, SnCoverArch, SnCoverPetals, SnCrestIn, SnDivider, SnRisingLilies, SnFramedCard, SnFilmPhoto, SnInviteCard, SnPhotoReel, SnPageFireflies, SnCalmScroll, SnRoundFrame, SnScheduleItem, SnShine, SnShootingStars, SnStars } from "./motion";
 import { formatEnglishDate, formatKhmerDate, formatTime } from "@/lib/khmer";
 import { AddToCalendar, DirectionsLink, MadeWith } from "@/modules/guest/components/islands";
 import { VenueMap } from "@/components/ui/VenueMap";
@@ -46,6 +46,7 @@ export function SapphireNightLayout({ invitation: inv, photos, template, url, gu
       {/* ── 1. Cover ── */}
       <GuestStagger onMount delay={0.55} stagger={0.12} as="header" className="relative flex flex-col items-center">
         <SnStars className="inset-x-0 top-0 h-[45%]" />
+        <SnShootingStars className="inset-x-0 top-0 h-[45%]" />
         <SnCoverPetals />
         {/* Title and names, then the couple's photo large in a temple-window arch with a gold double edge. */}
         <div className="sn-cover-title flex flex-col items-center pt-16">
@@ -99,6 +100,8 @@ export function SapphireNightLayout({ invitation: inv, photos, template, url, gu
         <div data-preview-section="card" />
         <SnScroll from="zoom">
         <SnInviteCard className="mx-6 mt-14">
+        {/* Each line rises in softly as it scrolls into view (`.sn-lines` in app/globals.css). */}
+        <div className="sn-lines">
           {guest && <GuestGreeting guest={guest} accent="#8A6A1F" />}
           <h2 lang="km" className="font-moul text-[21px] leading-[1.9] text-maroon">សូមគោរពអញ្ជើញ</h2>
           <p lang="en" className="font-serif text-[13px] italic" style={{ color: "#8A6D2F" }}>With joy, we invite you</p>
@@ -116,6 +119,7 @@ export function SapphireNightLayout({ invitation: inv, photos, template, url, gu
             <ParentsBlock invitation={inv} side="bride" />
           </div>
           <SnDivider className="mt-6" width={190} lily={32} delay={0.2} />
+        </div>
         </SnInviteCard>
         </SnScroll>
 
@@ -184,6 +188,7 @@ export function SapphireNightLayout({ invitation: inv, photos, template, url, gu
         {/* ── Thanks ── */}
         <div className="relative mt-10 flex flex-col items-center px-6 pb-4">
           <SnStars />
+          <SnShootingStars />
           <SnRisingLilies />
           <SnScroll from="zoom" className="flex flex-col items-center">
           <p lang="km" className="text-[26px]"><SnShine className="font-moul leading-[1.9]">សូមអរគុណ</SnShine></p>

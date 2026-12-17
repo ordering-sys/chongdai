@@ -278,7 +278,7 @@
 
 /* While the guest scrolls a Sapphire Night page, its ambient motion holds still
    so the scroll stays smooth (SnCalmScroll sets the attribute). */
-[data-sn-scrolling] :is(.sn-firefly, .sn-star, .sn-aurora, .sn-rising) { animation-play-state: paused; }
+[data-sn-scrolling] :is(.sn-firefly, .sn-star, .sn-aurora, .sn-rising, .sn-shoot, .sn-moon) { animation-play-state: paused; }
 
 /* Sapphire Night's sky (SapphireSky): its sapphire light drifts and breathes slowly. */
 @media (prefers-reduced-motion: no-preference) {
@@ -289,6 +289,30 @@
   50% { transform: translate(14%, -6%) scale(1.12); opacity: 1; }
   100% { transform: translate(-8%, 5%) scale(0.94); opacity: 0.75; }
 }
+
+/* More of Sapphire Night's sky: shooting stars (SnShootingStars), the moon glow
+   breathing, the sky's light and dust scrolling slower than the page for depth
+   (.sn-depth), and the invitation card's lines rising in one by one (.sn-lines). */
+.sn-shoot { opacity: 0; transform-origin: left center; }
+@media (prefers-reduced-motion: no-preference) {
+  .sn-shoot { animation: sn-shoot cubic-bezier(0.3, 0, 0.6, 1) infinite; }
+  .sn-moon { animation: sn-moon 9s ease-in-out infinite alternate; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sn-depth { animation: sn-depth linear both; animation-timeline: scroll(nearest block); }
+    .sn-lines > * { animation: sn-line-in linear both; animation-timeline: view(); animation-range: entry 10% cover 24%; }
+  }
+}
+@keyframes sn-shoot {
+  0% { opacity: 0; transform: rotate(-32deg) translateX(0) scaleX(0.3); }
+  1.5% { opacity: 1; }
+  8% { opacity: 0; transform: rotate(-32deg) translateX(-280px) scaleX(1); }
+  100% { opacity: 0; transform: rotate(-32deg) translateX(-280px) scaleX(1); }
+}
+@keyframes sn-moon { from { opacity: 0.7; } to { opacity: 1; } }
+@keyframes sn-depth { to { transform: translateY(var(--sn-depth)); } }
+@keyframes sn-line-in { from { opacity: 0; transform: translateY(16px); } }
 
 /* Sapphire Night's closing lilies float up (SnRisingLilies), and its stars twinkle (SnStars). */
 @media (prefers-reduced-motion: no-preference) {
