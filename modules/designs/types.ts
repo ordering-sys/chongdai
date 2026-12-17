@@ -24,7 +24,7 @@ export type ThumbSpec = {
   /** Hide the kbach corners the large thumbnail adds by default. */
   noKbachCorners?: boolean;
   /** Replaces the shared thumbnail entirely. */
-  Custom?: ComponentType<{ size: ThumbSize; className?: string; style?: CSSProperties }>;
+  Custom?: ComponentType<{ template: Template; size: ThumbSize; className?: string; style?: CSSProperties }>;
 };
 
 export type DoorSide = "left" | "right";

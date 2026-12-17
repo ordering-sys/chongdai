@@ -28,7 +28,7 @@ export function TemplateThumb({
   const s = thumbSizes[size];
   const { bg, fg, accent } = template.theme;
   const { Custom, Decoration, frameStyle, noKbachCorners } = getDesign(template.theme.layout).thumb;
-  if (Custom) return <Custom size={size} className={className} style={style} />;
+  if (Custom) return <Custom template={template} size={size} className={className} style={style} />;
   return (
     <div className={cn("rounded-lg", s.pad, className)} style={{ background: bg, ...style }} aria-hidden>
       <div
