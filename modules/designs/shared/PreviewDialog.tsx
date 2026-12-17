@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { CloseIcon } from "@/components/ui/Icons";
 import { useCloseOnHide } from "@/components/ui/use-close-on-hide";
+import { useSmoothScrollIn } from "@/components/motion/useSmoothScrollIn";
 import type { Invitation, Photo } from "@/lib/mock-data";
 import { InvitationCover } from "./InvitationCover";
 
@@ -23,13 +24,15 @@ export function PreviewDialog({
     if (!open && d.open) d.close();
   }, [open]);
   useCloseOnHide(ref);
+  // The invitation scrolls smoothly, as on the guest page, and the page behind stays still.
+  const { ref: scrollRef } = useSmoothScrollIn();
 
   return (
     <dialog ref={ref} onClose={onClose} aria-label={label} className="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-scrim">
       {open && (
         <div className="relative mx-auto flex h-full max-w-[480px] flex-col animate-sheet-up">
           {body ? (
-            <div className="min-h-0 grow overflow-y-auto overscroll-contain bg-white">{body}</div>
+            <div ref={scrollRef} className="min-h-0 grow overflow-y-auto overscroll-contain bg-white">{body}</div>
           ) : (
             <div className="min-h-0 grow"><InvitationCover invitation={invitation} photos={photos} /></div>
           )}

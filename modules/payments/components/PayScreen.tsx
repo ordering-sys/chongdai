@@ -7,6 +7,7 @@ import { motion } from "motion/react";
 import { Reveal, Stagger, StaggerItem, popIn } from "@/components/motion/Motion";
 import { InvitationCover } from "@/modules/designs/shared/InvitationCover";
 import { PhoneFrame } from "@/components/invitation/PhoneFrame";
+import { useSmoothScrollIn } from "@/components/motion/useSmoothScrollIn";
 import { InvitationBody } from "@/modules/guest/components/InvitationBody";
 import { PreviewDialog } from "@/modules/designs/shared/PreviewDialog";
 import { ShareBar } from "@/modules/share/components/ShareBar";
@@ -109,6 +110,8 @@ export function PayScreen({ initial }: { initial: Draft }) {
   const price = upgradeMode ? plan.upgradeOf(lang) : plan.priceOf(tier, lang);
   const photos = draft.photos.slice(0, PLANS[tier].maxPhotos);
   const invitationBody = <InvitationBody invitation={draft} photos={photos} template={template} url={`/i/${draft.slug}`} />;
+  // The side preview (lg) scrolls smoothly and keeps the page still while the pointer is over it.
+  const { ref: previewScroll } = useSmoothScrollIn();
   const link = inviteUrl(draft.slug).replace(/^https?:\/\//, "");
   const names = `${draft.groomEn.split(" ").at(-1)} & ${draft.brideEn.split(" ").at(-1)}`;
 
@@ -224,8 +227,13 @@ export function PayScreen({ initial }: { initial: Draft }) {
               </div>
             </div>
             <PhoneFrame className="hidden h-[min(600px,calc(100dvh-10rem))] lg:block">
-              <div inert className="h-full overflow-y-auto overscroll-contain bg-white">
-                <div style={{ zoom: 280 / 390, width: 390 }}>{invitationBody}</div>
+              {/* Only the invitation is inert (no buttons or links); an inert scroller would pass the wheel to the page. */}
+              <div
+                ref={previewScroll}
+                aria-hidden
+                className="h-full overflow-x-hidden overflow-y-auto overscroll-contain bg-white [scrollbar-color:color-mix(in_srgb,var(--color-maroon)_35%,transparent)_transparent] [scrollbar-width:thin]"
+              >
+                <div inert style={{ zoom: 280 / 390, width: 390 }}>{invitationBody}</div>
               </div>
             </PhoneFrame>
           </motion.div>

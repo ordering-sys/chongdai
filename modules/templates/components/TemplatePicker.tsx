@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { SPRING } from "@/components/motion/Motion";
+import { useSmoothScrollIn } from "@/components/motion/useSmoothScrollIn";
 import { TierBadge } from "@/components/ui/Badge";
 import { BackIcon, ChevronRightIcon, CloseIcon } from "@/components/ui/Icons";
 import { InvitationBody } from "@/modules/guest/components/InvitationBody";
@@ -208,6 +209,8 @@ function TemplatePreview({ template, onClose, onStep }: { template: Template | n
   const [failed, setFailed] = useState<false | "failed" | "cantChange" | "draftLimit">(false);
   // Screen to preview on (from `lg` up; phones always see the phone view).
   const [device, setDevice] = useState<Device>("phone");
+  // Slow smooth scrolling in the preview, as on the real invitation.
+  const { ref: previewScroll } = useSmoothScrollIn(`${template?.id}-${device}`);
   // Phone and tablet are laid out at their real size (so the invitation wraps as it does on the
   // device), then scaled down to fit the stage. Only from `lg` up; below that there is no frame.
   const stageRef = useRef<HTMLDivElement>(null);
@@ -411,6 +414,7 @@ function TemplatePreview({ template, onClose, onStep }: { template: Template | n
               {device !== "desktop" && <StatusBar device={device} bg={theme.bg} fg={theme.fg} />}
               <div
                 key={template.id}
+                ref={previewScroll}
                 className={cn(
                   "min-h-0 grow overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:thin]",
                   "lg:[scrollbar-width:none]",
