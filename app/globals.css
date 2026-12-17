@@ -211,7 +211,7 @@
     .sn-scroll[data-from="zoom"] { --sn-y: 24px; --sn-s: 0.86; }
     /* The cover as the guest scrolls away: the title rises faster than the page
        and fades, the arch sinks a little (staying solid), for depth. */
-    .sn-cover-title, .sn-cover-arch { animation: linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .sn-cover-title, .sn-cover-arch { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
     .sn-cover-title { animation-name: sn-cover-title; }
     .sn-cover-arch { animation-name: sn-cover-arch; }
     /* Gallery photos drift and settle inside their frames as the page scrolls past. */
