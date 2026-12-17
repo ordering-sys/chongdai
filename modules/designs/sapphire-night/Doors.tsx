@@ -1,16 +1,29 @@
 import type { DoorsSpec } from "../types";
-import { SAPPHIRE } from "./art";
+import { SAPPHIRE, STAR_DUST, STAR_DUST_SIZE } from "./art";
 import { SapphireDoorsGlow } from "./DoorsGlow";
 
 /**
- * Sapphire Night's doors: navy over the Khmer flower pattern and a gold double
- * rule. A gold-framed navy plaque holds the seal (see DoorsGlow).
+ * Sapphire Night's doors: the page's moonlit night sky (as SapphireSky in ./art),
+ * spread across both leaves so it reads as one sky split down the middle, and a
+ * gold double rule. A gold-framed navy plaque holds the seal (see DoorsGlow).
  */
 export const sapphireNightDoors: DoorsSpec = {
-  panelBg: () =>
-    `linear-gradient(rgba(15,34,66,0.92), rgba(12,27,52,0.94)), url(${SAPPHIRE.art("pattern")}) 0 0 / 220px auto, ${SAPPHIRE.navy}`,
+  panelBg: () => `linear-gradient(180deg, #16305A 0%, ${SAPPHIRE.navy} 40%, #08122A 100%)`,
   Panel: ({ side, accent }) => (
     <span className="absolute inset-0 overflow-hidden">
+      {/* One sky across both doors: each leaf draws its half, mirrored at the seam. */}
+      <span
+        className="absolute inset-0"
+        style={{
+          background: [
+            `radial-gradient(90% 38% at ${side === "left" ? "100%" : "0%"} 0%, rgba(255,240,205,0.2), rgba(232,200,114,0.06) 50%, transparent 80%)`,
+            `radial-gradient(85% 32% at ${side === "left" ? "25%" : "80%"} ${side === "left" ? "30%" : "62%"}, rgba(47,93,168,0.5), transparent 72%)`,
+            `radial-gradient(80% 30% at ${side === "left" ? "70%" : "30%"} ${side === "left" ? "82%" : "20%"}, rgba(75,61,143,0.38), transparent 72%)`,
+            `radial-gradient(130% 30% at ${side === "left" ? "100%" : "0%"} 100%, rgba(232,200,114,0.12), rgba(31,111,139,0.2) 45%, transparent 80%)`,
+          ].join(", "),
+        }}
+      />
+      <span className="absolute inset-0 opacity-70" style={{ backgroundImage: STAR_DUST, backgroundSize: STAR_DUST_SIZE }} />
       <span
         className={side === "left" ? "absolute inset-y-4 right-2 left-4 rounded-l-card border" : "absolute inset-y-4 right-4 left-2 rounded-r-card border"}
         style={{ borderColor: accent }}

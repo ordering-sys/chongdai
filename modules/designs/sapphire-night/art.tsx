@@ -12,7 +12,7 @@ export const SAPPHIRE = {
   band: "#16305A",
   goldLight: "#E8C872",
   muted: "#A9B6CC",
-  art: (name: "cover-top" | "angkor-frame" | "pattern" | "lily" | "lily-petal-1" | "lily-petal-2" | "lily-petal-3") =>
+  art: (name: "cover-top" | "angkor-frame" | "lily" | "lily-petal-1" | "lily-petal-2" | "lily-petal-3") =>
     `/templates/sapphire-night/${name}.webp`,
 } as const;
 
