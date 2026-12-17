@@ -154,3 +154,134 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The envelope on the guest notice pages: it arrives, its flap opens, the card
+   rises out. Plain CSS, so it plays before JavaScript loads. The resting styles
+   are the finished picture, which is all "reduce motion" guests see. */
+.notice-flap {
+  clip-path: polygon(0 0, 100% 0, 54% 94%, 52% 98%, 50% 99%, 48% 98%, 46% 94%);
+  transform-origin: top;
+  transform: perspective(900px) rotateX(180deg);
+  background: linear-gradient(#7a1f2b, #5a1520);
+  z-index: 0;
+}
+.notice-falling { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .notice-falling { animation: notice-fall linear infinite; }
+  .notice-flowers { animation: notice-land 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.9s both; }
+  .notice-stage { animation: notice-arrive 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .notice-flap { animation: notice-open 0.75s cubic-bezier(0.45, 0, 0.2, 1) 0.75s both; }
+  .notice-seal { animation: notice-press 0.5s ease-out 0.5s both; }
+  .notice-card { animation: notice-rise 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both; }
+  .notice-action { animation: notice-arrive 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
+}
+
+@keyframes notice-arrive { from { opacity: 0; transform: translateY(40px); } }
+@keyframes notice-rise { from { transform: translateY(101%); } }
+@keyframes notice-press { 40% { transform: scale(0.88); } 70% { transform: scale(1.08); } }
+@keyframes notice-open {
+  0% { transform: perspective(900px) rotateX(0deg); background: #f1e5cf; z-index: 30; }
+  49.9% { background: #f1e5cf; z-index: 30; }
+  50% { transform: perspective(900px) rotateX(90deg); background: #7a1f2b; z-index: 0; }
+  100% { transform: perspective(900px) rotateX(180deg); z-index: 0; }
+}
+@keyframes notice-land { from { opacity: 0; transform: translateY(-46px) rotate(-22deg); } }
+@keyframes notice-fall {
+  0% { opacity: 0; transform: translate(0, -60px) rotate(0deg); }
+  8%, 88% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift), 102vh) rotate(var(--turn)); }
+}
+
+/* Sapphire Night: blocks glide in from their side as they scroll into view and
+   drift up and fade a little as they leave, in both scroll directions. Driven by
+   the scroll itself (`animation-timeline: view()`), so the browser runs it off
+   the main thread. Browsers without it, and "reduce motion", show the page still.
+   Use <SnScroll from="…"> (modules/designs/sapphire-night/art.tsx). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sn-scroll {
+      animation: sn-scroll-in linear both, sn-scroll-out linear forwards;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 240px, exit calc(100% - 200px) exit 100%;
+    }
+    .sn-scroll[data-from="left"] { --sn-x: -64px; --sn-y: 0px; }
+    .sn-scroll[data-from="right"] { --sn-x: 64px; --sn-y: 0px; }
+    .sn-scroll[data-from="up"] { --sn-y: -48px; }
+    .sn-scroll[data-from="zoom"] { --sn-y: 24px; --sn-s: 0.86; }
+    /* The cover as the guest scrolls away: the title rises faster than the page
+       and fades, the arch sinks slower, for depth. */
+    .sn-cover-title, .sn-cover-arch { animation: linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .sn-cover-title { animation-name: sn-cover-title; }
+    .sn-cover-arch { animation-name: sn-cover-arch; }
+    /* Gallery photos drift and settle inside their frames as the page scrolls past. */
+    .sn-kenburns { animation: sn-kenburns linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    /* Forms only glide in: they never fade or move while a guest is using them. */
+    .sn-scroll[data-hold] { animation: sn-scroll-in linear both; animation-timeline: view(); animation-range: entry 0% entry 240px; }
+    /* A control reached by keyboard or screen reader shows at once, never faded or offset. */
+    .sn-scroll:focus-within { animation: none; }
+
+    /* Phones: lighter. Blocks only glide in (no fade on the way out, no scaling,
+       shorter moves), the arch only sinks, and fewer petals fall. */
+    @media (max-width: 640px) {
+      .sn-scroll { animation: sn-scroll-in linear both; animation-timeline: view(); animation-range: entry 0% entry 200px; --sn-s: 1; }
+      .sn-scroll[data-from="left"] { --sn-x: -40px; }
+      .sn-scroll[data-from="right"] { --sn-x: 40px; }
+      .sn-scroll[data-from="zoom"] { --sn-s: 1; --sn-y: 32px; }
+      .sn-cover-arch { animation-name: sn-cover-arch-phone; }
+      .sn-cover-petals > :nth-child(n + 5) { display: none; }
+    }
+  }
+}
+/* Sapphire Night's closing lilies float up (SnRisingLilies), and its stars twinkle (SnStars). */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-rising { animation: sn-rise ease-in-out infinite; }
+  .sn-star { animation: sn-twinkle ease-in-out infinite; }
+  .sn-firefly { animation: sn-firefly ease-in-out infinite; }
+  /* Phones: half as many fireflies down the page. */
+  @media (max-width: 640px) { .sn-firefly:nth-child(even) { display: none; } }
+}
+/* Sapphire Night's page fireflies (SnPageFireflies): hidden unless they can move. */
+.sn-firefly { opacity: 0; }
+@keyframes sn-firefly {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: 1; }
+  50% { opacity: 0.35; transform: translate(var(--fx), var(--fy)); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(var(--fx) * -0.5), calc(var(--fy) * 1.6)); }
+}
+@keyframes sn-twinkle {
+  0%, 100% { opacity: 0.12; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1); }
+}
+@keyframes sn-rise {
+  0% { opacity: 0; transform: translate(0, 20px) rotate(-8deg); }
+  15%, 70% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(var(--drift), -340px) rotate(10deg); }
+}
+/* Sapphire Night's RSVP panel (SnReply): the intro and the fields rise in one by one
+   once the panel is in view. Before that they wait hidden (only when motion is allowed). */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-rsvp:not([data-show]) :is(.sn-rsvp-intro, form) > * { opacity: 0; }
+  .sn-rsvp[data-show] :is(.sn-rsvp-intro, form) > * { animation: sn-field-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .sn-rsvp[data-show] .sn-rsvp-intro > :nth-child(2) { animation-delay: 0.1s; }
+  .sn-rsvp[data-show] form > :nth-child(1) { animation-delay: 0.3s; }
+  .sn-rsvp[data-show] form > :nth-child(2) { animation-delay: 0.42s; }
+  .sn-rsvp[data-show] form > :nth-child(3) { animation-delay: 0.54s; }
+  .sn-rsvp[data-show] form > :nth-child(4) { animation-delay: 0.66s; }
+  .sn-rsvp[data-show] form > :nth-child(n + 5) { animation-delay: 0.78s; }
+}
+@keyframes sn-field-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes sn-kenburns {
+  from { transform: scale(1.2) translateY(-5%); }
+  to { transform: scale(1.04) translateY(4%); }
+}
+@keyframes sn-scroll-in {
+  from { opacity: 0; transform: translate(var(--sn-x, 0px), var(--sn-y, 56px)) scale(var(--sn-s, 1)); }
+}
+@keyframes sn-scroll-out {
+  to { opacity: 0.25; transform: translate(calc(var(--sn-x, 0px) * -0.4), -36px) scale(0.96); }
+}
+@keyframes sn-cover-title { to { opacity: 0; transform: translateY(-90px); } }
+@keyframes sn-cover-arch { to { opacity: 0.4; transform: translateY(70px) scale(0.94); } }
+@keyframes sn-cover-arch-phone { to { transform: translateY(60px); } }

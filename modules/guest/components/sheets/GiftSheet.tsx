@@ -16,7 +16,7 @@ export function GiftSheet({ open, onClose, invitation: inv, navy = false, QrFram
     <BottomSheet dialogOnDesktop open={open} onClose={onClose} title={c.giftTitle} closeLabel={c.close} tone={navy ? "navy" : "light"}>
       <div className="flex flex-col items-center gap-2.5">
         {QrFrame ? (
-          // The design frames the QR (e.g. Sapphire Night's gold crests round an ivory card).
+          // The design frames the QR (e.g. Sapphire Night's gold vines round an ivory card).
           <div className="relative mt-14 mb-14">
             <QrFrame />
             <div className="rounded-[14px] bg-ivory p-3 shadow-[0_0_0_2px_rgba(201,162,75,0.9)]">

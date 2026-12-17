@@ -12,7 +12,7 @@ export const SAPPHIRE = {
   band: "#16305A",
   goldLight: "#E8C872",
   muted: "#A9B6CC",
-  art: (name: "cover-top" | "angkor-frame" | "flourish" | "divider" | "crests" | "round-frame" | "pattern") =>
+  art: (name: "cover-top" | "angkor-frame" | "pattern" | "lily" | "lily-petal-1" | "lily-petal-2" | "lily-petal-3") =>
     `/templates/sapphire-night/${name}.webp`,
 } as const;
 
@@ -21,10 +21,21 @@ export function SapphirePattern({ className, style }: { className?: string; styl
   return (
     <span
       aria-hidden
-      className={cn("pointer-events-none absolute inset-0 opacity-[0.12]", className)}
+      className={cn("pointer-events-none absolute inset-0 opacity-[0.06]", className)}
       style={{ backgroundImage: `url(${SAPPHIRE.art("pattern")})`, backgroundSize: "270px auto", ...style }}
     />
   );
+}
+
+/** Where a block glides in from as it scrolls into view; see `.sn-scroll` in app/globals.css. */
+export type ScrollFrom = "left" | "right" | "up" | "down" | "zoom";
+
+/**
+ * Glides its content in from `from` while it scrolls into view, both ways.
+ * `hold`: glides in only, never fades on the way out (forms the guest types in).
+ */
+export function SnScroll({ from = "down", hold, className, children }: { from?: ScrollFrom; hold?: boolean; className?: string; children: React.ReactNode }) {
+  return <div data-from={from} data-hold={hold || undefined} className={cn("sn-scroll", className)}>{children}</div>;
 }
 
 /** One ornament image, decorative. */
@@ -34,27 +45,7 @@ export function SapphireOrnament({
   return <img src={SAPPHIRE.art(name)} alt="" aria-hidden draggable={false} className={cn("pointer-events-none select-none", className)} style={{ width, height: "auto", ...style }} />;
 }
 
-/** Cuts the top crest or the bottom medallion crest from the one crests image. */
-export function crestStyle(pos: "top" | "bottom"): CSSProperties {
-  return { backgroundImage: `url(${SAPPHIRE.art("crests")})`, backgroundSize: "100% auto", backgroundPosition: `center ${pos}`, backgroundRepeat: "no-repeat" };
-}
-
-/**
- * The gold crest above and the medallion crest below a `relative` card, cut from
- * the one crests image so neither is stretched. They overhang the card's edges.
- */
-export function SapphireCrests() {
-  const part = (pos: "top" | "bottom") => (
-    <span
-      aria-hidden
-      className={cn("pointer-events-none absolute left-1/2 z-10 aspect-[640/200] w-[112%] -translate-x-1/2", pos === "top" ? "-top-16" : "-bottom-16")}
-      style={crestStyle(pos)}
-    />
-  );
-  return (
-    <>
-      {part("top")}
-      {part("bottom")}
-    </>
-  );
+/** The design's flower, a photographed blue water lily (schedule bullets, card corners); source in ./README.md. */
+export function SapphireLily({ size }: { size: number }) {
+  return <SapphireOrnament name="lily" width={size} className="max-w-none" />;
 }
