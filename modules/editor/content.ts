@@ -21,7 +21,7 @@ const en = {
   done: "Done · changes are live",
   sectionsLabel: "Sections",
   step: "Step",
-  of: "OF",
+  of: "of",
   notFound: { title: "Invitation not found", body: "This draft isn't on this device. Start a new one from a template.", cta: "Pick a template" },
   sections: ["Couple", "Date and time", "Venue", "Schedule", "Photos", "Music", "Gift"],
   hints: [

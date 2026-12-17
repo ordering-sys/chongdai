@@ -11,6 +11,7 @@ import { DETAIL_STEP, draftCheckable, missingDetails } from "@/modules/payments/
 import { stepStatuses } from "@/modules/editor/lib/step-status";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import { PhoneFrame } from "@/components/invitation/PhoneFrame";
+import { useSmoothScrollIn } from "@/components/motion/useSmoothScrollIn";
 import { InvitationBody } from "@/modules/guest/components/InvitationBody";
 import { PreviewDialog } from "@/modules/designs/shared/PreviewDialog";
 import { cn } from "@/lib/cn";
@@ -53,10 +54,11 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
 
   const template = getTemplate(draft.templateId) ?? templates[0];
 
-  // Side preview (xl): scroll the invitation to the part the current step edits.
-  const previewScroll = useRef<HTMLDivElement>(null);
+  // Side preview (xl): smooth scrolling that keeps the page still while the pointer is over it,
+  // and a glide to the part the current step edits.
+  const { ref: previewRef, box: previewBox, scrollTo: scrollPreview } = useSmoothScrollIn(template.id);
   useEffect(() => {
-    const box = previewScroll.current;
+    const box = previewBox.current;
     if (!box) return;
     const target = PREVIEW_TARGET[step];
     let top = 0;
@@ -65,8 +67,8 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
       const el = box.querySelector(`[data-preview-section="${target}"]`);
       if (el) top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 8;
     }
-    box.scrollTo({ top, behavior: scrollBehavior() });
-  }, [step]);
+    scrollPreview(top);
+  }, [step, template.id, previewBox, scrollPreview]);
 
   // Full-screen preview (phones and tablets): open at the part the current step edits, not at the top.
   const dialogBody = useRef<HTMLDivElement>(null);
@@ -298,7 +300,7 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
       <div className="mx-auto flex w-full max-w-[1280px] grow gap-10 px-4 pt-5 pb-28 lg:px-6 lg:pt-8">
         <main className="flex min-w-0 grow flex-col">
           <div className="mb-4 lg:mb-6">
-            <div className="text-xs font-bold tracking-wide text-maroon uppercase">{stepLabel}</div>
+            <div className="text-[13px] leading-[1.6] font-semibold text-maroon">{stepLabel}</div>
             {/* unslop-anything-ignore focus-removed -- focused by code on step change, not by Tab */}
             <h1 ref={headingRef} tabIndex={-1} className="mt-0.5 text-xl leading-[1.6] font-bold outline-none lg:text-[30px]">
               {c.sections[step]}
@@ -386,8 +388,15 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
             {c.livePreview}
           </div>
           <PhoneFrame className="h-[min(600px,calc(100dvh-18rem))]">
-            <div ref={previewScroll} aria-hidden inert className="h-full overflow-y-auto overscroll-contain bg-white">
-              <div style={{ zoom: PREVIEW_ZOOM, width: 390 }}>
+            {/* The box scrolls smoothly with the wheel or trackpad (Lenis), or by its thin scrollbar; the page stays
+                still meanwhile. Only the invitation inside is inert, so its buttons and links can't be used
+                (an inert scroller would pass the wheel to the page). */}
+            <div
+              ref={previewRef}
+              aria-hidden
+              className="h-full overflow-x-hidden overflow-y-auto overscroll-contain bg-white [scrollbar-color:color-mix(in_srgb,var(--color-maroon)_35%,transparent)_transparent] [scrollbar-width:thin]"
+            >
+              <div inert style={{ zoom: PREVIEW_ZOOM, width: 390 }}>
                 <InvitationBody invitation={previewDraft} photos={shownPhotos} template={template} url={`/i/${draft.slug}`} />
               </div>
             </div>
