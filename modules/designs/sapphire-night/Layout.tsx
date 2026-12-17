@@ -98,8 +98,8 @@ export function SapphireNightLayout({ invitation: inv, photos, template, url, gu
       <div className="relative">
         {/* ── 2. Invitation card (no band, as in Canva) ── */}
         <div data-preview-section="card" />
-        <SnScroll from="zoom">
-        <SnInviteCard className="mx-6 mt-14">
+        {/* Solid as it arrives (a fading ivory card reads as a grey box); its lines rise in instead. */}
+        <SnInviteCard className="mx-6 mt-6">
         {/* Each line rises in softly as it scrolls into view (`.sn-lines` in app/globals.css). */}
         <div className="sn-lines">
           {guest && <GuestGreeting guest={guest} accent="#8A6A1F" />}
@@ -121,7 +121,6 @@ export function SapphireNightLayout({ invitation: inv, photos, template, url, gu
           <SnDivider className="mt-6" width={190} lily={32} delay={0.2} />
         </div>
         </SnInviteCard>
-        </SnScroll>
 
         {/* ── 3. Schedule ── */}
         <div data-preview-section="schedule" />
