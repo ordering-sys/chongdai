@@ -69,8 +69,9 @@ export type Template = {
  * "photo-story": full-width photo chapters (couple, day, place) with the details on white between them.
  * "modern-minimal": large type, white space, a huge Khmer day numeral, hairline dividers, almost no ornament.
  * "sapphire-night": a moonlit night sky with drifting sapphire light and star dust, gold flourishes, ivory panels in crested gold frames (Sapphire Night).
+ * "angkor-dusk": a photograph of Angkor Wat at dusk reflected in its moat, real pink lotuses that bloom, a carved Apsara lintel, the gallery as a walk through temple gateways, night and real stars falling as the page scrolls (Angkor Dusk).
  */
-export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night"] as const;
+export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk"] as const;
 export type TemplateLayout = (typeof TEMPLATE_LAYOUTS)[number];
 
 const t = (
@@ -87,7 +88,7 @@ export const templates: Template[] = [
   t("royal", "ក្រហមរាជ", "Royal Maroon", "wedding", "premium", "#7A1F2B", "#FBF6EE", "#C9A24B", "#2B2B2B", "royal-frame"),
   t("lotus", "ផ្កាឈូកមាស", "Golden Lotus", "wedding", "premium", "#FBF6EE", "#2B2B2B", "#8A6A1F", "#FFFFFF"),
   t("jasmine", "ផ្កាម្លិះ", "Jasmine", "wedding", "basic", "#FFFFFF", "#2B2B2B", "#4C7564", "#FFFFFF", "modern-minimal"),
-  t("angkor", "អង្គរពេលព្រលប់", "Angkor Dusk", "wedding", "premium", "#3B2A4A", "#F6EEDD", "#D9B866", "#2B2B2B", "royal-frame"),
+  t("angkor", "អង្គរពេលព្រលប់", "Angkor Dusk", "wedding", "premium", "#3B2A4A", "#F6EEDD", "#D9B866", "#2B2B2B", "angkor-dusk"),
   t("ivory", "ភ្លុកបុរាណ", "Classic Ivory", "wedding", "basic", "#F4ECDD", "#2B2B2B", "#7A1F2B", "#FFFFFF", "palm-scroll"),
   t("rumduol", "រំដួល", "Rumduol", "engagement", "basic", "#F3E3C3", "#2B2B2B", "#7A4A12", "#FFFFFF", "palm-scroll"),
   t("jade", "សួនមរកត", "Jade Garden", "engagement", "premium", "#3F6B5B", "#F6EEDD", "#E3C277", "#2B2B2B", "photo-story"),

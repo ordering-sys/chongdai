@@ -9,6 +9,7 @@ import { PavilionLayout } from "./pavilion/Layout";
 import { GildedCardLayout } from "./gilded-card/Layout";
 import { PhotoStoryLayout } from "./photo-story/Layout";
 import { SapphireNightLayout } from "./sapphire-night/Layout";
+import { AngkorDuskLayout } from "./angkor-dusk/Layout";
 
 /**
  * Every design's invitation page, by id. Kept apart from `registry.ts` so screens
@@ -24,6 +25,7 @@ const LAYOUTS = {
   "gilded-card": GildedCardLayout,
   "photo-story": PhotoStoryLayout,
   "sapphire-night": SapphireNightLayout,
+  "angkor-dusk": AngkorDuskLayout,
 } satisfies Record<TemplateLayout, ComponentType<LayoutProps>>;
 
 /** Renders the template's design. */

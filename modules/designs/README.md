@@ -1,6 +1,6 @@
 # Invitation designs
 
-One folder per design. A **design** is the look of an invitation: its page, ornaments, thumbnail and images. A **template** is a row in the `templates` table (and `templates` in `lib/mock-data.ts`) with its own name, colours, plan and event type. It names its design in `theme.layout`, and several templates can share one design (Royal Maroon and Angkor Dusk both use `royal-frame`).
+One folder per design. A **design** is the look of an invitation: its page, ornaments, thumbnail and images. A **template** is a row in the `templates` table (and `templates` in `lib/mock-data.ts`) with its own name, colours, plan and event type. It names its design in `theme.layout`, and several templates can share one design (Royal Maroon and Angkor Dusk once shared `royal-frame`).
 
 ## Designs
 
@@ -8,12 +8,13 @@ One folder per design. A **design** is the look of an invitation: its page, orna
 | --- | --- | --- | --- |
 | `classic` | ✓ | ✓ | Golden Lotus, Silk Rose |
 | `palm-scroll` | ✓ | ✓ | Classic Ivory, Rumduol |
-| `royal-frame` | ✓ | | Royal Maroon, Angkor Dusk |
+| `royal-frame` | ✓ | | Royal Maroon |
 | `modern-minimal` | ✓ | | Jasmine |
 | `pavilion` | ✓ | | Blush Pavilion |
 | `gilded-card` | ✓ | | Gilded Card |
 | `photo-story` | | ✓ | Jade Garden |
 | `sapphire-night` | ✓ | ✓ | Sapphire Night |
+| `angkor-dusk` | ✓ | | Angkor Dusk |
 
 Keep this table in step with each design's `eventTypes`.
 
@@ -42,7 +43,7 @@ The pages are listed in `layouts.tsx`, apart from `registry.ts`, so screens that
 - A design's files import shared blocks from `@/modules/guest/components/sections`, `islands` and `reveal`, and its own files with `./`. They never import another design's folder.
 - Shared files (`GuestShell`, `opening/Doors`, `sheets/`, `BottomSheet`, `sections/`) never check a design's id. A design that needs different doors says so in its manifest's `doors`; a different bar, sheets or QR frame in `chrome`.
 - A manifest is read on the server too, so `index.ts`, `Thumb.tsx` and `Doors.tsx` have no `"use client"`. A piece that needs the browser (motion, state) goes in its own `"use client"` file, like `pavilion/DoorsCanopy.tsx`.
-- **Every design has its own flower**, a real photograph cut out (not a drawn icon), used for its falling petals and doors. Never reuse another design's flower. Images go in `public/templates/<id>/`, with their source and licence in the design's `README.md`. Taken so far: blue water lily (`sapphire-night`) and champei (the shared error and "ended" pages, `public/guest/`).
+- **Every design has its own flower**, a real photograph cut out (not a drawn icon), used for its falling petals and doors. Never reuse another design's flower. Images go in `public/templates/<id>/`, with their source and licence in the design's `README.md`. Taken so far: blue water lily (`sapphire-night`), pink sacred lotus (`angkor-dusk`) and champei (the shared error and "ended" pages, `public/guest/`).
 - Event wording (titles, the invitation sentence, labels) comes from `lib/event-types.ts`; never write `eventType === "wedding" ? … : …`.
 - Every layout keeps the `data-preview-section` markers (`card`, `schedule`, `gallery`, `venue`) so the editor's preview can scroll to them.
 - Khmer text needs a line height of at least 1.6.
