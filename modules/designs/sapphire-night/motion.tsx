@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useRef, useSyncExternalStore } from "react";
+import { useContext, useEffect, useRef, useSyncExternalStore } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform, type Variants } from "motion/react";
 import { EASE } from "@/components/motion/Motion";
 import { cn } from "@/lib/cn";
@@ -234,16 +234,67 @@ export function SnDivider({ width = 200, lily = 34, className, delay = 0, onMoun
 }
 
 /** Fireflies spread down the whole page. Fixed values, so server and browser agree. */
-const PAGE_FIREFLIES = Array.from({ length: 72 }, (_, i) => ({
+const PAGE_FIREFLIES = Array.from({ length: 44 }, (_, i) => ({
   // Spread across the width whether or not phones drop every second one.
   left: `${((i * 37 + 11) % 92) + 4}%`,
-  top: `${1 + ((i * 1.37 + (i % 3) * 0.5) % 98)}%`,
+  top: `${1 + ((i * 2.23 + (i % 3) * 0.5) % 98)}%`,
   size: 3 + (i % 3),
   duration: `${6 + (i % 5) * 1.3}s`,
   delay: `${-((i * 1.7) % 8)}s`,
   fx: `${(i % 2 ? 1 : -1) * (10 + (i % 4) * 7)}px`,
   fy: `${-(18 + (i % 5) * 9)}px`,
 }));
+
+/**
+ * Keeps scrolling smooth. While the guest scrolls, the page's ambient motion
+ * (fireflies, stars, drifting light, the gold glints and sparkles drawn in SVG)
+ * holds still, and it carries on a moment after the scroll stops. Gold glints off
+ * screen, or in a closed sheet, stay paused too. Renders an empty marker inside the
+ * page's root box.
+ */
+export function SnCalmScroll() {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const root = ref.current?.parentElement;
+    if (!root) return;
+    const svgs = new Set<SVGSVGElement>();
+    const inView = new Set<SVGSVGElement>();
+    let scrolling = false;
+    const set = (svg: SVGSVGElement, run: boolean) => { if (run) svg.unpauseAnimations(); else svg.pauseAnimations(); };
+    const apply = () => svgs.forEach((svg) => set(svg, !scrolling && inView.has(svg)));
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const svg = e.target as SVGSVGElement;
+        if (e.isIntersecting) inView.add(svg); else inView.delete(svg);
+        if (!scrolling) set(svg, e.isIntersecting);
+      }
+    }, { rootMargin: "100px 0px" });
+    // Only SVGs that animate (the ornaments' glint and sparkle), in the page and in its sheets
+    // (dialogs sit outside the page box); found again when the page changes. A closed sheet's
+    // SVGs count as off screen, so they stay paused.
+    const scan = () => document.body.querySelectorAll<SVGSVGElement>("svg").forEach((svg) => {
+      if (svgs.has(svg) || !svg.querySelector("animate, animateTransform")) return;
+      svgs.add(svg); io.observe(svg);
+    });
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+    let timer = 0;
+    const onScroll = () => {
+      if (!scrolling) { scrolling = true; root.setAttribute("data-sn-scrolling", ""); apply(); }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { scrolling = false; root.removeAttribute("data-sn-scrolling"); apply(); }, 220);
+    };
+    // Capture, so the scroll of a preview's own scroller counts as well as the page's.
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => {
+      document.removeEventListener("scroll", onScroll, { capture: true });
+      clearTimeout(timer); io.disconnect(); mo.disconnect();
+      root.removeAttribute("data-sn-scrolling");
+    };
+  }, []);
+  return <span ref={ref} hidden />;
+}
 
 /**
  * Gold fireflies drifting and glowing all down the page, behind its content. Plain

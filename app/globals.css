@@ -276,6 +276,10 @@
   }
 }
 
+/* While the guest scrolls a Sapphire Night page, its ambient motion holds still
+   so the scroll stays smooth (SnCalmScroll sets the attribute). */
+[data-sn-scrolling] :is(.sn-firefly, .sn-star, .sn-aurora, .sn-rising) { animation-play-state: paused; }
+
 /* Sapphire Night's sky (SapphireSky): its sapphire light drifts and breathes slowly. */
 @media (prefers-reduced-motion: no-preference) {
   .sn-aurora { animation: sn-aurora 28s ease-in-out infinite alternate; }

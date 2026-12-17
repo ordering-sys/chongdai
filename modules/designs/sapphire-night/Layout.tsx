@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- sample photos are SVGs; real ones come from Supabase Storage */
 import { eventType } from "@/lib/event-types";
 import { SAPPHIRE, SapphireSky, SnScroll } from "./art";
-import { SnBand, SnCoverArch, SnCoverPetals, SnCrestIn, SnDivider, SnRisingLilies, SnFramedCard, SnFilmPhoto, SnInviteCard, SnPhotoReel, SnPageFireflies, SnRoundFrame, SnScheduleItem, SnShine, SnStars } from "./motion";
+import { SnBand, SnCoverArch, SnCoverPetals, SnCrestIn, SnDivider, SnRisingLilies, SnFramedCard, SnFilmPhoto, SnInviteCard, SnPhotoReel, SnPageFireflies, SnCalmScroll, SnRoundFrame, SnScheduleItem, SnShine, SnStars } from "./motion";
 import { formatEnglishDate, formatKhmerDate, formatTime } from "@/lib/khmer";
 import { AddToCalendar, DirectionsLink, MadeWith } from "@/modules/guest/components/islands";
 import { VenueMap } from "@/components/ui/VenueMap";
@@ -41,6 +41,7 @@ export function SapphireNightLayout({ invitation: inv, photos, template, url, gu
     <div className="relative overflow-clip pb-28 text-center" style={{ background: bg, color: fg }}>
       <SapphireSky />
       <SnPageFireflies />
+      <SnCalmScroll />
 
       {/* ── 1. Cover ── */}
       <GuestStagger onMount delay={0.55} stagger={0.12} as="header" className="relative flex flex-col items-center">
