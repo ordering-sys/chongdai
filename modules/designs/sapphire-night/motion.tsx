@@ -124,22 +124,6 @@ export function SnNudge({ children, delay = 1.4 }: { children: React.ReactNode; 
   );
 }
 
-/** Drifts its content up (or down, with a negative `by`) and back, for as long as it is on screen. */
-function Float({ children, by = 3, duration = 4, delay = 0, className }: { children: React.ReactNode; by?: number; duration?: number; delay?: number; className?: string }) {
-  const [ref, loop] = useLoop();
-  return (
-    <motion.span
-      ref={ref}
-      className={cn("block", className)}
-      initial={false}
-      animate={{ transform: loop ? ["translateY(0px)", `translateY(${-by}px)`, "translateY(0px)"] : "translateY(0px)" }}
-      transition={loop ? { duration, delay, repeat: Infinity, ease: "easeInOut" } : { duration: 0.4 }}
-    >
-      {children}
-    </motion.span>
-  );
-}
-
 /** A gold glow behind its `relative` parent that breathes while on screen. */
 function Glow({ on, className, boxShadow, low, high, duration, delay }: { on: boolean; className: string; boxShadow: string; low: number; high: number; duration: number; delay: number }) {
   const [ref, loop] = useLoop();
@@ -848,21 +832,21 @@ export function SnCoverArch({ src, accent }: { src: string; accent: string }) {
   const [ref, state] = useShow(true);
   const reduce = useReducedMotion();
   const on = state === "show";
-  // The crown stands on the outer gold line's peak (8 px above the arch); the medallion hangs below its foot.
+  // The crown stands on the outer gold line's peak (8 px above the arch); the medallion is pinned over the
+  // arch's foot. Both hold still on the frame (no bob of their own), so while the arch sinks on scroll
+  // they move as one piece with it.
   const crest = (pos: "top" | "bottom") => (
     <motion.span
       aria-hidden
       className={cn(
         "pointer-events-none absolute left-1/2 z-10 -translate-x-1/2",
-        pos === "top" ? "bottom-[calc(100%+2px)] w-[150%]" : "top-[calc(100%+4px)] w-[124%]",
+        pos === "top" ? "bottom-[calc(100%+2px)] w-[150%]" : "top-[calc(100%-10px)] w-[124%]",
       )}
-      initial={{ opacity: 0, y: reduce ? 0 : pos === "top" ? -30 : 30 }}
-      animate={on ? { opacity: 1, y: 0 } : undefined}
+      initial={{ opacity: 0, scale: reduce ? 1 : 0.85 }}
+      animate={on ? { opacity: 1, scale: 1 } : undefined}
       transition={{ duration: 1.1, ease: EASE, delay: 0.9 }}
     >
-      <Float by={pos === "top" ? 3 : -3} duration={4.5} delay={2} className="w-full">
-        {pos === "top" ? <SnCrown className="block w-full" /> : <SnMedallion className="block w-full" />}
-      </Float>
+      {pos === "top" ? <SnCrown className="block w-full" /> : <SnMedallion className="block w-full" />}
     </motion.span>
   );
   return (
