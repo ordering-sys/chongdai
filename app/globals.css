@@ -276,6 +276,16 @@
   }
 }
 
+/* Sapphire Night's sky (SapphireSky): its sapphire light drifts and breathes slowly. */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-aurora { animation: sn-aurora 28s ease-in-out infinite alternate; }
+}
+@keyframes sn-aurora {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.85; }
+  50% { transform: translate(14%, -6%) scale(1.12); opacity: 1; }
+  100% { transform: translate(-8%, 5%) scale(0.94); opacity: 0.75; }
+}
+
 /* Sapphire Night's closing lilies float up (SnRisingLilies), and its stars twinkle (SnStars). */
 @media (prefers-reduced-motion: no-preference) {
   .sn-rising { animation: sn-rise ease-in-out infinite; }

@@ -68,7 +68,7 @@ export type Template = {
  * "gilded-card": an ivory A5 card, double square gold rule with corner flourishes, navy ink (Gilded Card).
  * "photo-story": full-width photo chapters (couple, day, place) with the details on white between them.
  * "modern-minimal": large type, white space, a huge Khmer day numeral, hairline dividers, almost no ornament.
- * "sapphire-night": deep navy, faint Khmer flower pattern, gold flourishes, ivory panels in crested gold frames (Sapphire Night).
+ * "sapphire-night": a moonlit night sky with drifting sapphire light and star dust, gold flourishes, ivory panels in crested gold frames (Sapphire Night).
  */
 export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night"] as const;
 export type TemplateLayout = (typeof TEMPLATE_LAYOUTS)[number];

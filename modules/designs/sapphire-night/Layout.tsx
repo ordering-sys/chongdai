@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- sample photos are SVGs; real ones come from Supabase Storage */
 import { eventType } from "@/lib/event-types";
-import { SAPPHIRE, SapphirePattern, SnScroll } from "./art";
+import { SAPPHIRE, SapphireSky, SnScroll } from "./art";
 import { SnBand, SnCoverArch, SnCoverPetals, SnCrestIn, SnDivider, SnRisingLilies, SnFramedCard, SnFilmPhoto, SnInviteCard, SnPhotoReel, SnPageFireflies, SnRoundFrame, SnScheduleItem, SnShine, SnStars } from "./motion";
 import { formatEnglishDate, formatKhmerDate, formatTime } from "@/lib/khmer";
 import { AddToCalendar, DirectionsLink, MadeWith } from "@/modules/guest/components/islands";
@@ -39,7 +39,7 @@ export function SapphireNightLayout({ invitation: inv, photos, template, url, gu
   // scroll-linked motion (.sn-scroll, .sn-cover-*) to this box instead of the page.
   return (
     <div className="relative overflow-clip pb-28 text-center" style={{ background: bg, color: fg }}>
-      <SapphirePattern />
+      <SapphireSky />
       <SnPageFireflies />
 
       {/* ── 1. Cover ── */}
