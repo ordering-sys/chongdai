@@ -497,6 +497,84 @@ export function SnFilmPhoto({ src, alt, delay = 0, className }: { src: string; a
   );
 }
 
+/** The share of the pinned scroll a photo rests at the centre, against one glide (1). */
+const REEL_HOLD = 0.5;
+const REEL_EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
+
+/**
+ * Keyframes for a reel of `n` photos, all on one scroll timeline: the track glides
+ * one photo left at a time and rests between glides; each photo grows into focus
+ * at the centre and leans away, dimmed, at the sides; the blurred backdrop and the
+ * dots follow the photo in focus. Written per `n`, so every count gets its rests.
+ */
+function reelKeyframes(n: number) {
+  const total = n * REEL_HOLD + (n - 1);
+  const rests = Array.from({ length: n }, (_, k) => {
+    const a = (k * (REEL_HOLD + 1)) / total;
+    return [a, a + REEL_HOLD / total].map((t) => `${(t * 100).toFixed(3)}%`).join(", ");
+  });
+  const frames = (name: string, at: (k: number) => string) =>
+    `@keyframes ${name} {${rests.map((r, k) => ` ${r} { ${at(k)} animation-timing-function: ${REEL_EASE}; }`).join("")} }`;
+  const css = [frames(`sn-reel-${n}-track`, (k) => `transform: translateX(calc(${-k} * (100% + var(--sn-gap))));`)];
+  for (let i = 0; i < n; i++) {
+    css.push(frames(`sn-reel-${n}-card-${i}`, (k) => {
+      const d = i - k;
+      if (d === 0) return "transform: none; opacity: 1;";
+      if (Math.abs(d) === 1) return `transform: scale(0.8) rotate(${d * 5}deg); opacity: 0.45;`;
+      return `transform: scale(0.7) rotate(${Math.sign(d) * 8}deg); opacity: 0;`;
+    }));
+    css.push(frames(`sn-reel-${n}-bg-${i}`, (k) => `opacity: ${i === k ? 1 : 0};`));
+    css.push(frames(`sn-reel-${n}-dot-${i}`, (k) => (i === k ? "transform: scale(1.5); opacity: 1;" : "transform: none; opacity: 0.3;")));
+  }
+  return css.join("\n");
+}
+
+const kf = (name: string) => ({ "--sn-kf": name }) as React.CSSProperties;
+
+/**
+ * The gallery as a reel. On browsers with scroll-driven animations the section
+ * pins while the guest scrolls: each photo glides in from the right to the centre
+ * and rests there, the ones before and after lean dimmed at the sides, and behind
+ * them the night fills with a soft, blurred glow of the photo in focus. Everywhere
+ * else, and with reduced motion, the photos are a plain column (`.sn-reel*` in
+ * app/globals.css). CSS only, so it plays the same in every preview's own scroller.
+ */
+export function SnPhotoReel({ photos }: { photos: { id: string; src: string; alt: string }[] }) {
+  const n = photos.length;
+  const name = `sn-reel-${n}`;
+  return (
+    <div className="sn-reel" style={{ "--sn-n": n } as React.CSSProperties}>
+      <style href={name} precedence="default">{reelKeyframes(n)}</style>
+      <div className="sn-reel-pin">
+        <div aria-hidden className="sn-reel-backdrop">
+          {photos.map((p, i) => (
+            // eslint-disable-next-line @next/next/no-img-element -- host photos come signed from Supabase Storage
+            <img key={p.id} src={p.src} alt="" loading="lazy" data-kf style={kf(`${name}-bg-${i}`)} />
+          ))}
+          <span className="sn-reel-veil" />
+          <SnStars />
+        </div>
+        <ol className="sn-reel-track" data-kf style={kf(`${name}-track`)}>
+          {photos.map((p, i) => (
+            <li key={p.id} data-kf style={kf(`${name}-card-${i}`)}>
+              <div
+                className="rounded-[16px] p-[2px] shadow-[0_26px_50px_-18px_rgba(0,0,0,0.9)]"
+                style={{ background: "linear-gradient(145deg, #FBE9B0 0%, #C9A24B 30%, #8A6420 55%, #E8C872 80%, #9A7228 100%)" }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- host photos come signed from Supabase Storage */}
+                <img src={p.src} alt={p.alt} loading="lazy" className="aspect-[3/4] w-full rounded-[14px] object-cover" />
+              </div>
+            </li>
+          ))}
+        </ol>
+        <ol aria-hidden className="sn-reel-dots">
+          {photos.map((p, i) => <li key={p.id} data-kf style={kf(`${name}-dot-${i}`)} />)}
+        </ol>
+      </div>
+    </div>
+  );
+}
+
 /**
  * One time in the schedule on a gold line: as it scrolls into view the line
  * grows down to its lily, the lily turns open and glows, and the text comes in.

@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- sample photos are SVGs; real ones come from Supabase Storage */
 import { eventType } from "@/lib/event-types";
 import { SAPPHIRE, SapphirePattern, SnScroll } from "./art";
-import { SnBand, SnCoverArch, SnCoverPetals, SnCrestIn, SnDivider, SnRisingLilies, SnFramedCard, SnFilmPhoto, SnInviteCard, SnPageFireflies, SnRoundFrame, SnScheduleItem, SnShine, SnStars } from "./motion";
+import { SnBand, SnCoverArch, SnCoverPetals, SnCrestIn, SnDivider, SnRisingLilies, SnFramedCard, SnFilmPhoto, SnInviteCard, SnPhotoReel, SnPageFireflies, SnRoundFrame, SnScheduleItem, SnShine, SnStars } from "./motion";
 import { formatEnglishDate, formatKhmerDate, formatTime } from "@/lib/khmer";
 import { AddToCalendar, DirectionsLink, MadeWith } from "@/modules/guest/components/islands";
 import { VenueMap } from "@/components/ui/VenueMap";
@@ -142,12 +142,12 @@ export function SapphireNightLayout({ invitation: inv, photos, template, url, gu
           <section>
             <SnBand km="រូបភាពអនុស្សាវរីយ៍" en="Our moments" accent={accent} />
             <SnScroll from="zoom"><SnRoundFrame src={gallery[0].url} alt={photoAlt(inv, 0, gallery.length)} className="mx-auto mt-8 w-[60%]" /></SnScroll>
-            {gallery.length > 1 && (
-              // Two columns, the right one set lower, like a contact sheet.
-              <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-5 px-6 pb-12">
-                {gallery.slice(1).map((p, i) => (
-                  <SnFilmPhoto key={p.id} src={p.url} alt={photoAlt(inv, i + 1, gallery.length)} delay={(i % 2) * 0.15} className={i % 2 ? "translate-y-12" : undefined} />
-                ))}
+            {gallery.length > 2 ? (
+              // The rest as a reel: the section pins and each photo glides in from the right.
+              <SnPhotoReel photos={gallery.slice(1).map((p, i) => ({ id: p.id, src: p.url, alt: photoAlt(inv, i + 1, gallery.length) }))} />
+            ) : gallery.length === 2 && (
+              <ul className="mx-auto mt-10 w-[62%] pb-12">
+                <SnFilmPhoto src={gallery[1].url} alt={photoAlt(inv, 1, gallery.length)} />
               </ul>
             )}
             <SnScroll><p className="mt-5 px-6 text-[12px]" style={{ color: MUTED }}>
