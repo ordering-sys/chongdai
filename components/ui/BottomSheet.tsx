@@ -99,7 +99,7 @@ export function BottomSheet({
         className={cn(
           "max-h-[90dvh] overflow-y-auto rounded-t-[22px] px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-sheet",
           dialogOnDesktop && "sm:max-h-[85dvh] sm:rounded-[22px] sm:px-6 sm:pt-5 sm:pb-6",
-          tone === "navy" ? "border-t-2 border-gold bg-[#0E1F3A] text-[#F6EBD0]" : "bg-white",
+          tone === "navy" ? "border-t-2 border-gold bg-[var(--chrome-bg,#0E1F3A)] text-[#F6EBD0]" : "bg-white",
           className,
         )}
       >
@@ -118,7 +118,7 @@ export function BottomSheet({
             onClick={onClose}
             aria-label={closeLabel}
             whileTap={{ scale: 0.9, rotate: -90 }}
-            className={cn("flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full", tone === "navy" ? "border border-gold/50 bg-[#16305A] text-gold-light" : "bg-sand-light text-charcoal")}
+            className={cn("flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full", tone === "navy" ? "border border-gold/50 bg-[var(--chrome-panel,#16305A)] text-gold-light" : "bg-sand-light text-charcoal")}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <path d="M6 6l12 12M18 6L6 18" />

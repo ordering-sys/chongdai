@@ -53,7 +53,7 @@ export function DirectionsLink({ invitation, tone = "light" }: { invitation: Inv
       className={cn(
         "mt-2.5 flex min-h-[46px] items-center justify-center gap-2 px-5 text-[15px] font-semibold no-underline",
         tone === "gold" ? "" : "rounded-card",
-        tone === "navy" ? "bg-[#0E1F3A] text-gold-light hover:bg-[#16305A]" : tone === "gold" ? "rounded-full bg-gold text-[#0E1F3A] hover:brightness-105" : "bg-maroon text-white hover:bg-maroon-dark",
+        tone === "navy" ? "bg-[var(--chrome-bg,#0E1F3A)] text-gold-light hover:bg-[var(--chrome-panel,#16305A)]" : tone === "gold" ? "rounded-full bg-gold text-[var(--chrome-bg,#0E1F3A)] hover:brightness-105" : "bg-maroon text-white hover:bg-maroon-dark",
       )}
     >
       <PinIcon size={18} />

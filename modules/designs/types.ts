@@ -66,6 +66,13 @@ export type DesignManifest = {
    */
   chrome?: {
     tone: "light" | "navy";
+    /**
+     * Colours of the dark (`navy`) look, for a design that isn't navy: the bar and the page
+     * behind the column (`bg`), sheet panels and inputs (`panel`), their edges (`line`),
+     * quiet text (`muted`), placeholders (`faint`) and a chosen answer (`choice`).
+     * Unset ones stay navy. Set as `--chrome-*` CSS variables on the guest page.
+     */
+    palette?: Partial<Record<"bg" | "panel" | "line" | "muted" | "faint" | "choice", string>>;
     /** Frames the gift KHQR (drawn round an ivory card holding it). */
     GiftQrFrame?: ComponentType;
   };

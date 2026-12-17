@@ -122,8 +122,15 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
     <DoorsOpenContext.Provider value={opened}>
     {/* Wide screens: the template's own colour around the column, so the invitation sits on its paper
         (a soft tint of the accent for white templates). Phones never see it. */}
-    <div className="min-h-dvh" style={{ background: template.theme.bg.toUpperCase() === "#FFFFFF" ? `${template.theme.accent}14` : template.theme.bg }}>
-    <div className={cn("relative mx-auto min-h-dvh max-w-[480px] ring-1 ring-line", navy ? "bg-[#0E1F3A]" : "bg-white")}>
+    <div
+      className="min-h-dvh"
+      style={{
+        background: template.theme.bg.toUpperCase() === "#FFFFFF" ? `${template.theme.accent}14` : template.theme.bg,
+        // A dark design's own colours for the bar and both sheets (read as --chrome-* by them).
+        ...Object.fromEntries(Object.entries(chrome?.palette ?? {}).map(([k, v]) => [`--chrome-${k}`, v])),
+      }}
+    >
+    <div className={cn("relative mx-auto min-h-dvh max-w-[480px] ring-1 ring-line", navy ? "bg-[var(--chrome-bg,#0E1F3A)]" : "bg-white")}>
       {/* unslop-anything-ignore focus-removed -- focused by code when the doors open, not by Tab */}
       <main id="invitation" tabIndex={-1} className="outline-none" inert={doors !== "gone"}><GuestPageContext.Provider value={page}>{children}</GuestPageContext.Provider></main>
 
@@ -179,7 +186,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
       <motion.div
         className={cn(
           "fixed inset-x-0 bottom-0 z-20 mx-auto flex max-w-[480px] gap-2.5 border-t px-4 pt-3 pb-[max(1.125rem,env(safe-area-inset-bottom))]",
-          navy ? "border-gold bg-[#0E1F3A]" : "border-line bg-white",
+          navy ? "border-gold bg-[var(--chrome-bg,#0E1F3A)]" : "border-line bg-white",
         )}
         inert={doors !== "gone"}
         initial={false}
@@ -196,7 +203,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
             type="button"
             whileTap={{ scale: 0.97 }}
             onClick={() => setSheet("gift")}
-            className="flex min-h-[52px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-card border-[1.5px] border-gold bg-[#16305A] px-4 text-[15px] font-semibold text-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            className="flex min-h-[52px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-card border-[1.5px] border-gold bg-[var(--chrome-panel,#16305A)] px-4 text-[15px] font-semibold text-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
             <GiftIcon size={18} />
             {c.gift}
