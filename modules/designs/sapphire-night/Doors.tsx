@@ -1,16 +1,14 @@
-/* eslint-disable @next/next/no-img-element -- static ornament */
 import type { DoorsSpec } from "../types";
 import { SAPPHIRE } from "./art";
 import { SapphireDoorsGlow } from "./DoorsGlow";
 
 /**
- * Sapphire Night's doors: navy over the Khmer flower pattern, a gold double rule,
- * and the gold crown from the cover split across the seam, so it parts as they
- * open. A gold seal with navy initials; a glow and rising specks behind it.
+ * Sapphire Night's doors: navy over the Khmer flower pattern and a gold double
+ * rule. A gold-framed navy plaque holds the seal (see DoorsGlow).
  */
 export const sapphireNightDoors: DoorsSpec = {
   panelBg: () =>
-    `linear-gradient(rgba(14,31,58,0.86), rgba(14,31,58,0.86)), url(${SAPPHIRE.art("pattern")}) 0 0 / 220px auto, ${SAPPHIRE.navy}`,
+    `linear-gradient(rgba(15,34,66,0.92), rgba(12,27,52,0.94)), url(${SAPPHIRE.art("pattern")}) 0 0 / 220px auto, ${SAPPHIRE.navy}`,
   Panel: ({ side, accent }) => (
     <span className="absolute inset-0 overflow-hidden">
       <span
@@ -21,14 +19,19 @@ export const sapphireNightDoors: DoorsSpec = {
         className={side === "left" ? "absolute inset-y-6 right-3.5 left-6 rounded-l-lg border opacity-50" : "absolute inset-y-6 right-6 left-3.5 rounded-r-lg border opacity-50"}
         style={{ borderColor: accent }}
       />
-      {/* Half of the gold crown on each door, centred on the seam. */}
-      <img
-        src={SAPPHIRE.art("cover-top")} alt="" draggable={false}
-        className="pointer-events-none absolute top-6 w-[150%] max-w-none select-none"
-        style={side === "left" ? { right: "-75%" } : { left: "-75%" }}
+      {/* Each door is darker at its outer edge and where the two meet, so they read as two solid leaves. */}
+      <span
+        className="absolute inset-0"
+        style={{ background: `linear-gradient(${side === "left" ? 90 : 270}deg, rgba(4,10,22,0.5), transparent 40%, transparent 88%, rgba(4,10,22,0.45))` }}
       />
     </span>
   ),
   Overlay: SapphireDoorsGlow,
-  seal: ({ accent }) => ({ background: `radial-gradient(circle at 35% 30%, #F5DFA0 0%, ${accent} 55%, #8A6A1F 100%)`, borderColor: "rgba(232,200,114,0.55)", ink: SAPPHIRE.navy }),
+  // A struck gold coin: a bright bevelled rim, then a sunken face.
+  seal: () => ({
+    background: "radial-gradient(circle at 34% 26%, #FBEBBB 0%, #E2BF66 38%, #C2963C 72%, #A0752A 100%)",
+    borderColor: "#EBCB7C",
+    ink: "#3A2608",
+    shadow: "0 1px 0 #FFF3CF inset, 0 0 0 1px #8A6420, 0 0 0 2px rgba(90,60,12,0.55) inset, 0 8px 18px rgba(0,0,0,0.5)",
+  }),
 };

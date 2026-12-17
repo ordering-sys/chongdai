@@ -43,8 +43,8 @@ export type DoorsSpec = {
   hinged?: boolean;
   /** Drawn over the doors, e.g. a canopy; fades away as they open. Must be a client component. */
   Overlay?: ComponentType<{ opening: boolean }>;
-  /** Colours of the seal and of the initials on it. */
-  seal?: (theme: Template["theme"]) => { background: string; borderColor: string; ink: string };
+  /** Colours of the seal and of the initials on it; `shadow` is its CSS box-shadow. */
+  seal?: (theme: Template["theme"]) => { background: string; borderColor: string; ink: string; shadow?: string };
 };
 
 /**

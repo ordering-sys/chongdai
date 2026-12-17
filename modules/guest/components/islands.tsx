@@ -43,7 +43,7 @@ export function AddToCalendar({ invitation, url, tone = "light" }: { invitation:
   );
 }
 
-export function DirectionsLink({ invitation, tone = "light" }: { invitation: Invitation; tone?: "light" | "navy" }) {
+export function DirectionsLink({ invitation, tone = "light" }: { invitation: Invitation; tone?: "light" | "navy" | "gold" }) {
   const c = useContent(guestContent);
   return (
     <a
@@ -51,8 +51,9 @@ export function DirectionsLink({ invitation, tone = "light" }: { invitation: Inv
       target="_blank"
       rel="noreferrer"
       className={cn(
-        "mt-2.5 flex min-h-[46px] items-center justify-center gap-2 rounded-card px-5 text-[15px] font-semibold no-underline",
-        tone === "navy" ? "bg-[#0E1F3A] text-gold-light hover:bg-[#16305A]" : "bg-maroon text-white hover:bg-maroon-dark",
+        "mt-2.5 flex min-h-[46px] items-center justify-center gap-2 px-5 text-[15px] font-semibold no-underline",
+        tone === "gold" ? "" : "rounded-card",
+        tone === "navy" ? "bg-[#0E1F3A] text-gold-light hover:bg-[#16305A]" : tone === "gold" ? "rounded-full bg-gold text-[#0E1F3A] hover:brightness-105" : "bg-maroon text-white hover:bg-maroon-dark",
       )}
     >
       <PinIcon size={18} />

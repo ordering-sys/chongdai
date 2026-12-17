@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { EASE } from "@/components/motion/Motion";
 import { Button } from "@/components/ui/Button";
@@ -13,7 +13,7 @@ import { addView, markGuestOpened } from "@/lib/store";
 import { type InvitedGuest } from "@/modules/guest/lib/greeting";
 import { guestContent } from "@/modules/guest/content";
 import { OPEN_SHEET_EVENT, type GuestSheet } from "@/modules/guest/lib/open-sheet";
-import { DoorsOpenContext } from "./reveal";
+import { DoorsOpenContext, GuestPageContext } from "./reveal";
 import { Doors } from "./opening/Doors";
 import { PlainCover } from "./opening/PlainCover";
 import { GiftSheet } from "./sheets/GiftSheet";
@@ -112,6 +112,8 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
   }
 
   const opened = doors !== "closed";
+  // Same object between renders, so showing or hiding the controls mid-scroll doesn't redraw the page's form.
+  const page = useMemo(() => ({ demo, rsvpsOpen }), [demo, rsvpsOpen]);
   // The design's own look for the action bar and both sheets (manifest `chrome`).
   const chrome = getDesign(template.theme.layout).chrome;
   const navy = chrome?.tone === "navy";
@@ -123,7 +125,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
     <div className="min-h-dvh" style={{ background: template.theme.bg.toUpperCase() === "#FFFFFF" ? `${template.theme.accent}14` : template.theme.bg }}>
     <div className={cn("relative mx-auto min-h-dvh max-w-[480px] ring-1 ring-line", navy ? "bg-[#0E1F3A]" : "bg-white")}>
       {/* unslop-anything-ignore focus-removed -- focused by code when the doors open, not by Tab */}
-      <main id="invitation" tabIndex={-1} className="outline-none" inert={doors !== "gone"}>{children}</main>
+      <main id="invitation" tabIndex={-1} className="outline-none" inert={doors !== "gone"}><GuestPageContext.Provider value={page}>{children}</GuestPageContext.Provider></main>
 
       {/* Sample invitation: a pill back to the landing page (top-left, opposite the controls). */}
       {demo && (
@@ -177,7 +179,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
       <motion.div
         className={cn(
           "fixed inset-x-0 bottom-0 z-20 mx-auto flex max-w-[480px] gap-2.5 border-t px-4 pt-3 pb-[max(1.125rem,env(safe-area-inset-bottom))]",
-          navy ? "border-gold bg-[#0E1F3A]/95 backdrop-blur-sm" : "border-line bg-white",
+          navy ? "border-gold bg-[#0E1F3A]" : "border-line bg-white",
         )}
         inert={doors !== "gone"}
         initial={false}

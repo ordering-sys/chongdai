@@ -35,7 +35,7 @@ export function Doors({ invitation: inv, template, guest, opening, onOpen }: { i
   const Panel = spec.Panel ?? DefaultPanel;
   const Overlay = spec.Overlay;
   const hinged = spec.hinged ?? false;
-  const seal = spec.seal?.(theme) ?? { background: accent, borderColor: "var(--color-gold-light)", ink: bg };
+  const seal: ReturnType<NonNullable<typeof spec.seal>> = spec.seal?.(theme) ?? { background: accent, borderColor: "var(--color-gold-light)", ink: bg };
   const initial = (s: string) => (s.split(" ").at(-1) || s).charAt(0).toUpperCase();
   const swing = (side: DoorSide) =>
     hinged ? { rotateY: opening ? (side === "left" ? -105 : 105) : 0, opacity: opening ? 0.4 : 1 } : { x: opening ? (side === "left" ? "-100%" : "100%") : "0%" };
@@ -74,7 +74,7 @@ export function Doors({ invitation: inv, template, guest, opening, onOpen }: { i
         <span lang="km" className="font-moul text-base leading-[1.9]" style={{ color: accent }}>
           {eventType(template.eventType).headingKm}
         </span>
-        <span className="flex size-24 items-center justify-center rounded-full border-4" style={{ background: seal.background, borderColor: seal.borderColor }}>
+        <span className="flex size-24 items-center justify-center rounded-full border-4" style={{ background: seal.background, borderColor: seal.borderColor, boxShadow: seal.shadow }}>
           <span lang="en" className="font-serif text-[30px] italic" style={{ color: seal.ink }}>
             {initial(inv.groomEn)}&amp;{initial(inv.brideEn)}
           </span>

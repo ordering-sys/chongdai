@@ -68,3 +68,10 @@ export function GuestParallax({ children, className, speed = 10, zoom, fadeOut, 
     </div>
   );
 }
+
+/**
+ * What a design needs to put the RSVP form in its own page: set by GuestShell on a
+ * real invitation. Previews (picker, editor, landing) have no shell, so the default
+ * is demo: the form works but saves nothing.
+ */
+export const GuestPageContext = createContext<{ demo: boolean; rsvpsOpen: boolean }>({ demo: true, rsvpsOpen: true });

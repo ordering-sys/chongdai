@@ -32,9 +32,32 @@ function readFlag(key: string): boolean {
   }
 }
 
-export function RsvpSheet({
-  open, onClose, invitation: inv, demo, rsvpsOpen, guest, onGift, navy = false,
-}: { open: boolean; onClose: () => void; invitation: Invitation; demo: boolean; rsvpsOpen: boolean; guest?: InvitedGuest; onGift?: () => void; navy?: boolean }) {
+type RsvpProps = { invitation: Invitation; demo: boolean; rsvpsOpen: boolean; guest?: InvitedGuest; onGift?: () => void; navy?: boolean };
+
+/** The RSVP sheet the bottom bar opens. */
+export function RsvpSheet({ open, onClose, ...props }: RsvpProps & { open: boolean; onClose: () => void }) {
+  const c = useContent(guestContent);
+  return (
+    <RsvpForm {...props} active={open} onClose={onClose}>
+      {(title, body, close) => (
+        <BottomSheet open={open} onClose={close} dialogOnDesktop tone={props.navy ? "navy" : "light"} title={title} label={c.thanksLabel} closeLabel={c.close}>
+          {body}
+        </BottomSheet>
+      )}
+    </RsvpForm>
+  );
+}
+
+/**
+ * The RSVP form, its thank-you screen and its closed notice. `children` places them:
+ * in a sheet (above) or straight in a design's page (`inline`, no back buttons).
+ */
+export function RsvpForm({
+  active = true, onClose, invitation: inv, demo, rsvpsOpen, guest, onGift, navy = false, inline = false, idPrefix = "rsvp", children,
+}: RsvpProps & {
+  active?: boolean; onClose: () => void; inline?: boolean; idPrefix?: string;
+  children: (title: string | undefined, body: React.ReactNode, close: () => void) => React.ReactNode;
+}) {
   const c = useContent(guestContent);
   const t = sheetTheme(navy);
   const { lang } = useLanguage();
@@ -54,13 +77,13 @@ export function RsvpSheet({
   // Remembered on this phone only, to stop accidental double replies. Not a security measure.
   // Read only while the sheet is open, which never happens during server rendering.
   const repliedKey = `chongdai:rsvp:${inv.id}`;
-  const repliedBefore = open && !demo && readFlag(repliedKey);
+  const repliedBefore = active && !demo && readFlag(repliedKey);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setTouched(true);
     if (!nameOk) {
-      document.getElementById("rsvp-name")?.focus();
+      document.getElementById(`${idPrefix}-name`)?.focus();
       return;
     }
     if (sending) return;
@@ -102,16 +125,8 @@ export function RsvpSheet({
     }, 300);
   }
 
-  return (
-    <BottomSheet
-      open={open}
-      onClose={close}
-      dialogOnDesktop
-      tone={navy ? "navy" : "light"}
-      title={sentName ? undefined : closed ? c.rsvpClosedTitle : c.rsvpTitle}
-      label={c.thanksLabel}
-      closeLabel={c.close}
-    >
+  const body = (
+    <>
       {sentName ? (
         <div className="relative flex min-h-[420px] flex-col items-center justify-center gap-2 overflow-hidden text-center" role="status">
           {PETALS.map((p, i) => (
@@ -137,7 +152,7 @@ export function RsvpSheet({
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.4, ease: EASE }} lang="km" className={cn("font-moul text-xl leading-[1.9]", t.thanksKm)}>សូមអរគុណ</motion.div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.4, ease: EASE }} lang="en" className="font-serif text-xl italic">Thank you, {sentName}!</motion.div>
           <p className={cn("max-w-[280px] text-sm", t.muted)}>{attending ? c.thanksYes : c.thanksNo}</p>
-          {navy ? (
+          {inline ? null : navy ? (
             <>
               <button type="button" className={cn("mt-2.5 min-h-12 min-w-[200px] cursor-pointer rounded-card px-5 text-[15px] font-semibold", t.quiet)} onClick={close}>{c.backInv}</button>
               {onGift && <Button variant="gold" className="min-w-[200px]" onClick={onGift}>{c.sendGift}</Button>}
@@ -152,7 +167,7 @@ export function RsvpSheet({
       ) : closed ? (
         <div role="status" className="flex flex-col gap-3 pb-2">
           <p className={cn("text-sm leading-[1.7]", t.body)}>{c.rsvpClosed}</p>
-          {navy ? (
+          {inline ? null : navy ? (
             <button type="button" className={cn("min-h-12 w-full cursor-pointer rounded-card px-5 text-[15px] font-semibold", t.quiet)} onClick={close}>{c.backInv}</button>
           ) : (
             <Button variant="secondary" fullWidth onClick={close}>{c.backInv}</Button>
@@ -162,9 +177,9 @@ export function RsvpSheet({
         <form onSubmit={submit} noValidate className="flex flex-col gap-3">
           {repliedBefore && <p className={cn("rounded-card px-3 py-2 text-[13px] leading-[1.7]", t.notice)}>{c.alreadyReplied}</p>}
           <div>
-            <label htmlFor="rsvp-name" className={cn("text-[13px] font-semibold", t.label)}>{c.name}</label>
+            <label htmlFor={`${idPrefix}-name`} className={cn("text-[13px] font-semibold", t.label)}>{c.name}</label>
             <input
-              id="rsvp-name"
+              id={`${idPrefix}-name`}
               value={name}
               onChange={(e) => setName(e.target.value)}
               onBlur={() => setTouched(true)}
@@ -173,10 +188,10 @@ export function RsvpSheet({
               maxLength={80}
               required
               aria-invalid={touched && !nameOk}
-              aria-describedby={touched && !nameOk ? "rsvp-name-err" : undefined}
+              aria-describedby={touched && !nameOk ? `${idPrefix}-name-err` : undefined}
               className={cn(t.input, "min-h-[50px] px-3 text-[15px]")}
             />
-            {touched && !nameOk && <p id="rsvp-name-err" className={cn("mt-1 text-[13px]", t.error)}>{c.nameRequired}</p>}
+            {touched && !nameOk && <p id={`${idPrefix}-name-err`} className={cn("mt-1 text-[13px]", t.error)}>{c.nameRequired}</p>}
           </div>
 
           <div role="group" aria-label={c.rsvpTitle} className="flex gap-2.5">
@@ -214,8 +229,8 @@ export function RsvpSheet({
                 className="overflow-hidden"
               >
                 <div className="flex items-center justify-between">
-                  <span id="party-label" className={cn("text-sm font-semibold", t.body)}>{c.people}</span>
-                  <div className="flex items-center gap-3" role="group" aria-labelledby="party-label">
+                  <span id={`${idPrefix}-party`} className={cn("text-sm font-semibold", t.body)}>{c.people}</span>
+                  <div className="flex items-center gap-3" role="group" aria-labelledby={`${idPrefix}-party`}>
                     <motion.button whileTap={{ scale: 0.9 }} type="button" onClick={() => setParty((n) => Math.max(1, n - 1))} aria-disabled={party <= 1} aria-label={c.fewer} className={cn("size-12 cursor-pointer rounded-card border-[1.5px] text-[22px] aria-disabled:opacity-40", t.stepper)}>−</motion.button>
                     <output aria-live="polite" className="min-w-7 overflow-hidden text-center text-xl font-bold">
                       <motion.span key={party} className="inline-block" initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 500, damping: 30 }}>
@@ -230,9 +245,9 @@ export function RsvpSheet({
           </AnimatePresence>
 
           <div>
-            <label htmlFor="rsvp-msg" className={cn("text-[13px] font-semibold", t.label)}>{c.msg}</label>
+            <label htmlFor={`${idPrefix}-msg`} className={cn("text-[13px] font-semibold", t.label)}>{c.msg}</label>
             <textarea
-              id="rsvp-msg"
+              id={`${idPrefix}-msg`}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder={c.msgPh}
@@ -249,6 +264,7 @@ export function RsvpSheet({
           <Button type="submit" variant={navy ? "gold" : "primary"} fullWidth disabled={sending} className="min-h-[52px]">{sending ? c.sending : c.send}</Button>
         </form>
       )}
-    </BottomSheet>
+    </>
   );
+  return <>{children(sentName ? undefined : closed ? c.rsvpClosedTitle : c.rsvpTitle, body, close)}</>;
 }
