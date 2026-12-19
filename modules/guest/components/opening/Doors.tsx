@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, type Transition } from "motion/react";
 import { EASE } from "@/components/motion/Motion";
 import { cn } from "@/lib/cn";
 import { eventType } from "@/lib/event-types";
@@ -38,8 +38,12 @@ export function Doors({ invitation: inv, template, guest, opening, onOpen }: { i
   const seal: ReturnType<NonNullable<typeof spec.seal>> = spec.seal?.(theme) ?? { background: accent, borderColor: "var(--color-gold-light)", ink: bg };
   const initial = (s: string) => (s.split(" ").at(-1) || s).charAt(0).toUpperCase();
   const swing = (side: DoorSide) =>
-    hinged ? { rotateY: opening ? (side === "left" ? -105 : 105) : 0, opacity: opening ? 0.4 : 1 } : { x: opening ? (side === "left" ? "-100%" : "100%") : "0%" };
-  const transition = hinged ? { duration: 1.3, ease: [0.6, 0, 0.2, 1], delay: 0.35 } as const : { duration: 1, ease: [0.7, 0, 0.3, 1] } as const;
+    hinged
+      ? opening
+        ? // Unlatch: a small give, then a heavy swing that carries the doors past the viewer.
+          { rotateY: side === "left" ? [0, -5, -96] : [0, 5, 96], scale: [1, 1, 1.06], opacity: [1, 1, 0] }
+        : { rotateY: 0, scale: 1, opacity: 1 } : { x: opening ? (side === "left" ? "-100%" : "100%") : "0%" };
+  const transition = hinged ? { duration: 2, delay: 0.25, times: [0, 0.16, 1], ease: [[0.3, 0, 0.5, 1], [0.6, 0, 0.3, 1]] as Transition["ease"], opacity: { duration: 2, delay: 0.25, times: [0, 0.78, 1] } } satisfies Transition : { duration: 1, ease: [0.7, 0, 0.3, 1] } as const;
 
   return (
     <button
@@ -53,16 +57,17 @@ export function Doors({ invitation: inv, template, guest, opening, onOpen }: { i
         <motion.span
           key={side}
           className={cn("absolute inset-y-0 w-1/2", side === "left" ? "left-0 border-r" : "right-0 border-l", hinged && (side === "left" ? "origin-left" : "origin-right"))}
-          style={{ background: spec.panelBg?.(side, theme) ?? bg, borderColor: accent }}
+          // preserve-3d: a hinged door's panel can draw a door edge turned at 90° (its thickness).
+          style={{ background: spec.panelBg?.(side, theme) ?? bg, borderColor: accent, transformStyle: hinged ? "preserve-3d" : undefined }}
           initial={false}
           animate={swing(side)}
           transition={transition}
         >
-          <Panel side={side} accent={accent} />
+          <Panel side={side} accent={accent} opening={opening} />
         </motion.span>
       ))}
       {Overlay && <Overlay opening={opening} />}
-      <motion.span
+      {spec.Content ? <spec.Content invitation={inv} template={template} guest={guest} opening={opening} /> : <motion.span
         className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 text-center"
         style={{ color: fg }}
         // No entrance: the server-rendered doors must be readable before JavaScript loads.
@@ -74,18 +79,24 @@ export function Doors({ invitation: inv, template, guest, opening, onOpen }: { i
         <span lang="km" className="font-moul text-base leading-[1.9]" style={{ color: accent }}>
           {eventType(template.eventType).headingKm}
         </span>
+        <span lang="en" className="font-serif text-lg italic" style={{ color: accent }}>
+          {eventType(template.eventType).headingEn}
+        </span>
         <span className="flex size-24 items-center justify-center rounded-full border-4" style={{ background: seal.background, borderColor: seal.borderColor, boxShadow: seal.shadow }}>
-          <span lang="en" className="font-serif text-[30px] italic" style={{ color: seal.ink }}>
+          <span lang="en" className="lang-both font-serif text-[30px] italic" style={{ color: seal.ink }}>
             {initial(inv.groomEn)}&amp;{initial(inv.brideEn)}
           </span>
+        </span>
+        <span lang="km" className="font-moul text-xl leading-[1.9]">
+          {inv.groomKm.split(" ").at(-1)} &amp; {inv.brideKm.split(" ").at(-1)}
         </span>
         <span lang="en" className="font-serif text-2xl italic">
           {inv.groomEn.split(" ").at(-1)} &amp; {inv.brideEn.split(" ").at(-1)}
         </span>
         <span className="mt-[18px] rounded-full border px-[18px] py-2 text-sm" style={{ borderColor: accent }}>
-          <span lang="km">ចុចដើម្បីបើក</span> · <span lang="en">Tap or click to open</span>
+          <span lang="km">ចុចដើម្បីបើក</span><span className="lang-sep"> · </span><span lang="en">Tap or click to open</span>
         </span>
-      </motion.span>
+      </motion.span>}
     </button>
   );
 }

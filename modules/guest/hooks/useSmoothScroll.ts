@@ -10,12 +10,13 @@ import { createSmoothScroll } from "@/components/motion/smooth-scroll";
  * (doors closed, a sheet open). Off for "reduce motion" and touch-only
  * phones keep their native momentum, which Lenis leaves alone by default.
  */
-export function useSmoothScroll(paused: boolean) {
+export function useSmoothScroll(paused: boolean, feel?: { lerp?: number; wheelMultiplier?: number }) {
   const lenis = useRef<Lenis | null>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const scroll = createSmoothScroll({
+      ...feel,
       anchors: true,
       // Bottom sheets (<dialog>) scroll on their own. The venue map does not zoom with the wheel, so the page glides over it.
       prevent: (node) => !!node.closest("dialog"),
@@ -25,6 +26,8 @@ export function useSmoothScroll(paused: boolean) {
       scroll.destroy();
       lenis.current = null;
     };
+    // The feel is read once, when the page starts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

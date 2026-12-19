@@ -63,7 +63,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
   }, []);
   const [sheet, setSheet] = useState<"rsvp" | "gift" | null>(null);
   // Lenis-style smooth scrolling, held still behind the doors and under an open sheet.
-  useSmoothScroll(doors !== "gone" || sheet !== null);
+  useSmoothScroll(doors !== "gone" || sheet !== null, getDesign(template.theme.layout).scroll);
   // An audio file (built-in song or upload); `broken` (missing file, expired link) hides the button.
   const songUrl = inv.musicUrl && !inv.musicUrl.startsWith("custom:") ? inv.musicUrl : null;
   const music = useMusic(songUrl);
@@ -93,13 +93,15 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
     setDoors("opening");
     // Opening is a user gesture, so browsers allow audio to start here.
     if (hasMusic && !inv.musicMutedDefault) music.play();
-    // Doors (Premium) slide for 1 s; the plain cover (Basic) goes at once.
+    // Doors (Premium) slide for 1 s, or swing on hinges for 2.3 s (0.25 s wait, 2 s swing, see Doors);
+    // the plain cover (Basic) goes at once.
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const doorsTime = getDesign(template.theme.layout).doors?.hinged ? 2300 : 1000;
     setTimeout(() => {
       setDoors("gone");
       // The cover button disappears; move focus to the invitation so it isn't lost.
       requestAnimationFrame(() => document.getElementById("invitation")?.focus());
-    }, reduced || !openingAnimation ? 0 : 1000);
+    }, reduced || !openingAnimation ? 0 : doorsTime);
     if (!demo) {
       void addView(inv.id);
       if (guestCode) void markGuestOpened(inv.slug, guestCode);
@@ -116,6 +118,8 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
   const page = useMemo(() => ({ demo, rsvpsOpen }), [demo, rsvpsOpen]);
   // The design's own look for the action bar and both sheets (manifest `chrome`).
   const chrome = getDesign(template.theme.layout).chrome;
+  // A design can keep the floating controls on screen while scrolling (`chrome.pinnedControls`).
+  const hideControls = scrollingDown && !chrome?.pinnedControls;
   const navy = chrome?.tone === "navy";
 
   return (
@@ -130,7 +134,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
         ...Object.fromEntries(Object.entries(chrome?.palette ?? {}).map(([k, v]) => [`--chrome-${k}`, v])),
       }}
     >
-    <div className={cn("relative mx-auto min-h-dvh max-w-[480px] ring-1 ring-line", navy ? "bg-[var(--chrome-bg,#0E1F3A)]" : "bg-white")}>
+    <div className={cn("guest-one-lang relative mx-auto min-h-dvh max-w-[480px] ring-1 ring-line", navy ? "bg-[var(--chrome-bg,#0E1F3A)]" : "bg-white")}>
       {/* unslop-anything-ignore focus-removed -- focused by code when the doors open, not by Tab */}
       <main id="invitation" tabIndex={-1} className="outline-none" inert={doors !== "gone"}><GuestPageContext.Provider value={page}>{children}</GuestPageContext.Provider></main>
 
@@ -139,9 +143,9 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
         <motion.a
           href="/"
           className="fixed top-3 left-[max(0.75rem,calc(50vw-240px+0.75rem))] z-20 flex min-h-11 items-center gap-2 rounded-full bg-charcoal/70 py-1.5 pr-3.5 pl-1.5 text-[13px] font-semibold text-white no-underline backdrop-blur-sm"
-          inert={doors !== "gone" || scrollingDown}
+          inert={doors !== "gone" || hideControls}
           initial={false}
-          animate={opened && !scrollingDown ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
+          animate={opened && !hideControls ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
           transition={{ duration: 0.25, ease: EASE, delay: opened && doors === "opening" ? 0.8 : 0 }}
         >
           <span className="rounded-full bg-gold px-2 py-0.5 text-[11px] font-bold text-charcoal">{c.sample}</span>
@@ -152,9 +156,9 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
       {/* Top-right controls */}
       <motion.div
         className="fixed top-3 right-[max(0.75rem,calc(50vw-240px+0.75rem))] z-20 flex items-center gap-2"
-        inert={doors !== "gone" || scrollingDown}
+        inert={doors !== "gone" || hideControls}
         initial={false}
-        animate={opened && !scrollingDown ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
+        animate={opened && !hideControls ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
         transition={{ duration: 0.25, ease: EASE, delay: opened && doors === "opening" ? 0.8 : 0 }}
       >
         <LanguageToggle variant="dark" />
@@ -182,38 +186,46 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
       </motion.div>
       {music.element}
 
-      {/* Sticky action bar: slides up right after the doors open. */}
+      {/* Sticky action bar: slides up right after the doors open. A design with its own bar (`chrome.Bar`) draws all of it. */}
       <motion.div
         className={cn(
-          "fixed inset-x-0 bottom-0 z-20 mx-auto flex max-w-[480px] gap-2.5 border-t px-4 pt-3 pb-[max(1.125rem,env(safe-area-inset-bottom))]",
-          navy ? "border-gold bg-[var(--chrome-bg,#0E1F3A)]" : "border-line bg-white",
+          "fixed inset-x-0 bottom-0 z-20 mx-auto max-w-[480px]",
+          chrome?.Bar
+            ? ""
+            : cn("flex gap-2.5 border-t px-4 pt-3 pb-[max(1.125rem,env(safe-area-inset-bottom))]", navy ? "border-gold bg-[var(--chrome-bg,#0E1F3A)]" : "border-line bg-white"),
         )}
         inert={doors !== "gone"}
         initial={false}
         animate={{ y: opened ? "0%" : "110%" }}
         transition={{ type: "spring", stiffness: 260, damping: 30, delay: opened ? 0.3 : 0 }}
       >
-        {/* Sapphire Night: a gold reply button with navy ink, as on its Canva cover; the gift button outlined in gold. */}
-        <Button variant={navy ? "gold" : "primary"} className={cn("min-h-[52px]", hasGift ? "flex-[2]" : "flex-1")} onClick={() => setSheet("rsvp")}>
-          <MailIcon size={18} />
-          {c.rsvp}
-        </Button>
-        {hasGift && (navy ? (
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.97 }}
-            onClick={() => setSheet("gift")}
-            className="flex min-h-[52px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-card border-[1.5px] border-gold bg-[var(--chrome-panel,#16305A)] px-4 text-[15px] font-semibold text-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-          >
-            <GiftIcon size={18} />
-            {c.gift}
-          </motion.button>
+        {chrome?.Bar ? (
+          <chrome.Bar invitation={inv} onRsvp={() => setSheet("rsvp")} onGift={hasGift ? () => setSheet("gift") : undefined} />
         ) : (
-          <Button variant="gold" className="min-h-[52px] flex-1" onClick={() => setSheet("gift")}>
-            <GiftIcon size={18} />
-            {c.gift}
-          </Button>
-        ))}
+          <>
+            {/* Sapphire Night: a gold reply button with navy ink, as on its Canva cover; the gift button outlined in gold. */}
+            <Button variant={navy ? "gold" : "primary"} className={cn("min-h-[52px]", hasGift ? "flex-[2]" : "flex-1")} onClick={() => setSheet("rsvp")}>
+              <MailIcon size={18} />
+              {c.rsvp}
+            </Button>
+            {hasGift && (navy ? (
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.97 }}
+                onClick={() => setSheet("gift")}
+                className="flex min-h-[52px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-card border-[1.5px] border-gold bg-[var(--chrome-panel,#16305A)] px-4 text-[15px] font-semibold text-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              >
+                <GiftIcon size={18} />
+                {c.gift}
+              </motion.button>
+            ) : (
+              <Button variant="gold" className="min-h-[52px] flex-1" onClick={() => setSheet("gift")}>
+                <GiftIcon size={18} />
+                {c.gift}
+              </Button>
+            ))}
+          </>
+        )}
       </motion.div>
 
       <RsvpSheet open={sheet === "rsvp"} onClose={() => setSheet((s) => (s === "rsvp" ? null : s))} invitation={inv} demo={demo} rsvpsOpen={rsvpsOpen} guest={guest} onGift={hasGift ? () => setSheet("gift") : undefined} navy={navy} />

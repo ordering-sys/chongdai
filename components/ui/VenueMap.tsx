@@ -19,13 +19,18 @@ type Props = {
   zoom?: number;
   className?: string;
   label?: string;
+  /**
+   * A fly-in: while false the map waits zoomed out over the city (3 levels out); when it turns
+   * true it flies in to `zoom`. Unset: the map simply shows `zoom`.
+   */
+  arrive?: boolean;
 };
 
 /**
  * Real street map (Leaflet + OpenStreetMap tiles, no API key). Leaflet needs `window`, so it
  * loads after mount; the box keeps its size meanwhile so nothing jumps.
  */
-export function VenueMap({ lat, lng, onMove, zoom = 16, className, label }: Props) {
+export function VenueMap({ lat, lng, onMove, zoom = 16, className, label, arrive }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<LeafletMap | null>(null);
   const marker = useRef<Marker | null>(null);
@@ -34,6 +39,10 @@ export function VenueMap({ lat, lng, onMove, zoom = 16, className, label }: Prop
     moveRef.current = onMove;
   });
   const editable = Boolean(onMove);
+  const arriveRef = useRef(arrive);
+  useEffect(() => {
+    arriveRef.current = arrive;
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -42,7 +51,7 @@ export function VenueMap({ lat, lng, onMove, zoom = 16, className, label }: Prop
       if (cancelled || !box.current || map.current) return;
       const m = L.map(box.current, {
         center: [lat, lng],
-        zoom,
+        zoom: arriveRef.current === false ? zoom - 3 : zoom,
         scrollWheelZoom: false,
         dragging: editable,
         touchZoom: editable,
@@ -73,6 +82,14 @@ export function VenueMap({ lat, lng, onMove, zoom = 16, className, label }: Prop
     // Built once; position changes are applied below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editable]);
+
+  // The fly-in, once the caller says so (e.g. when the map scrolls into view).
+  useEffect(() => {
+    const m = map.current;
+    if (!arrive || !m || m.getZoom() === zoom) return;
+    m.flyTo([lat, lng], zoom, { duration: 2.6, easeLinearity: 0.2 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [arrive]);
 
   // Follow outside changes (a pasted link) without rebuilding the map.
   useEffect(() => {

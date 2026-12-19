@@ -37,12 +37,17 @@ export type DoorSide = "left" | "right";
 export type DoorsSpec = {
   /** Background of each door panel. */
   panelBg?: (side: DoorSide, theme: Template["theme"]) => string;
-  /** Replaces the ruled line drawn on each panel. */
-  Panel?: ComponentType<{ side: DoorSide; accent: string }>;
+  /** Replaces the ruled line drawn on each panel. `opening` turns true on tap, as the doors start to move. */
+  Panel?: ComponentType<{ side: DoorSide; accent: string; opening: boolean }>;
   /** Doors swing open on hinges (3D) instead of sliding apart. */
   hinged?: boolean;
   /** Drawn over the doors, e.g. a canopy; fades away as they open. Must be a client component. */
   Overlay?: ComponentType<{ opening: boolean }>;
+  /**
+   * Replaces the shared middle of the doors (heading, seal, names, "tap to open"). Must be a
+   * client component; it should fade out when `opening` turns true.
+   */
+  Content?: ComponentType<{ invitation: Invitation; template: Template; guest?: InvitedGuest; opening: boolean }>;
   /** Colours of the seal and of the initials on it; `shadow` is its CSS box-shadow. */
   seal?: (theme: Template["theme"]) => { background: string; borderColor: string; ink: string; shadow?: string };
 };
@@ -75,9 +80,31 @@ export type DesignManifest = {
     palette?: Partial<Record<"bg" | "panel" | "line" | "muted" | "faint" | "choice", string>>;
     /** Frames the gift KHQR (drawn round an ivory card holding it). */
     GiftQrFrame?: ComponentType;
+    /**
+     * The guest page's bottom bar, drawn in place of the shared RSVP / gift buttons
+     * (e.g. a menu that also jumps to the design's parts). It sits in the shell's
+     * fixed, sliding bar and draws its own background. `onGift` is unset when the
+     * invitation has no gift KHQR.
+     */
+    Bar?: ComponentType<GuestBarProps>;
+    /** Keep the language and music buttons on screen while the guest scrolls down (by default they step aside). */
+    pinnedControls?: boolean;
   };
   /** The opening doors (Premium); the shared doors if unset. */
   doors?: DoorsSpec;
+  /**
+   * How the guest page's smooth scroll feels (Lenis, wheel and trackpad): `lerp` is how much of
+   * the way it moves each frame (lower glides longer; the app's default is 0.085), `wheelMultiplier`
+   * scales each wheel step (default 0.9). Unset: the app's feel.
+   */
+  scroll?: { lerp?: number; wheelMultiplier?: number };
   /** The opening card in previews (pay screen, editor preview); the shared one if unset. */
   CoverCard?: ComponentType<{ invitation: Invitation; className?: string }>;
+};
+
+/** What the shell passes a design's own bottom bar (`chrome.Bar`). */
+export type GuestBarProps = {
+  invitation: Invitation;
+  onRsvp: () => void;
+  onGift?: () => void;
 };
