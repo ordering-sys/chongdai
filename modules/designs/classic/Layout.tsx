@@ -48,6 +48,9 @@ function ClassicCover({ invitation: inv, photos, template }: LayoutProps) {
         <GuestStaggerItem lang="km" className="mt-1 font-moul text-[15px] leading-[1.9]" style={{ color: cover ? "var(--color-gold-light)" : accent }}>
           {eventType(template.eventType).headingKm}
         </GuestStaggerItem>
+        <GuestStaggerItem lang="en" className="mt-1 font-serif text-[17px] italic" style={{ color: cover ? "var(--color-gold-light)" : accent }}>
+          {eventType(template.eventType).headingEn}
+        </GuestStaggerItem>
         <GuestStaggerItem lang="km" className="mt-2 text-lg leading-[1.8] font-semibold">
           {inv.groomKm} &amp; {inv.brideKm}
         </GuestStaggerItem>

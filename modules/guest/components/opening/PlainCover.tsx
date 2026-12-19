@@ -29,14 +29,17 @@ export function PlainCover({ invitation: inv, template, guest, onOpen }: { invit
       <span lang="km" className="font-moul text-base leading-[1.9]" style={{ color: accent }}>
         {eventType(template.eventType).headingKm}
       </span>
+      <span lang="en" className="font-serif text-lg italic" style={{ color: accent }}>
+        {eventType(template.eventType).headingEn}
+      </span>
       <span lang="km" className="font-moul text-xl leading-[1.9]">
-        {inv.groomKm} &amp; {inv.brideKm}
+        {last(inv.groomKm)} &amp; {last(inv.brideKm)}
       </span>
       <span lang="en" className="font-serif text-2xl italic">
         {last(inv.groomEn)} &amp; {last(inv.brideEn)}
       </span>
       <span className="mt-5 flex min-h-11 items-center rounded-full border px-5 text-sm" style={{ borderColor: accent }}>
-        <span lang="km">ចុចដើម្បីបើក</span>&nbsp;·&nbsp;<span lang="en">Tap or click to open</span>
+        <span lang="km">ចុចដើម្បីបើក</span><span className="lang-sep">&nbsp;·&nbsp;</span><span lang="en">Tap or click to open</span>
       </span>
     </button>
   );

@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element -- sample photos are SVGs; real ones come from Supabase Storage */
 import { eventType } from "@/lib/event-types";
 import { SAPPHIRE, SapphireSky, SnScroll } from "./art";
 import { SnBand, SnCoverArch, SnCoverPetals, SnCrestIn, SnDivider, SnRisingLilies, SnFramedCard, SnFilmPhoto, SnInviteCard, SnPhotoReel, SnPageFireflies, SnCalmScroll, SnRoundFrame, SnScheduleItem, SnShine, SnShootingStars, SnStars } from "./motion";
@@ -132,6 +131,7 @@ export function SapphireNightLayout({ invitation: inv, photos, template, url, gu
               {inv.schedule.map((ev, i) => (
                 <SnScheduleItem key={ev.id ?? i} from={i % 2 ? "left" : "right"} first={i === 0} last={i === inv.schedule.length - 1} accent={accent}>
                   <span lang="km" className="block text-[19px] leading-[1.7] font-bold" style={{ color: GOLD_LIGHT }}>{formatTime(ev.time, "km")}</span>
+                  <span lang="en" className="block text-[19px] font-bold" style={{ color: GOLD_LIGHT }}>{formatTime(ev.time, "en")}</span>
                   <span lang="km" className="block text-[16px] leading-[1.8]" style={{ color: "#F6EBD0" }}>{ev.titleKm}</span>
                   <span lang="en" className="block text-[12px]" style={{ color: MUTED }}>{ev.titleEn}</span>
                 </SnScheduleItem>
@@ -155,7 +155,7 @@ export function SapphireNightLayout({ invitation: inv, photos, template, url, gu
               </ul>
             )}
             <SnScroll><p className="mt-5 px-6 text-[12px]" style={{ color: MUTED }}>
-              <span lang="km" className="leading-[1.8]">យើងនឹករំលឹកជានិច្ច</span> · <span lang="en">Moments we will always remember</span>
+              <span lang="km" className="leading-[1.8]">យើងនឹករំលឹកជានិច្ច</span><span className="lang-sep"> · </span><span lang="en">Moments we will always remember</span>
             </p></SnScroll>
           </section>
         )}
@@ -167,9 +167,12 @@ export function SapphireNightLayout({ invitation: inv, photos, template, url, gu
           <SnScroll from="left"><GuestReveal className="mt-8 px-6">
             <p lang="km" className="text-[20px] leading-[1.7] font-bold" style={{ color: "#F6EBD0" }}>{inv.venueNameKm || inv.venueNameEn}</p>
             {inv.venueNameEn && <p lang="en" className="text-[12px]" style={{ color: MUTED }}>{inv.venueNameEn}</p>}
-            {(inv.venueAddressKm || inv.venueAddressEn) && <p className="text-[12px] leading-[1.7]" style={{ color: MUTED }}><span lang="km">{inv.venueAddressKm}</span>{inv.venueAddressKm && inv.venueAddressEn && " · "}<span lang="en">{inv.venueAddressEn}</span></p>}
+            {(inv.venueAddressKm || inv.venueAddressEn) && <p className="text-[12px] leading-[1.7]" style={{ color: MUTED }}><span lang="km" className="block">{inv.venueAddressKm}</span><span lang="en" className="block">{inv.venueAddressEn}</span></p>}
             <p lang="km" className="mt-1 text-[13px] leading-[1.8]" style={{ color: GOLD_LIGHT }}>
               {formatKhmerDate(inv.eventDate)}{inv.startTime && <> · {formatTime(inv.startTime, "km")}</>}
+            </p>
+            <p lang="en" className="mt-1 text-[13px]" style={{ color: GOLD_LIGHT }}>
+              {formatEnglishDate(inv.eventDate)}{inv.startTime && <> · {formatTime(inv.startTime, "en")}</>}
             </p>
           </GuestReveal></SnScroll>
           {hasMapPin(inv) && (
@@ -192,7 +195,7 @@ export function SapphireNightLayout({ invitation: inv, photos, template, url, gu
           <SnScroll from="zoom" className="flex flex-col items-center">
           <p lang="km" className="text-[26px]"><SnShine className="font-moul leading-[1.9]">សូមអរគុណ</SnShine></p>
           <p lang="en" className="font-serif text-base italic" style={{ color: accent }}>Thank you for celebrating with us</p>
-          <p className="mt-2 text-sm"><span lang="km">{inv.groomKm} &amp; {inv.brideKm}</span> · <span lang="en">{shortName(inv.groomEn)} &amp; {shortName(inv.brideEn)}</span></p>
+          <p className="mt-2 text-sm"><span lang="km">{inv.groomKm} &amp; {inv.brideKm}</span><span className="lang-sep"> · </span><span lang="en">{shortName(inv.groomEn)} &amp; {shortName(inv.brideEn)}</span></p>
           </SnScroll>
           <SnDivider className="mt-6" width={210} />
         </div>

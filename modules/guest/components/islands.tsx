@@ -12,8 +12,13 @@ import { guestContent } from "@/modules/guest/content";
 
 /** Small client pieces inside the server-rendered invitation (labels follow the KH/EN toggle). */
 
-/** `tone="navy"`: gold outline on navy, for Sapphire Night. */
-export function AddToCalendar({ invitation, url, tone = "light" }: { invitation: Invitation; url: string; tone?: "light" | "navy" }) {
+/**
+ * `tone="navy"`: gold outline on navy, for Sapphire Night. A design can give its own
+ * look instead: `className` replaces the button's classes and `icon` its icon.
+ */
+export function AddToCalendar({
+  invitation, url, tone = "light", className, icon,
+}: { invitation: Invitation; url: string; tone?: "light" | "navy"; className?: string; icon?: React.ReactNode }) {
   const c = useContent(guestContent);
   const { showToast } = useToast();
   function download() {
@@ -29,34 +34,42 @@ export function AddToCalendar({ invitation, url, tone = "light" }: { invitation:
     <button
       type="button"
       onClick={download}
-      className={cn(
-        "mx-auto mt-3.5 flex min-h-11 cursor-pointer items-center gap-2 rounded-card border-[1.5px] px-5 text-[13px] font-semibold",
-        tone === "navy" ? "border-gold/70 bg-transparent text-gold-light hover:bg-white/5" : "border-maroon bg-white text-maroon hover:bg-sand-light",
-      )}
+      className={
+        className ??
+        cn(
+          "mx-auto mt-3.5 flex min-h-11 cursor-pointer items-center gap-2 rounded-card border-[1.5px] px-5 text-[13px] font-semibold",
+          tone === "navy" ? "border-gold/70 bg-transparent text-gold-light hover:bg-white/5" : "border-maroon bg-white text-maroon hover:bg-sand-light",
+        )
+      }
     >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-        <rect x="3" y="5" width="18" height="16" rx="2" />
-        <path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5" />
-      </svg>
+      {icon ?? (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5" />
+        </svg>
+      )}
       {c.cal}
     </button>
   );
 }
 
-export function DirectionsLink({ invitation, tone = "light" }: { invitation: Invitation; tone?: "light" | "navy" | "gold" }) {
+/** A design can give its own look: `className` replaces the link's classes and `icon` its pin. */
+export function DirectionsLink({
+  invitation, tone = "light", className, icon,
+}: { invitation: Invitation; tone?: "light" | "navy" | "gold"; className?: string; icon?: React.ReactNode }) {
   const c = useContent(guestContent);
   return (
     <a
       href={directionsUrl(invitation)}
       target="_blank"
       rel="noreferrer"
-      className={cn(
+      className={className ?? cn(
         "mt-2.5 flex min-h-[46px] items-center justify-center gap-2 px-5 text-[15px] font-semibold no-underline",
         tone === "gold" ? "" : "rounded-card",
         tone === "navy" ? "bg-[var(--chrome-bg,#0E1F3A)] text-gold-light hover:bg-[var(--chrome-panel,#16305A)]" : tone === "gold" ? "rounded-full bg-gold text-[var(--chrome-bg,#0E1F3A)] hover:brightness-105" : "bg-maroon text-white hover:bg-maroon-dark",
       )}
     >
-      <PinIcon size={18} />
+      {icon ?? <PinIcon size={18} />}
       {c.directions}
     </a>
   );

@@ -105,7 +105,7 @@ There is no test runner yet.
 
 ## Language and design
 
-- Khmer first, English beside it. A KH/EN toggle switches the host UI; the guest invitation always shows both languages.
+- Khmer first, English beside it. A KH/EN toggle switches the host UI; the guest invitation has its own KH/EN toggle and shows one language at a time (both are rendered; `.guest-one-lang` in `app/globals.css` hides the other one by `<html lang>`). Mark every Khmer and English line with `lang`, give numbers and dates a copy in each language, wrap separators between the two in `.lang-sep`, and use `lang-both` for a line that must show in either.
 - Invitations use Khmer numerals and Khmer dates (e.g. ថ្ងៃអាទិត្យ ទី១៥ ខែធ្នូ ឆ្នាំ២០២៦), with the Western date smaller underneath.
 - Colours: maroon `#7A1F2B` (primary), gold `#C9A24B` (accent), ivory `#FBF6EE` (soft tint for panels inside cards), charcoal `#2B2B2B` (text), jade `#5E8C7A` (success / attending). Define them as Tailwind theme tokens rather than hard-coding hex values.
 - Page and navbar backgrounds are white on every page (`bg-white`), not ivory. This overrides the prototypes, which use ivory. Cards stand out through `shadow-card`, which includes a hairline edge.

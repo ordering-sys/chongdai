@@ -31,6 +31,7 @@ export function PalmScrollLayout({ invitation: inv, photos, template, url, guest
           <header className="flex flex-col items-center">
             <Lotus size={30} color={accent} strokeWidth={1.3} />
             <div lang="km" className="mt-1 font-moul text-[15px] leading-[1.9]" style={{ color: accent }}>{eventType(template.eventType).headingKm}</div>
+            <div lang="en" className="mt-1 font-serif text-[17px] italic" style={{ color: accent }}>{eventType(template.eventType).headingEn}</div>
             {cover && (
               <img src={cover.url} alt="" className="mt-5 aspect-[4/3] w-full rounded-[10px] object-cover sepia-[.15]" />
             )}

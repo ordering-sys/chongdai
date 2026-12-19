@@ -37,6 +37,9 @@ export function GildedCardLayout({ invitation: inv, photos, template, url, guest
         <GildedRise delay={1.45} lang="km" className="mt-6 font-moul text-[13px] leading-[1.9]" style={{ color: accent }}>
           {eventType(template.eventType).headingKm}
         </GildedRise>
+        <GildedRise delay={1.45} lang="en" className="mt-6 font-serif text-[15px] italic" style={{ color: accent }}>
+          {eventType(template.eventType).headingEn}
+        </GildedRise>
         <GildedNames accent={accent} delay={1.6} className="mt-1 font-serif text-[40px] leading-[1.15] font-semibold text-balance">
           {shortName(inv.groomEn)} &amp; {shortName(inv.brideEn)}
         </GildedNames>
@@ -66,12 +69,12 @@ export function GildedCardLayout({ invitation: inv, photos, template, url, guest
           <GildedBand accent={accent}>
             {[
               <Fragment key="date">
-                <span className={label} style={{ color: accent }}><span lang="km">ថ្ងៃ</span> · <span lang="en">Date</span></span>
+                <span className={label} style={{ color: accent }}><span lang="km">ថ្ងៃ</span><span className="lang-sep"> · </span><span lang="en">Date</span></span>
                 <span lang="km" className="text-[13px] leading-[1.8] font-semibold">{formatKhmerDate(inv.eventDate)}</span>
                 <span lang="en" className="text-[11px] opacity-75">{formatEnglishDate(inv.eventDate)}</span>
               </Fragment>,
               <Fragment key="time">
-                <span className={label} style={{ color: accent }}><span lang="km">ម៉ោង</span> · <span lang="en">Time</span></span>
+                <span className={label} style={{ color: accent }}><span lang="km">ម៉ោង</span><span className="lang-sep"> · </span><span lang="en">Time</span></span>
                 {inv.startTime ? (
                   <>
                     <span lang="km" className="text-[13px] leading-[1.8] font-semibold">{formatTime(inv.startTime, "km")}</span>
@@ -82,7 +85,7 @@ export function GildedCardLayout({ invitation: inv, photos, template, url, guest
                 )}
               </Fragment>,
               <Fragment key="venue">
-                <span className={label} style={{ color: accent }}><span lang="km">ទីកន្លែង</span> · <span lang="en">Venue</span></span>
+                <span className={label} style={{ color: accent }}><span lang="km">ទីកន្លែង</span><span className="lang-sep"> · </span><span lang="en">Venue</span></span>
                 <span lang="km" className="text-[13px] leading-[1.8] font-semibold break-words">{inv.venueNameKm || inv.venueNameEn || "—"}</span>
                 {inv.venueNameEn && inv.venueNameKm && <span lang="en" className="text-[11px] break-words opacity-75">{inv.venueNameEn}</span>}
               </Fragment>,

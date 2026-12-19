@@ -124,7 +124,7 @@ export function AdHero({ words, couple }: { words: ReactNode; couple?: ReactNode
           {HERO_LOTUSES.map((l, i) => <HeroLotus key={i} {...l} />)}
         </span>
         <p aria-hidden className="ad-hero-hint absolute inset-x-0 bottom-[13%] text-[12px]" style={{ color: DUSK.goldLight }}>
-          <span lang="km" className="leading-[1.8]">អូសចុះ</span> · <span lang="en" className="font-serif italic">Scroll</span>
+          <span lang="km" className="leading-[1.8]">អូសចុះ</span><span className="lang-sep"> · </span><span lang="en" className="font-serif italic">Scroll</span>
         </p>
       </div>
     </div>

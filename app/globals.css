@@ -1,6 +1,16 @@
 @import "tailwindcss";
 
 @theme {
+  /* Blush Pavilion's own palette (modules/designs/pavilion), taken from its painting. */
+  --color-pv-rose: #9b3b52;
+  --color-pv-rose-dark: #7e2c41;
+  --color-pv-gold: #c8a45c;
+  --color-pv-gold-light: #f2dfae;
+  --color-pv-gold-deep: #94702f;
+  --color-pv-paper: #fff8f3;
+  --color-pv-blush: #f6dad6;
+  --color-pv-ink: #4e3036;
+  --color-pv-ink-soft: #80606a;
   /* Brand */
   --color-maroon: #7a1f2b;
   --color-maroon-dark: #5a1520;
@@ -493,4 +503,144 @@
 @keyframes ad-glow {
   from { transform: translate(0, 0) scale(1); opacity: 0.8; }
   to { transform: translate(8%, -4%) scale(1.1); opacity: 1; }
+}
+
+/* Blush Pavilion (modules/designs/pavilion): its cherry boughs sway from their
+   cut corner on two rhythms at once (`bp-sway`, `bp-sway-b`), and petals ride
+   a light breeze (`bp-drift` carries them, `bp-sway-x` rocks them side to
+   side, `bp-flutter` turns them over in 3D like a real falling petal). A slow
+   glint of light crosses the doors (`bp-glint`). Still, and the petals hidden,
+   for "reduce motion". */
+.bp-drift { opacity: 0; }
+.bp-glint { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Each moving layer gets its own compositor layer, so the painting is drawn once and only moved. */
+  .bp-sway { transform-origin: 50% 0; animation: bp-sway 6.4s ease-in-out infinite alternate; will-change: rotate; }
+  .bp-sway-b { animation: bp-sway-b 3.9s ease-in-out infinite alternate; will-change: rotate, scale; }
+  .bp-drift { animation: bp-drift linear infinite; will-change: transform, opacity; }
+  .bp-sway-x { animation: bp-sway-x 2.8s ease-in-out infinite alternate; will-change: transform; }
+  .bp-flutter { animation: bp-flutter ease-in-out infinite; will-change: transform; }
+  .bp-glint { animation: bp-glint 9s ease-in-out infinite; }
+}
+@keyframes bp-sway { from { rotate: -2.2deg; } to { rotate: 2.4deg; } }
+@keyframes bp-sway-b { from { rotate: 1.1deg; scale: 1; } to { rotate: -1.3deg; scale: 1.012; } }
+@keyframes bp-drift {
+  0% { opacity: 0; transform: translate(0, 0); }
+  8%, 84% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate(var(--bp-x), var(--bp-y)); }
+}
+@keyframes bp-sway-x { from { transform: translateX(-14px) rotate(-18deg); } to { transform: translateX(14px) rotate(22deg); } }
+/* A petal turning as it falls: it tilts and rolls but never turns fully edge-on
+   (that reads as a pink line, not a petal), and casts a soft shadow. */
+@keyframes bp-flutter {
+  0% { transform: rotateX(-50deg) rotateY(-25deg) rotateZ(-12deg); }
+  25% { transform: rotateX(10deg) rotateY(35deg) rotateZ(6deg); }
+  50% { transform: rotateX(55deg) rotateY(-10deg) rotateZ(18deg); }
+  75% { transform: rotateX(5deg) rotateY(-40deg) rotateZ(4deg); }
+  100% { transform: rotateX(-50deg) rotateY(-25deg) rotateZ(-12deg); }
+}
+.bp-flutter { filter: drop-shadow(0 2px 1.5px rgba(122, 31, 43, 0.16)); }
+/* A bloom at a twig tip nodding on its own, and soft discs of light near the lens. */
+@media (prefers-reduced-motion: no-preference) {
+  .bp-nod { animation: bp-nod ease-in-out infinite alternate; will-change: rotate, scale; }
+  .bp-bokeh { animation: bp-bokeh ease-in-out infinite alternate; will-change: transform, opacity; }
+}
+/* The photo in front of the film drifts slowly (Ken Burns). */
+@media (prefers-reduced-motion: no-preference) {
+  .bp-kenburns { animation: bp-kenburns 11s ease-in-out infinite alternate; will-change: transform; }
+}
+@keyframes bp-kenburns { from { transform: scale(1.02) translate(-1.5%, 1%); } to { transform: scale(1.1) translate(1.5%, -1.5%); } }
+@keyframes bp-nod { from { rotate: -9deg; scale: 0.94; } to { rotate: 8deg; scale: 1.05; } }
+@keyframes bp-bokeh {
+  from { opacity: 0.35; transform: translate(0, 0) scale(0.92); }
+  to { opacity: 0.85; transform: translate(var(--bp-x), var(--bp-y)) scale(1.08); }
+}
+@keyframes bp-glint {
+  0%, 55% { opacity: 0; transform: translateX(-60%) skewX(-12deg); }
+  62% { opacity: 1; }
+  92%, 100% { opacity: 0; transform: translateX(260%) skewX(-12deg); }
+}
+/* Blush Pavilion's light (modules/designs/pavilion/light.tsx): a sun bloom that
+   breathes, rays turning slowly, haze drifting, gold dust rising; and the cover's
+   lines coming in one after another once the doors open (`bp-cover-in`). Still
+   for "reduce motion", where the dust is hidden. */
+.bp-mote { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .bp-breathe { animation: bp-breathe 6s ease-in-out infinite alternate; will-change: opacity, scale; }
+  .bp-rays { animation: bp-rays 26s ease-in-out infinite alternate; will-change: rotate; }
+  .bp-haze { animation: bp-haze linear infinite; will-change: transform; }
+  .bp-mote { animation: bp-mote ease-in-out infinite; will-change: transform, opacity; }
+  .bp-cover-in > div { animation: bp-line-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .bp-cover-in > div:nth-of-type(1) { animation-delay: 0.55s; }
+  .bp-cover-in > div:nth-of-type(2) { animation-delay: 0.75s; }
+  .bp-cover-in > div:nth-of-type(3) { animation-delay: 1s; }
+  .bp-cover-in > div:nth-of-type(4) { animation-delay: 1.25s; }
+  .bp-cover-in > div:nth-of-type(5) { animation-delay: 1.45s; }
+  .bp-cover-in > div:nth-of-type(6) { animation-delay: 1.65s; }
+  .bp-cover-in > div:nth-of-type(7) { animation-delay: 2.2s; }
+}
+@keyframes bp-breathe { from { opacity: 0.6; scale: 0.94; } to { opacity: 1; scale: 1.06; } }
+@keyframes bp-rays { from { rotate: -5deg; } to { rotate: 5deg; } }
+@keyframes bp-haze { from { transform: translateX(-10%); } to { transform: translateX(120%); } }
+@keyframes bp-mote {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20%, 70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--bp-sway), var(--bp-rise)); }
+}
+@keyframes bp-line-in { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+/* Blush Pavilion: a photo opened in its viewer fades and settles in. */
+@media (prefers-reduced-motion: no-preference) {
+  .bp-photo-in { animation: bp-photo-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+@keyframes bp-photo-in { from { opacity: 0; transform: scale(0.94); } }
+/* Blush Pavilion: the cover's lines wait, hidden, until the doors open. */
+@media (prefers-reduced-motion: no-preference) {
+  .bp-cover-wait > div { opacity: 0; }
+}
+/* Blush Pavilion: a gold ring pulsing out from the venue's pin, and a slow
+   gold light passing over the venue's name. Still for "reduce motion". */
+@media (prefers-reduced-motion: no-preference) {
+  .bp-pulse { animation: bp-pulse 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+  .bp-shimmer {
+    background: linear-gradient(100deg, var(--color-maroon) 0%, var(--color-maroon) 40%, #D9B45E 50%, var(--color-maroon) 60%, var(--color-maroon) 100%);
+    background-size: 300% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: bp-shimmer 6s ease-in-out infinite;
+  }
+}
+@keyframes bp-pulse { from { transform: scale(0.6); opacity: 0.95; } to { transform: scale(4.2); opacity: 0; } }
+@keyframes bp-shimmer { 0%, 35% { background-position: 100% 0; } 75%, 100% { background-position: 0% 0; } }
+
+/* Guest invitations follow the guest's KH/EN toggle (it sets <html lang>): each
+   paired line shows in one language only. `lang-both` (class or data attribute)
+   keeps a line in either language (the toggle itself). */
+html[lang="km"] .guest-one-lang [lang="en"]:not(.lang-both, [data-lang-both]),
+html[lang="en"] .guest-one-lang [lang="km"]:not(.lang-both, [data-lang-both]) {
+  display: none;
+}
+/* Separators between a Khmer and an English line ("ឆ្លើយតប · RSVP") go with them. */
+.guest-one-lang .lang-sep {
+  display: none;
+}
+/* Blush Pavilion: with the Western date hidden, the Khmer date takes its place on the cover. */
+html[lang="km"] .guest-one-lang .pv-km-date {
+  top: 50.1%;
+}
+
+/* Inside Blush Pavilion, the shared guest pieces it uses (invitation text, date,
+   buttons) take its palette: the app's colour names point at the design's own. */
+.pv-theme {
+  --color-maroon: var(--color-pv-rose);
+  --color-maroon-dark: var(--color-pv-rose-dark);
+  --color-gold: var(--color-pv-gold);
+  --color-gold-light: var(--color-pv-gold-light);
+  --color-gold-deep: var(--color-pv-gold-deep);
+  --color-ivory: var(--color-pv-paper);
+  --color-ink-soft: var(--color-pv-ink-soft);
+  --color-muted: var(--color-pv-ink-soft);
+  --color-charcoal: var(--color-pv-ink);
+  --color-sand-light: #fbeee8;
+  color: var(--color-pv-ink);
 }

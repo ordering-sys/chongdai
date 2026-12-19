@@ -38,6 +38,8 @@ export function LanguageToggle({
             aria-label={flags ? name : undefined}
             title={flags ? name : undefined}
             lang={value}
+            // Stays visible on guest pages that show one language at a time.
+            data-lang-both=""
             onClick={() => setLang(value)}
             // 44px tall tap area; the visible pill stays compact.
             className={cn(

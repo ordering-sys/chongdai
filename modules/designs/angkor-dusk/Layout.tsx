@@ -88,7 +88,7 @@ export function AngkorDuskLayout({ invitation: inv, photos, template, url, guest
                 <li key={ev.id ?? i} className="relative flex gap-4 pb-9 last:pb-0">
                   <AdBloom size={40} className="shrink-0" />
                   <AdEmerge className="min-w-0 pt-1">
-                    <AdLamp className="text-[19px] leading-[1.7] font-bold"><span lang="km">{formatTime(ev.time, "km")}</span></AdLamp>
+                    <AdLamp className="text-[19px] leading-[1.7] font-bold"><span lang="km">{formatTime(ev.time, "km")}</span><span lang="en">{formatTime(ev.time, "en")}</span></AdLamp>
                     <span lang="km" className="block text-[16px] leading-[1.8]">{ev.titleKm}</span>
                     <span lang="en" className="block text-[12px]" style={{ color: DUSK.muted }}>{ev.titleEn}</span>
                   </AdEmerge>
@@ -105,7 +105,7 @@ export function AngkorDuskLayout({ invitation: inv, photos, template, url, guest
             <AdSectionHead km="រូបភាពអនុស្សាវរីយ៍" en="Our moments" />
             <AdGateways photos={gallery.map((p, i) => ({ id: p.id, src: p.url, alt: photoAlt(inv, i, gallery.length) }))} />
             <AdEmerge><p className="mt-4 px-6 text-[12px]" style={{ color: DUSK.muted }}>
-              <span lang="km" className="leading-[1.8]">យើងនឹករំលឹកជានិច្ច</span> · <span lang="en">Moments we will always remember</span>
+              <span lang="km" className="leading-[1.8]">យើងនឹករំលឹកជានិច្ច</span><span className="lang-sep"> · </span><span lang="en">Moments we will always remember</span>
             </p></AdEmerge>
           </section>
         )}
@@ -124,6 +124,8 @@ export function AngkorDuskLayout({ invitation: inv, photos, template, url, guest
           {inv.startTime && (
             <AdEmerge><p lang="km" className="mt-5 text-[14px] leading-[1.8]" style={{ color: DUSK.goldLight }}>
               {formatKhmerDate(inv.eventDate)} · {formatTime(inv.startTime, "km")}
+            </p><p lang="en" className="mt-5 text-[14px]" style={{ color: DUSK.goldLight }}>
+              {formatEnglishDate(inv.eventDate)} · {formatTime(inv.startTime, "en")}
             </p></AdEmerge>
           )}
         </section>
@@ -140,7 +142,7 @@ export function AngkorDuskLayout({ invitation: inv, photos, template, url, guest
           <AdEmerge className="relative flex flex-col items-center px-6">
             <p lang="km" className="font-moul text-[28px] leading-[1.9]" style={{ color: DUSK.goldLight }}>សូមអរគុណ</p>
             <p lang="en" className="font-serif text-base italic" style={{ color: accent }}>Thank you for celebrating with us</p>
-            <p className="mt-2 text-sm"><span lang="km" className="leading-[1.8]">{inv.groomKm} &amp; {inv.brideKm}</span> · <span lang="en">{shortName(inv.groomEn)} &amp; {shortName(inv.brideEn)}</span></p>
+            <p className="mt-2 text-sm"><span lang="km" className="leading-[1.8]">{inv.groomKm} &amp; {inv.brideKm}</span><span className="lang-sep"> · </span><span lang="en">{shortName(inv.groomEn)} &amp; {shortName(inv.brideEn)}</span></p>
           </AdEmerge>
         </div>
 

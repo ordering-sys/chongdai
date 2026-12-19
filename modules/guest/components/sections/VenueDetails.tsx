@@ -15,7 +15,7 @@ export function VenueDetails({ invitation: inv, tone }: { invitation: Invitation
         <div lang="en" className="text-sm">{inv.venueNameEn}</div>
         <div className="mt-1 text-[13px] text-muted">
           <span lang="km">{inv.venueAddressKm}</span>
-          {inv.venueAddressKm && inv.venueAddressEn && " · "}
+          {inv.venueAddressKm && inv.venueAddressEn && <span className="lang-sep"> · </span>}
           <span lang="en">{inv.venueAddressEn}</span>
         </div>
         <DirectionsLink invitation={inv} tone={tone} />

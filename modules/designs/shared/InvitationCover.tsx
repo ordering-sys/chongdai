@@ -29,7 +29,7 @@ export function InvitationCover({ invitation: inv, photos = [], compact, classNa
 
   return (
     <div
-      className={cn("relative flex h-full flex-col items-center overflow-y-auto text-center", compact ? "p-6" : "p-8", className)}
+      className={cn("guest-one-lang relative flex h-full flex-col items-center overflow-y-auto text-center", compact ? "p-6" : "p-8", className)}
       style={{ background: bg, color: fg }}
     >
       <div aria-hidden className={cn("pointer-events-none absolute rounded-[20px] border", compact ? "inset-3.5" : "inset-4")} style={{ borderColor: accent }} />
@@ -46,6 +46,9 @@ export function InvitationCover({ invitation: inv, photos = [], compact, classNa
         )}
         <div lang="km" className={cn("mt-2 font-moul leading-[1.9]", compact ? "text-[13px]" : "text-base")} style={{ color: accent }}>
           {eventType(template.eventType).headingKm}
+        </div>
+        <div lang="en" className={cn("mt-2 font-serif italic", compact ? "text-[14px]" : "text-[17px]")} style={{ color: accent }}>
+          {eventType(template.eventType).headingEn}
         </div>
         <div lang="km" className={cn("mt-3 font-semibold break-words", compact ? "text-[17px]" : "text-xl")}>
           {inv.groomKm || "—"} &amp; {inv.brideKm || "—"}
@@ -76,7 +79,7 @@ export function InvitationCover({ invitation: inv, photos = [], compact, classNa
           <span className="rounded-full px-4 py-1.5" style={{ background: accent, color: ctaFg }}>RSVP</span>
           {inv.giftQrUrl && (
             <span className="rounded-full border px-4 py-1.5" style={{ borderColor: accent }}>
-              <span lang="km">ចំណងដៃ</span> · <span lang="en">Gift</span>
+              <span lang="km">ចំណងដៃ</span><span className="lang-sep"> · </span><span lang="en">Gift</span>
             </span>
           )}
         </div>

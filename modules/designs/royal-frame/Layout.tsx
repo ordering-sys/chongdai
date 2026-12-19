@@ -29,6 +29,9 @@ export function RoyalFrameLayout({ invitation: inv, photos, template, url, guest
         <GuestStaggerItem lang="km" className="mt-1 font-moul text-[15px] leading-[1.9]" style={{ color: accent }}>
           {eventType(template.eventType).headingKm}
         </GuestStaggerItem>
+        <GuestStaggerItem lang="en" className="mt-1 font-serif text-[17px] italic" style={{ color: accent }}>
+          {eventType(template.eventType).headingEn}
+        </GuestStaggerItem>
         {cover && (
           <GuestStaggerItem variant="popIn" className="mt-5 rounded-t-full border-[1.5px] p-1.5" style={{ borderColor: accent }}>
             <img src={cover.url} alt="" className="h-[260px] w-[200px] rounded-t-full object-cover" />

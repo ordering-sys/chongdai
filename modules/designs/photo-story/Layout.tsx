@@ -13,9 +13,10 @@ function ChapterLabel({ n, km, en, color }: { n: number; km: string; en: string;
   return (
     <div className="flex items-center gap-2.5 text-xs tracking-[0.14em] uppercase" style={{ color }}>
       <span lang="km" className="font-semibold">{toKhmerNumerals(String(n).padStart(2, "0"))}</span>
+      <span lang="en" className="font-semibold">{String(n).padStart(2, "0")}</span>
       <span aria-hidden className="h-px w-6" style={{ background: color }} />
       <span lang="km" className="tracking-normal normal-case">{km}</span>
-      <span lang="en">· {en}</span>
+      <span lang="en">{en}</span>
     </div>
   );
 }
@@ -67,6 +68,7 @@ export function PhotoStoryLayout({ invitation: inv, photos, template, url, guest
         <GuestStagger onMount delay={0.55} stagger={0.14}>
           <GuestStaggerItem><ChapterLabel n={1} km="គូស្វាមីភរិយា" en="The couple" color="var(--color-gold-light)" /></GuestStaggerItem>
           <GuestStaggerItem lang="km" className="mt-4 font-moul text-[15px] leading-[1.9] text-gold-light">{eventType(template.eventType).headingKm}</GuestStaggerItem>
+          <GuestStaggerItem lang="en" className="mt-4 font-serif text-[17px] text-gold-light italic">{eventType(template.eventType).headingEn}</GuestStaggerItem>
           <GuestStaggerItem lang="km" className="mt-1 text-lg leading-[1.8] font-semibold">{inv.groomKm} &amp; {inv.brideKm}</GuestStaggerItem>
           <GuestStaggerItem as="h1" lang="en" className="font-serif text-[44px] leading-[1.05] italic">{names}</GuestStaggerItem>
         </GuestStagger>

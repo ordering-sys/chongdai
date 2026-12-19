@@ -19,7 +19,7 @@ export function ScheduleList({ schedule }: { schedule: ScheduleItem[] }) {
           <div className="min-w-0 pb-5">
             {ev.time && (
               <div className="inline-flex rounded-full bg-gold-soft px-2.5 py-0.5 text-xs font-bold text-maroon">
-                <span lang="km">{formatTime(ev.time, "km")}</span>&nbsp;·&nbsp;<span lang="en">{formatTime(ev.time, "en")}</span>
+                <span lang="km">{formatTime(ev.time, "km")}</span><span className="lang-sep">&nbsp;·&nbsp;</span><span lang="en">{formatTime(ev.time, "en")}</span>
               </div>
             )}
             <div lang="km" className="mt-1 text-[15px] font-semibold">{ev.titleKm}</div>

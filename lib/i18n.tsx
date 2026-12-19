@@ -16,7 +16,8 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 /**
  * Host-app language. Khmer is the default; the choice is kept in localStorage
  * so the root layout stays static (no cookies read on the server).
- * Guest invitation pages always render both languages and don't depend on this.
+ * Guest invitations render both languages and show the picked one through `<html lang>`
+ * (`.guest-one-lang` in globals.css).
  */
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>("km");
