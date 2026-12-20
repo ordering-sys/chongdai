@@ -71,19 +71,23 @@ export function BlossomBreeze({ count = 6, className, direction = "across" }: { 
       {Array.from({ length: count }, (_, i) => {
         const seconds = (down ? 10 : 15) + ((i * 7) % 9);
         const far = i % 3 === 2;
+        const left = 7 + ((i * 33) % 86);
         const style = {
-          top: down ? `${-6 + ((i * 13) % 22)}%` : `${4 + ((i * 37) % 70)}%`,
-          left: down ? `${(i * 41) % 96}%` : "-8%",
+          top: down ? `${4 + ((i * 13) % 12)}%` : `${4 + ((i * 37) % 70)}%`,
+          left: down ? `${left}%` : "-8%",
           width: far ? 9 : 12 + ((i * 5) % 3) * 3,
           animationDuration: `${seconds}s`,
-          animationDelay: `${(-seconds * ((i * 3) % count)) / count}s`,
+          animationDelay: `${-seconds * (down ? (i * 0.618) % 1 : ((i * 3) % count) / count)}s`,
           filter: far ? "blur(0.8px)" : undefined,
-          "--bp-x": down ? `${60 + ((i * 53) % 120)}px` : `${330 + ((i * 53) % 160)}px`,
-          "--bp-y": down ? `${620 + ((i * 41) % 300)}px` : `${110 + ((i * 41) % 140)}px`,
+          "--bp-x": down ? `${(left > 50 ? -1 : 1) * (38 + ((i * 53) % 78))}px` : `${330 + ((i * 53) % 160)}px`,
+          "--bp-y": down ? "96dvh" : `${110 + ((i * 41) % 140)}px`,
         } as CSSProperties;
         return (
           <span key={i} className="bp-drift absolute block" style={style}>
-            <span className="bp-sway-x block">
+            <span className="bp-sway-x block" style={down ? {
+              animationDuration: `${1.6 + (i % 5) * 0.34}s`,
+              animationDelay: `${-i * 0.83}s`,
+            } : undefined}>
               <Petal
                 tone={(i % 3) as 0 | 1 | 2}
                 className="bp-flutter w-full"

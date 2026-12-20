@@ -1,28 +1,26 @@
 "use client";
 
 import { useEffect, type CSSProperties } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import { BlossomBough, BlossomBreeze } from "./art";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { usePavilionReducedMotion } from "./usePavilionMotion";
+import { BlossomBreeze } from "./art";
 import { PvMotes, PvSunBloom } from "./light";
 import { PvDoorGust } from "./motion";
 
-/** The two painted boughs framing the top corners, as on the cover; kept clear of the title. */
-const BOUGHS = [
-  { side: "left", className: "-left-[4%] -top-[1.5%] w-[60%]", delay: 0.15, sway: 0 },
-  { side: "right", className: "-right-[4%] -top-[2%] w-[55%]", delay: 0.3, sway: -2.2 },
-] as const;
-
 /**
- * Low sprigs rising from the foot of each door: the cover's boughs turned upside
- * down (a half turn), so the branch grows from the bottom corner up the frame.
+ * Cherry blossom framing the doors (painted in Canva from the cover's own boughs, so they match it; keyed off white): a branch
+ * arching in from each top corner and a spray rising from each bottom corner.
+ * Right-hand ones are the left ones mirrored. Each sways from its own corner.
  */
-const SPRIGS = [
-  { side: "right", className: "-left-[5%] -bottom-[1.5%] w-[38%]", delay: 0.45, sway: -1.1 },
-  { side: "left", className: "-right-[5%] -bottom-[2%] w-[34%]", delay: 0.6, sway: -3.1 },
+const FLOWERS = [
+  { src: "/templates/pavilion/door-bough.webp", className: "-left-[4%] -top-[3%] w-[60%]", corner: "top-left", delay: 0.15, sway: 0 },
+  { src: "/templates/pavilion/door-bough.webp", className: "-right-[4%] -top-[3%] w-[57%] -scale-x-100", corner: "top-right", delay: 0.3, sway: -2.2 },
+  { src: "/templates/pavilion/door-sprig.webp", className: "-left-[4%] -bottom-[2%] w-[32%]", corner: "bottom-left", delay: 0.45, sway: -1.1 },
+  { src: "/templates/pavilion/door-sprig.webp", className: "-right-[4%] -bottom-[2%] w-[30%] -scale-x-100", corner: "bottom-right", delay: 0.6, sway: -3.1 },
 ] as const;
 
-/** Lifts the pink boughs off the blush lacquer: a rose shadow and a touch more colour. */
-const BOUGH_FILTER = "drop-shadow(0 8px 10px rgba(126,44,65,0.22)) drop-shadow(0 1px 1px rgba(126,44,65,0.18)) saturate(1.18) contrast(1.06)";
+/** A soft rose shadow, so the blossom sits on the lacquer instead of being printed on it. */
+const FLOWER_SHADOW = "drop-shadow(0 3px 4px rgba(108,40,48,0.17)) saturate(1.12) contrast(1.06)";
 
 /** Soft discs of out-of-focus light close to the lens, drifting slowly: the depth of a filmed shot. */
 const BOKEH = [
@@ -42,7 +40,7 @@ const BOKEH = [
  * swing open on their hinges (`hinged`, in 3D) and a gust carries petals out.
  */
 export function DoorsCanopy({ opening }: { opening: boolean }) {
-  const reduce = useReducedMotion();
+  const reduce = usePavilionReducedMotion();
   const depth = usePointerDepth(!reduce && !opening);
   const near = { x: useTransform(depth.x, (v) => v * -18), y: useTransform(depth.y, (v) => v * -10) };
   const mid = { x: useTransform(depth.x, (v) => v * -8), y: useTransform(depth.y, (v) => v * -5) };
@@ -60,8 +58,8 @@ export function DoorsCanopy({ opening }: { opening: boolean }) {
       <motion.span
         className="absolute inset-y-0 left-1/2 block w-[3px] -translate-x-1/2 bg-[#FFF6DF]"
         initial={false}
-        animate={opening ? { opacity: [0, 1, 1, 0], scaleX: [1, 2, 10, 90] } : { opacity: 0, scaleX: 1 }}
-        transition={{ duration: 2, delay: 0.25, times: [0, 0.16, 0.45, 1], ease: "easeOut" }}
+        animate={opening ? { opacity: [0, 1, 0.75, 0], scaleX: [1, 1.4, 5, 24] } : { opacity: 0, scaleX: 1 }}
+        transition={{ duration: 1.85, times: [0, 0.22, 0.58, 1], ease: "easeInOut" }}
         style={{ boxShadow: "0 0 24px 10px rgba(255,236,200,0.85)" }}
       />
       {/* As the doors part, warm light floods the doorway, then settles onto the page. */}
@@ -70,7 +68,7 @@ export function DoorsCanopy({ opening }: { opening: boolean }) {
         style={{ background: "radial-gradient(70% 55% at 50% 45%, rgba(255,246,228,0.95), rgba(255,236,214,0.5) 55%, rgba(255,236,214,0) 100%)" }}
         initial={false}
         animate={opening ? { opacity: [0, 0, 0.85, 0] } : { opacity: 0 }}
-        transition={{ duration: 2.3, delay: 0.25, times: [0, 0.2, 0.6, 1], ease: "easeInOut" }}
+        transition={{ duration: 2.95, times: [0, 0.14, 0.52, 1], ease: "easeInOut" }}
       />
 
       {/* Morning sun in the top corner, gold dust rising through it. */}
@@ -79,39 +77,50 @@ export function DoorsCanopy({ opening }: { opening: boolean }) {
         <PvMotes count={7} />
       </motion.span>
 
-      <motion.span className="absolute inset-0 block" style={mid}>
-        {BOUGHS.map((c, i) => (
-          <motion.span
-            key={c.side}
-            className={"absolute block " + c.className}
-            style={{ transformOrigin: c.side === "left" ? "0 0" : "100% 0" }}
-            initial={reduce ? false : { rotate: c.side === "left" ? -24 : 24, opacity: 0 }}
-            animate={opening ? { y: -80, rotate: c.side === "left" ? -30 : 30, opacity: 0 } : { y: 0, rotate: 0, opacity: 1 }}
-            transition={
-              opening
-                ? { duration: 0.9, ease: [0.5, 0, 0.75, 0], delay: 0.15 + i * 0.05 }
-                : { type: "spring", stiffness: 55, damping: 11, mass: 1, delay: c.delay }
-            }
-          >
-            <span className="block" style={{ filter: BOUGH_FILTER }}>
-              <BlossomBough side={c.side} className="w-full" delay={c.sway} shadow={false} blooms />
-            </span>
-          </motion.span>
-        ))}
-        {SPRIGS.map((c, i) => (
-          <motion.span
-            key={"low-" + c.side}
-            className={"absolute block " + c.className}
-            initial={reduce ? false : { y: 40, opacity: 0 }}
-            animate={opening ? { y: 60, opacity: 0 } : { y: 0, opacity: 1 }}
-            transition={opening ? { duration: 0.7, ease: [0.5, 0, 0.75, 0], delay: 0.1 + i * 0.05 } : { type: "spring", stiffness: 45, damping: 12, delay: c.delay }}
-          >
-            <span className="block rotate-180" style={{ filter: BOUGH_FILTER.replace("0 8px", "0 -8px") }}>
-              <BlossomBough side={c.side} className="w-full" delay={c.sway} shadow={false} blooms />
-            </span>
-          </motion.span>
-        ))}
-      </motion.span>
+      <span className="absolute inset-0 block">
+        {FLOWERS.map((c, i) => {
+          const top = c.corner.startsWith("top");
+          const lift = reduce ? 0 : top ? -70 : 70;
+          const right = c.corner.endsWith("right");
+          return (
+            <motion.span
+              key={c.corner}
+              className={"absolute block " + c.className}
+              initial={reduce ? false : { opacity: 0 }}
+              // Mirror around the horizontal center so each right-hand branch stays in its box.
+              style={{ transformOrigin: top ? "50% 0" : "50% 100%" }}
+              animate={opening && !reduce ? {
+                y: [0, 0, lift],
+                rotate: [0, top ? 2 : -3, top ? -11 : 14],
+                opacity: [1, 1, 0],
+              } : { y: 0, rotate: 0, opacity: 1 }}
+              transition={
+                opening
+                  ? { duration: 1.45, times: [0, 0.31, 1], ease: "easeInOut", delay: 0.25 + i * 0.08 }
+                  : { type: "spring", stiffness: 50, damping: 12, mass: 1, delay: c.delay }
+              }
+            >
+              {/* The lighter stem moves first. Both stems stay rooted at the frame. */}
+              <span
+                className={top ? "absolute bottom-full left-0 block w-[81%] origin-bottom-left" : "absolute bottom-0 left-0 block w-[125%] origin-bottom-left"}
+                style={{ rotate: top ? (right ? "79deg" : "75deg") : (right ? "-9deg" : "-11deg") }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/templates/pavilion/door-sprig.webp" alt="" draggable={false}
+                  className="bp-twig block w-full origin-bottom-left opacity-90"
+                  style={{
+                    animationDelay: `${c.sway - 0.45}s`,
+                    animationDuration: top ? "9.6s" : "7.8s",
+                    filter: "drop-shadow(0 3px 4px #802c4024) hue-rotate(-8deg) brightness(1.04)",
+                  }} />
+              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={c.src} alt="" draggable={false} className="bp-stem relative block w-full select-none"
+                style={{ filter: FLOWER_SHADOW, transformOrigin: top ? "0 14%" : "0 100%", animationDelay: `${c.sway}s` }} />
+            </motion.span>
+          );
+        })}
+      </span>
 
       <motion.span className="absolute inset-0" initial={false} animate={{ opacity: opening ? 0 : 1 }} transition={{ duration: 0.4 }}>
         {/* A soft band of light that crosses the doors every few seconds. */}

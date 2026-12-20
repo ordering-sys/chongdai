@@ -515,12 +515,22 @@
 .bp-glint { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   /* Each moving layer gets its own compositor layer, so the painting is drawn once and only moved. */
+  .bp-stem { animation: bp-wind 10.8s ease-in-out infinite; }
+  .bp-twig { animation: bp-wind 8.7s ease-in-out infinite; --bp-bend: 3.2deg; }
   .bp-sway { transform-origin: 50% 0; animation: bp-sway 6.4s ease-in-out infinite alternate; will-change: rotate; }
   .bp-sway-b { animation: bp-sway-b 3.9s ease-in-out infinite alternate; will-change: rotate, scale; }
   .bp-drift { animation: bp-drift linear infinite; will-change: transform, opacity; }
   .bp-sway-x { animation: bp-sway-x 2.8s ease-in-out infinite alternate; will-change: transform; }
   .bp-flutter { animation: bp-flutter ease-in-out infinite; will-change: transform; }
   .bp-glint { animation: bp-glint 9s ease-in-out infinite; }
+}
+/* A passing breeze, a smaller rebound, then a longer lull. */
+@keyframes bp-wind {
+  0%, 100% { transform: rotate(0); }
+  19% { transform: rotate(var(--bp-bend, 1.9deg)); }
+  35% { transform: rotate(calc(var(--bp-bend, 1.9deg) * -0.45)); }
+  46% { transform: rotate(calc(var(--bp-bend, 1.9deg) * 0.32)); }
+  72% { transform: rotate(calc(var(--bp-bend, 1.9deg) * -0.8)); }
 }
 @keyframes bp-sway { from { rotate: -2.2deg; } to { rotate: 2.4deg; } }
 @keyframes bp-sway-b { from { rotate: 1.1deg; scale: 1; } to { rotate: -1.3deg; scale: 1.012; } }
