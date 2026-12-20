@@ -40,7 +40,7 @@ function toDate(s: string): Date {
 }
 
 export async function buildRsvpXlsx(info: ReportInfo): Promise<ArrayBuffer> {
-  const { default: ExcelJS } = await import("exceljs");
+  const { default: ExcelJS } = await import("exceljs/dist/exceljs.min.js");
   const { labels: l, rows } = info;
 
   const wb = new ExcelJS.Workbook();
