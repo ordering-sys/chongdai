@@ -1,5 +1,6 @@
 import type { DesignManifest } from "../types";
 import { SnGiftQrFrame } from "./ornaments";
+import { SnBottomNav } from "./BottomNav";
 import { sapphireNightDoors } from "./Doors";
 import { sapphireNightThumb } from "./Thumb";
 
@@ -9,5 +10,5 @@ export const sapphireNight: DesignManifest = {
   eventTypes: ["engagement", "wedding"],
   thumb: sapphireNightThumb,
   doors: sapphireNightDoors,
-  chrome: { tone: "navy", GiftQrFrame: SnGiftQrFrame },
+  chrome: { tone: "navy", Bar: SnBottomNav, GiftQrFrame: SnGiftQrFrame },
 };
