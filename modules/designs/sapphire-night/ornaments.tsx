@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, type CSSProperties, type ReactNode } from "react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "./useMedia";
 import { cn } from "@/lib/cn";
 
 /**
@@ -30,10 +30,6 @@ function leaf(x: number, y: number, deg: number, L: number, W: number, curl = 0.
   return `M${pt(0, 0)} C${pt(L * 0.25, -W * 1.1)} ${pt(L * 0.72, -W * 0.9 + tip * 0.5)} ${pt(L, tip)} C${pt(L * 0.68, -W * 0.15 + tip * 0.35)} ${pt(L * 0.3, W * 0.55)} ${pt(0, W * 0.25)} Z`;
 }
 
-/** Three leaves from one base, sweeping one way like the tongues of a flame. */
-const flame = (x: number, y: number, deg: number, L: number, W: number, curl = 0.25) =>
-  [leaf(x, y, deg + 40, L * 0.5, W * 0.6, curl), leaf(x, y, deg + 20, L * 0.74, W * 0.8, curl), leaf(x, y, deg, L, W, curl)].join(" ");
-
 /** A four-point star of light, `s` from its centre to each point. */
 const star = (s: number) => {
   const w = s * 0.16;
@@ -41,34 +37,10 @@ const star = (s: number) => {
 };
 
 // Fixed shapes, worked out once. Symmetric pieces are drawn as their right half and mirrored.
-const CROWN_LEAVES = [
-  leaf(203, 92, -62, 40, 9, -0.35),
-  leaf(206, 98, -18, 34, 7, -0.3),
-  flame(236, 96, -58, 44, 9, 0.3),
-  flame(280, 86, -50, 38, 8, 0.3),
-  flame(320, 74, -40, 30, 6.5, 0.3),
-  leaf(350, 70, -20, 34, 5, 0.35),
-].join(" ");
-const MEDALLION_LEAVES = [
-  flame(226, 46, -8, 40, 8, 0.32),
-  flame(268, 34, -28, 40, 8, 0.3),
-  flame(312, 22, -16, 32, 6.5, 0.3),
-  leaf(228, 54, 22, 40, 7, -0.25),
-  leaf(276, 52, 14, 34, 6, -0.25),
-].join(" ");
-const CREST_LEAVES = [
-  flame(140, 67, -74, 24, 5, 0.3),
-  flame(163, 63, -62, 24, 5, 0.3),
-  leaf(198, 38, -8, 24, 4.5, 0.32),
-  leaf(186, 72.5, -12, 20, 3.6, 0.3),
-  leaf(212, 64.5, -26, 18, 3.2, 0.3),
-].join(" ");
-const CREST_BUD_PETALS = [leaf(122, 67, -64, 26, 5.5, -0.35), leaf(124, 70, -20, 20, 4, -0.3)].join(" ");
-const CORNER_LEAVES = [flame(47, 47, -135, 34, 5.5, 0.3), leaf(96, 49, 0, 16, 3, -0.2), leaf(49, 96, 90, 16, 3, 0.2)].join(" ");
 const DIVIDER_LEAVES = [leaf(1, 12, -32, 15, 3, 0.35), leaf(1, 12, 32, 15, 3, -0.35)].join(" ");
 
 /** What a drawing is painted with: gold (or the glint), its sapphires, and whether they sparkle. */
-type Paint = { gold: string; gem: string; spark: boolean };
+type Paint = { gold: string; gem: string; relief: string; spark: boolean };
 
 /** Ids unique to one drawing, and whether it may move. */
 function useOrnament() {
@@ -100,6 +72,15 @@ function Defs({ o, w, h, glintAt = 1.5, every = 7 }: { o: Ornament; w: number; h
         <stop offset="0.75" stopColor="#244C9E" />
         <stop offset="1" stopColor="#132E66" />
       </radialGradient>
+      {/* A polished ridge down each petal, with a darker return at its edges. */}
+      <linearGradient id={`${o.id}p`} x1="0" y1="0" x2="1" y2=".15">
+        <stop stopColor="#966021" />
+        <stop offset=".22" stopColor="#F7CF74" />
+        <stop offset=".46" stopColor="#FFF4C4" />
+        <stop offset=".51" stopColor="#B67928" />
+        <stop offset=".8" stopColor="#E6B554" />
+        <stop offset="1" stopColor="#FFF0AA" />
+      </linearGradient>
       {/* Gold that fades out along a line (the divider). */}
       <linearGradient id={`${o.id}l`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={w} y2="0">
         <stop offset="0" stopColor="#F3D88E" />
@@ -132,8 +113,9 @@ function Defs({ o, w, h, glintAt = 1.5, every = 7 }: { o: Ornament; w: number; h
 function Gilded({ o, art, shadow = true }: { o: Ornament; art: (p: Paint) => ReactNode; shadow?: boolean }) {
   return (
     <>
-      <g filter={shadow ? o.lift : undefined}>{art({ gold: o.gold, gem: o.gem, spark: !o.still })}</g>
-      {!o.still && <g>{art({ gold: o.glint, gem: "none", spark: false })}</g>}
+      <g filter={shadow ? o.lift : undefined}>{art({ gold: o.gold, gem: o.gem, relief: `url(#${o.id}p)`, spark: !o.still })}</g>
+      {/* Limit the shine across the whole flower, including overlapping petals. */}
+      {!o.still && <g opacity={0.42}>{art({ gold: o.glint, gem: "none", relief: o.glint, spark: false })}</g>}
     </>
   );
 }
@@ -144,6 +126,12 @@ function Gem({ p, cx, cy, size }: { p: Paint; cx: number; cy: number; size: numb
     <>
       <circle cx={cx} cy={cy} r={size + 1.6} fill={p.gold} />
       <circle cx={cx} cy={cy} r={size} fill={p.gem} />
+      {p.gem !== "none" && (
+        <g transform={`translate(${cx} ${cy}) scale(${size})`}>
+          <path d="M-1 0 -.4 .35 0 1 .58 .18 1 0 .38 .8 0 1 -.72 .67Z" fill="#84CBFF" opacity=".8" />
+          <path d="M-.85 -.18 -.42 -.8 .35 -.78 0 -.44Z" fill="#FFF" opacity=".8" />
+        </g>
+      )}
       {p.spark && (
         <g transform={`translate(${r(cx - size * 0.3)} ${r(cy - size * 0.35)})`}>
           <path d={star(size * 1.9)} fill="#FFFFFF" transform="scale(0)">
@@ -168,19 +156,48 @@ function Mirrored({ w, children }: { w: number; children: ReactNode }) {
   );
 }
 
+/** Each petal pivots from the setting. The inner ridge catches the light. */
+function Lotus({ p, transform }: { p: Paint; transform: string }) {
+  return (
+    <g transform={transform}>
+      {[-72, 72, -46, 46, -24, 24, 0].map((angle) => (
+        <g key={angle} transform={`rotate(${angle}) scale(${1 - Math.abs(angle) / 185})`}>
+          <path d="M0 2C-28-18-8-40 0-58C8-40 28-18 0 2Z" fill={p.relief} stroke={p.gold} strokeWidth="1.2" />
+          {p.gem !== "none" && (
+            <path d="M0-4Q-14-21 0-47Q14-21 0-4Z" fill="none" stroke="#784415" strokeWidth="1.2" opacity=".72" />
+          )}
+        </g>
+      ))}
+      <Gem p={p} cx={0} cy={-12} size={7.8} />
+    </g>
+  );
+}
+
+/** A chased vine with an open scroll, a curled leaf and a string of gold beads. */
+function Vine({ p, transform }: { p: Paint; transform: string }) {
+  return (
+    <g transform={transform} fill={p.gold} strokeLinecap="round">
+      <path d="M0 0C58 2 83-42 122-42C153-42 148-10 132-13C119-15 123-28 130-25M35-5C72-18 75-59 53-57C34-55 42-32 53-40" fill="none" stroke={p.gold} strokeWidth="2.5" />
+      <path d="M8-3C38-10 22-33 44-41C29-24 55-14 8-3ZM61-15C89-34 71-50 103-63C85-45 106-32 61-15ZM102-38Q124-42 139-59Q131-34 102-38Z" />
+      <path d="M3 5Q84 13 157-18M66-9Q103-32 114-23Q123-14 111-11" fill="none" stroke={p.gold} strokeWidth="1.3" />
+      <path d="M144-31Q155-48 170-45Q154-41 144-31Z" />
+      <circle cx="160" cy="-19" r="2.5" />
+      <circle cx="130" cy="-25" r="2.4" />
+      <circle cx="53" cy="-40" r="2.4" />
+      {[0, 1, 2, 3, 4, 5].map(i => <circle key={i} cx={38 + i * 7} cy={-1 - i * i * .29} r={1.35} />)}
+    </g>
+  );
+}
+
 function CrownArt({ p }: { p: Paint }) {
   return (
     <>
       <Mirrored w={400}>
-        <path d={CROWN_LEAVES} fill={p.gold} />
-        <path d="M214 100 C250 101 278 94 300 82 C320 71 338 65 356 68 C370 71 372 86 361 88 C353 90 349 82 355 79" fill="none" stroke={p.gold} strokeWidth={2} strokeLinecap="round" />
-        <path d="M220 104 C270 107 330 102 388 84" fill="none" stroke={p.gold} strokeWidth={0.9} opacity={0.8} />
-        <circle cx={392} cy={82} r={1.8} fill={p.gold} />
+        <Vine p={p} transform="translate(220 95)" />
+        <path d="M200 102Q251 105 271 96Q245 100 232 96Z" fill={p.gold} />
       </Mirrored>
-      <path d="M176 104 C182 94 191 89 200 89 C209 89 218 94 224 104 Z" fill={p.gold} />
-      <path d="M200 6 C204 22 219 34 218 56 C217 72 208 82 200 88 C192 82 183 72 182 56 C181 34 196 22 200 6 Z" fill={p.gold} />
-      <path d="M200 20 C203 31 211 41 210 57 C209 68 204 75 200 79 C196 75 191 68 190 57 C189 41 197 31 200 20 Z" fill="none" stroke="#7A5A1E" strokeWidth={0.8} opacity={0.55} />
-      <Gem p={p} cx={200} cy={58} size={5.5} />
+      <Lotus p={p} transform="translate(200 98) scale(1.55)" />
+      <ellipse cx="200" cy="101" rx="25" ry="4" fill={p.gold} />
     </>
   );
 }
@@ -189,22 +206,11 @@ function MedallionArt({ p }: { p: Paint }) {
   return (
     <>
       <Mirrored w={400}>
-        <path d={MEDALLION_LEAVES} fill={p.gold} />
-        <path d="M222 50 C252 51 276 42 298 28 C316 17 334 13 350 18 C364 23 362 38 351 37 C343 36 342 28 348 27" fill="none" stroke={p.gold} strokeWidth={2} strokeLinecap="round" />
-        <path d="M224 54 C250 60 276 60 300 54" fill="none" stroke={p.gold} strokeWidth={1.3} strokeLinecap="round" />
-        <path d="M220 6 C276 3 334 8 388 26" fill="none" stroke={p.gold} strokeWidth={0.9} opacity={0.8} />
-        <circle cx={392} cy={28} r={1.8} fill={p.gold} />
+        <Vine p={p} transform="translate(217 21) scale(1 -.86)" />
       </Mirrored>
-      {[0, 90, 180, 270].map((d) => (
-        <path key={d} transform={`rotate(${d} 200 50)`} d="M200 15 C207 23 207 28 200 31 C193 28 193 23 200 15 Z" fill={p.gold} />
-      ))}
-      {[45, 135, 225, 315].map((d) => (
-        <path key={d} transform={`rotate(${d} 200 50)`} d="M200 22 C204 26 204 29 200 31 C196 29 196 26 200 22 Z" fill={p.gold} />
-      ))}
-      <circle cx={200} cy={50} r={19.5} fill="none" stroke={p.gold} strokeWidth={2.6} />
-      <circle cx={200} cy={50} r={15.5} fill="none" stroke={p.gold} strokeWidth={0.8} strokeDasharray="0 3.4" strokeLinecap="round" />
-      <Gem p={p} cx={200} cy={50} size={8} />
-      <path d="M200 70 C208 80 208 90 200 104 C192 90 192 80 200 70 Z" fill={p.gold} />
+      <Lotus p={p} transform="translate(200 21) rotate(180) scale(1.06)" />
+      <path d="M200 78Q214 92 200 105Q186 92 200 78Z" fill={p.relief} />
+      <Gem p={p} cx={200} cy={93} size={4} />
     </>
   );
 }
@@ -214,20 +220,9 @@ function CrestArt({ p, bud }: { p: Paint; bud: boolean }) {
   return (
     <>
       <Mirrored w={240}>
-        <path d={CREST_LEAVES} fill={p.gold} />
-        <path d="M124 67 C150 69 174 63 190 48 C203 36 204 19 192 14 C181 10 172 21 179 29 C185 35 193 30 190 24" fill="none" stroke={p.gold} strokeWidth={2} strokeLinecap="round" />
-        <path d="M126 72 C160 78 198 73 228 58" fill="none" stroke={p.gold} strokeWidth={1.1} strokeLinecap="round" opacity={0.9} />
-        <circle cx={232} cy={56} r={1.8} fill={p.gold} />
-        {bud && <path d={CREST_BUD_PETALS} fill={p.gold} />}
+        <Vine p={p} transform="translate(132 67) scale(.62 .76)" />
       </Mirrored>
-      {bud && (
-        <>
-          <path d="M106 73 C110 67 115 65 120 65 C125 65 130 67 134 73 Z" fill={p.gold} />
-          <path d="M120 10 C123.5 23 133 31 132 46 C131 57 125.5 63 120 67 C114.5 63 109 57 108 46 C107 31 116.5 23 120 10 Z" fill={p.gold} />
-          <path d="M120 21 C122.5 30 128 37 127.5 47 C127 55 123.5 59 120 62 C116.5 59 113 55 112.5 47 C112 37 117.5 30 120 21 Z" fill="none" stroke="#7A5A1E" strokeWidth={0.7} opacity={0.5} />
-          <Gem p={p} cx={120} cy={47} size={4.5} />
-        </>
-      )}
+      {bud && <Lotus p={p} transform="translate(120 68)" />}
     </>
   );
 }
@@ -238,10 +233,10 @@ function CornerArt({ p }: { p: Paint }) {
     <>
       <path d="M96 49 H60 C53.4 49 49 53.4 49 60 V96" fill="none" stroke={p.gold} strokeWidth={1.8} strokeLinecap="round" />
       <path d="M84 43 H58 C49.7 43 43 49.7 43 58 V84" fill="none" stroke={p.gold} strokeWidth={0.8} opacity={0.85} />
-      <path d={CORNER_LEAVES} fill={p.gold} />
       <path d="M47 47 C35 37 21 37 16 45 C12 52 19 59 25 55 C28 53 26 48 22 50" fill="none" stroke={p.gold} strokeWidth={1.4} strokeLinecap="round" />
       <path d="M47 47 C37 35 37 21 45 16 C52 12 59 19 55 25 C53 28 48 26 50 22" fill="none" stroke={p.gold} strokeWidth={1.4} strokeLinecap="round" />
-      <Gem p={p} cx={56} cy={56} size={3.6} />
+      <Lotus p={p} transform="translate(47 47) rotate(-45) scale(.68)" />
+      <Gem p={p} cx={56} cy={56} size={4.6} />
     </>
   );
 }
@@ -333,12 +328,12 @@ export function SnRingFrame({ className, style }: ArtProps) {
             <>
               <circle cx={200} cy={200} r={148.5} fill="none" stroke={p.gold} strokeWidth={1.2} />
               <circle cx={200} cy={200} r={156} fill="none" stroke={p.gold} strokeWidth={6} />
-              <g transform="translate(100 -6) scale(0.5)"><CrownArt p={p} /></g>
-              <g transform="translate(100 343) scale(0.5)"><MedallionArt p={p} /></g>
             </>
           )}
         />
       </svg>
+      <span className="absolute bottom-[88%] left-1/2 aspect-[360/98] w-[46%] -translate-x-1/2 bg-[url('/templates/sapphire-night/lotus-plaque.webp')] bg-cover bg-top" />
+      <span className="absolute top-[83%] left-1/2 aspect-[900/166] w-[65%] -translate-x-1/2 bg-[url('/templates/sapphire-night/garland.webp')] bg-contain bg-no-repeat" />
     </span>
   );
 }
@@ -375,5 +370,11 @@ export function SnCorners({ size = 84, className }: { size?: number; className?:
 
 /** Frames the gift KHQR in the gift sheet (the design's `chrome.GiftQrFrame`). */
 export function SnGiftQrFrame() {
-  return <SnCorners size={76} />;
+  return (
+    <span aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-xl border border-[#eec77e]">
+      {["-top-5 -left-5", "-top-5 -right-5 -scale-x-100", "-bottom-5 -left-5", "-bottom-5 -right-5 -scale-x-100"].map((corner) => (
+        <span key={corner} className={cn("absolute aspect-[5/3] w-[24%] max-w-[64px] bg-[url('/templates/sapphire-night/garland.webp')] bg-size-[320%_auto] bg-left bg-no-repeat [mask-image:linear-gradient(to_right,black_78%,transparent)]", corner)} />
+      ))}
+    </span>
+  );
 }

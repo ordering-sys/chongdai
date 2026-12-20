@@ -2,7 +2,8 @@
 /* eslint-disable @next/next/no-img-element -- host-uploaded KHQR image */
 
 import { useContext, useRef } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useReducedMotion } from "./useMedia";
 import { EASE } from "@/components/motion/Motion";
 import { cn } from "@/lib/cn";
 import { useContent } from "@/lib/i18n";
@@ -82,9 +83,9 @@ export function SnReply({ invitation: inv, guest, accent }: { invitation: Invita
               <motion.rect
                 x="0.75" y="0.75" rx="17.5" fill="none" stroke="url(#sn-rsvp-thread)" strokeWidth="1.5"
                 style={{ width: "calc(100% - 1.5px)", height: "calc(100% - 1.5px)" }}
-                initial={{ pathLength: reduce ? 1 : 0, opacity: 0 }}
+                initial={{ pathLength: 0, opacity: 0 }}
                 animate={show ? { pathLength: 1, opacity: 1 } : undefined}
-                transition={{ pathLength: { duration: 1.8, ease: "easeInOut" }, opacity: { duration: 0.3 } }}
+                transition={reduce ? { duration: 0 } : { pathLength: { duration: 1.8, ease: "easeInOut" }, opacity: { duration: 0.3 } }}
               />
             </svg>
             <div className="sn-rsvp-intro">
@@ -119,15 +120,15 @@ export function SnGift({ invitation: inv, accent }: { invitation: Invitation; ac
   return (
     <section>
       <SnBand km="ចំណងដៃ" en="Gift" accent={accent} />
-      <SnScroll from="zoom"><SnFramedCard small className="mx-16 mt-16 mb-14" cardClassName="p-3">
+      <SnScroll from="zoom"><SnFramedCard className="mx-11 mt-10 mb-10" cardClassName="p-3">
         <div className="relative overflow-hidden rounded-[8px]">
-          <img src={qr} alt={c.qrAlt} className="w-full" />
+          <img src={qr} alt={c.qrAlt} loading="lazy" decoding="async" className="w-full" />
           <SnScanLight />
         </div>
       </SnFramedCard></SnScroll>
       <SnScroll from="right"><GuestReveal className="px-6">
         <p lang="km" className="text-[16px] leading-[1.8]" style={{ color: "#F6EBD0" }}>ស្កេន KHQR ដើម្បីផ្ញើចំណងដៃ</p>
-        <p lang="en" className="text-[12px]" style={{ color: SAPPHIRE.muted }}>Scan to send a gift</p>
+        <p lang="en" className="text-[15px]" style={{ color: SAPPHIRE.muted }}>Scan to send a gift</p>
         {(inv.giftNoteKm || inv.giftNoteEn) && (
           <div className={cn("mt-3 rounded-card px-3.5 py-2.5 text-sm", SHEET_NAVY.note)}>
             {inv.giftNoteKm && <div lang="km" className="leading-[1.7]">{inv.giftNoteKm}</div>}
