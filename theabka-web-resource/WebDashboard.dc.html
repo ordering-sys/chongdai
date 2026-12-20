@@ -115,8 +115,8 @@ td{padding:10px 14px;border-bottom:1px solid #F1E8D8;font-size:14px;vertical-ali
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["km","en"],"default":"km"},"$preview":{"width":1440,"height":1000}}'>
-class Component extends DCLogic {
+<script data-dc-script data-props='{"lang":{"editor":"enum","options":["km","en"],"default":"km"},"$preview":{"width":1440,"height":1000}}'>
+window.createArtboardComponent = (DCLogic) => class Component extends DCLogic {
   state = { lang: null, q: '', filter: 'all', copied: false, toast: '' };
   toastMsg(m) { clearTimeout(this._t); this.setState({ toast: m }); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); }
   componentWillUnmount() { clearTimeout(this._t); }

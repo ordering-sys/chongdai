@@ -216,8 +216,8 @@ textarea.field{padding:10px 12px;min-height:80px;resize:none}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["km","en"],"default":"km"},"$preview":{"width":390,"height":844}}'>
-class Component extends DCLogic {
+<script data-dc-script data-props='{"lang":{"editor":"enum","options":["km","en"],"default":"km"},"$preview":{"width":390,"height":844}}'>
+window.createArtboardComponent = (DCLogic) => class Component extends DCLogic {
   state = {
     lang: null, step: 0, saving: false, muted: false, track: 0, playing: -1, uploadError: false, cover: 0, photoN: 4,
     f: {

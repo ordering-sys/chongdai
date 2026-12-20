@@ -239,8 +239,8 @@ textarea.field{padding:10px 12px;min-height:72px;resize:none}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["km","en"],"default":"km"},"startOpen":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
-class Component extends DCLogic {
+<script data-dc-script data-props='{"lang":{"editor":"enum","options":["km","en"],"default":"km"},"startOpen":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+window.createArtboardComponent = (DCLogic) => class Component extends DCLogic {
   state = { lang: null, doors: 'closed', playing: false, sheet: null, name: '', yes: true, party: 2, msg: '', sent: false, toast: '' };
   componentWillUnmount() { clearTimeout(this._d); clearTimeout(this._t); }
   toastMsg(m) { clearTimeout(this._t); this.setState({ toast: m }); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); }

@@ -178,8 +178,8 @@ a{color:#7A1F2B}a:hover{color:#5A1520}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["km","en"],"default":"km"},"$preview":{"width":1440,"height":900}}'>
-class Component extends DCLogic {
+<script data-dc-script data-props='{"lang":{"editor":"enum","options":["km","en"],"default":"km"},"$preview":{"width":1440,"height":900}}'>
+window.createArtboardComponent = (DCLogic) => class Component extends DCLogic {
   state = {
     lang: null, step: 0, saving: false, track: 0, pay: 'closed',
     f: { groomKm: 'សុខ ដារ៉ា', groomEn: 'Sok Dara', groomParents: 'លោក សុខ វណ្ណៈ & លោកស្រី កែវ ស្រីមុំ', brideKm: 'ចាន់ សុភា', brideEn: 'Chan Sophea', brideParents: 'លោក ចាន់ រិទ្ធី & លោកស្រី ម៉ៅ សុខា', date: '2026-12-13', time: '07:00', venueKm: 'សណ្ឋាគារ សុខា ភ្នំពេញ', venueEn: 'Sokha Phnom Penh Hotel' },
