@@ -1,39 +1,45 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { usePavilionReducedMotion } from "./usePavilionMotion";
 import { eventType } from "@/lib/event-types";
 import type { Invitation, Template } from "@/lib/mock-data";
 import { CoverGreeting } from "@/modules/guest/components/opening/CoverGreeting";
 import type { InvitedGuest } from "@/modules/guest/lib/greeting";
+import { PvAnd } from "./icons";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const last = (s: string) => s.split(" ").at(-1) || s;
 
-/** A gold line with a small four-petal flower in the middle, like a carved rail. */
+/**
+ * A carved gold rule, like the kbach on the doors: tapering lines that end in
+ * small curls, and a pointed bud between two leaves in the middle.
+ */
 function Rail() {
   return (
-    <span aria-hidden className="flex items-center gap-2 text-pv-gold-deep">
-      <span className="h-px w-12 bg-gradient-to-r from-transparent to-pv-gold" />
-      <svg viewBox="0 0 24 16" className="h-[14px] w-[21px]" fill="currentColor">
-        {/* A small lotus: a pointed middle petal, two side petals, a base. */}
-        <path d="M12 0c2.4 3 2.6 7 0 11-2.6-4-2.4-8 0-11Z" />
-        <path d="M3 5c4 .3 7 2.6 8.4 6.8C7.4 11.6 4.4 9.6 3 5Zm18 0c-1.4 4.6-4.4 6.6-8.4 6.8C14 7.6 17 5.3 21 5Z" opacity=".8" />
-        <path d="M5 13.2h14c-1.6 1.8-4.3 2.8-7 2.8s-5.4-1-7-2.8Z" />
-      </svg>
-      <span className="h-px w-12 bg-gradient-to-l from-transparent to-pv-gold" />
-    </span>
+    <svg aria-hidden viewBox="0 0 140 16" className="h-[14px] w-[124px] text-pv-gold-deep" fill="none" stroke="currentColor" strokeLinecap="round">
+      {/* Tapering lines, thin at the ends. */}
+      <path d="M8 8h46M86 8h46" strokeWidth=".8" strokeOpacity=".7" />
+      {/* Curls at both ends. */}
+      <path d="M12 8c-3.5 0-5-3-2.6-4.6C11.5 2 14 3.6 13 6" strokeWidth=".9" />
+      <path d="M128 8c3.5 0 5-3 2.6-4.6C128.5 2 126 3.6 127 6" strokeWidth=".9" />
+      {/* Leaves curling out from the bud. */}
+      <path d="M62 8c-2.6-3.2-6-3.6-8.4-1.2 2.4 2.6 5.8 2.6 8.4 1.2ZM78 8c2.6-3.2 6-3.6 8.4-1.2-2.4 2.6-5.8 2.6-8.4 1.2Z" fill="currentColor" stroke="none" fillOpacity=".85" />
+      {/* The pointed bud. */}
+      <path d="M70 1.5c2.6 2.6 3.4 5.4 0 11-3.4-5.6-2.6-8.4 0-11Z" fill="currentColor" stroke="none" />
+      <circle cx="70" cy="14.4" r="1" fill="currentColor" stroke="none" />
+    </svg>
   );
 }
 
 /**
  * Pavilion's middle of the doors: the heading and names on an ivory card crowned
- * with a pointed Khmer arch, and below the vines an open button that breathes,
- * sends out rings and gleams, so guests know to tap.
+ * with a pointed Khmer arch, and below the vines a gently lit invitation to tap.
  */
 export function PavilionDoorsContent({ invitation: inv, template, guest, opening }: { invitation: Invitation; template: Template; guest?: InvitedGuest; opening: boolean }) {
   const type = eventType(template.eventType);
   const out = { opacity: 0, y: -16, scale: 1.08 };
-  const still = useReducedMotion() || opening;
+  const still = usePavilionReducedMotion() || opening;
   return (
     <>
       <motion.span
@@ -43,7 +49,7 @@ export function PavilionDoorsContent({ invitation: inv, template, guest, opening
         transition={{ duration: 0.45, ease: EASE }}
       >
         <span
-          className="relative flex w-full max-w-[290px] flex-col items-center gap-0.5 rounded-[20px] border border-pv-gold bg-pv-paper px-5 pt-4 pb-3.5 text-center shadow-[0_18px_40px_-14px_rgba(126,44,65,0.45)] backdrop-blur-sm"
+          className="relative flex w-full max-w-[304px] flex-col items-center rounded-[22px] border border-pv-gold bg-pv-paper px-5 py-[clamp(16px,2.8dvh,24px)] text-center wrap-anywhere shadow-[0_10px_24px_-12px_rgba(96,47,35,0.36)]"
         >
           {/* A pointed Khmer arch crowning the card, like the arches carved on the doors. */}
           <svg aria-hidden viewBox="0 0 72 30" className="absolute -top-[25px] left-1/2 h-[30px] w-[72px] -translate-x-1/2 overflow-visible">
@@ -52,21 +58,23 @@ export function PavilionDoorsContent({ invitation: inv, template, guest, opening
             <path d="M36 13c1.6 2 1.8 4.6 0 7.2-1.8-2.6-1.6-5.2 0-7.2Z" fill="var(--color-pv-gold)" />
           </svg>
           {/* Inner gold line, like the double rule of a printed card. */}
-          <span aria-hidden className="pointer-events-none absolute inset-[5px] rounded-[16px] border border-pv-gold/45" />
-        {guest && <CoverGreeting guest={guest} accent="var(--color-pv-rose)" />}
-        <span lang="km" className="font-moul text-[15px] leading-[1.9] text-pv-rose">
-          {type.headingKm}
-        </span>
-        <span lang="en" className="font-serif text-lg italic text-pv-gold-deep">
-          {type.headingEn}
-        </span>
-        <Rail />
-        <span lang="km" className="font-moul text-[21px] leading-[1.9] text-pv-rose-dark">
-          {last(inv.groomKm)} <span className="text-base text-pv-gold-deep">និង</span> {last(inv.brideKm)}
-        </span>
-        <span lang="en" className="font-serif text-[28px] leading-tight italic text-pv-rose-dark">
-          {last(inv.groomEn)} <span className="text-pv-gold-deep">&amp;</span> {last(inv.brideEn)}
-        </span>
+          <span aria-hidden className="pointer-events-none absolute inset-[6px] rounded-[16px] border border-pv-gold/40" />
+          {guest && <CoverGreeting guest={guest} accent="var(--color-pv-rose)" />}
+          <span lang="km" className="font-moul text-[15px] leading-[1.9] text-[#805e26]">
+            {type.headingKm}
+          </span>
+          <span lang="en" className="font-serif text-[13px] leading-5 font-medium tracking-[0.14em] text-[#805e26] uppercase">
+            {type.headingEn}
+          </span>
+          <span className="my-1.5"><Rail /></span>
+          <span lang="km" className="font-moul text-[clamp(20px,5.8vw,24px)] leading-[1.85] text-pv-rose-dark">
+            {last(inv.groomKm)} <span className="mx-1 text-base text-pv-gold-deep">និង</span> {last(inv.brideKm)}
+          </span>
+          <span lang="en" className="font-serif text-[clamp(27px,8vw,33px)] leading-[1.18] text-pv-rose-dark italic">
+            <span className="block">{last(inv.groomEn)}</span>
+            <PvAnd className="block leading-none" />
+            <span className="block">{last(inv.brideEn)}</span>
+          </span>
         </span>
       </motion.span>
 
@@ -80,37 +88,26 @@ export function PavilionDoorsContent({ invitation: inv, template, guest, opening
         <motion.span
           className="relative flex"
           // A slow breath so guests see the button is the way in.
-          animate={still ? { y: 0 } : { y: [0, -4, 0] }}
-          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+          initial={false}
+          animate={still ? { scale: 1 } : { scale: [1, 1.025, 1] }}
+          transition={still ? { duration: 0 } : { duration: 3, repeat: Infinity, ease: "easeInOut" }}
         >
-          {/* Rings spreading from the button, one after the other. */}
-          {!still &&
-            [0, 1.2].map((delay) => (
-              <motion.span
-                key={delay}
-                aria-hidden
-                className="absolute inset-0 rounded-full border-2 border-pv-rose"
-                initial={{ opacity: 0.55, scale: 1 }}
-                animate={{ opacity: 0, scale: 1.45 }}
-                transition={{ duration: 2.4, delay, repeat: Infinity, ease: "easeOut" }}
-              />
-            ))}
-          <span className="relative flex min-h-11 items-center gap-2 overflow-hidden rounded-full border border-pv-gold-light bg-pv-rose px-6 text-[15px] leading-[1.7] text-white shadow-[0_8px_20px_-8px_rgba(126,44,65,0.6),inset_0_1px_0_rgba(255,255,255,0.25)]">
+          <span className="relative flex min-h-12 items-center justify-center gap-2.5 overflow-hidden rounded-full border border-pv-gold-light bg-linear-to-b from-pv-rose to-pv-rose-dark px-7 py-2 text-[15px] leading-[1.7] text-pv-paper shadow-[0_5px_12px_-5px_rgba(73,27,33,0.5)] ring-1 ring-pv-gold/70 transition-[scale,filter] duration-150 motion-reduce:transition-none [button:active_&]:brightness-90 motion-safe:[button:active_&]:scale-95">
             {/* A gleam crossing the button now and then. */}
             {!still && (
               <motion.span
                 aria-hidden
-                className="absolute inset-y-0 -left-1/2 w-1/2 bg-[linear-gradient(100deg,transparent,rgba(255,255,255,0.35),transparent)]"
-                animate={{ x: ["0%", "400%"] }}
-                transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 2.2, ease: "easeInOut" }}
+                className="absolute inset-y-0 -left-1/2 w-1/2 bg-[linear-gradient(110deg,transparent,rgba(255,239,200,0.2),transparent)]"
+                animate={{ x: ["0%", "300%"] }}
+                transition={{ duration: 1.5, delay: 1.5, repeat: Infinity, repeatDelay: 4.5, ease: "easeInOut" }}
               />
             )}
-            <svg aria-hidden viewBox="0 0 24 24" className="relative size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+            <svg aria-hidden viewBox="0 0 24 24" className="relative size-5 shrink-0 text-pv-gold-light" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               {/* A fingertip tapping. */}
               <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0v1m0 0a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.9-2.6L4.6 15.6a1.5 1.5 0 0 1 2.4-1.8L9 16" />
             </svg>
             <span lang="km" className="relative">ចុចដើម្បីបើកលិខិត</span>
-            <span lang="en" className="relative">Tap to open</span>
+            <span lang="en" className="relative font-serif text-[17px]">Tap to open</span>
           </span>
         </motion.span>
       </motion.span>

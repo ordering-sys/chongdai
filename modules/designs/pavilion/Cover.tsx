@@ -2,6 +2,7 @@ import type { Invitation } from "@/lib/mock-data";
 import Image from "next/image";
 import { cn } from "@/lib/cn";
 import { formatEnglishDate, formatKhmerDate } from "@/lib/khmer";
+import { PvAnd } from "./icons";
 
 /**
  * Blush Pavilion artwork exported from the Canva design "Blush Pavilion cover
@@ -63,7 +64,7 @@ export function PavilionCanvaCover({
       {/* Initials inside the gold ring. */}
       <div aria-hidden className="absolute top-[28.9%] left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-baseline font-serif text-pv-gold-deep" style={HALO}>
         <span className="text-[8.9cqw] leading-none">{initial(groomEn) || "·"}</span>
-        <span className="mx-[0.6cqw] text-[3.6cqw] leading-none">&amp;</span>
+        <PvAnd className="mx-[0.8cqw] text-[5cqw] leading-none" />
         <span className="translate-y-[3cqw] text-[8.9cqw] leading-none">{initial(brideEn) || "·"}</span>
       </div>
 
@@ -72,9 +73,9 @@ export function PavilionCanvaCover({
         <div
           lang="km"
           className={cn(line("inset-x-[6%]"), "top-[40.4%] font-moul leading-[1.9] whitespace-nowrap")}
-          style={{ fontSize: fit(`${short(groomKm)} & ${short(brideKm)}`, 6.6, 150), ...HALO }}
+          style={{ fontSize: fit(`${short(groomKm)} និង ${short(brideKm)}`, 6.6, 150), ...HALO }}
         >
-          {short(groomKm)} <span className="text-pv-gold-deep">&amp;</span> {short(brideKm)}
+          {short(groomKm)} <span className="text-[0.72em] text-pv-gold-deep">និង</span> {short(brideKm)}
         </div>
       )}
       <div
@@ -82,7 +83,7 @@ export function PavilionCanvaCover({
         className={cn(line("inset-x-[6%]"), !(groomKm && brideKm) && "lang-both", "top-[40.4%] font-serif leading-[1.1] whitespace-nowrap")}
         style={{ fontSize: fit(`${short(groomEn)} & ${short(brideEn)}`, 9, 158), ...HALO }}
       >
-        {short(groomEn) || "—"} <span className="text-pv-gold-deep italic">&amp;</span> {short(brideEn) || "—"}
+        {short(groomEn) || "—"} <PvAnd className="mx-[0.1em]" /> {short(brideEn) || "—"}
       </div>
 
       {eventDate ? (

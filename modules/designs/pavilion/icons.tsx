@@ -90,3 +90,11 @@ export function PvCalendarIcon(props: IconProps) {
     </Svg>
   );
 }
+
+/**
+ * Pavilion's "&" between the couple's names: an upright serif ampersand in gold,
+ * a little smaller than the names (the italic swash "&" read as a squiggle).
+ */
+export function PvAnd({ className }: { className?: string }) {
+  return <span className={"font-serif not-italic font-normal text-[0.8em] text-pv-gold-deep " + (className ?? "")}>&amp;</span>;
+}
