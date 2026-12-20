@@ -23,19 +23,19 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>("km");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    // Sync from the browser after hydration; the server always renders Khmer.
+    // The root layout already applied the saved choice before first paint.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (saved === "km" || saved === "en") setLangState(saved);
+    if (document.documentElement.lang === "en") setLangState("en");
   }, []);
 
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
-
   const setLang = useCallback((next: Lang) => {
+    document.documentElement.lang = next;
     setLangState(next);
-    window.localStorage.setItem(STORAGE_KEY, next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Storage may be blocked in an embedded browser. Keep the current choice.
+    }
   }, []);
 
   const value = useMemo(() => ({ lang, t: dictionaries[lang], setLang }), [lang, setLang]);

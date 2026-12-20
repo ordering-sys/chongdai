@@ -25,7 +25,13 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const prices = await getPlanPrices();
   return (
-    <html lang="km" className={`${fontVariables} h-full antialiased`}>
+    <html lang="km" suppressHydrationWarning className={`${fontVariables} h-full antialiased`}>
+      <head>
+        {/* Guest text is selected by html[lang]. Set it before the body can paint. */}
+        <script>{`try {
+          if (localStorage.getItem("chongdai.lang") === "en") document.documentElement.lang = "en";
+        } catch {}`}</script>
+      </head>
       <body className="flex min-h-full flex-col bg-white text-charcoal">
         <LanguageProvider>
           <MotionProvider>
