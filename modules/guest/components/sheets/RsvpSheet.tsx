@@ -40,7 +40,10 @@ export function RsvpSheet({ open, onClose, ...props }: RsvpProps & { open: boole
   return (
     <RsvpForm {...props} active={open} onClose={onClose}>
       {(title, body, close) => (
-        <BottomSheet open={open} onClose={close} dialogOnDesktop tone={props.navy ? "navy" : "light"} title={title} label={c.thanksLabel} closeLabel={c.close}>
+        <BottomSheet open={open} onClose={close} dialogOnDesktop tone={props.navy ? "navy" : "light"}
+          title={title} label={c.thanksLabel} closeLabel={c.close}
+          className={props.navy ? "[&_button[type=submit]]:rounded-full [&_button[type=submit]]:bg-linear-to-br [&_button[type=submit]]:from-[#ffe7ae] [&_button[type=submit]]:to-[#d3a24e] [&_textarea]:h-[76px] [&_textarea]:text-base [&_input]:text-base" : undefined}
+        >
           {body}
         </BottomSheet>
       )}

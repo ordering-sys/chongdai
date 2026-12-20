@@ -14,13 +14,13 @@ export function GiftSheet({ open, onClose, invitation: inv, navy = false, QrFram
   const t = sheetTheme(navy);
   return (
     <BottomSheet dialogOnDesktop open={open} onClose={onClose} title={c.giftTitle} closeLabel={c.close} tone={navy ? "navy" : "light"}>
-      <div className="flex flex-col items-center gap-2.5">
+      <div className={cn("flex flex-col items-center gap-2.5", navy && "gap-2 wrap-anywhere")}>
         {QrFrame ? (
           // The design frames the QR (e.g. Sapphire Night's gold vines round an ivory card).
-          <div className="relative mt-14 mb-14">
+          <div className="relative my-5 max-w-[calc(100%-2rem)]">
             <QrFrame />
             <div className="rounded-[14px] bg-ivory p-3 shadow-[0_0_0_2px_rgba(201,162,75,0.9)]">
-              <img src={inv.giftQrUrl!} alt={c.qrAlt} className="w-[230px] rounded-[8px]" />
+              <img src={inv.giftQrUrl!} alt={c.qrAlt} className="max-h-[clamp(200px,100dvh-418px,320px)] w-[clamp(184px,34dvh,230px)] object-contain" />
             </div>
           </div>
         ) : (
@@ -32,15 +32,15 @@ export function GiftSheet({ open, onClose, invitation: inv, navy = false, QrFram
         )}
         <p className={cn("text-center text-[13px]", t.muted)}>{c.scan}</p>
         {(inv.giftNoteKm || inv.giftNoteEn) && (
-          <div className={cn("w-full rounded-card px-3.5 py-2.5 text-center text-sm", t.note)}>
+          <div className={navy ? "text-center text-sm leading-relaxed text-[#f3ddb1]" : cn("w-full rounded-card px-3.5 py-2.5 text-center text-sm", t.note)}>
             {inv.giftNoteKm && <div lang="km">{inv.giftNoteKm}</div>}
-            {inv.giftNoteEn && <div lang="en" className={cn("text-[13px]", t.muted)}>{inv.giftNoteEn}</div>}
+            {inv.giftNoteEn && <div lang="en" className={navy ? "font-serif text-base italic" : cn("text-[13px]", t.muted)}>{inv.giftNoteEn}</div>}
           </div>
         )}
         <button
           type="button"
           onClick={() => void saveImage(inv.giftQrUrl!, `khqr-${inv.slug}`)}
-          className={cn("flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-card px-5 text-[15px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold", t.save)}
+          className={cn("flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-card px-5 text-[15px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold", t.save, navy && "mt-1 rounded-full bg-linear-to-br from-[#ffe7ae] to-[#d3a24e]")}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <path d="M12 3v12M7 10l5 5 5-5M4 21h16" />
