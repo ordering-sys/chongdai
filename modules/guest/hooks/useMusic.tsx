@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
  * Background music for the guest page: an audio file (a built-in song from the
@@ -13,12 +13,28 @@ export function useMusic(url: string | null) {
   const [broken, setBroken] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
 
-  const play = useCallback(() => {
+  const fade = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(fade.current), []);
+
+  const play = useCallback((fadeSeconds = 0) => {
     const el = audio.current;
     if (!el) return;
+    cancelAnimationFrame(fade.current);
+    el.volume = fadeSeconds ? 0.04 : 1;
     el.play().then(
-      () => setPlaying(true),
       () => {
+        setPlaying(true);
+        if (!fadeSeconds || el.volume === 1 || audio.current !== el) return;
+        const start = performance.now();
+        const rise = (now: number) => {
+          const progress = Math.min(1, Math.max(0, now - start) / (fadeSeconds * 1000));
+          el.volume = 0.04 + 0.96 * progress * progress;
+          if (progress < 1) fade.current = requestAnimationFrame(rise);
+        };
+        fade.current = requestAnimationFrame(rise);
+      },
+      () => {
+        el.volume = 1;
         setPlaying(false);
         // Some browsers still refuse (power saving, the tap ended before the audio was ready).
         // Try once more on the guest's next touch anywhere on the page.
@@ -28,6 +44,7 @@ export function useMusic(url: string | null) {
   }, []);
 
   const pause = useCallback(() => {
+    cancelAnimationFrame(fade.current);
     audio.current?.pause();
     setPlaying(false);
   }, []);

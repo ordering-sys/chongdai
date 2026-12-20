@@ -1,7 +1,8 @@
 "use client";
 
 import { useContext, useRef, type ReactNode } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { motion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { usePavilionReducedMotion as useReducedMotion } from "./usePavilionMotion";
 import { DoorsOpenContext } from "@/modules/guest/components/reveal";
 import { cn } from "@/lib/cn";
 import { BLOSSOM, Petal } from "./art";
@@ -63,19 +64,19 @@ export function PvPavilionRise({ children, className, style }: { children: React
 }
 
 /** Petals (and a few whole blooms) the gust carries out through the doorway when the doors open. Fixed values, so server and browser agree. */
-const GUST = Array.from({ length: 22 }, (_, i) => ({
+const GUST = Array.from({ length: 16 }, (_, i) => ({
   bloom: i % 5 === 0 ? BLOSSOM.singles[(i / 5) % 2] : null,
   tone: (i % 3) as 0 | 1 | 2,
   flip: 360 + ((i * 97) % 540),
   y: ((i * 61) % 100) - 50, // start, % of the screen height around the centre
-  x: 180 + ((i * 47) % 260), // how far to the right it is carried
-  lift: -60 - ((i * 37) % 140),
+  x: (i % 2 ? -1 : 1) * (90 + ((i * 47) % 170)),
+  lift: -35 - ((i * 37) % 95),
   size: i % 5 === 0 ? 24 + ((i * 7) % 3) * 6 : 10 + ((i * 7) % 4) * 3,
   spin: 160 + ((i * 53) % 300),
-  delay: (i % 8) * 0.045,
+  delay: 0.72 + (i % 8) * 0.065,
 }));
 
-/** A gust of cherry petals out of the seam as the doors part, blown up and to the right, turning over as they go. */
+/** Petals rise on the opening draft, then settle on both sides of the seam. */
 export function PvDoorGust() {
   const reduce = useReducedMotion();
   if (reduce) return null;
@@ -84,8 +85,16 @@ export function PvDoorGust() {
       {GUST.map((g, i) => {
         const style = { top: `${50 + g.y * 0.6}%`, width: g.size };
         const initial = { opacity: 0, x: 0, y: 0, rotate: 0, rotateX: 0, scale: 0.4 };
-        const animate = { opacity: [0, 1, 1, 0], x: g.x, y: g.lift, rotate: g.spin, rotateX: g.bloom ? 0 : g.flip, scale: 1 };
-        const transition = { duration: 1.6, delay: g.delay, ease: [0.2, 0.7, 0.3, 1] as const, opacity: { duration: 1.6, delay: g.delay, times: [0, 0.12, 0.7, 1] } };
+        const animate = {
+          opacity: [0, 1, 1, 0], x: g.x, y: [0, g.lift, g.lift + 95],
+          rotate: Math.sign(g.x) * g.spin, rotateX: g.bloom ? 0 : g.flip, scale: 1,
+        };
+        const flight = { duration: 1.75, delay: g.delay };
+        const transition = {
+          ...flight, ease: "easeOut" as const,
+          y: { ...flight, times: [0, 0.4, 1], ease: ["easeOut", "easeIn"] as const },
+          opacity: { ...flight, times: [0, 0.12, 0.65, 1] },
+        };
         return g.bloom ? (
           <motion.img key={i} src={g.bloom} alt="" draggable={false} className="absolute left-1/2 max-w-none" style={style} initial={initial} animate={animate} transition={transition} />
         ) : (
@@ -132,7 +141,7 @@ export function PvCoverShot({ children }: { children: ReactNode }) {
         className="block w-full max-w-none"
         initial={false}
         animate={opened ? { filter: "blur(2.5px)", opacity: 0.92, scale: 1, rotate: 0 } : { filter: "blur(14px)", opacity: 0, scale: 1.25, rotate: side === "left" ? -8 : 8 }}
-        transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
+        transition={{ duration: 1.65, ease: [0.16, 1, 0.3, 1], delay: 1.3 }}
       />
     </motion.div>
   );

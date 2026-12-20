@@ -43,7 +43,13 @@ export function Doors({ invitation: inv, template, guest, opening, onOpen }: { i
         ? // Unlatch: a small give, then a heavy swing that carries the doors past the viewer.
           { rotateY: side === "left" ? [0, -5, -96] : [0, 5, 96], scale: [1, 1, 1.06], opacity: [1, 1, 0] }
         : { rotateY: 0, scale: 1, opacity: 1 } : { x: opening ? (side === "left" ? "-100%" : "100%") : "0%" };
-  const transition = hinged ? { duration: 2, delay: 0.25, times: [0, 0.16, 1], ease: [[0.3, 0, 0.5, 1], [0.6, 0, 0.3, 1]] as Transition["ease"], opacity: { duration: 2, delay: 0.25, times: [0, 0.78, 1] } } satisfies Transition : { duration: 1, ease: [0.7, 0, 0.3, 1] } as const;
+  const delay = spec.opening?.start ?? 0.25;
+  const duration = (spec.opening?.end ?? 2.25) - delay;
+  const transition = hinged ? {
+    duration, delay, times: [0, 0.16, 1],
+    ease: [[0.3, 0, 0.5, 1], [0.6, 0, 0.3, 1]] as Transition["ease"],
+    opacity: { duration, delay, times: [0, 0.78, 1] },
+  } satisfies Transition : { duration: 1, ease: [0.7, 0, 0.3, 1] } as const;
 
   return (
     <button

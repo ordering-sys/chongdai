@@ -41,6 +41,8 @@ export type DoorsSpec = {
   Panel?: ComponentType<{ side: DoorSide; accent: string; opening: boolean }>;
   /** Doors swing open on hinges (3D) instead of sliding apart. */
   hinged?: boolean;
+  /** Seconds from tap to first movement, end of swing and end of reveal. */
+  opening?: { start: number; end: number; total: number; sound?: () => () => void };
   /** Drawn over the doors, e.g. a canopy; fades away as they open. Must be a client component. */
   Overlay?: ComponentType<{ opening: boolean }>;
   /**

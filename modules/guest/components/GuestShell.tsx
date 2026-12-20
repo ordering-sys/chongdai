@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { EASE } from "@/components/motion/Motion";
 import { Button } from "@/components/ui/Button";
@@ -89,19 +89,28 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
     };
   }, [doors]);
 
+  const spec = getDesign(template.theme.layout).doors;
+  const sequence = openingAnimation ? spec?.opening : undefined;
+  const stopOpening = useRef<() => void>(undefined);
+  useEffect(() => () => stopOpening.current?.(), []);
+
   function openDoors() {
     setDoors("opening");
-    // Opening is a user gesture, so browsers allow audio to start here.
-    if (hasMusic && !inv.musicMutedDefault) music.play();
-    // Doors (Premium) slide for 1 s, or swing on hinges for 2.3 s (0.25 s wait, 2 s swing, see Doors);
-    // the plain cover (Basic) goes at once.
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const doorsTime = getDesign(template.theme.layout).doors?.hinged ? 2300 : 1000;
-    setTimeout(() => {
+    const seconds = reduced || !openingAnimation ? 0 : sequence?.total ?? (spec?.hinged ? 2.3 : 1);
+    const timer = window.setTimeout(() => {
       setDoors("gone");
       // The cover button disappears; move focus to the invitation so it isn't lost.
       requestAnimationFrame(() => document.getElementById("invitation")?.focus());
-    }, reduced || !openingAnimation ? 0 : doorsTime);
+    }, seconds * 1000);
+    // Keep both audio starts inside the tap and respect the host's music settings.
+    const audible = hasMusic && !inv.musicMutedDefault;
+    if (audible) music.play(reduced ? 0 : sequence?.total);
+    const stopSound = audible && !reduced ? sequence?.sound?.() : undefined;
+    stopOpening.current = () => {
+      window.clearTimeout(timer);
+      stopSound?.();
+    };
     if (!demo) {
       void addView(inv.id);
       if (guestCode) void markGuestOpened(inv.slug, guestCode);
@@ -114,6 +123,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
   }
 
   const opened = doors !== "closed";
+  const controlsVisible = sequence ? doors === "gone" : opened;
   // Same object between renders, so showing or hiding the controls mid-scroll doesn't redraw the page's form.
   const page = useMemo(() => ({ demo, rsvpsOpen }), [demo, rsvpsOpen]);
   // The design's own look for the action bar and both sheets (manifest `chrome`).
@@ -145,7 +155,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
           className="fixed top-3 left-[max(0.75rem,calc(50vw-240px+0.75rem))] z-20 flex min-h-11 items-center gap-2 rounded-full bg-charcoal/70 py-1.5 pr-3.5 pl-1.5 text-[13px] font-semibold text-white no-underline backdrop-blur-sm"
           inert={doors !== "gone" || hideControls}
           initial={false}
-          animate={opened && !hideControls ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
+          animate={controlsVisible && !hideControls ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
           transition={{ duration: 0.25, ease: EASE, delay: opened && doors === "opening" ? 0.8 : 0 }}
         >
           <span className="rounded-full bg-gold px-2 py-0.5 text-[11px] font-bold text-charcoal">{c.sample}</span>
@@ -158,7 +168,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
         className="fixed top-3 right-[max(0.75rem,calc(50vw-240px+0.75rem))] z-20 flex items-center gap-2"
         inert={doors !== "gone" || hideControls}
         initial={false}
-        animate={opened && !hideControls ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
+        animate={controlsVisible && !hideControls ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
         transition={{ duration: 0.25, ease: EASE, delay: opened && doors === "opening" ? 0.8 : 0 }}
       >
         <LanguageToggle variant="dark" />
@@ -196,8 +206,8 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
         )}
         inert={doors !== "gone"}
         initial={false}
-        animate={{ y: opened ? "0%" : "110%" }}
-        transition={{ type: "spring", stiffness: 260, damping: 30, delay: opened ? 0.3 : 0 }}
+        animate={{ y: controlsVisible ? "0%" : "110%" }}
+        transition={{ type: "spring", stiffness: 260, damping: 30, delay: opened && !sequence ? 0.3 : 0 }}
       >
         {chrome?.Bar ? (
           <chrome.Bar invitation={inv} onRsvp={() => setSheet("rsvp")} onGift={hasGift ? () => setSheet("gift") : undefined} />

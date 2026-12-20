@@ -3,6 +3,7 @@ import { PAVILION_GRAIN, PAVILION_SEAL } from "./art";
 import { PavilionDoorPanel } from "./DoorPanel";
 import { PavilionDoorsContent } from "./DoorsContent";
 import { DoorsCanopy } from "./DoorsCanopy";
+import { playPavilionSound } from "./openingSound";
 
 /**
  * Blush Pavilion: carved ivory doors in a silk-grain lacquer with gold bevelled
@@ -11,6 +12,7 @@ import { DoorsCanopy } from "./DoorsCanopy";
  */
 export const pavilionDoors: DoorsSpec = {
   hinged: true,
+  opening: { start: 0.42, end: 2.65, total: 3, sound: playPavilionSound },
   // Lacquer: lit towards the middle of each door, shaded at the hinge and the seam, and under the lintel.
   panelBg: (side) =>
     [

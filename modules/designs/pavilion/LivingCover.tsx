@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useContext } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { usePavilionReducedMotion } from "./usePavilionMotion";
 import { DoorsOpenContext } from "@/modules/guest/components/reveal";
 import { BlossomBough, BlossomBreeze } from "./art";
 import { PAVILION_COVER_PLATE, PavilionCanvaCover } from "./Cover";
@@ -21,7 +22,7 @@ import { PvGlow, PvHaze, PvMotes, PvSunBloom } from "./light";
  */
 export function PvLivingCover({ groomEn, brideEn, groomKm, brideKm, eventDate }: { groomEn: string; brideEn: string; groomKm?: string; brideKm?: string; eventDate?: string }) {
   const opened = useContext(DoorsOpenContext);
-  const reduce = useReducedMotion();
+  const reduce = usePavilionReducedMotion();
   return (
     <div className="@container relative aspect-[9/16] w-full overflow-clip">
       <motion.div
@@ -29,8 +30,8 @@ export function PvLivingCover({ groomEn, brideEn, groomKm, brideKm, eventDate }:
         className="absolute inset-0 will-change-transform"
         style={{ transformOrigin: "50% 84%" }}
         initial={false}
-        animate={{ scale: opened || reduce ? 1 : 1.16 }}
-        transition={{ duration: 3.6, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+        animate={opened || reduce ? { scale: 1, opacity: 1 } : { scale: 1.1, opacity: 0.74 }}
+        transition={reduce ? { duration: 0 } : { duration: 1.95, ease: "easeOut", delay: 1 }}
       >
         <Image src={PAVILION_COVER_PLATE} alt="" fill priority sizes="(max-width: 480px) 100vw, 480px" className="object-cover" />
         {/* Sky: the sun behind the ring, haze drifting under it. */}
