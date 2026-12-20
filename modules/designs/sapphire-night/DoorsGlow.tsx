@@ -1,32 +1,17 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- flower cut-outs */
 
-import { motion, useReducedMotion } from "motion/react";
-import { EASE } from "@/components/motion/Motion";
-import { SAPPHIRE } from "./art";
-import { SnCrown, SnMedallion } from "./ornaments";
+import { motion } from "motion/react";
+import { useReducedMotion } from "./useMedia";
+import type { ComponentProps } from "react";
+import { eventType } from "@/lib/event-types";
+import { CoverGreeting } from "@/modules/guest/components/opening/CoverGreeting";
+import type { DoorsSpec } from "../types";
+import { SAPPHIRE, SapphireOrnament } from "./art";
+import "./Doors.css";
 
 /** This design's own flower, the blue water lily (ព្រលឹត), and its petals: photographs, source in ./README.md. */
 const LILY = (["lily", "lily-petal-1", "lily-petal-2", "lily-petal-3"] as const).map((n) => SAPPHIRE.art(n));
-
-/**
- * Lilies and petals drifting down both edges of the closed doors, in front of
- * the plaque's frame but clear of its words. Fixed values, so server and browser agree.
- */
-const FALLING = Array.from({ length: 8 }, (_, i) => {
-  const right = i % 2 === 1;
-  const flower = i === 0 || i === 5; // one on each side
-  const seconds = right ? 25 : 21; // one speed per side, so they never bunch up
-  return {
-    src: LILY[flower ? 0 : 1 + (i % 3)],
-    side: { [right ? "right" : "left"]: `${(i * 3) % 8}%` },
-    width: flower ? 46 : 16 + (i % 3) * 4,
-    duration: `${seconds}s`,
-    delay: `${(-seconds * ((i * 3) % 8)) / 8}s`,
-    drift: `${(right ? -1 : 1) * (6 + (i % 3) * 7)}px`,
-    turn: `${(right ? -1 : 1) * (flower ? 70 : 170 + i * 20)}deg`,
-  };
-});
 
 /** Lilies blown outward from the centre as the doors part. */
 const PETALS = Array.from({ length: 10 }, (_, i) => {
@@ -42,63 +27,103 @@ const SPECKS = Array.from({ length: 14 }, (_, i) => ({
   delay: (i % 7) * 0.06,
 }));
 
-/**
- * What stands on Sapphire Night's doors: a navy lacquer plaque in a gold frame,
- * crowned by the design's gold crown and closed by its medallion, tall enough that they never touch
- * the words. Blue water lilies drift past; on tap they part, light comes through
- * the seam and flowers and gold specks fly out.
- */
+/** Positions stay fixed across hydration. Stagger the light pulses and flight paths separately. */
+const FIREFLIES = [
+  [16, 17], [38, 11], [64, 15], [83, 21], [6, 39], [94, 35],
+  [21, 52], [72, 49], [88, 59], [11, 67], [32, 72], [65, 76],
+  [83, 83], [18, 86], [40, 94], [67, 95],
+];
+
+/** A mirrored kbach vine with curled shoots and pointed lotus leaves. */
+function KbachVine() {
+  return (
+    <g fill="currentColor">
+      <path d="M2 39C29 49 44 10 62 21C75 29 61 43 55 35C52 31 56 27 59 30M26 41Q54 53 93 37M41 26Q34 13 22 19Q13 25 23 29" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M2 39Q11 35 12 23Q18 32 12 38L22 34Q16 42 2 39ZM29 33Q50 17 40 7Q56 9 51 20Q44 31 29 33ZM50 45Q63 42 71 33Q69 42 60 45ZM85 40Q66 30 74 14Q75 23 80 22L79 15Q91 26 85 40Z" />
+      <path d="M33 38Q25 38 19 42Q30 43 33 38M61 21Q61 13 54 8Q64 8 69 21Z" />
+      <circle cx="23" cy="29" r="2" />
+      <circle cx="59" cy="30" r="1.8" />
+    </g>
+  );
+}
+
+/** The name card grows with the text independently of the door hardware. */
+export function SapphireDoorsContent({ invitation, template, guest, opening }: ComponentProps<NonNullable<DoorsSpec["Content"]>>) {
+  const type = eventType(template.eventType);
+  const name = (value: string) => value.trim().split(/\s+/).at(-1);
+  return (
+    <motion.span
+      className="absolute inset-0 block text-center text-[#fff4d9]"
+      initial={false}
+      animate={{ opacity: opening ? 0 : 1, y: opening ? -10 : 0 }}
+      transition={{ duration: 0.35 }}
+    >
+      <span className="@container absolute top-[30%] left-1/2 w-[83%] max-w-[370px] -translate-x-1/2 -translate-y-1/2">
+        <span className="sn-door-plate">
+          <span aria-hidden className="sn-door-crest">
+            <svg viewBox="0 0 200 56">
+              <KbachVine />
+              <g transform="translate(200 0) scale(-1 1)"><KbachVine /></g>
+            </svg>
+            <SapphireOrnament name="lily" width="24%" className="sn-door-lily" />
+          </span>
+          {guest && <CoverGreeting guest={guest} accent="#f8e2ab" />}
+          <span lang="en" className="font-serif text-[clamp(14px,5cqw,18px)] text-[#f2d59d] italic">{type.headingEn}</span>
+          <span lang="km" className="font-moul text-[clamp(13px,4.5cqw,16px)] leading-[1.8] text-[#f2d59d]">{type.headingKm}</span>
+          <svg aria-hidden viewBox="0 0 120 16" className="sn-door-rule" fill="#e3c388">
+            <path d="M0 10 43 9v2ZM120 10 77 9v2ZM60 1Q67 9 60 15Q53 9 60 1ZM58 15Q50 15 47 6Q55 7 58 15ZM62 15Q70 15 73 6Q65 7 62 15Z" />
+          </svg>
+          <span lang="en" className="font-serif text-[clamp(23px,9.5cqw,34px)] leading-tight italic">
+            {name(invitation.groomEn)} <span className="text-[.78em] text-[#edc988] not-italic">&amp;</span> {name(invitation.brideEn)}
+          </span>
+          <span lang="km" className="font-moul text-[clamp(16px,6.2cqw,23px)] leading-[1.8]">
+            {name(invitation.groomKm)} <span className="text-[.75em] text-[#edc988]">និង</span> {name(invitation.brideKm)}
+          </span>
+        </span>
+      </span>
+      <span className="sn-door-open">
+        <svg aria-hidden viewBox="0 0 94 56"><KbachVine /></svg>
+        <span lang="km" className="text-sm">ចុចដើម្បីបើក</span>
+        <span lang="en" className="font-serif text-lg">Tap to open</span>
+        <svg aria-hidden viewBox="0 0 94 56"><KbachVine /></svg>
+      </span>
+    </motion.span>
+  );
+}
+
 export function SapphireDoorsGlow({ opening }: { opening: boolean }) {
   const reduce = useReducedMotion();
   return (
     <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* The plaque hides the seam behind the words and lifts away as the doors part. */}
-      <motion.span
-        className="absolute top-1/2 left-1/2 h-[min(440px,78dvh)] w-[88%] max-w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-[14px] border-[3px] border-transparent"
-        style={{
-          // A bevelled gold frame: light from the top left, as on the crests.
-          background: `linear-gradient(180deg, #14294C, ${SAPPHIRE.navy} 60%, #0A172D) padding-box, linear-gradient(145deg, #FBE9B0 0%, #C9A24B 22%, #8A6420 48%, #E8C872 70%, #9A7228 100%) border-box`,
-          boxShadow: "0 2px 4px rgba(0,0,0,0.5), 0 26px 50px -10px rgba(0,0,0,0.65)",
-        }}
-        initial={false}
-        animate={opening ? { opacity: 0, scale: 0.94 } : { opacity: 1, scale: 1 }}
-        transition={{ duration: 0.45 }}
-      >
-        {/* The frame's inner edge: a cut line with its shadow. */}
-        <span className="absolute inset-0 rounded-[11px] shadow-[inset_0_2px_5px_rgba(0,0,0,0.65),inset_0_-1px_0_rgba(232,200,114,0.25)]" />
-        <span className="absolute inset-[9px] rounded-[6px] border border-gold/45" />
-        {/* The crown stands on the frame's top edge, its foot a little over the gold; the medallion's rosette sits on the bottom edge. */}
-        {(["top", "bottom"] as const).map((pos) => (
+      {!opening && <span className="sn-door-light" />}
+      <span className="absolute inset-0">
+        {FIREFLIES.map(([x, y], i) => (
           <motion.span
-            key={pos}
-            className={"absolute left-1/2 z-10 w-[108%] -translate-x-1/2 " + (pos === "top" ? "bottom-[calc(100%-12px)]" : "top-[calc(100%-22px)]")}
-            initial={reduce ? false : { y: pos === "top" ? -26 : 26 }}
-            animate={opening ? { opacity: 0, y: pos === "top" ? -70 : 70 } : { opacity: 1, y: 0 }}
-            transition={opening ? { duration: 0.5, ease: "easeIn" } : { duration: 1.2, ease: EASE }}
+            key={i}
+            className="sn-door-flight absolute"
+            style={{ left: `${x}%`, top: `${y}%` }}
+            initial={false}
+            animate={opening && !reduce ? {
+              x: (x < 50 ? -1 : 1) * (48 + (i * 23) % 105),
+              y: -38 - (i * 29) % 112, opacity: [1, 1, 0],
+            } : { x: 0, y: 0, opacity: 1 }}
+            transition={{ delay: 0.48 + (i % 5) * 0.07, duration: 1.45, ease: "easeOut" }}
           >
-            {pos === "top" ? <SnCrown className="block w-full" /> : <SnMedallion className="block w-full" />}
+            <span className="sn-door-firefly" style={{
+              animationDuration: `${9 + i % 6}s, ${3.1 + (i % 5) * 0.53}s`,
+              animationDelay: `-${i * 2.7}s, -${i * 1.13}s`,
+            }} />
           </motion.span>
         ))}
-      </motion.span>
-
-      {/* Plain CSS motion (`notice-falling` in app/globals.css), hidden for "reduce motion". */}
-      <motion.span className="absolute inset-0" initial={false} animate={{ opacity: opening ? 0 : 1 }} transition={{ duration: 0.3 }}>
-        {FALLING.map((p, i) => (
-          <img
-            key={i} src={p.src} alt="" draggable={false} className="notice-falling absolute top-0 max-w-none"
-            style={{ ...p.side, width: p.width, animationDuration: p.duration, animationDelay: p.delay, "--drift": p.drift, "--turn": p.turn } as React.CSSProperties}
-          />
-        ))}
-      </motion.span>
-
-      {/* Light behind the seal, only as the doors open. */}
+      </span>
+      {/* Light behind the plaque, only as the doors open. */}
       {opening && !reduce && (
         <motion.span
           className="absolute top-1/2 left-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full"
           style={{ background: "radial-gradient(circle, rgba(232,200,114,0.35) 0%, rgba(232,200,114,0.12) 40%, transparent 70%)" }}
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: [0, 1, 0], scale: [0.8, 1.8, 2.4] }}
-          transition={{ duration: 1, ease: "easeOut" }}
+          transition={{ delay: 0.45, duration: 2.45, ease: "easeInOut" }}
         />
       )}
       {opening && !reduce &&
@@ -109,7 +134,7 @@ export function SapphireDoorsGlow({ opening }: { opening: boolean }) {
             style={{ width: s.size, height: s.size, background: "#FFE6A3", boxShadow: "0 0 8px 2px rgba(232,200,114,0.7)" }}
             initial={{ opacity: 0, x: 0, y: 0 }}
             animate={{ opacity: [0, 1, 0], x: s.x, y: -s.rise }}
-            transition={{ duration: 1.3, delay: s.delay, ease: "easeOut" }}
+            transition={{ duration: 1.65, delay: 0.55 + s.delay, ease: "easeOut" }}
           />
         ))}
       {opening && !reduce && (
@@ -119,10 +144,10 @@ export function SapphireDoorsGlow({ opening }: { opening: boolean }) {
             className="absolute inset-y-0 left-1/2 w-24 -translate-x-1/2"
             style={{ background: "linear-gradient(90deg, transparent, rgba(255,230,163,0.85) 50%, transparent)" }}
             initial={{ opacity: 0, scaleX: 0.05 }}
-            animate={{ opacity: [0, 1, 0], scaleX: [0.05, 1.4, 4] }}
-            transition={{ duration: 0.95, ease: "easeOut" }}
+            animate={{ opacity: [0, 1, 0.64, 0], scaleX: [0.02, 0.1, 1.4, 4] }}
+            transition={{ duration: 2.5, times: [0, 0.22, 0.57, 1], ease: "easeInOut" }}
           />
-          {/* Slow golden rays turning behind the seal. */}
+          {/* Slow golden rays from the doorway. */}
           <motion.span
             className="absolute top-1/2 left-1/2 size-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{
@@ -132,18 +157,8 @@ export function SapphireDoorsGlow({ opening }: { opening: boolean }) {
             }}
             initial={{ opacity: 0, rotate: 0, scale: 0.6 }}
             animate={{ opacity: [0, 1, 0], rotate: 40, scale: 1.3 }}
-            transition={{ duration: 1, ease: "easeOut" }}
+            transition={{ duration: 1.8, delay: 0.65, ease: "easeInOut" }}
           />
-          {/* Two gold rings ripple out from the seal. */}
-          {[0, 0.18].map((d) => (
-            <motion.span
-              key={d}
-              className="absolute top-1/2 left-1/2 size-24 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-gold-light"
-              initial={{ opacity: 0, scale: 1 }}
-              animate={{ opacity: [0, 0.9, 0], scale: [1, 3.2, 5] }}
-              transition={{ duration: 0.85, delay: d, ease: "easeOut" }}
-            />
-          ))}
           {/* Lilies thrown outward, turning as they go. */}
           {PETALS.map((p, i) => (
             <motion.span
@@ -151,7 +166,7 @@ export function SapphireDoorsGlow({ opening }: { opening: boolean }) {
               className="absolute top-1/2 left-1/2 -mt-2.5 -ml-2.5"
               initial={{ opacity: 0, x: 0, y: 0, rotate: 0, scale: 0.4 }}
               animate={{ opacity: [0, 1, 0], x: p.x, y: p.y, rotate: p.spin, scale: [0.4, 1.1, 0.8] }}
-              transition={{ duration: 0.95, delay: p.delay, ease: "easeOut" }}
+              transition={{ duration: 1.55, delay: 0.85 + p.delay, ease: "easeOut" }}
             >
               <img src={LILY[i % 4]} alt="" className="max-w-none" style={{ width: i % 4 === 0 ? 52 : 20 }} />
             </motion.span>
