@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { ClockIcon, GiftIcon, HeartIcon, ImageIcon, MailIcon, PinIcon } from "@/components/ui/Icons";
 import type { GuestBarProps } from "../types";
 import { useReducedMotion } from "./useMedia";
+import "./Controls.css";
 
 const links = [
   { id: "invitation", km: "ទំព័រដើម", en: "Home", Icon: HeartIcon },

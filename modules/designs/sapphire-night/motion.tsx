@@ -354,17 +354,19 @@ export function SnDetail({ children, className }: { children: React.ReactNode; c
   const ref = useRef<HTMLDivElement>(null);
   const opened = useContext(DoorsOpenContext);
   const reduce = useReducedMotion();
-  const visible = useInView(ref, { once: true, margin: "0px 0px -140px" });
+  // Recheck after rotation or a language change. Keep the trigger stationary
+  // while the text rises so the animation cannot toggle its own visibility.
+  const visible = useInView(ref, { margin: "0px 0px -150px" });
   return (
-    <motion.div
-      ref={ref}
-      className={className}
-      initial={false}
-      animate={reduce || (opened && visible) ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-      transition={{ duration: reduce ? 0 : 0.65, ease: EASE }}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} className={className}>
+      <motion.div
+        initial={false}
+        animate={opened && visible ? { opacity: 1, y: 0 } : { opacity: 0, y: reduce ? 0 : 8 }}
+        transition={{ duration: reduce ? 0 : visible ? 0.5 : 0.12, ease: EASE }}
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 }
 

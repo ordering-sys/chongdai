@@ -8,9 +8,9 @@ export const sapphireNightDoors: DoorsSpec = {
   opening: { start: 0.55, end: 2.75, total: 3, sound: playSapphireChime },
   Panel: ({ side, opening }) => (
     <span aria-hidden data-opening={opening} data-leaf={side} className="sn-door-leaf @container absolute inset-0 overflow-hidden">
-      {/* Keep the ring pulls (middle quarter of the 2:3 photo) round on tall screens.
+      {/* Each leaf's middle crop is 512 x 384. Only stretch the panels above and below.
           The three crops meet at 48% and 73% of the original picture. */}
-      <span className="absolute inset-0 grid" style={{ gridTemplateRows: "48fr min(75cqw,30%) 27fr" }}>
+      <span className="absolute inset-0 grid" style={{ gridTemplateRows: "48fr 75cqw 27fr" }}>
         {[0, 0.48, 0.73].map((start, i) => {
           const height = [0.48, 0.25, 0.27][i];
           return (

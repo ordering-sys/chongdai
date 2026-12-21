@@ -31,6 +31,19 @@
 
 .sn-door-rule { width: 36%; }
 
+@media (orientation: landscape) and (max-height: 480px) {
+  .sn-door-plate {
+    translate: 0 clamp(-8dvh, 18dvh - 82px, -4dvh);
+    padding-block: 5dvh 3dvh;
+    gap: 2px;
+  }
+  .sn-door-rule { width: 24%; }
+  .sn-door-plate > [lang="en"] { font-size: clamp(14px, 4dvh, 18px); }
+  .sn-door-plate > [lang="km"] { font-size: clamp(13px, 3.6dvh, 16px); }
+  .sn-door-rule ~ [lang="en"] { font-size: clamp(20px, 6.5dvh, 30px); }
+  .sn-door-rule ~ [lang="km"] { font-size: clamp(16px, 5dvh, 22px); }
+}
+
 .sn-door-open {
   position: absolute;
   left: 50%;

@@ -1,0 +1,70 @@
+/* Leave room for the English preview link alongside the music control. */
+@media (max-width: 359px) {
+  a:has(+ [data-guest-controls="sapphire-night"] > button) {
+    padding-left: 14px;
+    & > span { display: none; }
+  }
+}
+
+[data-guest-controls="sapphire-night"] {
+  gap: 0;
+  padding-inline: 5px;
+  border: 1px solid rgb(237 206 138 / 70%);
+  border-radius: 999px;
+  background: rgb(8 25 50 / 87%);
+  backdrop-filter: blur(20px);
+  box-shadow: inset 0 1px rgb(255 255 255 / 12%), 0 4px 14px rgb(2 11 32 / 22%);
+
+  & > [role="group"], & button {
+    padding: 0;
+    border-radius: inherit;
+    background: transparent;
+    backdrop-filter: none;
+    color: #f4d89c;
+  }
+
+  & > [role="group"] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  & > [role="group"]::before {
+    content: "";
+    position: absolute;
+    inset: 0 50% 0 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #ffe7ae, #d3a24e);
+    box-shadow: inset 0 0 0 1px #ffedbf;
+  }
+
+  & > [role="group"]:has([lang="en"][aria-pressed="true"])::before {
+    translate: 100% 0;
+  }
+
+  & button[aria-pressed="true"] { color: #10213c; }
+  & button:focus-visible { outline: 2px solid #fff0c5; outline-offset: 1px; }
+
+  & > button {
+    position: relative;
+    margin-right: -4px;
+    margin-left: 4px;
+  }
+
+  & > button::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    height: 18px;
+    border-left: 1px solid rgb(237 206 138 / 42%);
+  }
+
+  & > button span span { border-radius: 999px; background: currentColor; }
+
+  @media (hover: hover) {
+    & button:not([aria-pressed="true"]):hover { color: #fff4dc; background: rgb(245 215 148 / 10%); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    & > [role="group"]::before { transition: translate 240ms cubic-bezier(.22,.8,.28,1); }
+  }
+}
