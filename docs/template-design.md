@@ -1,0 +1,229 @@
+# Chongdai invitation templates and style preferences
+
+Start with the event, then decide what guests should notice first. A couple who wants the date to stand out might choose Jasmine. A couple who wants guests to linger over portraits might choose Jade Garden for an engagement.
+
+The [template picker](../modules/templates/components/TemplatePicker.tsx) filters by event. The style descriptions below are recommendations for choosing and designing invitations. The names, plans and colours come from the [catalogue](../lib/mock-data.ts). The three colours describe the base theme. Artwork, photos and paper panels can cover the background.
+
+## Weddings
+
+| Template | Plan | Style preference | Layout | Background · text · accent |
+| --- | --- | --- | --- | --- |
+| **Royal Maroon** · ក្រហមរាជ | Premium | Formal and regal | [royal-frame](../modules/designs/royal-frame/Layout.tsx) | `#7A1F2B` · `#FBF6EE` · `#C9A24B` |
+| **Golden Lotus** · ផ្កាឈូកមាស | Premium | Classic and understated | [classic](../modules/designs/classic/Layout.tsx) | `#FBF6EE` · `#2B2B2B` · `#8A6A1F` |
+| **Jasmine** · ផ្កាម្លិះ | Basic | Minimal and contemporary | [modern-minimal](../modules/designs/modern-minimal/Layout.tsx) | `#FFFFFF` · `#2B2B2B` · `#4C7564` |
+| **Angkor Dusk** · អង្គរពេលព្រលប់ | Premium | Scenic and dramatic | [angkor-dusk](../modules/designs/angkor-dusk/Layout.tsx) | `#3B2A4A` · `#F6EEDD` · `#D9B866` |
+| **Classic Ivory** · ភ្លុកបុរាណ | Basic | Traditional and restrained | [palm-scroll](../modules/designs/palm-scroll/Layout.tsx) | `#F4ECDD` · `#2B2B2B` · `#7A1F2B` |
+| **Blush Pavilion** · ពន្លាពណ៌ផ្កាឈូក | Premium | Floral and painterly | [pavilion](../modules/designs/pavilion/Layout.tsx) | `#F7D7D3` · `#2B2B2B` · `#7A5A16` |
+| **Gilded Card** · លិខិតមាស | Premium | Formal printed stationery | [gilded-card](../modules/designs/gilded-card/Layout.tsx) | `#FBF7EE` · `#1F2A44` · `#B08D3C` |
+
+## Engagements
+
+| Template | Plan | Style preference | Layout | Background · text · accent |
+| --- | --- | --- | --- | --- |
+| **Rumduol** · រំដួល | Basic | Warm and traditional | [palm-scroll](../modules/designs/palm-scroll/Layout.tsx) | `#F3E3C3` · `#2B2B2B` · `#7A4A12` |
+| **Jade Garden** · សួនមរកត | Premium | Photo-led and editorial | [photo-story](../modules/designs/photo-story/Layout.tsx) | `#3F6B5B` · `#F6EEDD` · `#E3C277` |
+| **Silk Rose** · កុលាបសូត្រ | Basic | Soft and romantic | [classic](../modules/designs/classic/Layout.tsx) | `#F2DCD7` · `#2B2B2B` · `#8E3B46` |
+| **Sapphire Night** · រាត្រីត្បូងនីល | Premium | Romantic evening ceremony | [sapphire-night](../modules/designs/sapphire-night/Layout.tsx) | `#0E1F3A` · `#F6EBD0` · `#C9A24B` |
+
+The 11 templates use nine [registered layouts](../modules/designs/registry.ts). Golden Lotus and Silk Rose share a layout, as do Classic Ivory and Rumduol. The [Sapphire Night layout](../modules/designs/sapphire-night/index.ts) supports both events, but its current catalogue entry appears under engagements.
+
+## Choosing between similar styles
+
+### A formal wedding with gold details
+
+- **Royal Maroon** suits a ceremonial portrait. A lotus crest, arched photo and centred names establish symmetry. Choose a portrait with space above both heads so the arch clears their faces.
+- **Gilded Card** suits couples who want the invitation to resemble printed stationery. Navy type sits on ivory inside a double gold border. The date, time and venue share one ruled band. Preview the longest venue name early to check how it wraps.
+- **Golden Lotus** suits a simpler composition. A full-height cover puts the names over a photograph or a warm ivory field. Choose a quiet image behind the lettering, or let the names carry the cover.
+
+### A light wedding invitation
+
+- **Jasmine** draws attention to the day of the month with a large numeral. Left-aligned names, an offset photo and fine rules leave plenty of white space. A portrait with a simple background works well here.
+- **Classic Ivory** reads like a letter on a single palm-leaf sheet. Rollers and leaf dividers give it structure. Choose it when the family wording and ceremony details should feel continuous.
+- **Blush Pavilion** frames each section like a separate painted page. Pink blossoms and layered branches set the scene before guests reach the details. Soft daylight portraits complement the artwork.
+
+### An evening setting
+
+- **Angkor Dusk** builds a wedding around Angkor Wat at twilight. Lotus flowers mark schedule entries, gateways frame the photos and the sky darkens toward the closing scene. Choose it when the setting is part of the story.
+- **Sapphire Night** pairs a deep navy sky with pale invitation panels, gold accents and blue water lilies. The arch and photo reel suit an engagement with a formal evening portrait. Check that dark clothing stays distinct from the sky.
+
+### An engagement centred on words or photographs
+
+- **Rumduol** uses warm parchment and brown details. The scroll gives a long invitation a natural reading order and works well with little photography.
+- **Silk Rose** pairs a blush background with a deep rose accent. Choose it for a single favourite portrait or a cover led by the couple’s names.
+- **Jade Garden** divides the invitation into chapters about the couple, the day and the place. Try three complementary photos in that order. White sections between the full-width images keep the details readable. Additional photos follow in the gallery.
+
+## How scrolling and animation work
+
+These notes describe the guest page in the repository. Timings are configured values in seconds, measured from the relevant trigger. Several effects overlap. The photo and styling suggestions are design guidance.
+
+| Layer | What it controls | Implementation |
+| --- | --- | --- |
+| Lenis | How wheel and trackpad movement settles | [Scroll engine](../components/motion/smooth-scroll.ts) and [guest hook](../modules/guest/hooks/useSmoothScroll.ts) |
+| Motion for React | Timed entrances, springs, staggered groups and effects tied to scroll position | [Shared variants](../components/motion/Motion.tsx) and [guest triggers](../modules/guest/components/reveal.tsx) |
+| CSS | Paper unrolling, ambient loops and scroll timelines in supporting browsers | [Global styles](../app/globals.css) |
+| Guest shell | Cover, music, language, focus, RSVP and gift sheets | [GuestShell](../modules/guest/components/GuestShell.tsx) and [door transitions](../modules/guest/components/opening/Doors.tsx) |
+
+### Reading the motion settings
+
+- **Lenis** uses `lerp` to control how quickly scrolling catches up to the target and `wheelMultiplier` to scale the wheel input. A lower lerp gives a longer glide. The default pair is **0.085 / 0.9**. Blush Pavilion uses **0.055 / 0.7**. Motion's frame loop advances Lenis with `autoRaf: false`.
+- **Touch and previews** — phones retain native touch momentum. Scroll-linked effects can still follow the finger. The [preview scroller](../components/motion/useSmoothScrollIn.ts) uses a separate container with default settings. Check the guest page for the actual opening and scroll feel.
+- **Opening** — the [published invitation](../modules/guest/server/invitation-page.tsx) uses the invitation's plan. Basic has a plain tap-to-open cover and up to three photos. Premium enables animated doors and up to six photos. The profiles use each template's catalogue plan.
+- **Timing** — tapping sets the shared entrance trigger immediately. The underlying page stays inert until the cover clears, then focus moves to the invitation. Lenis pauses behind the cover and while a guest sheet is open. Dialogs scroll independently.
+- **Music** — a playable track can start on the opening tap when the host allows it. Pavilion and Sapphire have additional opening sounds subject to the same audio check and the motion preference. A missing or broken track hides the music control.
+- **Shared entrances** — a rise fades in from 56 px below over 1.2 s. A shorter fade-up moves 18 px over 0.55 s. A cover zoom settles from 112% to 100% over 2.4 s. A pop starts at 40% scale. Standard in-view reveals run once.
+- **Shared lists** — the [schedule](../modules/guest/components/sections/ScheduleList.tsx) waits 0.2 s and spaces row entrances by 0.1 s. The [photo grid](../modules/guest/components/sections/PhotoGrid.tsx) gives the first photo two columns and two rows, then pops tiles in 0.08 s apart. [Photo ordering](../modules/guest/components/sections/helpers.ts) puts the selected cover first, falling back to the first upload.
+- **Reduced motion** — when requested at page load, the guest hook skips Lenis. The shell clears the cover with a zero-second wait and skips the opening sound. Motion respects the system preference for transforms. Fades, colour changes and some effects such as clipping can remain. Specific fallbacks are listed below.
+
+## Template profiles
+
+### 1. Royal Maroon
+
+**Wedding · Premium · [Royal Frame](../modules/designs/royal-frame/Layout.tsx)**
+
+- **Look** — maroon field, ivory lettering and gold rules. A centred lotus and ceremonial heading lead to an optional arched portrait. Khmer names sit above the date in the Khmer view. English names use a 36 px italic serif.
+- **Opening** — [double-lined panels](../modules/designs/royal-frame/Doors.tsx) slide one panel width in opposite directions over 1 s. The inner lines echo the border around the invitation.
+- **Lenis and motion** — 0.085 / 0.9. The header starts 0.55 s after the opening trigger, spacing items 0.12 s apart. The portrait pops into its arch while the surrounding text rises.
+- **Reading order** — crest and date, invitation, programme, gallery and venue. Each paper panel enters separately. The schedule and grid use the shared timings.
+- **Check** — try a two-person portrait with headroom, then remove it. The crest and names should still feel balanced. With reduced motion, check that the arch is legible without its pop.
+
+### 2. Golden Lotus
+
+**Wedding · Premium · [Classic](../modules/designs/classic/Layout.tsx)**
+
+- **Look** — a full-height cover with a lotus, Moul heading, names and date. The English names use 38 px italic serif. Without a photo the ivory field and dark gold accent carry the composition.
+- **Opening** — the shared Premium doors slide apart over 1 s. The classic layout uses the standard panels.
+- **Lenis and motion** — 0.085 / 0.9. A cover photo settles from 112% over 2.4 s. The text starts after 0.55 s with 0.14 s between items. This is a timed zoom, so reversing the scroll does not rewind it.
+- **Reading order** — the [invitation card](../modules/designs/classic/Sections.tsx) overlaps the cover by 24 px and has a 0.4 s entrance delay. White panels separate family details, schedule and venue. The gallery uses the shared grid.
+- **Check** — keep faces clear of the lettering and inspect light text against bright photos. With reduced motion, the cover should read at its settled scale.
+
+### 3. Jasmine
+
+**Wedding · Basic · [Modern Minimal](../modules/designs/modern-minimal/Layout.tsx)**
+
+- **Look** — white space, charcoal type, muted green details and hairline dividers. The oversized day numeral and left-aligned names lead the layout. English names use a 52 px serif. The optional photo sits off-centre.
+- **Opening** — the plain cover clears on tap. The large date supplies the visual emphasis.
+- **Lenis and motion** — 0.085 / 0.9. Header items rise after 0.55 s at 0.12 s intervals. The offset photo uses the shorter 0.55 s fade-up. Later sections use the 1.2 s rise.
+- **Reading order** — date and names, optional portrait, invitation, schedule, gallery and venue. Thin rules separate the sections. The schedule and grid animate item by item.
+- **Check** — preview a two-digit day and long names in each language. With motion reduced, check the reading order using only type size and spacing.
+
+### 4. Angkor Dusk
+
+**Wedding · Premium · [Angkor Dusk](../modules/designs/angkor-dusk/Layout.tsx)**
+
+- **Look** — a purple dusk sky, temple reflection, pink sacred lotuses, carved Apsara details and gold highlights. The landscape changes from twilight to night as the guest moves down the page.
+- **Opening** — [gradient doors](../modules/designs/angkor-dusk/Doors.tsx) slide apart over 1 s. The cover heading group starts after 0.55 s with 0.12 s between items.
+- **Lenis and motion** — 0.085 / 0.9. [CSS scroll scenes](../modules/designs/angkor-dusk/scenes.tsx) hold the cover while the couple rises from the moat, buds open and the view approaches the temple. Scroll position sets the pace.
+- **Reading order** — the invitation emerges, a lotus blooms beside each programme entry and its time lights up near the centre. The photo sequence passes through temple gateways. The venue leads to a closing night sky. RSVP and gift sheets use plum surfaces.
+- **Performance and fallback** — [ambient motion](../modules/designs/angkor-dusk/motion.tsx) pauses during scrolling and resumes after 220 ms of inactivity. Scroll-driven scenes continue. Check the static sequence with reduced motion or without CSS scroll timelines, especially the transition from photos to the venue.
+
+### 5. Classic Ivory
+
+**Wedding · Basic · [Palm Scroll](../modules/designs/palm-scroll/Layout.tsx)**
+
+- **Look** — ivory paper, charcoal writing and maroon details. A narrow sheet up to 360 px wide has rollers, fibres, binding holes and leaf rules. The optional 4:3 photograph has a light sepia tint.
+- **Opening** — plain tap cover. A CSS animation reveals the sheet from top to bottom over 1.4 s after a 0.5 s delay. The animation is attached to the mounted sheet and can finish behind the cover if the guest waits.
+- **Lenis and motion** — 0.085 / 0.9. Scrolling moves one continuous letter. The unroll plays once, independently of scroll position. Schedule rows and gallery tiles still animate as they enter view.
+- **Reading order** — heading, couple and family details, invitation, programme, optional gallery and venue on the same sheet.
+- **Check** — try a long family introduction and a landscape photo. Reduced motion skips the unroll and shows the complete sheet.
+
+### 6. Rumduol
+
+**Engagement · Basic · [Palm Scroll](../modules/designs/palm-scroll/Layout.tsx)**
+
+- **Look** — warmer parchment and brown accents give the engagement invitation the feel of a handwritten letter. [Paper grain and rollers](../modules/designs/palm-scroll/art.tsx) frame the text. A lightly sepia-toned 4:3 image is optional.
+- **Opening** — plain tap cover with the same mount-timed 0.5 s delay and 1.4 s paper reveal as Classic Ivory. Waiting before tapping can hide the effect.
+- **Lenis and motion** — 0.085 / 0.9. The page follows a single vertical sheet. Programme rows rise 0.1 s apart after a 0.2 s delay. Gallery tiles pop 0.08 s apart.
+- **Reading order** — engagement heading and names, family wording, date, programme, photos and venue. Leaf rules mark changes of subject.
+- **Check** — preview without a photo to judge the type and spacing. Check the brown accent against the textured paper and verify the full sheet is visible with reduced motion.
+
+### 7. Jade Garden
+
+**Engagement · Premium · [Photo Story](../modules/designs/photo-story/Layout.tsx)**
+
+- **Look** — jade, cream and gold chapter titles alternate with white reading sections. Full-width photographs have a dark lower gradient for captions. English names use 44 px italic serif.
+- **Opening** — standard sliding doors clear in 1 s. The first chapter introduces the couple with a 0.55 s delay and 0.14 s spacing between heading items.
+- **Lenis and motion** — 0.085 / 0.9. Each chapter image zooms from 112% to 100% over 2.4 s when it enters view. Text sections rise separately. Photos advance with normal vertical scrolling.
+- **Reading order** — the first three gallery images introduce the couple, day and place respectively. The programme belongs to the day. Venue details follow the place image. Remaining photos appear in a fourth chapter using the shared grid.
+- **Check** — choose the cover first because that choice changes chapter order. Missing photos produce coloured panels with a lotus. Check zero, two and four photos, including the settled crops with reduced motion.
+
+### 8. Silk Rose
+
+**Engagement · Basic · [Classic](../modules/designs/classic/Layout.tsx)**
+
+- **Look** — a blush field and deep rose accent frame the engagement wording. A full-height cover carries the lotus, heading, couple and date. A photo changes the contrast treatment to light lettering.
+- **Opening** — plain tap cover. Silk Rose shares Golden Lotus's inner page but uses the Basic opening.
+- **Lenis and motion** — 0.085 / 0.9. When provided, the portrait settles over 2.4 s. The lotus and title group begin after 0.55 s with a 0.14 s stagger. Without a portrait the lettering still enters over blush.
+- **Reading order** — the white [family invitation](../modules/designs/classic/Sections.tsx) rises over the cover edge after its own 0.4 s delay. The schedule, optional gallery and venue follow with separate reveals.
+- **Check** — use a single favourite photo or preview the plain blush version. With reduced motion, confirm that the text remains readable without the zoom and that the overlapping card clears the date.
+
+### 9. Blush Pavilion
+
+**Wedding · Premium · [Pavilion](../modules/designs/pavilion/Layout.tsx)**
+
+- **Look** — painted arches, cherry boughs, drifting petals and warm sunlight surround individual framed pages. A custom bottom bar and pinned controls keep navigation available.
+- **Opening** — [painted hinged doors](../modules/designs/pavilion/Doors.tsx) begin swinging at 0.42 s and finish at 2.65 s. The cover clears at 3 s. A canopy overlays the panels. The optional [opening sound](../modules/designs/pavilion/openingSound.ts) accompanies the sequence.
+- **Lenis and motion** — **0.055 / 0.7**. The [motion layer](../modules/designs/pavilion/motion.tsx) also smooths scroll progress with a spring using stiffness 55, damping 20 and mass 0.7. Branches, sunlight, the camera movement and headings can settle gently after scrolling stops, even on touch devices.
+- **Reading order** — the painted cover leads to [framed pages](../modules/designs/pavilion/Sections.tsx) with invitation details, date, countdown, programme, photographs, venue and reply. The [programme](../modules/designs/pavilion/Programme.tsx) draws a timeline as entries come into view. A wipe reveals the venue. The reply uses an envelope and a separate gift reveal when configured.
+- **Gallery** — the [photo reel](../modules/designs/pavilion/Reel.tsx) pins to the viewport for multiple photos when the window scrolls. The central 8–92% of the track advances through images and fills a progress bar. Guests can tap to enlarge.
+- **Check** — a single photo, a nested scrolling preview or reduced motion uses the unpinned presentation. Compare a real guest page with the picker before judging the glide. Test the programme and venue shortcuts after the reel.
+
+### 10. Gilded Card
+
+**Wedding · Premium · [Gilded Card](../modules/designs/gilded-card/Layout.tsx)**
+
+- **Look** — A5-style ivory stationery, navy ink, paired gold rules, corner flourishes and a lotus crest. Moul headings and italic English labels sit above a three-column band for date, time and venue.
+- **Opening** — [hinged panels](../modules/designs/gilded-card/Doors.tsx) wait 0.25 s, swing outward to 96 degrees over 2 s and clear at 2.3 s. The dark seal has a gold border.
+- **Lenis and motion** — 0.085 / 0.9. The [drawing sequence](../modules/designs/gilded-card/motion.tsx) traces the frame over 1.2 s. Crest strokes take 0.9 s each, starting 0.18 s apart. Names sharpen and tighten over 1.3 s as a sheen crosses the lettering.
+- **Portrait and details** — the photo uncovers over 1.2 s and drifts vertically from −6% to +6% as it crosses the viewport. The band rules extend over 0.9 s. Its columns flip into position over 0.7 s each with a 0.18 s stagger.
+- **Reading order** — the printed invitation leads to programme, gallery and venue. Sections straighten as they settle, photos come into focus and an initialled seal lands with a spring.
+- **Check** — test long names, a long venue and a missing portrait. Reduced motion starts frame and crest paths at full length. Inspect the remaining fades, photo mask and lettering effects separately.
+
+### 11. Sapphire Night
+
+**Engagement · Premium · [Sapphire Night](../modules/designs/sapphire-night/Layout.tsx)**
+
+- **Look** — midnight navy, ivory paper, gold vines, blue water lilies and an arched portrait. Stars, fireflies and highlights surround the card. The guest sheets use navy and the gift QR has a custom frame.
+- **Opening** — [hinged doors](../modules/designs/sapphire-night/Doors.tsx) use a [glow overlay](../modules/designs/sapphire-night/DoorsGlow.tsx) and optional [chime](../modules/designs/sapphire-night/openingSound.ts). The swing runs from 0.55 s to 2.75 s. The cover clears at 3 s.
+- **Lenis and motion** — 0.085 / 0.9. The [motion components](../modules/designs/sapphire-night/motion.tsx) combine one-time reveals with reversible CSS scroll effects. The name shine has a 1.25 s delay. Gold ornaments open from the centre. The ivory panel stays solid while its lines rise in supported browsers.
+- **Programme** — a gold connector grows between events. Markers rotate into place and rows alternate their approach from right and left. The venue combines a side entrance with a shared reveal.
+- **Gallery** — one photo uses a round frame. Two add a single film-style print. With three or more, the first stays round and the rest form a scroll reel. Reduced motion or missing scroll-timeline support leaves the reel images in a column.
+- **Reply and closing** — [inline reply and gift controls](../modules/designs/sapphire-night/InlineReply.tsx) follow the venue. Shooting stars and rising lilies accompany the thank-you section.
+- **Check** — offscreen loops stop and the scrolling flag clears after 220 ms of inactivity. Reduced motion disables the repeating shine and other ambient effects. Check gallery sizes one through three and confirm the QR remains readable without the sweep.
+
+## Style brief for a new design
+
+Record the couple’s preferences before choosing colours. Here is a worked example based on [Gilded Card artwork](../modules/designs/gilded-card/art.tsx).
+
+| Decision | Example preference |
+| --- | --- |
+| Event and mood | A formal wedding with the feel of an ivory paper invitation |
+| First impression | Read the names first, then find the date, time and venue together |
+| Type | Moul for short Khmer headings, italic serif for English headings, navy ink for details |
+| Ornament | A lotus crest, fine gold corner flourishes and a diamond divider |
+| Photography | Keep the card complete without a portrait. Let the gallery carry extra photos |
+| Motion | Draw the frame and crest, reveal the names, then bring in the details. Finish with a gold seal |
+| Reduced motion | Show the finished card immediately and keep every detail visible |
+
+### Reusable preference checklist
+
+Copy this section into a new brief. Circle or keep one primary choice per line, then add any details that matter to the couple.
+
+- **Event** — wedding / engagement
+- **Closest existing template** — name one feature to keep and one to change
+- **Mood** — formal / intimate / festive / serene
+- **First thing guests should see** — names / portrait / date / setting
+- **Palette** — paper or background colour, text colour, accent and colours to avoid
+- **Typography** — traditional display headings / simple contemporary headings. Include the longest Khmer and English names as samples
+- **Decoration** — fine rules / ornate frame / painted flowers / full landscape. Choose a signature motif
+- **Photos** — none / one portrait / three chapter images / extended gallery
+- **Motion** — still / gentle reveals / animated opening / scrolling scenes. Describe the still version too
+- **Practical priority** — name the detail guests need to find fastest, such as the ceremony time or directions
+
+## Preview checklist
+
+- Compare the picker thumbnail, opening cover and guest page. Keep the same defining motif and colour family across all three.
+- Check Khmer and English separately using the language toggle. Allow at least 1.6 line height for Khmer and inspect stacked vowels, long family names and dates.
+- Preview on a narrow phone with no photos, one portrait and a full gallery. Check faces near arches and edges, text over photos and the spacing left by omitted sections.
+- Check the schedule, map, RSVP and gift controls with motion reduced. Guests should be able to reach the venue and respond without waiting for an effect.
+
+For implementation, follow the [invitation design rules](../modules/designs/README.md), including flower selection, artwork credits, language markup and editor preview sections.
