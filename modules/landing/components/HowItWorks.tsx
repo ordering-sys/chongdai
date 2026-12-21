@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/Badge";
 import { CheckIcon, EyeIcon, PauseIcon, PlayIcon } from "@/components/ui/Icons";
 import { TemplateThumb } from "@/modules/designs/shared/TemplateThumb";
 import { MockQr } from "@/components/invitation/MockQr";
+import { SampleBody } from "./SampleBody";
 import { PreviewDialog } from "@/modules/designs/shared/PreviewDialog";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
@@ -424,6 +425,7 @@ function PanelTemplates() {
         onClose={() => setPreviewOpen(false)}
         invitation={{ ...inv, templateId: selected.id }}
         photos={[]}
+        body={selected.theme.layout === "sapphire-night" && <SampleBody template={selected} />}
         label={c.how.preview}
         closeLabel={c.how.closePreview}
       />

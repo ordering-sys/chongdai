@@ -19,7 +19,7 @@ import { COMPANY, isPlaceholder } from "@/lib/company";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { sampleInvitation, templates, type Template } from "@/lib/mock-data";
 import { PreviewDialog } from "@/modules/designs/shared/PreviewDialog";
-import { InvitationBody } from "@/modules/guest/components/InvitationBody";
+import { SampleBody } from "./SampleBody";
 import { landingContent } from "@/modules/landing/content";
 import { useSession } from "@/modules/auth/components/RequireSession";
 import { useStartHref } from "@/modules/landing/hooks/useStartHref";
@@ -555,11 +555,7 @@ function Templates() {
         photos={[]}
         label={preview ? `${c.preview} · ${lang === "km" ? preview.nameKm : preview.nameEn}` : c.preview}
         closeLabel={c.closePreview}
-        body={preview && (
-          <div inert>
-            <InvitationBody invitation={{ ...sampleInvitation, templateId: preview.id }} photos={[]} template={preview} url={SAMPLE_INVITE} />
-          </div>
-        )}
+        body={preview && <SampleBody template={preview} />}
         footer={preview && (
           <div className="flex flex-col gap-2">
             <div className="flex justify-between gap-2 text-sm">

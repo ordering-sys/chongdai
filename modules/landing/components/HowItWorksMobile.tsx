@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { CheckIcon, ChevronRightIcon, EyeIcon } from "@/components/ui/Icons";
 import { TemplateThumb } from "@/modules/designs/shared/TemplateThumb";
 import { MockQr } from "@/components/invitation/MockQr";
+import { SampleBody } from "./SampleBody";
 import { PreviewDialog } from "@/modules/designs/shared/PreviewDialog";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
@@ -97,6 +98,7 @@ function MobileTemplates() {
   const { lang, t } = useLanguage();
   const plan = usePlanPrices();
   const [previewId, setPreviewId] = useState<string | null>(null);
+  const preview = templates.find((tpl) => tpl.id === previewId);
 
   return (
     <>
@@ -128,6 +130,7 @@ function MobileTemplates() {
         onClose={() => setPreviewId(null)}
         invitation={{ ...inv, templateId: previewId ?? inv.templateId }}
         photos={[]}
+        body={preview?.theme.layout === "sapphire-night" && <SampleBody template={preview} />}
         label={c.preview}
         closeLabel={c.closePreview}
       />
