@@ -49,6 +49,8 @@ export function Doors({ invitation: inv, template, guest, opening, onOpen }: { i
     duration, delay, times: [0, 0.16, 1],
     ease: [[0.3, 0, 0.5, 1], [0.6, 0, 0.3, 1]] as Transition["ease"],
     opacity: { duration, delay, times: [0, 0.78, 1] },
+  } satisfies Transition : spec.opening ? {
+    duration, delay, ease: [0.55, 0, 0.24, 1],
   } satisfies Transition : { duration: 1, ease: [0.7, 0, 0.3, 1] } as const;
 
   return (

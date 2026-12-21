@@ -165,6 +165,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
 
       {/* Top-right controls */}
       <motion.div
+        data-guest-controls={template.theme.layout}
         className="fixed top-3 right-[max(0.75rem,calc(50vw-240px+0.75rem))] z-20 flex items-center gap-2"
         inert={doors !== "gone" || hideControls}
         initial={false}
