@@ -59,18 +59,23 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
   const { ref: previewRef, box: previewBox, scrollTo: scrollPreview } = useSmoothScrollIn(template.id);
   useEffect(() => {
     const box = previewBox.current;
-    if (!box) return;
+    if (!box?.clientHeight) return;
     const target = PREVIEW_TARGET[step];
     let top = 0;
     if (target === "end") top = box.scrollHeight;
     else if (target) {
       const el = box.querySelector(`[data-preview-section="${target}"]`);
-      if (el) top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 8;
+      // Leave the section heading clear of the phone's camera cutout.
+      if (el) {
+        const bounds = box.getBoundingClientRect();
+        const scale = bounds.height / box.clientHeight;
+        top = (el.getBoundingClientRect().top - bounds.top) / scale + box.scrollTop - 40;
+      }
     }
     scrollPreview(top);
   }, [step, template.id, previewBox, scrollPreview]);
 
-  // Full-screen preview (phones and tablets): open at the part the current step edits, not at the top.
+  // Open the full-screen preview at the section being edited.
   const dialogBody = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!previewOpen) return;
@@ -181,10 +186,10 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
             </div>
           </div>
           <LanguageToggle flags className="h-11 shrink-0 rounded-card" />
-          {/* The side preview only fits from xl; below that the button opens it full-screen. */}
-          <Button variant="secondary" size="sm" className="min-h-11 px-3 text-[13px] xl:hidden" onClick={() => setPreviewOpen(true)}>
+          <Button variant="secondary" size="sm" className="min-h-11 px-3 text-[13px]" onClick={() => setPreviewOpen(true)}>
             <EyeIcon size={16} />
-            {c.preview}
+            <span className="xl:hidden">{c.preview}</span>
+            <span className="hidden xl:inline">{c.livePreview}</span>
           </Button>
           <ButtonLink
             href={doneHref}
@@ -383,18 +388,15 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
         </main>
 
         {/* Desktop live preview */}
-        <aside aria-label={c.livePreview} className="sticky top-40 hidden max-h-[calc(100dvh-14rem)] shrink-0 flex-col items-center gap-3 self-start overflow-y-auto xl:flex">
-          <div className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink-soft shadow-card">
-            {c.livePreview}
-          </div>
-          <PhoneFrame className="h-[min(600px,calc(100dvh-18rem))]">
-            {/* The box scrolls smoothly with the wheel or trackpad (Lenis), or by its thin scrollbar; the page stays
+        <aside aria-label={c.livePreview} className="sticky top-40 -mt-4 hidden h-[calc(100dvh-15rem)] w-[300px] shrink-0 flex-col items-center gap-3 self-start xl:flex">
+          <PhoneFrame className="min-h-0 flex-1">
+            {/* The box scrolls smoothly with the wheel or trackpad (Lenis); the page stays
                 still meanwhile. Only the invitation inside is inert, so its buttons and links can't be used
                 (an inert scroller would pass the wheel to the page). */}
             <div
               ref={previewRef}
               aria-hidden
-              className="h-full overflow-x-hidden overflow-y-auto overscroll-contain bg-white [container-type:size] [scrollbar-color:color-mix(in_srgb,var(--color-maroon)_35%,transparent)_transparent] [scrollbar-width:thin]"
+              className="h-full overflow-x-hidden overflow-y-auto overscroll-contain bg-white [container-type:size] [scrollbar-width:none]"
             >
               <div inert style={{ zoom: PREVIEW_ZOOM, width: 390, "--sn-zoom": PREVIEW_ZOOM } as React.CSSProperties}>
                 <InvitationBody invitation={previewDraft} photos={shownPhotos} template={template} url={`/i/${draft.slug}`} />

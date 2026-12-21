@@ -1,0 +1,122 @@
+.invitation-phone {
+  position: relative;
+  width: 300px;
+  height: 620px;
+  margin-inline: auto;
+  zoom: var(--phone-scale, 1);
+  /* Both previews scale the invitation to a 280px screen. */
+  padding: 10px;
+  border-radius: 48px;
+  background:
+    linear-gradient(90deg, #fffc 0, transparent 4px calc(100% - 4px), #fff9),
+    linear-gradient(155deg, #83796e, #f8f1e6 9%, #9e9487 20%, #dcd4c9 44%, #80796e 70%, #f2ece4 92%, #958b80);
+  box-shadow:
+    inset 0 0 0 1px #736b62,
+    inset 0 0 0 2px #ffffff85,
+    0 3px 4px -1px #241b1833,
+    0 12px 22px -10px #241b1859;
+}
+
+.invitation-phone::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 44px;
+  background: #090909;
+  box-shadow: inset 0 0 0 1px #050506, inset 0 1px 2px #ffffff50;
+}
+
+/* Recessed speaker in the upper rim. */
+.invitation-phone::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 2px;
+  border-radius: 2px;
+  background: #000;
+  box-shadow: 0 1px #ffffff20;
+  pointer-events: none;
+}
+
+.invitation-phone-buttons {
+  position: absolute;
+  inset: 0 -2px;
+  pointer-events: none;
+}
+
+.invitation-phone-buttons span,
+.invitation-phone-buttons::before,
+.invitation-phone-buttons::after {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(#756e66, #f4ede4 6%, #b9afa2 17%, #948a7d 90%, #ddd6cd);
+  box-shadow: inset 0 0 0 1px #16151566;
+  pointer-events: none;
+}
+
+.invitation-phone-buttons::before {
+  content: "";
+  left: 0;
+  top: 16%;
+  height: 5%;
+}
+
+.invitation-phone-buttons span {
+  top: 25%;
+  height: 9%;
+}
+
+.invitation-phone-buttons span + span {
+  top: 36%;
+}
+
+.invitation-phone-buttons::after {
+  content: "";
+  right: 0;
+  top: 30%;
+  height: 14%;
+}
+
+.invitation-phone-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 38px;
+  box-shadow: 0 0 0 1px #000;
+}
+
+/* Keep invitation layers below the camera and home indicator. */
+.invitation-phone-screen > * {
+  isolation: isolate;
+}
+
+.invitation-phone-screen::before,
+.invitation-phone-screen::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.invitation-phone-screen::before {
+  top: 8px;
+  width: 86px;
+  height: 23px;
+  background: radial-gradient(circle at 74px 50%, #46526b, #141929 2px, #080910 3px, #202126 4px, #020202 5px);
+}
+
+.invitation-phone-screen::after {
+  bottom: 6px;
+  width: 96px;
+  height: 4px;
+  background: white;
+  mix-blend-mode: difference;
+}

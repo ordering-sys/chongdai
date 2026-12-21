@@ -226,7 +226,7 @@ export function PayScreen({ initial }: { initial: Draft }) {
                 <InvitationCover invitation={draft} photos={photos} compact className="text-[0.85em]" />
               </div>
             </div>
-            <PhoneFrame className="hidden h-[min(600px,calc(100dvh-10rem))] lg:block">
+            <PhoneFrame className="hidden h-[calc(100dvh-10rem)] lg:block">
               {/* Only the invitation is inert (no buttons or links); an inert scroller would pass the wheel to the page. */}
               <div
                 ref={previewScroll}
