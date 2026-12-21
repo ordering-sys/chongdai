@@ -1,3 +1,5 @@
+import { DuskGiftFrame } from "./GiftFrame";
+import { DuskBottomNav } from "./BottomNav";
 import type { DesignManifest } from "../types";
 import { angkorDuskDoors } from "./Doors";
 import { angkorDuskThumb } from "./Thumb";
@@ -11,6 +13,8 @@ export const angkorDusk: DesignManifest = {
   // The RSVP and gift sheets in the page's plum dusk instead of the shared navy.
   chrome: {
     tone: "navy",
-    palette: { bg: "#24172F", panel: "#3B2A4A", line: "#5A4268", muted: "#C9B8CF", faint: "#8E7A96", choice: "#4A3460" },
+    Bar: DuskBottomNav,
+    GiftQrFrame: DuskGiftFrame,
+    palette: { bg: "#24172F", panel: "#3B2A4A", line: "#826689", muted: "#C9B8CF", faint: "#c2acc8", choice: "#57304c" },
   },
 };

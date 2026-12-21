@@ -23,6 +23,7 @@ https://commons.wikimedia.org/wiki/File:February_-conservationlands15_Social_Med
 
 Photographs on Wikimedia Commons, cut out for this design:
 
+- `pond-flower.webp`, `pond-stem.webp` and `pond-pads.webp` are AI-generated botanical illustrations based on lotus references.
 - `lotus.webp` (the open flower): "Nelumbo nucifera2.jpg", public domain.
   https://commons.wikimedia.org/wiki/File:Nelumbo_nucifera2.jpg
 - `lotus-bud.webp` (the closed bud): "Nelumbo nucifera3.jpg", public domain.

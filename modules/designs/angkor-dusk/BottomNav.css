@@ -1,0 +1,52 @@
+.ad-nav {
+  color: #eadde7;
+  background: rgb(36 19 46 / 92%);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid #e6be827a;
+  box-shadow: 0 -5px 18px #150c2426;
+}
+
+.ad-nav [lang="en"] {
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+
+.ad-nav [lang="km"] {
+  font-size: clamp(11px, 3.2vw, 13px);
+}
+
+.ad-nav-marker {
+  position: absolute;
+  inset: -1px 6% auto;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  border-top: 2px solid #ffda9a;
+  background: linear-gradient(#f4b68126, transparent);
+}
+
+.ad-nav [aria-current] { color: #ffdfa5; }
+.ad-nav [aria-current] > svg { visibility: hidden; }
+
+@media (hover: hover) {
+  .ad-nav :is(a, button):hover {
+    color: #ffe0ae;
+    background-color: #ffe0ae0c;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ad-nav :is(a, button) {
+    transition: color .22s, background-color .22s;
+  }
+  .ad-nav :is(a, button) > svg {
+    transition: transform .25s ease-out;
+  }
+  .ad-nav :is(a, button):hover > svg { transform: translateY(-2px); }
+  .ad-nav :is(a, button):active > svg { transform: scale(.9); }
+  .ad-nav-marker img {
+    transform-origin: center bottom;
+    animation: ad-flower-nod 7s ease-in-out infinite;
+  }
+}

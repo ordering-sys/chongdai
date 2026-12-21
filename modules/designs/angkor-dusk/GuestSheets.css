@@ -1,0 +1,56 @@
+/* The guest dialogs are siblings of Angkor Dusk's main invitation. */
+main:has(.ad-night) ~ dialog {
+  &::backdrop { background: rgb(17 8 28 / 76%); }
+  & > div {
+    background: var(--chrome-bg);
+    border-color: #bd925c;
+    box-shadow: inset 0 1px 0 #ffdfaa30;
+    scrollbar-width: thin;
+    scrollbar-color: #bd925c transparent;
+  }
+  & h2 {
+    color: #ffe0aa;
+    text-wrap: balance;
+  }
+  & h2:lang(en) { font-style: italic; }
+  & h2::before {
+    content: "";
+    display: block;
+    margin: 0 auto .3rem;
+    width: 2.75rem;
+    height: 1.875rem;
+    background: url("/templates/angkor-dusk/pond-flower.webp") center / contain no-repeat;
+  }
+  & input, & textarea {
+    background: #1c1126;
+    border-color: #745a79;
+  }
+  & :is(input, textarea):focus { border-color: #efc284; }
+  & [aria-invalid="true"] { border-color: #ffa5ac; }
+  & button[aria-pressed] {
+    transition: border-color .24s, background-color .24s, color .24s;
+  }
+  & button[aria-pressed="true"] {
+    border-color: #f5c987;
+    color: #ffe0aa;
+  }
+  & button[type="submit"], & div:has(> .ad-gift-frame) ~ button {
+    color: #341932;
+    background: #efc284;
+    border: 1px solid #ffdc9f;
+    box-shadow: inset 0 1px #fff1ca;
+    transition: background-color .2s;
+    &:hover:enabled { background: #ffda9f; }
+    &:active:enabled { background: #dfad72; }
+  }
+  & button:focus-visible { outline: 2px solid #ffe3b0; outline-offset: 2px; }
+
+  @media (max-height: 640px) {
+    & h2::before { display: none; }
+    & form { gap: .5rem; }
+    & form textarea { min-height: 3.5rem; height: 3.5rem; }
+    & div:has(> div > .ad-gift-frame) { gap: .25rem; }
+    & div:has(> .ad-gift-frame) { margin-block: .875rem; }
+    & .ad-gift-frame ~ div { padding-block: .5rem; }
+  }
+}
