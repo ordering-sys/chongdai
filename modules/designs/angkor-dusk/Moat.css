@@ -1,0 +1,47 @@
+.ad-moat { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ad-moat {
+    display: block;
+    mask-image: linear-gradient(transparent 60%, black 71%, black 85%, transparent 96%);
+  }
+
+  /* Uneven strips break up the reflection without filtering the entire scene. */
+  .ad-current {
+    mask-image: repeating-linear-gradient(transparent 0 3px, #0009 4px, transparent 6px 10px, #000b 12px, transparent 15px 21px, #0008 22px, transparent 23px);
+    animation: ad-current 8s ease-in-out infinite;
+  }
+
+  .ad-moat path {
+    animation: ad-sunset-glints 6s ease-in-out infinite;
+  }
+  .ad-moat path + path {
+    animation-duration: 8.5s;
+    animation-delay: -4s;
+  }
+
+  .ad-hero .ad-bank-light {
+    width: 2.5px;
+    animation-duration: 12s, 5s;
+    animation-direction: alternate, normal;
+  }
+  .ad-hero .ad-bank-light + .ad-bank-light {
+    animation-duration: 15s, 6.5s;
+    animation-delay: -9s;
+  }
+  :is([data-ad-scrolling], main[inert]) :is(.ad-moat img, .ad-moat path, .ad-bank-light) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes ad-current {
+  0%, 100% { transform: translate(-2px, -1px); }
+  42% { transform: translate(3px, 1px); }
+  74% { transform: translate(-1px, 2px); }
+}
+
+@keyframes ad-sunset-glints {
+  0%, 100% { opacity: 0; transform: translate(-4px, -2px); }
+  38% { opacity: .48; }
+  78% { opacity: .12; transform: translate(5px, 3px); }
+}

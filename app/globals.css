@@ -397,12 +397,12 @@
 .ad-screen { height: calc(100cqh / var(--sn-zoom, 1)); } /* one screen: the phone's, or a preview's scroller */
 .ad-nightfall { opacity: 0.6; }
 .ad-dusk { opacity: 0.5; }
-.ad-bloom-bud, .ad-shade, .ad-rake { opacity: 0; }
+.ad-shade, .ad-rake { opacity: 0; }
 .ad-hero-night { opacity: 0.35; }
 .ad-hero-hint { display: none; }
-.ad-hl-bud { opacity: 0; }
-.ad-hero-couple { width: min(52%, 260px, calc(100cqh / var(--sn-zoom, 1) * 0.3)); }
-.ad-gates-stack { display: grid; gap: 2.5rem; width: 64%; margin: 2.5rem auto 0; }
+.ad-hero-couple { width: min(56%, 290px); }
+.ad-gates-stack { display: grid; gap: 2.5rem; width: 78%; margin: 1.5rem auto 0; }
+.ad-full-photo { max-height: clamp(100px, calc(100cqh / var(--sn-zoom, 1) - 15rem), 520px); }
 .ad-gates-bar { display: none; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -411,17 +411,16 @@
     /* The cover holds for most of a screen of scrolling: the couple rises out of the
        moat, two lotuses rise and open, the view draws closer to the temple, night falls. */
     .ad-hero { height: calc(100cqh / var(--sn-zoom, 1) * 2.2); view-timeline: --ad-hero block; }
-    .ad-hero-rise, .ad-hero-photo, .ad-hero-night, .ad-hero-hint, .ad-hl, .ad-hl-bud, .ad-hl-open { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --ad-hero; }
+    .ad-hero-rise, .ad-hero-photo, .ad-hero-night, .ad-hero-hint, .ad-hl, .ad-hl-open { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --ad-hero; }
     /* Eased like film: each part starts gently and settles softly, rather than moving at the scroll's even pace. */
     .ad-hero-rise, .ad-hl, .ad-hl-open { animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
     .ad-gate { animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
     .ad-hero-rise { animation-name: ad-hero-rise; animation-range: contain 0% contain 45%; }
     .ad-hero-photo { animation-name: ad-approach; animation-range: contain 0% contain 100%; transform-origin: 50% 45%; }
-    .ad-hero-night { animation-name: ad-fade-in; animation-range: contain 30% contain 100%; }
+    .ad-hero-night { animation-name: ad-fade-in; animation-range: contain 18% contain 94%; }
     .ad-hero-hint { display: block; animation-name: ad-fade-out; animation-range: contain 0% contain 7%; }
     /* Two lotuses come up from the water as buds and open, one just after the other (HERO_LOTUSES sets each one's stretch). */
     .ad-hl { animation-name: ad-hl-rise; animation-range: var(--ad-rise); }
-    .ad-hl-bud { animation-name: ad-bud-out; animation-range: var(--ad-bloom); }
     .ad-hl-open { animation-name: ad-bloom-in; animation-range: var(--ad-bloom); transform-origin: 50% 90%; }
     /* Blocks rise out of the water: uncovered from the bottom up as they scroll in. */
     .ad-emerge { animation: ad-emerge linear both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
@@ -429,23 +428,20 @@
     /* The gallery holds while the guest walks through temple gateways: the photo in
        front comes towards them and passes, the next one steps forward behind it.
        Each photo's animations and ranges come from AdGateways (`--ad-names`, `--ad-ranges`). */
-    .ad-gates { height: calc(100cqh / var(--sn-zoom, 1) * (1 + (var(--ad-n) - 1) * 0.85)); view-timeline: --ad-gates block; }
+    .ad-gates { height: calc(100cqh / var(--sn-zoom, 1) * (1 + (var(--ad-n) - 1) * 0.68)); view-timeline: --ad-gates block; }
     .ad-gates-pin {
       position: sticky; top: 0; height: calc(100cqh / var(--sn-zoom, 1)); overflow: clip;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem;
       padding-block: 4rem 6.5rem; /* clear of the language buttons and the RSVP / Gift bar */
     }
-    .ad-gates-stack { display: grid; margin: 0; width: min(62%, 280px, calc((100cqh / var(--sn-zoom, 1) - 13rem) * 0.77)); }
+    .ad-gates-stack { display: grid; margin: 0; gap: 0; width: 78%; align-items: center; }
     .ad-gate {
-      grid-area: 1 / 1;
+      grid-area: 1 / 1; min-width: 0;
       animation-name: var(--ad-names); animation-range: var(--ad-ranges);
-      animation-timeline: --ad-gates, --ad-gates; animation-fill-mode: both;
+      animation-timeline: --ad-gates, --ad-gates; animation-fill-mode: backwards, forwards;
     }
+    .ad-gate:first-child { animation-fill-mode: forwards; }
     .ad-gates-bar { display: block; animation: ad-draw linear both; animation-timeline: --ad-gates; animation-range: contain 0% contain 100%; }
-    /* A lotus bud opens into the full flower. */
-    .ad-bloom-bud, .ad-bloom-open { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
-    .ad-bloom-bud { animation-name: ad-bud-out; }
-    .ad-bloom-open { animation-name: ad-bloom-in; transform-origin: 50% 90%; }
     /* The carved Apsaras come out of shadow, and low sunlight crosses the stone. */
     .ad-shade { animation: ad-shade linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
     .ad-rake { animation: ad-rake linear both; animation-timeline: view(); animation-range: entry 40% cover 70%; }
@@ -466,16 +462,11 @@
 
 @keyframes ad-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ad-fade-out { to { opacity: 0; } }
-@keyframes ad-approach { to { transform: scale(1.12); } }
+@keyframes ad-approach { to { transform: scale(1.08); } }
 @keyframes ad-hero-rise {
   from { opacity: 0; transform: translateY(70%) scale(0.86); }
   35% { opacity: 1; }
   to { opacity: 1; transform: none; }
-}
-@keyframes ad-gate-arrive { from { opacity: 0.4; transform: scale(0.8); } }
-@keyframes ad-gate-through {
-  50% { opacity: 0; }
-  to { opacity: 0; transform: scale(2.2); }
 }
 @keyframes ad-draw { from { transform: scaleX(0); } }
 @keyframes ad-hl-rise { from { opacity: 0; transform: translateY(45%) scale(0.75); } 40% { opacity: 1; } }
@@ -483,15 +474,10 @@
   from { clip-path: inset(100% -12% -12% -12%); transform: translateY(32px); }
   to { clip-path: inset(-12% -12% -12% -12%); transform: none; }
 }
-@keyframes ad-bud-out {
-  from { opacity: 1; transform: none; }
-  60% { opacity: 1; }
-  to { opacity: 0; transform: translateY(-6px) scale(1.3); }
-}
 @keyframes ad-bloom-in {
-  from { opacity: 0; transform: scale(0.3) rotate(-18deg); }
-  45% { opacity: 0; }
-  to { opacity: 1; transform: none; }
+  from { transform: scale(.6,.84) rotate(-5deg); }
+  75% { transform: scale(.96,.98) rotate(1deg); }
+  to { transform: none; }
 }
 @keyframes ad-shade { from { opacity: 0.7; } to { opacity: 0; } }
 @keyframes ad-rake {

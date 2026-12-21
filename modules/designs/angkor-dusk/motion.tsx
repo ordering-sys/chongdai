@@ -13,6 +13,13 @@ export function AdCalmScroll() {
   useEffect(() => {
     const root = ref.current?.parentElement;
     if (!root) return;
+    // Replay on entry from either direction, without restarting while still visible.
+    const blooms = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.classList.toggle("ad-opening", entry.isIntersecting);
+      }
+    });
+    root.querySelectorAll(".ad-blossom").forEach(node => blooms.observe(node));
     let timer = 0;
     let scrolling = false;
     const onScroll = () => {
@@ -23,6 +30,7 @@ export function AdCalmScroll() {
     // Capture, so the scroll of a preview's own scroller counts as well as the page's.
     document.addEventListener("scroll", onScroll, { capture: true, passive: true });
     return () => {
+      blooms.disconnect();
       document.removeEventListener("scroll", onScroll, { capture: true });
       clearTimeout(timer);
       root.removeAttribute("data-ad-scrolling");

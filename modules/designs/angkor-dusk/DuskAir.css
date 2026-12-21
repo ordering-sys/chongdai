@@ -1,0 +1,71 @@
+.ad-air, .ad-gilt-light { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ad-air {
+    display: block;
+    transition: opacity .65s ease-out;
+  }
+  .ad-air[data-opening="true"] { opacity: 0; }
+  main[inert] .ad-air { display: none; }
+
+  .ad-firefly {
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffefb2;
+    box-shadow: 0 0 4px 1px #ffbd52bd, 0 0 11px 3px #ffac4366;
+    animation: ad-flight ease-in-out infinite, ad-pulse ease-in-out infinite;
+  }
+
+  .ad-petal-path {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    animation: ad-fall linear infinite;
+  }
+  .ad-petal-path > svg {
+    display: block;
+    width: 100%;
+    transform-origin: 48% 60%;
+    animation: ad-flutter ease-in-out infinite alternate;
+  }
+
+  .ad-gilt-light {
+    display: block;
+    opacity: 0;
+    stroke-dasharray: 18 260;
+    animation: ad-gild 14s ease-in-out infinite;
+  }
+  .ad-gilt-light + .ad-gilt-light { animation-delay: 1.5s; }
+}
+
+@keyframes ad-flight {
+  0% { transform: translate(-7px, 8px); }
+  33% { transform: translate(11px, -22px); }
+  71% { transform: translate(-9px, -37px); }
+  100% { transform: translate(4px, -49px); }
+}
+@keyframes ad-pulse {
+  0%, 100% { opacity: .06; }
+  38% { opacity: .92; }
+  70% { opacity: .26; }
+}
+@keyframes ad-fall {
+  0% { transform: translate(0,-5%); opacity: 0; }
+  14% { opacity: .88; }
+  26% { transform: translate(45%,23%); }
+  51% { transform: translate(-40%,48%); }
+  73% { transform: translate(65%,70%); opacity: .82; }
+  98%, 100% { transform: translate(-15%,97%); opacity: 0; }
+}
+@keyframes ad-flutter {
+  0% { transform: translateX(-35%) rotate(-36deg) rotateY(38deg); }
+  32% { transform: translateX(12%) rotate(9deg) rotateX(24deg); }
+  69% { transform: translateX(40%) rotate(72deg) rotateY(-42deg); }
+  100% { transform: translateX(-10%) rotate(123deg) rotateX(-18deg); }
+}
+@keyframes ad-gild {
+  0%, 13% { stroke-dashoffset: 20; opacity: 0; }
+  21% { opacity: .85; }
+  32%, 100% { stroke-dashoffset: -175; opacity: 0; }
+}

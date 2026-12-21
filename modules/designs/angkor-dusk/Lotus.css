@@ -1,0 +1,95 @@
+@media (prefers-reduced-motion: no-preference) {
+  .ad-water-lotus ellipse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ad-ring 7.6s ease-out var(--drift) infinite;
+  }
+  .ad-water-lotus ellipse + ellipse {
+    animation-delay: calc(var(--drift) - 3.8s);
+  }
+  .ad-petal-drift {
+    transform-origin: 50% 95%;
+    animation: ad-bob 10s ease-in-out var(--drift) infinite;
+  }
+  .ad-pond-stem {
+    transform-origin: 60% 100%;
+    animation: ad-stem-sway 9s ease-in-out var(--drift) infinite;
+  }
+  .ad-pond-flower {
+    transform-origin: 50% 90%;
+    animation: ad-flower-nod 6.8s ease-in-out var(--drift) infinite;
+  }
+  .ad-small-bloom {
+    animation-duration: 8.2s;
+    animation-delay: calc(var(--drift) - 3s);
+  }
+  .ad-pond-pads {
+    transform-origin: 50% 70%;
+    animation: ad-pad-rock 7.4s ease-in-out var(--drift) infinite;
+  }
+  .ad-pond-reflection {
+    animation: ad-water-light 4.6s ease-in-out var(--drift) infinite;
+  }
+  [data-ad-scrolling] .ad-water-lotus :is(ellipse, .ad-petal-drift, .ad-pond-stem, .ad-pond-flower, .ad-pond-pads, .ad-pond-reflection) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes ad-pad-rock {
+  0%, 100% { transform: rotate(1deg); }
+  46% { transform: translateY(3%) rotate(-1.8deg); }
+}
+
+@keyframes ad-water-light {
+  0%, 100% { transform: scaleY(-.32); opacity: .28; }
+  40% { transform: translateX(1%) scaleY(-.22); opacity: .16; }
+  74% { transform: translateX(-1%) scaleY(-.36); opacity: .32; }
+}
+
+@keyframes ad-stem-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  55% { transform: rotate(4deg); }
+}
+
+@keyframes ad-flower-nod {
+  0%, 100% { transform: rotate(-2deg); }
+  44% { transform: rotate(1.5deg) translateY(-2%); }
+}
+
+@keyframes ad-ring {
+  from { transform: scale(.55); opacity: 0; }
+  24% { opacity: .85; }
+  to { transform: scale(1.32); opacity: 0; }
+}
+
+@keyframes ad-bob {
+  0%, 100% { transform: translate(-1px, 0) rotate(-2deg); }
+  48% { transform: translate(2px, -3px) rotate(2deg); }
+  78% { transform: translate(1px, -1px) rotate(.5deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ad-blossom.ad-opening img {
+    animation: ad-unfold 2.6s cubic-bezier(.22,.6,.28,1) both;
+  }
+  .ad-blossom.ad-opening {
+    animation: ad-petal-sway 9s ease-in-out infinite;
+    transform-origin: 50% 95%;
+  }
+  li:nth-child(even) > .ad-blossom.ad-opening,
+  .ad-blossom.ad-opening + .ad-blossom.ad-opening {
+    animation-duration: 10.5s;
+    animation-delay: -4s;
+  }
+  [data-ad-scrolling] .ad-blossom.ad-opening { animation-play-state: paused; }
+}
+@keyframes ad-unfold {
+  from { transform: translateY(6%) scale(.78,.94) rotate(-3deg); opacity: .85; }
+  68% { transform: translateY(-2%) rotate(1deg); }
+  to { transform: none; opacity: 1; }
+}
+@keyframes ad-petal-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  42% { transform: translateY(-6%) rotate(3deg); }
+  76% { transform: translateY(-2%) rotate(.5deg); }
+}

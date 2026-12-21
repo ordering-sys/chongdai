@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- small static artwork; next/image adds nothing here */
 import type { CSSProperties } from "react";
+import "./Lotus.css";
 import { cn } from "@/lib/cn";
 
 /** Angkor Dusk's colours and its flower, the pink sacred lotus (photos: ./README.md). */
@@ -13,14 +14,16 @@ export const DUSK = {
   goldLight: "#F0D89A",
   ivory: "#F6EEDD",
   muted: "#C9B8CF",
-  art: (name: "lotus" | "lotus-bud" | "stars" | "apsara-800" | "apsara-1600") => `/templates/angkor-dusk/${name}.webp`,
+  art: (name: "pond-flower" | "pond-stem" | "pond-pads" | "stars" | "apsara-800" | "apsara-1600") => `/templates/angkor-dusk/${name}.webp`,
 } as const;
 
-/** The real lotus, open (`bud` for the closed bud). Decorative. */
-export function AdLotus({ bud, className, style }: { bud?: boolean; className?: string; style?: CSSProperties }) {
+/** Decorative pink lotus shared by the pond, section ornaments and thumbnail. */
+export function AdLotus({ className, style }: { className?: string; style?: CSSProperties }) {
   return (
     <img
-      src={DUSK.art(bud ? "lotus-bud" : "lotus")}
+      src={DUSK.art("pond-flower")}
+      width={320}
+      height={212}
       alt=""
       aria-hidden
       draggable={false}
@@ -123,3 +126,29 @@ export function AngkorPhoto({ className, style, fade, sizes = "(max-width: 640px
  * 100×130 box, for clipping a photo and drawing its gold edges.
  */
 export const ARCH_PATH = "M0 130 V52 C0 26 22 8 50 0 C78 8 100 26 100 52 V130 Z";
+
+/** The ring travels across the water independently of the floating blossom. */
+export function WaterLotus({ delay, bloom = false, cluster = false }: { delay: string; bloom?: boolean; cluster?: boolean }) {
+  return (
+    <span aria-hidden className="ad-water-lotus relative block aspect-[100/82]" style={{ "--drift": delay } as CSSProperties}>
+      <svg viewBox="0 0 120 22" className="absolute -bottom-[9%] -left-[10%] w-[120%] overflow-visible fill-none stroke-[#efb788]/60">
+        <ellipse cx="60" cy="9" rx="57" ry="8" />
+        <ellipse cx="60" cy="9" rx="41" ry="4" />
+      </svg>
+      <span className="ad-petal-drift absolute inset-0">
+        <img alt="" src={DUSK.art("pond-stem")} className="ad-pond-stem absolute left-[1%] bottom-[12%] w-[23%] -rotate-6" />
+        <img alt="" src={DUSK.art("pond-pads")} className="ad-pond-pads absolute -bottom-[4%] -left-[4%] w-[110%] max-w-none brightness-[.76]" />
+        <span className={cn("absolute bottom-[10%]", bloom && "ad-hl-open", cluster ? "left-[14%] w-[79%]" : "left-[18%] w-[88%]")}>
+          <AdLotus className="ad-pond-reflection absolute -bottom-[14%] w-full" style={reflection} />
+          <AdLotus className="ad-pond-flower relative w-full drop-shadow-md" />
+        </span>
+        {cluster && <AdLotus className="ad-pond-flower ad-small-bloom absolute -right-[10%] bottom-[3%] w-[42%] rotate-12 brightness-90 drop-shadow-sm" />}
+      </span>
+    </span>
+  );
+}
+
+const reflection: CSSProperties = {
+  transform: "scaleY(-.32)", transformOrigin: "bottom", filter: "blur(3px)", opacity: .28,
+  maskImage: "linear-gradient(transparent 15%, black)",
+};
