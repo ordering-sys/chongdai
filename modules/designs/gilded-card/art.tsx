@@ -1,32 +1,20 @@
 import { cn } from "@/lib/cn";
+import { RumdulCorner } from "./flora";
 
 /**
- * Artwork for the "gilded-card" layout, a printed A5 card: two thin square
- * gold rules with a flourish in each corner, a lotus crest on a baseline and
- * a lines-and-diamond divider. Decorative only (aria-hidden).
+ * Artwork for the "gilded-card" thumbnail: the card's fine gold double rule
+ * with rumdul at two opposite corners, as on the invitation itself, plus a
+ * lotus crest and a lines-and-diamond divider. Decorative only (aria-hidden).
  */
 
-function Flourish({ color, size, className }: { color: string; size: number; className?: string }) {
+/** The card's double rule with a small rumdul spray in the top-left and bottom-right corners, laid over a `relative` box. */
+export function GildedFrame({ color, className }: { color: string; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 56 56" fill="none" stroke={color} strokeWidth="1.2" aria-hidden className={cn("absolute", className)}>
-      <path d="M0 40C14 40 22 34 26 26S40 14 56 14" />
-      <path d="M14 0c0 14 6 22 14 26" />
-      <circle cx="27" cy="27" r="3" />
-    </svg>
-  );
-}
-
-/** Double square frame with corner flourishes, laid over a `relative` box. */
-export function GildedFrame({ color, className, tight }: { color: string; className?: string; tight?: boolean }) {
-  const size = tight ? 18 : 48;
-  return (
-    <span aria-hidden className={cn("pointer-events-none absolute", tight ? "inset-1" : "inset-3", className)}>
-      <span className="absolute inset-0 border-[1.5px]" style={{ borderColor: color }} />
-      <span className={cn("absolute border", tight ? "inset-[3px]" : "inset-[7px]")} style={{ borderColor: color }} />
-      <Flourish color={color} size={size} className={tight ? "top-[3px] left-[3px]" : "top-[7px] left-[7px]"} />
-      <Flourish color={color} size={size} className={cn("-scale-x-100", tight ? "top-[3px] right-[3px]" : "top-[7px] right-[7px]")} />
-      <Flourish color={color} size={size} className={cn("-scale-y-100", tight ? "bottom-[3px] left-[3px]" : "bottom-[7px] left-[7px]")} />
-      <Flourish color={color} size={size} className={cn("-scale-100", tight ? "bottom-[3px] right-[3px]" : "bottom-[7px] right-[7px]")} />
+    <span aria-hidden className={cn("pointer-events-none absolute inset-1.5", className)}>
+      <span className="absolute inset-0 border" style={{ borderColor: `${color}b3` }} />
+      <span className="absolute inset-[3px] border" style={{ borderColor: `${color}66` }} />
+      <RumdulCorner size={40} className="-top-1.5 -left-1.5" />
+      <RumdulCorner size={40} className="-right-1.5 -bottom-1.5 rotate-180" />
     </span>
   );
 }

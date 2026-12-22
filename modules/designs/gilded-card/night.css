@@ -1,0 +1,322 @@
+/* Gilded Card's night: two layers of stars that twinkle out of step. Still with reduced motion. */
+.gc-stars {
+  background-image:
+    radial-gradient(1px 1px at 12% 8%, #fff8e6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 14%, #f6dfa4 50%, transparent 51%),
+    radial-gradient(1px 1px at 42% 22%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 38%, #fff8e6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 6% 46%, #f6dfa4 50%, transparent 51%),
+    radial-gradient(1px 1px at 64% 58%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 24% 70%, #fff8e6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 86% 82%, #f6dfa4 50%, transparent 51%),
+    radial-gradient(1px 1px at 48% 92%, #ffffff 50%, transparent 51%);
+  background-size: 100% 900px;
+}
+
+.gc-stars-b {
+  background-position: 0 450px;
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gc-stars { animation: gc-twinkle 5s ease-in-out infinite alternate; }
+  .gc-stars-b { animation-duration: 7s; animation-delay: -3s; }
+}
+
+@keyframes gc-twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+/* The cover photo on the Premium doors zooms in and out very slowly. */
+.gc-drift {
+  transform-box: fill-box;
+  transform-origin: 50% 40%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gc-drift { animation: gc-drift 18s ease-in-out infinite alternate; }
+}
+
+@keyframes gc-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+/* The music icon's sound arcs breathe while the song plays. */
+@media (prefers-reduced-motion: no-preference) {
+  .gc-wave { animation: gc-wave 1.6s ease-in-out infinite; }
+  .gc-wave-2 { animation-delay: 0.4s; }
+}
+
+@keyframes gc-wave {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+/* Film grain over the night: faint noise that flickers in small steps, like a projected film. Still with reduced motion. */
+.gc-grain {
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gc-grain { animation: gc-grain 0.8s steps(4) infinite; }
+}
+
+@keyframes gc-grain {
+  0% { background-position: 0 0; }
+  25% { background-position: -40px 25px; }
+  50% { background-position: 30px -35px; }
+  75% { background-position: -20px -15px; }
+  100% { background-position: 0 0; }
+}
+
+/* The rosette under the closing seal turns very slowly. */
+@media (prefers-reduced-motion: no-preference) {
+  .gc-turn { animation: gc-turn 120s linear 3s infinite; }
+}
+
+@keyframes gc-turn {
+  to { transform: rotate(360deg); }
+}
+
+/* The venue pin: hidden while the camera comes down over the city, then it drops onto the spot with a squash and a bounce
+   (`data-landed`, set by GcVenue), and a soft gold ripple spreads on the ground under it now and then. */
+@media (prefers-reduced-motion: no-preference) {
+  .gc-venue:not([data-landed]) .leaflet-marker-icon svg { opacity: 0; }
+  .gc-venue[data-landed] .leaflet-marker-icon svg {
+    transform-origin: 50% 100%;
+    animation: gc-pin-drop 1s cubic-bezier(0.3, 0, 0.3, 1) both;
+  }
+  .gc-venue[data-landed] .leaflet-marker-icon::before {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    z-index: -1;
+    width: 30px;
+    height: 10px;
+    margin-left: -15px;
+    border: 1.5px solid #b08d3c;
+    border-radius: 50%;
+    opacity: 0;
+    animation: gc-beacon 3.6s ease-out 0.8s infinite;
+  }
+}
+
+@keyframes gc-pin-drop {
+  0% { opacity: 0; transform: translateY(-60px) scale(0.9, 1.12); }
+  15% { opacity: 1; }
+  42% { transform: translateY(0) scale(1.14, 0.82); }
+  60% { transform: translateY(-9px) scale(0.96, 1.05); }
+  78% { transform: translateY(0) scale(1.04, 0.96); }
+  100% { transform: none; }
+}
+
+@keyframes gc-beacon {
+  0% { opacity: 0.95; transform: scale(0.3); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+
+/* The print in front of the gallery film drifts in a slow push and pan, so the shot never quite stands still. */
+@media (prefers-reduced-motion: no-preference) {
+  .gc-kenburns { animation: gc-kenburns 16s ease-in-out infinite alternate; }
+}
+
+@keyframes gc-kenburns {
+  from { transform: scale(1.02) translate(0, 0); }
+  to { transform: scale(1.12) translate(-2%, -1.5%); }
+}
+
+/* The opening scene: rays of light turning very slowly behind the temple arch, and the rumdul swaying. */
+@media (prefers-reduced-motion: no-preference) {
+  .gc-rays { animation: gc-turn 90s linear infinite; }
+  .gc-sway { transform-origin: 30% 90%; animation: gc-sway 7s ease-in-out infinite alternate; }
+}
+
+@keyframes gc-sway {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+
+/* The rumdul round the opening photo breathe very gently, as if in a breeze. */
+@media (prefers-reduced-motion: no-preference) {
+  .gc-breathe { transform-origin: 50% 100%; animation: gc-breathe 6s ease-in-out infinite alternate; }
+}
+
+@keyframes gc-breathe {
+  from { transform: scale(1) rotate(0deg); }
+  to { transform: scale(1.015) rotate(0.4deg); }
+}
+
+/* On the Premium doors while they wait: a bead of light runs round the wreath's gold arch now and then
+   (the path has pathLength 1), and points of light twinkle in the flowers, as in the opening shot.
+   CSS, so the halves on the two leaves keep in step. Hidden with reduced motion. */
+.gc-arch-bead { opacity: 0; stroke-dasharray: 0.06 0.94; }
+.gc-spark { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .gc-arch-bead { animation: gc-arch-bead 9s ease-in-out 1.2s infinite; }
+  .gc-spark { animation: gc-spark 7s ease-in-out infinite; }
+}
+
+@keyframes gc-arch-bead {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  4% { opacity: 1; }
+  36% { opacity: 1; }
+  40%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+
+@keyframes gc-spark {
+  0%, 34%, 100% { opacity: 0; transform: scale(0.4); }
+  17% { opacity: 1; transform: scale(1.2); }
+}
+
+/* The Premium doors' title sequence, on load: the scene fades up from black, the rumdul wreath grows up round
+   the arch out of a soft focus, the gold arch line draws itself, then the plaque rises into place. CSS, so it
+   plays before the page's JavaScript arrives and the two halves of the wreath stay in step. Off with reduced motion. */
+.gc-door-veil { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .gc-door-veil { animation: gc-door-veil 1.8s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  /* The gold line climbs both sides of the arch from its feet and meets at the crown; the rumdul grow up behind
+     it a beat later (a soft growing edge, the flowers warming up out of the shade), and light flares at the crown
+     as the two sides meet. Masks, not a drawn stroke: the arch's stroke keeps a fixed width, which breaks dashes. */
+  .gc-door-draw, .gc-door-grow { mask-image: linear-gradient(to top, #000 40%, transparent 60%); mask-size: 100% 250%; mask-repeat: no-repeat; }
+  .gc-door-draw { animation: gc-door-climb 2.2s cubic-bezier(0.45, 0, 0.25, 1) 0.35s both; }
+  .gc-door-grow { transform-origin: 50% 100%; animation: gc-door-climb 2.8s cubic-bezier(0.4, 0, 0.2, 1) 0.75s both, gc-door-warm 3.2s ease-out 0.75s both; }
+  .gc-door-crown { animation: gc-door-crown 1.6s cubic-bezier(0.2, 0, 0.2, 1) 2.25s both; }
+}
+
+@keyframes gc-door-veil {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes gc-door-climb {
+  from { mask-position: 0 0%; }
+  to { mask-position: 0 100%; }
+}
+
+@keyframes gc-door-warm {
+  from { filter: brightness(0.45) saturate(0.6); scale: 0.975; }
+  to { filter: none; scale: 1; }
+}
+
+@keyframes gc-door-crown {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+}
+
+/* The silk tie and the gilded card on the doors (./tie, ./cover). As the doors come up out of the dark, each half of the
+   ribbon draws out from its ring to the seam and the bow is tied with a little spring; the card drops onto it and
+   settles like a pendulum (swinging from the knot, 20 px above its top), then sways a hair while it waits. Now and then
+   light glances across the card, and its "tap to open" plate glows softly. */
+@media (prefers-reduced-motion: no-preference) {
+  .gc-tie-band { animation: gc-tie-draw 0.6s cubic-bezier(0.3, 0, 0.2, 1) 1.45s both; }
+  .gc-tie-wrap { animation: gc-tie-wrap 0.35s ease-out 1.35s both; }
+  .gc-tie-bow { animation: gc-tie-bow 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 1.9s both; }
+  .gc-card-hang { transform-origin: 50% -20px; animation: gc-card-hang 1.9s cubic-bezier(0.3, 0, 0.3, 1) 2.1s both; }
+  .gc-card-sway { transform-origin: 50% -20px; animation: gc-card-sway 7s ease-in-out 4s infinite alternate; }
+  .gc-card-gleam { animation: gc-card-gleam 8.5s ease-in-out 4.2s infinite; }
+  .gc-plate-glow { animation: gc-plate-glow 3.4s ease-in-out 4s infinite; }
+}
+
+@keyframes gc-tie-draw {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+
+@keyframes gc-tie-wrap {
+  from { opacity: 0; scale: 0.5; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes gc-tie-bow {
+  from { opacity: 0; scale: 0.25; rotate: -24deg; }
+  50% { opacity: 1; }
+  to { opacity: 1; scale: 1; rotate: 0deg; }
+}
+
+@keyframes gc-card-hang {
+  0% { opacity: 0; translate: 0 -26px; rotate: -4deg; filter: blur(4px); }
+  30% { opacity: 1; translate: 0 2px; rotate: 2.2deg; filter: blur(0); }
+  52% { translate: 0 -1px; rotate: -1.2deg; }
+  72% { translate: 0 0; rotate: 0.6deg; }
+  88% { rotate: -0.25deg; }
+  100% { opacity: 1; translate: 0 0; rotate: 0deg; filter: none; }
+}
+
+@keyframes gc-card-sway {
+  from { rotate: -0.45deg; }
+  to { rotate: 0.45deg; }
+}
+
+@keyframes gc-card-gleam {
+  0% { translate: -130% 0; }
+  32%, 100% { translate: 330% 0; }
+}
+
+@keyframes gc-plate-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(233, 207, 142, 0)); }
+  50% { filter: drop-shadow(0 0 10px rgba(233, 207, 142, 0.55)); }
+}
+
+/* Rumdul petals drifting down through the dark while the gallery film plays: each falls, turns and sways
+   across the screen over many seconds, then starts again. Off with reduced motion. */
+.gc-petal { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .gc-petal { animation: gc-petal 14s linear infinite; }
+}
+
+@keyframes gc-petal {
+  0% { opacity: 0; transform: translate3d(0, -8svh, 0) rotate(0deg); }
+  8% { opacity: 0.9; }
+  50% { transform: translate3d(28px, 50svh, 0) rotate(200deg); }
+  85% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate3d(-12px, 108svh, 0) rotate(400deg); }
+}
+
+/* The photo viewer: the rumdul in the corners of each photo bloom in, and a glint of light crosses the photo as it lands. */
+.gc-view-glint { opacity: 0; background: linear-gradient(90deg, transparent, rgba(255, 250, 232, 0.5), transparent); mix-blend-mode: screen; }
+@media (prefers-reduced-motion: no-preference) {
+  .gc-view-glint { animation: gc-view-glint 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.7s both; }
+  .gc-view-corner { animation: gc-view-corner 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both; }
+}
+
+@keyframes gc-view-glint {
+  from { opacity: 0; translate: -110% 0; }
+  25%, 75% { opacity: 1; }
+  to { opacity: 0; translate: 260% 0; }
+}
+
+@keyframes gc-view-corner {
+  from { opacity: 0; scale: 0.7; filter: blur(3px); }
+  to { opacity: 1; scale: 1; filter: none; }
+}
+
+/* On a short screen (a phone turned sideways, or the page zoomed in) the viewer's top space and row of arrows would
+   leave the photo smaller than it is on the page. There the arrows move beside the photo, the counter goes under it,
+   and the photo takes the rest of the height and width. These override the viewer's own (Tailwind) sizes. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .gc-view-stage {
+    --gc-side-l: max(72px, env(safe-area-inset-left) + 56px);
+    --gc-side-r: max(72px, env(safe-area-inset-right) + 56px);
+    --gc-foot: max(48px, env(safe-area-inset-bottom) + 36px);
+    max-width: none;
+    padding: 16px var(--gc-side-r) var(--gc-foot) var(--gc-side-l);
+  }
+  /* The print's gilt edge and ivory mat take 30 px across. */
+  .gc-view-photo {
+    max-height: calc(100dvh - 46px - var(--gc-foot));
+    max-width: calc(100vw - 30px - var(--gc-side-l) - var(--gc-side-r));
+  }
+  .gc-view-nav { display: contents; }
+  .gc-view-prev,
+  .gc-view-next { position: absolute; top: calc((100% + 16px - var(--gc-foot)) / 2); translate: 0 -50%; }
+  .gc-view-prev { left: max(16px, env(safe-area-inset-left)); }
+  .gc-view-next { right: max(16px, env(safe-area-inset-right)); }
+  .gc-view-count { position: absolute; bottom: calc(var(--gc-foot) - 40px); left: 50%; translate: -50% 0; }
+  .gc-view-close { right: max(16px, env(safe-area-inset-right)); }
+}
