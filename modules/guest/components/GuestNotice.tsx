@@ -4,8 +4,8 @@
 export const noticeButton =
   "flex min-h-13 w-full cursor-pointer items-center justify-center rounded-card bg-maroon px-2 text-[15px] leading-[1.7] font-semibold whitespace-nowrap text-white no-underline transition-colors hover:bg-maroon-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon";
 
-/** Fine paper grain, laid over the card and the envelope. */
-const GRAIN = `url("data:image/svg+xml,${encodeURIComponent(
+/** Fine paper grain, laid over the card and the envelope. Also used by the site 404 (modules/landing). */
+export const GRAIN =`url("data:image/svg+xml,${encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .36 0 0 0 0 .26 0 0 0 0 .16 0 0 0 .5 -.14'/></filter><rect width='220' height='220' filter='url(#g)'/></svg>",
 )}")`;
 

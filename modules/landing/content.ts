@@ -100,8 +100,10 @@ const en = {
   legal: { label: "Legal", privacy: "Privacy Policy", terms: "Terms of Service" },
   footer: { product: "Product", contact: "Contact", follow: "Follow us", made: "Made in Phnom Penh", top: "Back to top" },
   notFound: {
+    kicker: "Error 404",
     title: "Page not found",
     body: "The page you are looking for doesn't exist or has moved. Check the address, or go back to the home page.",
+    hint: "Looking for an invitation? Open the link the hosts sent you once more.",
     home: "Go to the home page",
     app: "My invitations",
   },
@@ -206,8 +208,10 @@ const km: typeof en = {
   legal: { label: "ច្បាប់", privacy: "គោលការណ៍ឯកជនភាព", terms: "លក្ខខណ្ឌប្រើប្រាស់" },
   footer: { product: "ផលិតផល", contact: "ទំនាក់ទំនង", follow: "តាមដានយើង", made: "បង្កើតនៅភ្នំពេញ", top: "ត្រឡប់ទៅលើ" },
   notFound: {
+    kicker: "កំហុស ៤០៤",
     title: "រកមិនឃើញទំព័រនេះទេ",
     body: "ទំព័រដែលអ្នកកំពុងស្វែងរកមិនមាន ឬត្រូវបានផ្លាស់ទី។ សូមពិនិត្យអាសយដ្ឋានម្ដងទៀត ឬត្រឡប់ទៅទំព័រដើមវិញ។",
+    hint: "កំពុងរកលិខិតអញ្ជើញមែនទេ? សូមបើកតំណដែលម្ចាស់កម្មវិធីបានផ្ញើមកម្ដងទៀត។",
     home: "ទៅទំព័រដើម",
     app: "លិខិតអញ្ជើញរបស់ខ្ញុំ",
   },

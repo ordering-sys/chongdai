@@ -203,6 +203,34 @@
   100% { opacity: 0; transform: translate(var(--drift), 102vh) rotate(var(--turn)); }
 }
 
+/* The site 404's envelope (modules/landing/components/LostEnvelope.tsx): champei
+   petals spill out as the card rises, the champei on the card sways, and the
+   envelope floats. Loops only; "reduce motion" sees the finished picture. */
+.nf-puff { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nf-puff { animation: nf-puff 2.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .nf-sway { animation: nf-sway 6s ease-in-out 3.4s infinite; }
+  .nf-float { animation: nf-float 8s ease-in-out 3.6s infinite; }
+}
+
+@keyframes nf-puff {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.4); }
+  12% { opacity: 1; }
+  45% { transform: translate(calc(var(--x) * 0.6), var(--y)) rotate(calc(var(--r) * 0.5)) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 150px)) rotate(var(--r)) scale(0.9); }
+}
+@keyframes nf-sway {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(9deg) scale(1.04); }
+}
+@keyframes nf-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-9px) rotate(0.7deg); }
+  70% { transform: translateY(5px) rotate(-0.5deg); }
+}
+
 /* Sapphire Night: blocks glide in from their side as they scroll into view and
    drift up and fade a little as they leave, in both scroll directions. Driven by
    the scroll itself (`animation-timeline: view()`), so the browser runs it off
