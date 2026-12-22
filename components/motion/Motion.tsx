@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  MotionConfig, animate, motion, useInView, useReducedMotion,
-  type HTMLMotionProps, type Transition, type Variants,
-} from "motion/react";
+import { MotionConfig, animate, motion, useInView, type HTMLMotionProps, type Transition, type Variants } from "motion/react";
+import { useReducedMotion } from "./useReducedMotion";
 
 /**
  * Shared Framer Motion (`motion` package) building blocks. Screens use these

@@ -1,7 +1,8 @@
 ﻿"use client";
 
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { ClockIcon, GiftIcon, HeartIcon, ImageIcon, MailIcon, PinIcon } from "@/components/ui/Icons";
 import type { GuestBarProps } from "../types";
 import { AdLotus } from "./art";

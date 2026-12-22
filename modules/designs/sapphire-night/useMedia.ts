@@ -13,4 +13,4 @@ function mediaHook(query: string) {
 }
 
 export const usePhone = mediaHook("(max-width: 640px)");
-export const useReducedMotion = mediaHook("(prefers-reduced-motion: reduce)");
+export { useReducedMotion } from "@/components/motion/useReducedMotion";

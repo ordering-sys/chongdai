@@ -2,7 +2,8 @@
 
 import { EVENT_TYPE_IDS, eventType } from "@/lib/event-types";
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useAnimationFrame, useInView, useMotionValue } from "motion/react";
+import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { EASE, Reveal, SPRING } from "@/components/motion/Motion";
 import { ButtonLink, Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";

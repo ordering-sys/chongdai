@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { cn } from "@/lib/cn";
 import { toKhmerNumerals } from "@/lib/khmer";
 import { PAVILION_GRAIN } from "./art";

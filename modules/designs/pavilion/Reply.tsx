@@ -2,7 +2,8 @@
 /* eslint-disable @next/next/no-img-element -- the gift KHQR comes from Supabase Storage (a signed URL) */
 
 import { useRef, type ReactNode } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { openGuestSheet } from "@/modules/guest/lib/open-sheet";
 import { PAVILION_SEAL } from "./art";
 import { PvMotes } from "./light";

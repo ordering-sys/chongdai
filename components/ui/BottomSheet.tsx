@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useAnimate, useReducedMotion } from "motion/react";
+import { motion, useAnimate } from "motion/react";
+import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { useEffect, useId, useRef } from "react";
 import { cn } from "@/lib/cn";
 import { useCloseOnHide } from "./use-close-on-hide";

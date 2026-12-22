@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { EASE } from "@/components/motion/Motion";
 import { KbachCorners, JasmineDivider } from "@/components/invitation/Kbach";
 import { Lotus } from "@/components/invitation/Lotus";

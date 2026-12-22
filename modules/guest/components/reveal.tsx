@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useContext, useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Motion";
 import { cn } from "@/lib/cn";
 
