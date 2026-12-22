@@ -14,7 +14,7 @@ import { defaultPartySize } from "@/modules/guest/lib/greeting";
 import { guestContent } from "@/modules/guest/content";
 import type { Invitation } from "@/lib/mock-data";
 import type { InvitedGuest } from "@/modules/guest/lib/greeting";
-import { sheetTheme } from "./sheet-theme";
+import { sheetTheme, type SheetLook } from "./sheet-theme";
 
 const PETALS = Array.from({ length: 12 }, (_, i) => ({
   left: `${(i * 83) % 100}%`,
@@ -35,12 +35,13 @@ function readFlag(key: string): boolean {
 type RsvpProps = { invitation: Invitation; demo: boolean; rsvpsOpen: boolean; guest?: InvitedGuest; onGift?: () => void; navy?: boolean };
 
 /** The RSVP sheet the bottom bar opens. */
-export function RsvpSheet({ open, onClose, ...props }: RsvpProps & { open: boolean; onClose: () => void }) {
+export function RsvpSheet({ open, onClose, look, ...props }: RsvpProps & { open: boolean; onClose: () => void; look?: SheetLook }) {
   const c = useContent(guestContent);
   return (
     <RsvpForm {...props} active={open} onClose={onClose}>
       {(title, body, close) => (
         <BottomSheet open={open} onClose={close} dialogOnDesktop tone={props.navy ? "navy" : "light"}
+          design={look?.design} decor={look?.Decor && <look.Decor />} closeIcon={look?.CloseIcon && <look.CloseIcon />}
           title={title} label={c.thanksLabel} closeLabel={c.close}
           className={props.navy ? "[&_button[type=submit]]:rounded-full [&_button[type=submit]]:bg-linear-to-br [&_button[type=submit]]:from-[#ffe7ae] [&_button[type=submit]]:to-[#d3a24e] [&_textarea]:h-[76px] [&_textarea]:text-base [&_input]:text-base" : undefined}
         >

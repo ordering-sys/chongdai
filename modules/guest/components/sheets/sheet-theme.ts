@@ -25,5 +25,11 @@ export const SHEET_NAVY: typeof SHEET_LIGHT = {
 
 export type SheetTheme = typeof SHEET_LIGHT;
 
+/**
+ * A design's own sheet look (`chrome.sheet`): its id is set as `data-design` on the
+ * panel for the design's stylesheet, plus ornaments and a close mark of its own.
+ */
+export type SheetLook = { design: string; Decor?: React.ComponentType; CloseIcon?: React.ComponentType };
+
 /** The sheet colours for a design's `chrome.tone`. */
 export const sheetTheme = (navy: boolean): SheetTheme => (navy ? SHEET_NAVY : SHEET_LIGHT);

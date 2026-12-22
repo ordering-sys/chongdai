@@ -131,6 +131,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
   // A design can keep the floating controls on screen while scrolling (`chrome.pinnedControls`).
   const hideControls = scrollingDown && !chrome?.pinnedControls;
   const navy = chrome?.tone === "navy";
+  const sheetLook = chrome?.sheet && { design: template.theme.layout, ...chrome.sheet };
 
   return (
     <DoorsOpenContext.Provider value={opened}>
@@ -144,7 +145,15 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
         ...Object.fromEntries(Object.entries(chrome?.palette ?? {}).map(([k, v]) => [`--chrome-${k}`, v])),
       }}
     >
-    <div className={cn("guest-one-lang relative mx-auto min-h-dvh max-w-[480px] ring-1 ring-line", navy ? "bg-[var(--chrome-bg,#0E1F3A)]" : "bg-white")}>
+    {chrome?.Backdrop && (
+      <div aria-hidden className="pointer-events-none fixed inset-0">
+        <chrome.Backdrop />
+      </div>
+    )}
+    <div
+      className={cn("guest-one-lang relative mx-auto min-h-dvh max-w-[480px] ring-1", !chrome?.outline && "ring-line", navy ? "bg-[var(--chrome-bg,#0E1F3A)]" : "bg-white")}
+      style={chrome?.outline ? ({ "--tw-ring-color": chrome.outline } as React.CSSProperties) : undefined}
+    >
       {/* unslop-anything-ignore focus-removed -- focused by code when the doors open, not by Tab */}
       <main id="invitation" tabIndex={-1} className="outline-none" inert={doors !== "gone"}><GuestPageContext.Provider value={page}>{children}</GuestPageContext.Provider></main>
 
@@ -181,7 +190,9 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
             whileTap={{ scale: 0.9 }}
             className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-charcoal/55 text-white backdrop-blur-sm"
           >
-            {playing ? (
+            {chrome?.MusicIcon ? (
+              <chrome.MusicIcon playing={playing} />
+            ) : playing ? (
               <span aria-hidden className="flex h-3.5 items-end gap-0.5">
                 {[0, 0.2, 0.4].map((d) => (
                   <span key={d} className="w-[3px] motion-safe:animate-eq bg-gold-light" style={{ animationDelay: `${d}s` }} />
@@ -239,8 +250,8 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
         )}
       </motion.div>
 
-      <RsvpSheet open={sheet === "rsvp"} onClose={() => setSheet((s) => (s === "rsvp" ? null : s))} invitation={inv} demo={demo} rsvpsOpen={rsvpsOpen} guest={guest} onGift={hasGift ? () => setSheet("gift") : undefined} navy={navy} />
-      {hasGift && <GiftSheet open={sheet === "gift"} onClose={() => setSheet((s) => (s === "gift" ? null : s))} invitation={inv} navy={navy} QrFrame={chrome?.GiftQrFrame} />}
+      <RsvpSheet open={sheet === "rsvp"} onClose={() => setSheet((s) => (s === "rsvp" ? null : s))} invitation={inv} demo={demo} rsvpsOpen={rsvpsOpen} guest={guest} onGift={hasGift ? () => setSheet("gift") : undefined} navy={navy} look={sheetLook} />
+      {hasGift && <GiftSheet open={sheet === "gift"} onClose={() => setSheet((s) => (s === "gift" ? null : s))} invitation={inv} navy={navy} QrFrame={chrome?.GiftQrFrame} look={sheetLook} />}
 
       {doors !== "gone" &&
         (openingAnimation ? (

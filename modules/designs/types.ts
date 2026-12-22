@@ -89,6 +89,21 @@ export type DesignManifest = {
      * invitation has no gift KHQR.
      */
     Bar?: ComponentType<GuestBarProps>;
+    /**
+     * The scene around the invitation's column on wide screens (tablets and computers),
+     * drawn fixed behind it. Unset: the template's paper colour. Phones never see it.
+     */
+    Backdrop?: ComponentType;
+    /** Colour of the hairline round the invitation's column on wide screens. Unset: the app's grey line. */
+    outline?: string;
+    /** The music button's icon, drawn in the design's own hand (playing, or off). Unset: the app's bars and speaker. */
+    MusicIcon?: ComponentType<{ playing: boolean }>;
+    /**
+     * The RSVP and gift sheets in the design's own look: the panel carries
+     * `data-design="<id>"` for the design's stylesheet to restyle, `Decor` is drawn
+     * inside the panel behind the content, and `CloseIcon` replaces the close cross.
+     */
+    sheet?: { Decor?: ComponentType; CloseIcon?: ComponentType };
     /** Keep the language and music buttons on screen while the guest scrolls down (by default they step aside). */
     pinnedControls?: boolean;
   };
@@ -100,6 +115,15 @@ export type DesignManifest = {
    * scales each wheel step (default 0.9). Unset: the app's feel.
    */
   scroll?: { lerp?: number; wheelMultiplier?: number };
+  /**
+   * The Basic plan's still "tap to open" cover in this design's own artwork. `Frame` replaces
+   * the plain rounded border; `Content` replaces the words in the middle (heading, names, "tap to open").
+   * Must stay still (no motion): the animated opening is Premium. Unset: the plain cover.
+   */
+  plainCover?: {
+    Frame?: ComponentType<{ accent: string }>;
+    Content?: ComponentType<{ invitation: Invitation; template: Template; guest?: InvitedGuest }>;
+  };
   /** The opening card in previews (pay screen, editor preview); the shared one if unset. */
   CoverCard?: ComponentType<{ invitation: Invitation; className?: string }>;
 };

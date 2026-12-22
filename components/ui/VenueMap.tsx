@@ -5,8 +5,9 @@ import "leaflet/dist/leaflet.css";
 import type { Map as LeafletMap, Marker } from "leaflet";
 import { cn } from "@/lib/cn";
 
-/** Maroon pin (matches PinIcon), anchored at its tip. */
-const PIN_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="#7A1F2B" stroke="white" stroke-width="1.2" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6" fill="white" stroke="none"/></svg>`;
+/** The pin (matches PinIcon), anchored at its tip: maroon and white unless a design gives its own `fill` and `ink` (edge and dot). */
+const pinSvg = (fill = "#7A1F2B", ink = "white") =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="${fill}" stroke="${ink}" stroke-width="1.2" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6" fill="${ink}" stroke="none"/></svg>`;
 
 const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
@@ -24,13 +25,15 @@ type Props = {
    * true it flies in to `zoom`. Unset: the map simply shows `zoom`.
    */
   arrive?: boolean;
+  /** The pin's colours: `fill`, and `ink` for its edge and dot. Unset: maroon and white. Read once, when the map loads. */
+  pin?: { fill: string; ink: string };
 };
 
 /**
  * Real street map (Leaflet + OpenStreetMap tiles, no API key). Leaflet needs `window`, so it
  * loads after mount; the box keeps its size meanwhile so nothing jumps.
  */
-export function VenueMap({ lat, lng, onMove, zoom = 16, className, label, arrive }: Props) {
+export function VenueMap({ lat, lng, onMove, zoom = 16, className, label, arrive, pin: pinColors }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<LeafletMap | null>(null);
   const marker = useRef<Marker | null>(null);
@@ -63,7 +66,7 @@ export function VenueMap({ lat, lng, onMove, zoom = 16, className, label, arrive
       });
       L.tileLayer(TILES, { attribution: ATTRIBUTION, maxZoom: 19, referrerPolicy: "strict-origin-when-cross-origin" }).addTo(m);
       L.control.attribution({ prefix: false }).addTo(m); // OSM requires the credit line
-      const icon = L.divIcon({ html: PIN_SVG, className: "", iconSize: [34, 34], iconAnchor: [17, 33] });
+      const icon = L.divIcon({ html: pinSvg(pinColors?.fill, pinColors?.ink), className: "", iconSize: [34, 34], iconAnchor: [17, 33] });
       const pin = L.marker([lat, lng], { icon, draggable: editable, keyboard: false }).addTo(m);
       if (editable) {
         const send = (p: { lat: number; lng: number }) => moveRef.current?.(+p.lat.toFixed(6), +p.lng.toFixed(6));

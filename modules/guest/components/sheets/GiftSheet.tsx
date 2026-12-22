@@ -7,13 +7,13 @@ import { useContent } from "@/lib/i18n";
 import { saveImage } from "@/lib/save-image";
 import { guestContent } from "@/modules/guest/content";
 import type { Invitation } from "@/lib/mock-data";
-import { sheetTheme } from "./sheet-theme";
+import { sheetTheme, type SheetLook } from "./sheet-theme";
 
-export function GiftSheet({ open, onClose, invitation: inv, navy = false, QrFrame }: { open: boolean; onClose: () => void; invitation: Invitation; navy?: boolean; QrFrame?: React.ComponentType }) {
+export function GiftSheet({ open, onClose, invitation: inv, navy = false, QrFrame, look }: { open: boolean; onClose: () => void; invitation: Invitation; navy?: boolean; QrFrame?: React.ComponentType; look?: SheetLook }) {
   const c = useContent(guestContent);
   const t = sheetTheme(navy);
   return (
-    <BottomSheet dialogOnDesktop open={open} onClose={onClose} title={c.giftTitle} closeLabel={c.close} tone={navy ? "navy" : "light"}>
+    <BottomSheet dialogOnDesktop open={open} onClose={onClose} title={c.giftTitle} closeLabel={c.close} tone={navy ? "navy" : "light"} design={look?.design} decor={look?.Decor && <look.Decor />} closeIcon={look?.CloseIcon && <look.CloseIcon />}>
       <div className={cn("flex flex-col items-center gap-2.5", navy && "gap-2 wrap-anywhere")}>
         {QrFrame ? (
           // The design frames the QR (e.g. Sapphire Night's gold vines round an ivory card).
@@ -39,6 +39,7 @@ export function GiftSheet({ open, onClose, invitation: inv, navy = false, QrFram
         )}
         <button
           type="button"
+          data-sheet-action
           onClick={() => void saveImage(inv.giftQrUrl!, `khqr-${inv.slug}`)}
           className={cn("flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-card px-5 text-[15px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold", t.save, navy && "mt-1 rounded-full bg-linear-to-br from-[#ffe7ae] to-[#d3a24e]")}
         >

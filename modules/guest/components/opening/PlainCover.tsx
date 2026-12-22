@@ -5,6 +5,7 @@ import { useContent } from "@/lib/i18n";
 import { guestContent } from "@/modules/guest/content";
 import type { Invitation, Template } from "@/lib/mock-data";
 import type { InvitedGuest } from "@/modules/guest/lib/greeting";
+import { getDesign } from "@/modules/designs/registry";
 import { CoverGreeting } from "./CoverGreeting";
 
 /**
@@ -15,32 +16,40 @@ export function PlainCover({ invitation: inv, template, guest, onOpen }: { invit
   const c = useContent(guestContent);
   const { bg, fg, accent } = template.theme;
   const last = (s: string) => s.split(" ").at(-1) || s;
+  // The design's own still artwork, if it has any (manifest `plainCover`).
+  const { Frame, Content } = getDesign(template.theme.layout).plainCover ?? {};
 
   return (
     <button
       type="button"
       onClick={onOpen}
       aria-label={c.open}
-      className="fixed inset-0 z-40 mx-auto flex max-w-[480px] cursor-pointer flex-col items-center justify-center gap-3 p-8 text-center"
+      className="fixed inset-0 z-40 mx-auto flex max-w-[480px] cursor-pointer flex-col overflow-hidden items-center justify-center gap-3 p-8 text-center"
       style={{ background: bg, color: fg }}
     >
-      <span aria-hidden className="pointer-events-none absolute inset-4 rounded-card border" style={{ borderColor: accent }} />
-      {guest && <CoverGreeting guest={guest} accent={accent} />}
-      <span lang="km" className="font-moul text-base leading-[1.9]" style={{ color: accent }}>
-        {eventType(template.eventType).headingKm}
-      </span>
-      <span lang="en" className="font-serif text-lg italic" style={{ color: accent }}>
-        {eventType(template.eventType).headingEn}
-      </span>
-      <span lang="km" className="font-moul text-xl leading-[1.9]">
-        {last(inv.groomKm)} &amp; {last(inv.brideKm)}
-      </span>
-      <span lang="en" className="font-serif text-2xl italic">
-        {last(inv.groomEn)} &amp; {last(inv.brideEn)}
-      </span>
-      <span className="mt-5 flex min-h-11 items-center rounded-full border px-5 text-sm" style={{ borderColor: accent }}>
-        <span lang="km">ចុចដើម្បីបើក</span><span className="lang-sep">&nbsp;·&nbsp;</span><span lang="en">Tap or click to open</span>
-      </span>
+      {Frame ? <Frame accent={accent} /> : <span aria-hidden className="pointer-events-none absolute inset-4 rounded-card border" style={{ borderColor: accent }} />}
+      {Content ? (
+        <Content invitation={inv} template={template} guest={guest} />
+      ) : (
+        <>
+          {guest && <CoverGreeting guest={guest} accent={accent} />}
+          <span lang="km" className="font-moul text-base leading-[1.9]" style={{ color: accent }}>
+            {eventType(template.eventType).headingKm}
+          </span>
+          <span lang="en" className="font-serif text-lg italic" style={{ color: accent }}>
+            {eventType(template.eventType).headingEn}
+          </span>
+          <span lang="km" className="font-moul text-xl leading-[1.9]">
+            {last(inv.groomKm)} &amp; {last(inv.brideKm)}
+          </span>
+          <span lang="en" className="font-serif text-2xl italic">
+            {last(inv.groomEn)} &amp; {last(inv.brideEn)}
+          </span>
+          <span className="mt-5 flex min-h-11 items-center rounded-full border px-5 text-sm" style={{ borderColor: accent }}>
+            <span lang="km">ចុចដើម្បីបើក</span><span className="lang-sep">&nbsp;·&nbsp;</span><span lang="en">Tap or click to open</span>
+          </span>
+        </>
+      )}
     </button>
   );
 }
