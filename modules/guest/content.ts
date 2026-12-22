@@ -2,8 +2,9 @@
 const en = {
   sample: "Sample",
   sampleCta: "Make your own",
-  open: "Open the invitation",
-  tapToOpen: "Tap or click to open",
+  /** The cover button's name. It starts with the words every cover shows ("Tap to open"), so voice control can say what it sees. */
+  open: "Tap to open the invitation",
+  tapToOpen: "Tap to open",
   cal: "Add to calendar",
   calDone: "Calendar file downloaded",
   directions: "Get directions",
@@ -46,7 +47,7 @@ const en = {
 const km: typeof en = {
   sample: "គំរូ",
   sampleCta: "បង្កើតរបស់អ្នក",
-  open: "បើកលិខិតអញ្ជើញ",
+  open: "ចុចដើម្បីបើកលិខិតអញ្ជើញ",
   tapToOpen: "ចុចដើម្បីបើក",
   cal: "បញ្ចូលក្នុងប្រតិទិន",
   calDone: "បានទាញយកឯកសារប្រតិទិន",

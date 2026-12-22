@@ -6,6 +6,7 @@ import { guestContent } from "@/modules/guest/content";
 import type { Invitation, Template } from "@/lib/mock-data";
 import type { InvitedGuest } from "@/modules/guest/lib/greeting";
 import { getDesign } from "@/modules/designs/registry";
+import { CoverFocusRing } from "./CoverFocusRing";
 import { CoverGreeting } from "./CoverGreeting";
 
 /**
@@ -24,7 +25,9 @@ export function PlainCover({ invitation: inv, template, guest, onOpen }: { invit
       type="button"
       onClick={onOpen}
       aria-label={c.open}
-      className="fixed inset-0 z-40 mx-auto flex max-w-[480px] cursor-pointer flex-col overflow-hidden items-center justify-center gap-3 p-8 text-center"
+      // Its focus ring is CoverFocusRing, drawn over the artwork; the browser's own outline would be off screen.
+      // unslop-anything-ignore focus-removed
+      className="group/cover fixed inset-0 z-40 mx-auto flex max-w-[480px] cursor-pointer flex-col overflow-hidden items-center justify-center gap-3 p-8 text-center focus-visible:outline-hidden"
       style={{ background: bg, color: fg }}
     >
       {Frame ? <Frame accent={accent} /> : <span aria-hidden className="pointer-events-none absolute inset-4 rounded-card border" style={{ borderColor: accent }} />}
@@ -46,10 +49,11 @@ export function PlainCover({ invitation: inv, template, guest, onOpen }: { invit
             {last(inv.groomEn)} &amp; {last(inv.brideEn)}
           </span>
           <span className="mt-5 flex min-h-11 items-center rounded-full border px-5 text-sm" style={{ borderColor: accent }}>
-            <span lang="km">ចុចដើម្បីបើក</span><span className="lang-sep">&nbsp;·&nbsp;</span><span lang="en">Tap or click to open</span>
+            <span lang="km">ចុចដើម្បីបើក</span><span className="lang-sep">&nbsp;·&nbsp;</span><span lang="en">Tap to open</span>
           </span>
         </>
       )}
+      <CoverFocusRing accent={accent} />
     </button>
   );
 }

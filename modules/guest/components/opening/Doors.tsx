@@ -10,6 +10,7 @@ import { getDesign } from "@/modules/designs/registry";
 import type { DoorSide } from "@/modules/designs/types";
 import { guestContent } from "@/modules/guest/content";
 import type { InvitedGuest } from "@/modules/guest/lib/greeting";
+import { CoverFocusRing } from "./CoverFocusRing";
 import { CoverGreeting } from "./CoverGreeting";
 
 /** The shared ruled line on each door; a design can replace it with `doors.Panel`. */
@@ -59,7 +60,9 @@ export function Doors({ invitation: inv, template, guest, opening, onOpen }: { i
       onClick={onOpen}
       disabled={opening}
       aria-label={c.open}
-      className={cn("fixed inset-0 z-40 mx-auto block max-w-[480px] cursor-pointer overflow-hidden", hinged && "[perspective:1400px]")}
+      // Its focus ring is CoverFocusRing, drawn over the doors; the browser's own outline would be off screen.
+      // unslop-anything-ignore focus-removed
+      className={cn("group/cover fixed inset-0 z-40 mx-auto block max-w-[480px] cursor-pointer overflow-hidden focus-visible:outline-hidden", hinged && "[perspective:1400px]")}
     >
       {(["left", "right"] as const).map((side) => (
         <motion.span
@@ -102,9 +105,10 @@ export function Doors({ invitation: inv, template, guest, opening, onOpen }: { i
           {inv.groomEn.split(" ").at(-1)} &amp; {inv.brideEn.split(" ").at(-1)}
         </span>
         <span className="mt-[18px] rounded-full border px-[18px] py-2 text-sm" style={{ borderColor: accent }}>
-          <span lang="km">ចុចដើម្បីបើក</span><span className="lang-sep"> · </span><span lang="en">Tap or click to open</span>
+          <span lang="km">ចុចដើម្បីបើក</span><span className="lang-sep"> · </span><span lang="en">Tap to open</span>
         </span>
       </motion.span>}
+      <CoverFocusRing accent={accent} />
     </button>
   );
 }
