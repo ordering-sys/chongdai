@@ -9,8 +9,11 @@ import { useContent, useLanguage, type Lang } from "@/lib/i18n";
 import { formatDayMonth, toKhmerNumerals } from "@/lib/khmer";
 import { legalUi } from "@/modules/legal/content";
 
-/** A paragraph, a bullet list, or a paragraph ending in a link. */
-export type LegalBlock = string | { list: string[] } | { text: string; link: { label: string; href: string } };
+/** A photo used under an open licence: what it shows here, then its own title, author and licence. */
+export type PhotoCredit = { use: string; title: string; href: string; author: string; licence: string; licenceHref: string };
+
+/** A paragraph, a bullet list, photo credits, or a paragraph ending in a link. */
+export type LegalBlock = string | { list: string[] } | { credits: PhotoCredit[] } | { text: string; link: { label: string; href: string } };
 
 export type LegalDoc = {
   title: string;
@@ -30,6 +33,16 @@ function formatUpdated(date: string, lang: Lang) {
   return `${formatDayMonth(date, lang)} ${lang === "km" ? `ឆ្នាំ${toKhmerNumerals(year)}` : year}`;
 }
 
+function OutLink({ href, newTab, children }: { href: string; newTab: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-maroon underline">
+      {children}
+      <span aria-hidden> ↗</span>
+      <span className="sr-only"> {newTab}</span>
+    </a>
+  );
+}
+
 function Block({ block, newTab }: { block: LegalBlock; newTab: string }) {
   if (typeof block === "string") return <p>{block}</p>;
   if ("list" in block) {
@@ -39,14 +52,23 @@ function Block({ block, newTab }: { block: LegalBlock; newTab: string }) {
       </ul>
     );
   }
+  if ("credits" in block) {
+    return (
+      <ul className="list-disc space-y-3 pl-5 wrap-anywhere marker:text-gold">
+        {block.credits.map((c) => (
+          <li key={c.href}>
+            {c.use}
+            <br />
+            <OutLink href={c.href} newTab={newTab}><span lang="mul">{c.title}</span></OutLink>, <span lang="mul">{c.author}</span>,{" "}
+            <OutLink href={c.licenceHref} newTab={newTab}>{c.licence}</OutLink>
+          </li>
+        ))}
+      </ul>
+    );
+  }
   return (
     <p>
-      {block.text}{" "}
-      <a href={block.link.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-maroon underline">
-        {block.link.label}
-        <span aria-hidden> ↗</span>
-        <span className="sr-only"> {newTab}</span>
-      </a>
+      {block.text} <OutLink href={block.link.href} newTab={newTab}>{block.link.label}</OutLink>
     </p>
   );
 }

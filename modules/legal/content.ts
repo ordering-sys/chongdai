@@ -2,7 +2,7 @@ import { PLANS } from "@/lib/mock-data";
 import { formatPlanPrice, type PlanPrices } from "@/modules/plans/prices";
 import { COMPANY } from "@/lib/company";
 import { toKhmerNumerals } from "@/lib/khmer";
-import type { LegalDoc } from "@/modules/legal/components/LegalPage";
+import type { LegalDoc, PhotoCredit } from "@/modules/legal/components/LegalPage";
 import { DRAFT_IDLE_MONTHS, PAYMENT_DETAIL_DAYS, PURGE_GRACE_DAYS } from "@/modules/retention/lib/policy";
 
 /* ─── Shared page chrome ─────────────────────────────────────────────── */
@@ -323,6 +323,18 @@ export const privacyContent = { km: privacyKm, en: privacyEn };
 
 /* ─── Terms of Service ───────────────────────────────────────────────── */
 
+/**
+ * Photos in the invitation designs whose licence asks for credit (CC BY, CC BY-SA). Public domain,
+ * CC0 and generated images need none. Add one here whenever a design uses such a photo
+ * (sources are in each design's README.md).
+ */
+const photoCredits = (uses: [string, string, string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "Cassia fistula (Golden rain tree) flowers", href: "https://commons.wikimedia.org/wiki/File:Cassia_fistula_(Golden_rain_tree)_flowers.jpg", author: "Basile Morin", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[1], title: "Khmer motifs chan flower", href: "https://commons.wikimedia.org/wiki/File:Khmer_motifs_chan_flower.jpg", author: "Alex.ch", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
+  { use: uses[2], title: "Egetræ colorolie1", href: "https://commons.wikimedia.org/wiki/File:Egetr%C3%A6_colorolie1.jpg", author: "Jorgenmj", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  { use: uses[3], title: "Ang Kep Nam Huai San - Asian palmyra palm (MGK20549)", href: "https://commons.wikimedia.org/wiki/File:Ang_Kep_Nam_Huai_San_-_Asian_palmyra_palm_(MGK20549).jpg", author: "Markus G. Klötzer", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
+
 /** Terms quote the live plan prices, so they are built per request from public.plans. */
 export function termsContent(prices: PlanPrices) {
 const basicEn = formatPlanPrice(prices.basic, "en");
@@ -422,6 +434,13 @@ const termsEn: LegalDoc = {
         "We may update these terms. We will update the date at the top and tell hosts about significant changes by email or in the app.",
       ],
     },
+    {
+      heading: "Photo credits",
+      body: [
+        "The Khmer Heritage design uses these photos from Wikimedia Commons. We cropped, cut out and recoloured them. Our edited versions of the CC BY-SA photos are available under the same licences.",
+        { credits: photoCredits(["Golden shower flowers and petals", "Carved kbach on the gates, frame and seal", "Wood grain", "Sugar palm at sunset"]) },
+      ],
+    },
   ],
 };
 
@@ -515,6 +534,13 @@ const termsKm: LegalDoc = {
       heading: "ការផ្លាស់ប្ដូរលក្ខខណ្ឌ",
       body: [
         "យើងអាចធ្វើបច្ចុប្បន្នភាពលក្ខខណ្ឌទាំងនេះ។ យើងនឹងកែកាលបរិច្ឆេទនៅខាងលើ ហើយជូនដំណឹងដល់ម្ចាស់កម្មវិធីអំពីការផ្លាស់ប្ដូរសំខាន់ៗ តាមអ៊ីមែល ឬក្នុងកម្មវិធី។",
+      ],
+    },
+    {
+      heading: "ប្រភពរូបថត",
+      body: [
+        "គំរូ «មរតកខ្មែរ» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons។ យើងបានកាត់ និងកែពណ៌រូបទាំងនេះ។ រូប CC BY-SA ដែលយើងបានកែ អាចប្រើបានក្រោមអាជ្ញាប័ណ្ណដដែល។",
+        { credits: photoCredits(["ផ្ការាជព្រឹក្ស និងត្របកផ្កា", "ចម្លាក់ក្បាច់លើទ្វារ ស៊ុម និងត្រា", "សាច់ឈើ", "ដើមត្នោតពេលថ្ងៃលិច"]) },
       ],
     },
   ],

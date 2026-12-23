@@ -1,0 +1,112 @@
+/*
+ * Khmer Heritage's RSVP and gift sheets: silk-cream stationery with a double
+ * gold rule inside its edge, dark ink, emerald for the one strong action and
+ * for chosen answers, gold for quiet ones. The shared sheets are drawn in the
+ * light tone; this restyles them (the panel carries data-design="khmer-heritage").
+ */
+[data-design="khmer-heritage"] {
+  padding-top: 54px;
+  color: #30251c;
+  border-top: 1px solid rgb(180 147 81 / 75%);
+  background:
+    radial-gradient(120% 40% at 50% 0%, rgb(255 253 246 / 95%), transparent 70%),
+    linear-gradient(#fbf6e9, #f7eedb);
+  box-shadow: inset 0 0 0 4px #fbf6e9, inset 0 0 0 5px rgb(180 147 81 / 40%), 0 -18px 50px rgb(16 46 39 / 32%);
+
+  & [data-sheet-handle] { display: none; }
+
+  & h2 {
+    flex: 1;
+    padding-left: 44px;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 400;
+    font-style: italic;
+    color: #123f35;
+  }
+  & h2:lang(km) { font-family: var(--font-moul); font-size: 17px; font-style: normal; line-height: 1.9; }
+
+  & [data-sheet-close] {
+    border: 1px solid rgb(180 147 81 / 75%);
+    background: #fbf6e9;
+    color: #30251c;
+  }
+  & [data-sheet-close]:focus-visible { outline: 2px solid #174e40; outline-offset: 2px; }
+
+  & label { color: #7d5f27; }
+  & .text-ink-soft, & .text-charcoal { color: #30251c; }
+  & .text-muted { color: rgb(48 37 28 / 72%); }
+
+  & input, & textarea {
+    border-color: rgb(180 147 81 / 55%);
+    background: #fffdf6;
+    color: #30251c;
+  }
+  & input:focus, & textarea:focus { border-color: #174e40; box-shadow: 0 0 0 3px rgb(23 78 64 / 18%); }
+
+  /* Coming / can't come: parchment tiles; the chosen one pale jade with an emerald edge. Steppers in emerald. */
+  & [role="group"] > button {
+    border-color: rgb(180 147 81 / 45%);
+    background: #fffdf6;
+    color: #30251c;
+  }
+  & [role="group"] > button[aria-pressed="true"] {
+    border-color: #174e40;
+    background: #e3eee8;
+    color: #123f35;
+    box-shadow: inset 0 0 0 1px #174e40;
+  }
+  & .text-maroon { color: #174e40; }
+  /* Errors in the design's traditional red, which reads on parchment. */
+  & [role="alert"], & p[id$="-err"] { color: #842d32; }
+  & .bg-rose-soft { background: #f6e4e0; }
+
+  /* The strong action (send, save the QR): emerald with a gold inner line, rounded like the bar's button. */
+  & .bg-maroon, & button[type="submit"] {
+    border-radius: 999px;
+    background: linear-gradient(165deg, #285947, #123f35);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgb(210 180 119 / 55%), 0 8px 18px -10px rgb(16 46 39 / 70%);
+  }
+  & .bg-maroon:hover, & button[type="submit"]:hover { filter: brightness(1.1); }
+  /* Quiet actions: parchment with a gold or emerald edge. */
+  & .bg-gold { border: 1px solid #b49351; border-radius: 999px; background: #fbf6e9; color: #123f35; }
+  & .border-maroon { border-color: #174e40; border-radius: 999px; color: #174e40; }
+  & .bg-ivory { background: #f7eedb; }
+  & .bg-gold-soft { background: #f1e5c6; color: #30251c; }
+
+  /* The gift KHQR's card sits inside the teak frame on plain white, its quiet zone untouched. */
+  & .bg-ivory.p-3 { box-shadow: 0 0 0 1px rgb(180 147 81 / 65%); background: #fff; }
+
+  /* Thank you: the gilded kbach rosette settles into place (instead of the stock flower). */
+  & [role="status"] .size-\[84px\] {
+    position: relative;
+    background: radial-gradient(circle at 50% 42%, #174e40, #123f35 70%);
+    box-shadow: 0 0 0 1px #b49351, 0 0 0 4px #fbf6e9, 0 0 0 5px rgb(180 147 81 / 55%), 0 12px 26px -10px rgb(16 46 39 / 45%);
+  }
+  & [role="status"] .size-\[84px\] > svg { opacity: 0; }
+  & [role="status"] .size-\[84px\]::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    background: center / cover no-repeat url("/templates/khmer-heritage/kbach-rosette.webp");
+    box-shadow: 0 2px 4px rgb(10 4 2 / 45%);
+    animation: kh-rosette-settle 1.2s cubic-bezier(0.33, 0, 0.15, 1) 0.2s both;
+  }
+}
+
+@keyframes kh-rosette-settle {
+  from { transform: scale(0.7) rotate(-35deg); opacity: 0; }
+  to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* On wide screens the sheet is a centred card: round all corners to match. */
+@media (min-width: 640px) {
+  [data-design="khmer-heritage"] { border: 1px solid rgb(180 147 81 / 75%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-design="khmer-heritage"] [role="status"] .size-\[84px\]::after { animation: none; }
+}

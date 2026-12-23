@@ -70,9 +70,10 @@ export type Template = {
  * "modern-minimal": large type, white space, a huge Khmer day numeral, hairline dividers, almost no ornament.
  * "sapphire-night": a moonlit night sky with drifting sapphire light and star dust, gold flourishes, ivory panels in crested gold frames (Sapphire Night).
  * "ocean-vows": a tropical shore from morning to sunset, white silk that parts on a mother-of-pearl seal, the couple in a pearl arch, pearl stationery chapters and real white hibiscus petals (Ocean Vows).
+ * "khmer-heritage": royal Cambodian heritage: carved teak gates with real kbach panels that swing open on a gold seal, a courtyard of emerald silk under golden shower (Cassia fistula), the couple under a carved Khmer gable, parchment chapters bound in silk, a golden sunset over the rice fields (Khmer Heritage).
  * "angkor-dusk": a photograph of Angkor Wat at dusk reflected in its moat, real pink lotuses that bloom, a carved Apsara lintel, the gallery as a walk through temple gateways, night and real stars falling as the page scrolls (Angkor Dusk).
  */
-export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows"] as const;
+export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage"] as const;
 export type TemplateLayout = (typeof TEMPLATE_LAYOUTS)[number];
 
 const t = (
@@ -99,6 +100,8 @@ export const templates: Template[] = [
   t("sapphire", "រាត្រីត្បូងនីល", "Sapphire Night", "engagement", "premium", "#0E1F3A", "#F6EBD0", "#C9A24B", "#2B2B2B", "sapphire-night"),
   t("ocean", "សច្ចាស្នេហ៍មាត់សមុទ្រ", "Ocean Vows", "wedding", "premium", "#FCFBF7", "#123F4B", "#247C80", "#FFFFFF", "ocean-vows"),
   t("ocean-engagement", "សច្ចាស្នេហ៍មាត់សមុទ្រ", "Ocean Vows", "engagement", "premium", "#FCFBF7", "#123F4B", "#247C80", "#FFFFFF", "ocean-vows"),
+  t("heritage", "មរតកខ្មែរ", "Khmer Heritage", "wedding", "premium", "#F7EEDB", "#30251C", "#174E40", "#FFFFFF", "khmer-heritage"),
+  t("heritage-engagement", "មរតកខ្មែរ", "Khmer Heritage", "engagement", "premium", "#F7EEDB", "#30251C", "#174E40", "#FFFFFF", "khmer-heritage"),
 ];
 
 export type ScheduleItem = { id?: string; time: string; titleKm: string; titleEn: string };

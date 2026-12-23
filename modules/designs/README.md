@@ -16,6 +16,7 @@ One folder per design. A **design** is the look of an invitation: its page, orna
 | `sapphire-night` | ✓ | ✓ | Sapphire Night |
 | `angkor-dusk` | ✓ | | Angkor Dusk |
 | `ocean-vows` | ✓ | ✓ | Ocean Vows (one template per event type: `ocean`, `ocean-engagement`) |
+| `khmer-heritage` | ✓ | ✓ | Khmer Heritage (one template per event type: `heritage`, `heritage-engagement`) |
 
 Keep this table in step with each design's `eventTypes`.
 
@@ -44,7 +45,7 @@ The pages are listed in `layouts.tsx`, apart from `registry.ts`, so screens that
 - A design's files import shared blocks from `@/modules/guest/components/sections`, `islands` and `reveal`, and its own files with `./`. They never import another design's folder.
 - Shared files (`GuestShell`, `opening/Doors`, `sheets/`, `BottomSheet`, `sections/`) never check a design's id. A design that needs different doors says so in its manifest's `doors`; a different bar, sheets or QR frame in `chrome`.
 - A manifest is read on the server too, so `index.ts`, `Thumb.tsx` and `Doors.tsx` have no `"use client"`. A piece that needs the browser (motion, state) goes in its own `"use client"` file, like `pavilion/DoorsCanopy.tsx`.
-- **Every design has its own flower**, a real photograph cut out (not a drawn icon), used for its falling petals and doors. Never reuse another design's flower. Images go in `public/templates/<id>/`, with their source and licence in the design's `README.md`. Taken so far: blue water lily (`sapphire-night`), pink sacred lotus (`angkor-dusk`), cherry blossom (`pavilion`, cut from its own painted cover art rather than a photo, see its README), rumdul (`gilded-card`), white hibiscus (`ocean-vows`) and champei (the shared error and "ended" pages, `public/guest/`).
+- **Every design has its own flower**, a real photograph cut out (not a drawn icon), used for its falling petals and doors. Never reuse another design's flower. Images go in `public/templates/<id>/`, with their source and licence in the design's `README.md`. A photo whose licence asks for credit (CC BY, CC BY-SA) is also listed in `photoCredits` in `modules/legal/content.ts`, shown on `/terms`. Taken so far: blue water lily (`sapphire-night`), pink sacred lotus (`angkor-dusk`), cherry blossom (`pavilion`, cut from its own painted cover art rather than a photo, see its README), rumdul (`gilded-card`), white hibiscus (`ocean-vows`), golden shower, Cassia fistula (`khmer-heritage`) and champei (the shared error and "ended" pages, `public/guest/`).
 - Event wording (titles, the invitation sentence, labels) comes from `lib/event-types.ts`; never write `eventType === "wedding" ? … : …`.
 - Every layout keeps the `data-preview-section` markers (`card`, `schedule`, `gallery`, `venue`) so the editor's preview can scroll to them.
 - Khmer text needs a line height of at least 1.6.

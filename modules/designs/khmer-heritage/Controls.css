@@ -1,0 +1,32 @@
+/*
+ * Khmer Heritage's top-right controls: the KH/EN switch as a small parchment
+ * plaque edged in gold (the chosen language in emerald), and the music button
+ * as a gold medallion with an emerald centre. It never spins: while the song
+ * plays only the soft arcs beside the note breathe (theme.css).
+ */
+[data-guest-controls="khmer-heritage"] {
+  & > [role="group"] {
+    border: 1px solid rgb(180 147 81 / 75%);
+    background: rgb(251 246 233 / 92%);
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 0 2px rgb(251 246 233 / 90%), inset 0 0 0 3px rgb(180 147 81 / 30%), 0 6px 16px rgb(48 37 28 / 18%);
+  }
+  & > [role="group"] button { color: #30251c; }
+  & > [role="group"] button[aria-pressed="true"] {
+    background: linear-gradient(165deg, #285947, #123f35);
+    color: #e5d09a;
+    box-shadow: inset 0 0 0 1px rgb(210 180 119 / 55%);
+  }
+  & button:focus-visible { outline: 2px solid #174e40; outline-offset: 2px; }
+
+  /* The medallion: a turned gold rim with a bead line, and an emerald centre. */
+  & > button {
+    color: #e5d09a;
+    background:
+      radial-gradient(circle at 50% 50%, #174e40 0 13px, #0d2f27 13.5px 14.5px, transparent 15px),
+      radial-gradient(circle at 50% 50%, transparent 0 17px, rgb(255 246 214 / 70%) 17.5px 18px, transparent 18.5px),
+      conic-gradient(from 210deg, #8e6c2c, #e2c681, #b08d45, #fff1c6, #9b7a36, #d8bd7c, #8e6c2c);
+    box-shadow: 0 0 0 1px #6e5222, 0 6px 16px rgb(48 37 28 / 28%);
+    backdrop-filter: none;
+  }
+}

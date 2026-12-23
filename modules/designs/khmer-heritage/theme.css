@@ -1,0 +1,113 @@
+/*
+ * Khmer Heritage's ambient motion: golden shower swaying in a breeze, morning
+ * light through the courtyard, dust in the sunbeams, golden petals. Transform
+ * and opacity only, slow cycles (8–25 s), paused off screen or in a hidden tab
+ * (data-kh-paused), and nothing moves for "reduce motion".
+ */
+
+/* The gates' seam: a dark joint between the two teak leaves instead of the accent line. */
+button:has(.kh-gate) > span { border-color: #160903 !important; }
+
+/* Golden shower hanging from a beam, moving in a light breeze (pivots at the top). */
+.kh-sway {
+  transform-origin: 50% 0;
+  animation: kh-sway 9s ease-in-out infinite alternate;
+}
+.kh-sway-b { animation-duration: 11.5s; animation-delay: -4s; }
+@keyframes kh-sway {
+  0% { transform: rotate(-1.2deg) skewX(0deg); }
+  50% { transform: rotate(0.9deg) skewX(-0.8deg); }
+  100% { transform: rotate(-0.4deg) skewX(0.5deg); }
+}
+/* A mirrored spray keeps its mirror while it sways. */
+.kh-sway-flip {
+  transform-origin: 50% 0;
+  animation: kh-sway-flip 10.5s ease-in-out infinite alternate;
+}
+@keyframes kh-sway-flip {
+  0% { transform: scaleX(-1) rotate(-1deg); }
+  50% { transform: scaleX(-1) rotate(1.1deg) skewX(0.6deg); }
+  100% { transform: scaleX(-1) rotate(-0.3deg); }
+}
+
+/* Morning sunbeams slanting through the carved wood, drifting very slowly. */
+.kh-rays {
+  background: repeating-linear-gradient(115deg, transparent 0 7%, rgb(255 236 196 / 14%) 9%, transparent 12% 19%, rgb(255 236 196 / 9%) 21%, transparent 24% 31%);
+  mask-image: linear-gradient(200deg, #000 10%, transparent 75%);
+  mix-blend-mode: screen;
+  animation: kh-rays 18s ease-in-out infinite alternate;
+}
+@keyframes kh-rays {
+  from { transform: translateX(-4%); opacity: 0.55; }
+  to { transform: translateX(4%); opacity: 1; }
+}
+
+/* Dust turning in a sunbeam. */
+.kh-mote {
+  animation: kh-mote var(--dur, 11s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes kh-mote {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  20% { opacity: var(--alpha, 0.8); }
+  80% { opacity: var(--alpha, 0.8); }
+  100% { transform: translate3d(var(--dx, 10px), -42px, 0); opacity: 0; }
+}
+
+/* The seal's invitation to tap: a fine gold ring breathing out from it. */
+.kh-seal-hint { animation: kh-hint 3.4s ease-out infinite; }
+@keyframes kh-hint {
+  0% { transform: scale(0.94); opacity: 0.75; }
+  70%, 100% { transform: scale(1.32); opacity: 0; }
+}
+
+/* Light passing across gold: on the seal when it is tapped, now and then on the crest. */
+.kh-sheen {
+  background: linear-gradient(100deg, transparent 35%, rgb(255 246 214 / 75%) 50%, transparent 65%);
+  mix-blend-mode: soft-light;
+  transform: translateX(-120%);
+}
+.kh-sheen-once { animation: kh-sheen 0.75s cubic-bezier(0.3, 0, 0.2, 1) both; }
+/* While waiting: one slow pass every nine seconds. */
+.kh-sheen-idle { animation: kh-sheen-idle 9s cubic-bezier(0.4, 0, 0.2, 1) 2s infinite; }
+@keyframes kh-sheen {
+  0% { transform: translateX(-120%); }
+  60%, 100% { transform: translateX(120%); }
+}
+@keyframes kh-sheen-idle {
+  0%, 82% { transform: translateX(-120%); }
+  96%, 100% { transform: translateX(120%); }
+}
+
+/* Golden shower petals drifting down. */
+.kh-petal {
+  position: absolute;
+  top: -6%;
+  animation: kh-fall var(--dur, 16s) linear var(--delay, 0s) infinite;
+  will-change: transform;
+}
+.kh-petal > img { animation: kh-tumble var(--spin, 6s) ease-in-out infinite alternate; }
+@keyframes kh-fall {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  8% { opacity: var(--alpha, 0.95); }
+  85% { opacity: var(--alpha, 0.95); }
+  100% { transform: translate3d(var(--drift, 40px), 112vh, 0); opacity: 0; }
+}
+@keyframes kh-tumble {
+  from { transform: rotate(-30deg) rotateX(0deg); }
+  to { transform: rotate(40deg) rotateX(60deg); }
+}
+[data-kh-paused] .kh-petal, [data-kh-paused] .kh-petal > img, [data-kh-paused] .kh-mote, [data-kh-paused] .kh-rays, [data-kh-paused] .kh-sway, [data-kh-paused] .kh-sway-flip { animation-play-state: paused; }
+
+/* The music mark's arcs, breathing while the song plays. */
+.kh-music-arcs { animation: kh-arcs 1.8s ease-in-out infinite; }
+@keyframes kh-arcs {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kh-sway, .kh-sway-b, .kh-rays, .kh-mote, .kh-seal-hint, .kh-sheen-once, .kh-sheen-idle, .kh-music-arcs { animation: none; }
+  .kh-sway-flip { animation: none; transform: scaleX(-1); }
+  .kh-mote { opacity: 0; }
+  .kh-petal { display: none; }
+}
