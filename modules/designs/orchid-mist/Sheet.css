@@ -1,0 +1,81 @@
+/*
+ * Orchid Mist's RSVP and gift sheets: a page of the guest book. Orchid white,
+ * evergreen ink, writing lines instead of boxes for the text fields, one strong
+ * green action. The shared sheets are drawn in the light tone; this restyles
+ * them (the panel carries data-design="orchid-mist").
+ */
+[data-design="orchid-mist"] {
+  padding-top: 26px;
+  color: #1c352b;
+  background: linear-gradient(#fcfcf8, #f8f7f2);
+  box-shadow: 0 -18px 50px rgb(28 53 43 / 30%);
+
+  & [data-sheet-handle] { background: #b4c6b2; }
+
+  & h2 {
+    position: relative;
+    padding-left: 88px;
+    font-family: var(--font-serif);
+    font-size: 27px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.2;
+    color: #244936;
+  }
+  & h2:lang(km) { font-family: var(--font-moul); font-size: 18px; font-style: normal; line-height: 1.9; }
+
+  & [data-sheet-close] { background: #e7eeea; color: #1c352b; }
+  & [data-sheet-close]:focus-visible { outline: 2px solid #365b46; outline-offset: 2px; }
+
+  & label { color: #1c352b; }
+  & .text-ink-soft, & .text-charcoal { color: #1c352b; }
+  & .text-muted { color: #4e715d; }
+
+  & input, & textarea {
+    border: 0;
+    border-bottom: 1.5px solid #91ab92;
+    border-radius: 6px 6px 0 0;
+    background: rgb(231 238 234 / 55%);
+    color: #1c352b;
+  }
+  & input::placeholder, & textarea::placeholder { color: #55705f; }
+  & input:focus, & textarea:focus { border-color: #365b46; background: #e7eeea; box-shadow: 0 1px 0 #365b46; outline: none; }
+
+  /* Coming / can't come, and the steppers. */
+  & [role="group"] > button { border-color: #91ab92; background: #fcfcf8; color: #1c352b; }
+  & [role="group"] > button[aria-pressed="true"] { border-color: #365b46; background: #d7e3d9; color: #1c352b; box-shadow: inset 0 0 0 1px #365b46; }
+  & .text-maroon { color: #365b46; }
+  & [role="alert"], & p[id$="-err"] { color: #8c3b34; }
+  & .bg-rose-soft { background: #f3e4de; }
+
+  & .bg-maroon, & button[type="submit"] { border-radius: 999px; background: #365b46; color: #fff; }
+  & .bg-maroon:hover, & button[type="submit"]:hover { background: #244936; }
+  & .bg-gold { border: 1px solid #91ab92; border-radius: 999px; background: #fcfcf8; color: #244936; }
+  & .border-maroon { border-color: #365b46; border-radius: 999px; color: #365b46; }
+  & .bg-ivory { background: #f5f1e7; }
+  & .bg-gold-soft { background: #d7e3d9; color: #1c352b; }
+
+  /* The gift KHQR's card stays plain white, its quiet zone untouched. */
+  & .bg-ivory.p-3 { background: #fff; }
+
+  /* Thank you: the orchid opens (instead of the stock flower). */
+  & [role="status"] .size-\[84px\] { position: relative; background: #e7eeea; }
+  & [role="status"] .size-\[84px\] > svg { opacity: 0; }
+  & [role="status"] .size-\[84px\]::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    background: center / contain no-repeat url("/templates/orchid-mist/orchid-bloom.webp");
+    filter: drop-shadow(0 5px 5px rgb(28 53 43 / 28%));
+    animation: om-open 1.1s cubic-bezier(0.22, 0.61, 0.2, 1) 0.15s both;
+  }
+}
+
+@keyframes om-open {
+  from { transform: scale(0.35) rotate(-18deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-design="orchid-mist"] [role="status"] .size-\[84px\]::after { animation: none; }
+}

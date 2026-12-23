@@ -335,6 +335,14 @@ const photoCredits = (uses: [string, string, string, string]): PhotoCredit[] => 
   { use: uses[3], title: "Ang Kep Nam Huai San - Asian palmyra palm (MGK20549)", href: "https://commons.wikimedia.org/wiki/File:Ang_Kep_Nam_Huai_San_-_Asian_palmyra_palm_(MGK20549).jpg", author: "Markus G. Klötzer", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
 ];
 
+/** The same for the Orchid Mist design's flowers and leaves (modules/designs/orchid-mist/README.md). */
+const orchidPhotoCredits = (uses: [string, string, string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "Orchidee (phalaenopsis) (actm) 03", href: "https://commons.wikimedia.org/wiki/File:Orchidee_(phalaenopsis)_(actm)_03.jpg", author: "Agnes Monkelbaan", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[1], title: "Phalaenopsis white cultivar 1", href: "https://commons.wikimedia.org/wiki/File:Phalaenopsis_white_cultivar_1.jpg", author: "Ianaré Sévi", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  { use: uses[2], title: "Phalaenopsis c.v. orchid", href: "https://commons.wikimedia.org/wiki/File:Phalaenopsis_c.v._orchid_(49376467972).jpg", author: "geoff mckay", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
+  { use: uses[3], title: "Eucalyptus Cinerea", href: "https://commons.wikimedia.org/wiki/File:Eucalyptus_Cinerea_(40335349065).jpg", author: "Steve McDonald", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
+];
+
 /** Terms quote the live plan prices, so they are built per request from public.plans. */
 export function termsContent(prices: PlanPrices) {
 const basicEn = formatPlanPrice(prices.basic, "en");
@@ -439,6 +447,8 @@ const termsEn: LegalDoc = {
       body: [
         "The Khmer Heritage design uses these photos from Wikimedia Commons. We cropped, cut out and recoloured them. Our edited versions of the CC BY-SA photos are available under the same licences.",
         { credits: photoCredits(["Golden shower flowers and petals", "Carved kbach on the gates, frame and seal", "Wood grain", "Sugar palm at sunset"]) },
+        "The Orchid Mist design uses these photos from Wikimedia Commons, edited and shared in the same way.",
+        { credits: orchidPhotoCredits(["Cascade of white orchids and orchid bud", "Cluster of white orchids", "Single orchid, petals and the wax seal's flower", "Eucalyptus leaves and their shadow"]) },
       ],
     },
   ],
@@ -541,6 +551,8 @@ const termsKm: LegalDoc = {
       body: [
         "គំរូ «មរតកខ្មែរ» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons។ យើងបានកាត់ និងកែពណ៌រូបទាំងនេះ។ រូប CC BY-SA ដែលយើងបានកែ អាចប្រើបានក្រោមអាជ្ញាប័ណ្ណដដែល។",
         { credits: photoCredits(["ផ្ការាជព្រឹក្ស និងត្របកផ្កា", "ចម្លាក់ក្បាច់លើទ្វារ ស៊ុម និងត្រា", "សាច់ឈើ", "ដើមត្នោតពេលថ្ងៃលិច"]) },
+        "គំរូ «អ័រគីដេក្នុងអ័ព្ទ» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកែ និងចែករំលែកតាមរបៀបដូចគ្នា។",
+        { credits: orchidPhotoCredits(["ទងផ្កាអ័រគីដេស និងក្រពុំ", "បាច់ផ្កាអ័រគីដេស", "ផ្កាអ័រគីដេមួយទង ត្របកផ្កា និងផ្កាលើត្រាក្រមួន", "ស្លឹកអឺកាលីបទូស និងស្រមោលស្លឹក"]) },
       ],
     },
   ],

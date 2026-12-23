@@ -1,0 +1,77 @@
+/*
+ * Orchid Mist's ambient motion: mist drifting through the conservatory, orchids
+ * moving on their stems, a petal now and then. Transform and opacity only, slow
+ * cycles, paused off screen or in a hidden tab (data-om-paused), and nothing
+ * moves for "reduce motion".
+ */
+
+/* The gate is open ironwork: no accent line down the seam. */
+button:has(.om-gate) > span { border-color: transparent !important; }
+
+/* Handmade cotton paper as a nine-slice, so its deckled edges keep their size however long the text is. */
+.om-paper {
+  border: 14px solid transparent;
+  border-image: url("/templates/orchid-mist/cotton-paper.webp") 40 fill / 14px / 0 stretch;
+  filter: drop-shadow(0 1px 1px rgb(28 53 43 / 14%)) drop-shadow(0 18px 26px rgb(28 53 43 / 13%));
+}
+
+/* Translucent vellum laid over whatever is beneath it. */
+.om-vellum {
+  background: linear-gradient(170deg, rgb(252 252 248 / 84%), rgb(245 247 242 / 70%));
+  backdrop-filter: blur(7px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 70%), 0 0 0 1px rgb(78 113 93 / 10%), 0 12px 26px -16px rgb(28 53 43 / 35%);
+}
+
+/* Mist: two banks drifting at different speeds. */
+.om-mist {
+  position: absolute;
+  background: url("/templates/orchid-mist/mist.webp") center / 100% 100% no-repeat;
+  animation: om-mist var(--dur, 34s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes om-mist {
+  from { transform: translate3d(-7%, 0, 0) scale(1); }
+  to { transform: translate3d(7%, -3%, 0) scale(1.08); }
+}
+
+/* Orchids on a long stem: they nod from where the stem is held. */
+.om-nod { transform-origin: var(--at, 0 20%); animation: om-nod var(--dur, 10s) ease-in-out var(--delay, 0s) infinite alternate; }
+@keyframes om-nod {
+  0% { transform: rotate(-1deg); }
+  55% { transform: rotate(0.9deg) translateY(1px); }
+  100% { transform: rotate(-0.3deg); }
+}
+
+/* The seal's invitation to tap: a soft ring of light breathing out from the wax. */
+.om-hint { animation: om-hint 3.6s ease-out infinite; }
+@keyframes om-hint {
+  0% { transform: scale(0.96); opacity: 0.8; }
+  75%, 100% { transform: scale(1.38); opacity: 0; }
+}
+
+/* Orchid petals drifting down. */
+.om-petal {
+  position: absolute;
+  top: -6%;
+  animation: om-fall var(--dur, 18s) linear var(--delay, 0s) infinite;
+}
+.om-petal > img { animation: om-tumble var(--spin, 7s) ease-in-out infinite alternate; }
+@keyframes om-fall {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  8%, 82% { opacity: var(--alpha, 0.9); }
+  100% { transform: translate3d(var(--drift, 40px), 108vh, 0); opacity: 0; }
+}
+@keyframes om-tumble {
+  from { transform: rotate(-35deg) rotateX(0deg); }
+  to { transform: rotate(30deg) rotateX(55deg); }
+}
+
+/* The light round the pressed orchid, breathing while the song plays. */
+.om-music-arcs { animation: om-arcs 2s ease-in-out infinite; }
+@keyframes om-arcs { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+[data-om-paused] :is(.om-mist, .om-nod, .om-petal, .om-petal > img) { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .om-mist, .om-nod, .om-hint, .om-music-arcs { animation: none; }
+  .om-petal { display: none; }
+}

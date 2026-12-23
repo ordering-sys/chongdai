@@ -11,6 +11,7 @@ import { sapphireNight } from "./sapphire-night";
 import { angkorDusk } from "./angkor-dusk";
 import { oceanVows } from "./ocean-vows";
 import { khmerHeritage } from "./khmer-heritage";
+import { orchidMist } from "./orchid-mist";
 
 /**
  * Every invitation design, by id (`theme.layout` in the templates table).
@@ -29,6 +30,7 @@ export const DESIGNS = {
   "angkor-dusk": angkorDusk,
   "ocean-vows": oceanVows,
   "khmer-heritage": khmerHeritage,
+  "orchid-mist": orchidMist,
 } satisfies Record<TemplateLayout, DesignManifest>;
 
 export function getDesign(id: TemplateLayout): DesignManifest {
