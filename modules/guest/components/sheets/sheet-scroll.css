@@ -1,0 +1,15 @@
+/*
+ * The reply and gift sheets' scrollbar on computers: a slim line, clear of the rounded
+ * corners, in the template's own colour (`sheetScroll` in sheet-theme.ts). A design can
+ * set its own `--sheet-scroll` on the panel. Phones keep the one that fades by itself.
+ */
+@media (pointer: fine) {
+  .sheet-scroll, .sheet-scroll textarea {
+    &::-webkit-scrollbar { width: 13px; }
+    &::-webkit-scrollbar-track { margin-block: 20px; background: transparent; }
+    &::-webkit-scrollbar-thumb { border: 4px solid transparent; border-radius: 99px; background: var(--sheet-scroll) content-box; }
+    &::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--sheet-scroll) 72%, currentColor); }
+    @supports not selector(::-webkit-scrollbar) { scrollbar-width: thin; scrollbar-color: var(--sheet-scroll) transparent; }
+  }
+  .sheet-scroll textarea::-webkit-scrollbar-track { margin-block: 6px; }
+}

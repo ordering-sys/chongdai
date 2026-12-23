@@ -1,4 +1,6 @@
+import "./sheet-scroll.css";
 import { inputClass } from "@/components/ui/field";
+import type { Template } from "@/lib/mock-data";
 
 /** Colours of the RSVP and gift sheets: the app's light sheet, or navy and gold (a design's `chrome.tone`). */
 export const SHEET_LIGHT = {
@@ -29,7 +31,13 @@ export type SheetTheme = typeof SHEET_LIGHT;
  * A design's own sheet look (`chrome.sheet`): its id is set as `data-design` on the
  * panel for the design's stylesheet, plus ornaments and a close mark of its own.
  */
-export type SheetLook = { design: string; Decor?: React.ComponentType; CloseIcon?: React.ComponentType };
+export type SheetLook = { design: string; Decor?: React.ComponentType; CloseIcon?: React.ComponentType; copyQr?: boolean };
 
 /** The sheet colours for a design's `chrome.tone`. */
 export const sheetTheme = (navy: boolean): SheetTheme => (navy ? SHEET_NAVY : SHEET_LIGHT);
+
+/**
+ * The sheets' scrollbar colour (`--sheet-scroll`): the template's accent, or its main colour on a
+ * light sheet when the accent is a pale one (those take dark text on their buttons).
+ */
+export const sheetScroll = ({ accent, bg, ctaFg }: Template["theme"], navy: boolean) => (navy || ctaFg.toUpperCase() === "#FFFFFF" ? accent : bg);

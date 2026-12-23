@@ -13,11 +13,13 @@ import { addView, markGuestOpened } from "@/lib/store";
 import { type InvitedGuest } from "@/modules/guest/lib/greeting";
 import { guestContent } from "@/modules/guest/content";
 import { OPEN_SHEET_EVENT, type GuestSheet } from "@/modules/guest/lib/open-sheet";
+import { SKIP_OPENING_EVENT } from "@/modules/guest/lib/skip-opening";
 import { DoorsOpenContext, GuestPageContext } from "./reveal";
 import { Doors } from "./opening/Doors";
 import { PlainCover } from "./opening/PlainCover";
 import { GiftSheet } from "./sheets/GiftSheet";
 import { RsvpSheet } from "./sheets/RsvpSheet";
+import { sheetScroll } from "./sheets/sheet-theme";
 import { useMusic } from "@/modules/guest/hooks/useMusic";
 import { useSmoothScroll } from "@/modules/guest/hooks/useSmoothScroll";
 import { getDesign } from "@/modules/designs/registry";
@@ -93,16 +95,27 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
   const sequence = openingAnimation ? spec?.opening : undefined;
   const stopOpening = useRef<() => void>(undefined);
   useEffect(() => () => stopOpening.current?.(), []);
+  // Set only while the doors are opening, so a design's "skip" can end it early (skipOpening).
+  const finishOpening = useRef<() => void>(undefined);
+  useEffect(() => {
+    const onSkip = () => finishOpening.current?.();
+    window.addEventListener(SKIP_OPENING_EVENT, onSkip);
+    return () => window.removeEventListener(SKIP_OPENING_EVENT, onSkip);
+  }, []);
 
   function openDoors() {
     setDoors("opening");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const seconds = reduced || !openingAnimation ? 0 : sequence?.total ?? (spec?.hinged ? 2.3 : 1);
-    const timer = window.setTimeout(() => {
+    const finish = () => {
+      window.clearTimeout(timer);
+      finishOpening.current = undefined;
       setDoors("gone");
       // The cover button disappears; move focus to the invitation so it isn't lost.
       requestAnimationFrame(() => document.getElementById("invitation")?.focus());
-    }, seconds * 1000);
+    };
+    const timer = window.setTimeout(finish, seconds * 1000);
+    finishOpening.current = finish;
     // Keep both audio starts inside the tap and respect the host's music settings.
     const audible = hasMusic && !inv.musicMutedDefault;
     if (audible) music.play(reduced ? 0 : sequence?.total);
@@ -143,10 +156,11 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
         background: template.theme.bg.toUpperCase() === "#FFFFFF" ? `${template.theme.accent}14` : template.theme.bg,
         // A dark design's own colours for the bar and both sheets (read as --chrome-* by them).
         ...Object.fromEntries(Object.entries(chrome?.palette ?? {}).map(([k, v]) => [`--chrome-${k}`, v])),
+        ...{ "--sheet-scroll": sheetScroll(template.theme, navy) },
       }}
     >
     {chrome?.Backdrop && (
-      <div aria-hidden className="pointer-events-none fixed inset-0">
+      <div aria-hidden className="pointer-events-none fixed inset-0 select-none">
         <chrome.Backdrop />
       </div>
     )}
@@ -211,7 +225,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
       {/* Sticky action bar: slides up right after the doors open. A design with its own bar (`chrome.Bar`) draws all of it. */}
       <motion.div
         className={cn(
-          "fixed inset-x-0 bottom-0 z-20 mx-auto max-w-[480px]",
+          "fixed inset-x-0 bottom-0 z-20 mx-auto max-w-[480px] select-none",
           chrome?.Bar
             ? ""
             : cn("flex gap-2.5 border-t px-4 pt-3 pb-[max(1.125rem,env(safe-area-inset-bottom))]", navy ? "border-gold bg-[var(--chrome-bg,#0E1F3A)]" : "border-line bg-white"),

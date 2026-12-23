@@ -637,6 +637,16 @@
 @keyframes bp-pulse { from { transform: scale(0.6); opacity: 0.95; } to { transform: scale(4.2); opacity: 0; } }
 @keyframes bp-shimmer { 0%, 35% { background-position: 100% 0; } 75%, 100% { background-position: 0% 0; } }
 
+/* An invitation's decorations and buttons are part of the paper: they can't be selected, dragged or
+   copied by accident. Words, photos and the gift QR still can. */
+.guest-one-lang :is(button, img[alt=""], img[aria-hidden="true"], svg[aria-hidden="true"], [aria-hidden="true"] :is(img, svg)) {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* A right click or long press goes to what is behind the picture, so it is not offered for copying. */
+.guest-one-lang :is(img[aria-hidden="true"], [aria-hidden="true"] img) { pointer-events: none; }
+
 /* Guest invitations follow the guest's KH/EN toggle (it sets <html lang>): each
    paired line shows in one language only. `lang-both` (class or data attribute)
    keeps a line in either language (the toggle itself). */

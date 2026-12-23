@@ -5,8 +5,7 @@ main:has(.ad-night) ~ dialog {
     background: var(--chrome-bg);
     border-color: #bd925c;
     box-shadow: inset 0 1px 0 #ffdfaa30;
-    scrollbar-width: thin;
-    scrollbar-color: #bd925c transparent;
+    --sheet-scroll: #bd925c;
   }
   & h2 {
     color: #ffe0aa;

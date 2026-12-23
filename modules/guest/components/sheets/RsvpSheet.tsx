@@ -43,7 +43,7 @@ export function RsvpSheet({ open, onClose, look, ...props }: RsvpProps & { open:
         <BottomSheet open={open} onClose={close} dialogOnDesktop tone={props.navy ? "navy" : "light"}
           design={look?.design} decor={look?.Decor && <look.Decor />} closeIcon={look?.CloseIcon && <look.CloseIcon />}
           title={title} label={c.thanksLabel} closeLabel={c.close}
-          className={props.navy ? "[&_button[type=submit]]:rounded-full [&_button[type=submit]]:bg-linear-to-br [&_button[type=submit]]:from-[#ffe7ae] [&_button[type=submit]]:to-[#d3a24e] [&_textarea]:h-[76px] [&_textarea]:text-base [&_input]:text-base" : undefined}
+          className={cn("sheet-scroll", props.navy && "[&_button[type=submit]]:rounded-full [&_button[type=submit]]:bg-linear-to-br [&_button[type=submit]]:from-[#ffe7ae] [&_button[type=submit]]:to-[#d3a24e] [&_textarea]:h-[76px] [&_textarea]:text-base [&_input]:text-base")}
         >
           {body}
         </BottomSheet>
