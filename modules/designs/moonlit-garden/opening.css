@@ -1,0 +1,203 @@
+/*
+ * The opening. The pond, the waiting light and the couple's portrait are all part
+ * of the page's first section, under clear doors, so nothing is swapped at the end.
+ *
+ * With no doors on screen (previews, the Basic cover, after the opening) the plain
+ * rules apply: the settled section. While Moonlit Garden's own doors are up
+ * (`.mg-cue` inside them), `data-state` on the section is "closed" and then, on the
+ * tap, "open", which plays the sequence once and ends on the settled section.
+ * "sealed" is the closed cover held still, for preview cards and the Basic plan.
+ *
+ * Time line, 2.6 s (GuestShell removes the doors at 2.65 s):
+ * 0-.35 the light lifts, one ring on the water · .35-1.1 it flies to the wisteria,
+ * a few others answer on the far bank · 1.1-1.85 two lights cross under the title,
+ * the names and portrait appear · 1.85-2.6 silver runs along the crescent, then the date.
+ */
+
+@property --mg-sweep { syntax: "<angle>"; inherits: false; initial-value: 260deg; }
+
+.mg-geo {
+  --pw: 100cqw;
+  --ph: max(100cqh, 560px); /* a preview frame's height; on the guest page, the window's (100svh) */
+  /* Where the garden meets its reflection: 56% down the photograph, which is 1.18 screens tall. */
+  --water: calc(var(--ph) * 0.661);
+  /* The portrait, and the crescent's square canvas round it. */
+  --d: min(var(--pw) * 0.68, var(--ph) * 0.335, 300px);
+  --b: calc(var(--d) * 1.25);
+  /* The waiting light. */
+  --ring: clamp(66px, calc(var(--ph) * 0.1), 88px);
+  --ly: calc(var(--ph) * 0.742);
+  /* Where it comes to rest: in the crescent's opening. */
+  --rx: calc(var(--pw) * 0.5 + var(--d) * 0.41);
+  --ry: calc(var(--water) - 14px - var(--d) * 1.1);
+  /* Just under the title. */
+  --ty: calc(84px + var(--ph) * 0.1);
+  --sw: min(var(--pw) * 0.8, var(--ph) * 0.5);
+}
+/* Preview cards bring their own height. */
+.mg-geo-card { --ph: 100cqh; --ring: calc(var(--ph) * 0.1); --ty: calc(var(--ph) * 0.2); }
+
+.mg-hero { isolation: isolate; background: #141a2d; }
+.mg-scene { position: absolute; inset: 0 0 auto; z-index: 0; width: 100%; height: calc(var(--ph) * 1.18); object-fit: cover; object-position: 53% 56%; mask-image: linear-gradient(#000 86%, transparent); }
+/* Quiet areas for type: one behind the title, one on the water for the date. */
+.mg-shade { position: absolute; inset: 0; z-index: 1; background:
+  radial-gradient(ellipse 78% 21% at 50% calc(var(--ph) * 0.14), rgb(24 22 41 / 66%), transparent),
+  radial-gradient(ellipse 90% 15% at 50% calc(var(--ph) * 0.79), rgb(20 24 43 / 62%), transparent); }
+.mg-shade-cover { position: absolute; inset: 0; z-index: 1; opacity: 0; background:
+  radial-gradient(ellipse 74% 27% at 54% calc(var(--ph) * 0.4), rgb(24 22 41 / 78%) 30%, transparent),
+  radial-gradient(ellipse 60% 9% at 50% calc(var(--ph) * 0.83), rgb(20 24 43 / 60%), transparent); }
+
+/* Everything on the water is clipped at the waterline. */
+.mg-pond { position: absolute; inset: var(--water) 0 0; z-index: 2; overflow: hidden; }
+.mg-crescent-water { position: absolute; top: 4px; left: calc(50% - var(--b) * 0.53); width: var(--b); height: calc(var(--b) * 0.42); opacity: 0.4; filter: blur(0.7px); mask-image: linear-gradient(#000, transparent 82%); }
+.mg-crescent-water > img { width: 100%; height: 100%; aspect-ratio: auto; transform: scaleY(-1); }
+.mg-glow { position: absolute; top: calc(var(--ph) * 0.885 - var(--water)); left: 50%; width: 22px; height: calc(var(--ph) * 0.082); margin-left: -11px; opacity: 0; background: radial-gradient(ellipse 50% 50% at 50% 34%, rgb(255 226 160 / 90%), rgb(244 202 118 / 42%) 40%, transparent); mask-image: repeating-linear-gradient(#000 0 3px, rgb(0 0 0 / 38%) 4px 6px, #000 8px); filter: blur(0.8px); }
+.mg-ripple { position: absolute; top: calc(var(--ph) * 0.905 - var(--water)); left: 50%; width: 92px; height: 24px; margin: -12px -46px; border: 1.2px solid rgb(221 229 238 / 75%); border-radius: 50%; opacity: 0; }
+
+.mg-spray { position: absolute; top: 0; z-index: 4; pointer-events: none; transform-origin: 20% 0; }
+.mg-spray > img { display: block; width: 100%; max-width: none; transform-origin: 30% 0; }
+.mg-spray-left { left: calc(var(--sw) * -0.35); width: var(--sw); transform: translate(-21%, -13%); }
+.mg-spray-right { right: calc(var(--sw) * -0.13); width: calc(var(--sw) * 0.56); transform-origin: 80% 0; transform: translate(16%, -26%); }
+
+/* The settled section: title at the top, portrait standing just above the water, the date on it. */
+.mg-upper { display: flex; flex-direction: column; min-height: calc(var(--water) - 14px); padding: calc(4rem + var(--ph) * 0.012) 20px calc(var(--d) * 0.143); }
+.mg-portrait { position: relative; width: var(--d); margin: auto auto 0; }
+.mg-crescent { position: absolute; top: calc(50% - var(--b) * 0.4555); left: calc(50% - var(--b) * 0.53); width: var(--b); height: var(--b); pointer-events: none; }
+.mg-sprig { position: absolute; top: calc(50% - var(--b) * 0.2); left: calc(50% - var(--b) * 0.62); width: calc(var(--b) * 0.3); rotate: 7deg; pointer-events: none; filter: drop-shadow(0 6px 8px rgb(24 22 41 / 50%)); }
+.mg-rest { position: absolute; top: calc(50% - var(--d) * 0.457); left: calc(50% + var(--d) * 0.41); }
+/* A wide photograph keeps its whole width; the crescent stands at its corner instead. */
+.mg-portrait-wide { width: min(var(--pw) * 0.86, 380px); margin-bottom: calc(var(--d) * 0.1); }
+.mg-portrait-wide .mg-crescent { top: auto; bottom: calc(var(--d) * -0.3); left: calc(var(--d) * -0.12); z-index: -1; width: calc(var(--d) * 0.78); height: calc(var(--d) * 0.78); }
+.mg-portrait-wide .mg-sprig { top: auto; bottom: -16%; left: -4%; width: calc(var(--d) * 0.24); }
+.mg-portrait-wide .mg-rest { top: -14px; left: calc(100% - 26px); }
+
+/* The flying lights: one element for each axis, so the path curves. Nothing is left of them once settled. */
+.mg-lead, .mg-second { position: absolute; top: 0; left: 0; z-index: 8; opacity: 0; pointer-events: none; }
+.mg-lead > span, .mg-second > span { display: block; }
+.mg-far { position: absolute; z-index: 3; opacity: 0; scale: 0.42; }
+
+/* The cover: only there while the page is closed. */
+.mg-cover { visibility: hidden; }
+.mg-cover-words { position: absolute; inset-inline: 20px; top: calc(var(--ph) * 0.236); z-index: 6; }
+.mg-tap { position: absolute; z-index: 6; inset-inline: 0; top: calc(var(--ly) - var(--ring) / 2); }
+.mg-ring { display: block; width: var(--ring); height: var(--ring); margin-inline: auto; border: 1.5px solid rgb(221 229 238 / 85%); border-radius: 50%; background: radial-gradient(circle, rgb(244 202 118 / 20%), rgb(24 22 41 / 34%) 62%); box-shadow: 0 0 0 5px rgb(221 229 238 / 14%); }
+
+:is(body:has(.mg-cue) .mg-hero[data-state="closed"], .mg-hero[data-state="sealed"]) {
+  & .mg-cover { visibility: visible; }
+  & .mg-shade-cover { opacity: 1; }
+  & .mg-spray { transform: none; }
+  & .mg-ink, & .mg-portrait, & .mg-crescent-water, & .mg-shade { opacity: 0; }
+  & .mg-lead { opacity: 1; transform: translateX(calc(var(--pw) * 0.5)); }
+  & .mg-lead > span { transform: translateY(var(--ly)); }
+  & .mg-glow { opacity: 0.72; }
+}
+
+/* A phone on its side is shorter than the scene: the words move up and the light waits at the screen's own foot. */
+@media (max-height: 520px) {
+  .mg-geo:not(.mg-geo-card) { --ring: 52px; --ly: calc(100svh - 72px); }
+  .mg-geo:not(.mg-geo-card) .mg-cover-words { top: 4svh; }
+}
+
+/* No accent line down the middle of clear doors. */
+button:has(.mg-cue) > .w-1\/2 { border-color: transparent !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* An evening breeze in the wisteria, while it is on screen (Hero pauses it otherwise). */
+  .mg-spray > img { animation: mg-breeze 9s ease-in-out infinite alternate; }
+  .mg-spray-right > img { animation-duration: 11s; animation-delay: -4s; }
+  [data-paused] .mg-spray > img { animation-play-state: paused; }
+
+  /* Waiting: the light brightens and dims slowly; now and then one answers from the far bank. */
+  body:has(.mg-cue) .mg-hero[data-state="closed"] {
+    & .mg-lead .mg-fly { animation: mg-idle 4.6s ease-in-out infinite; }
+    & .mg-glow { animation: mg-idle-glow 4.6s ease-in-out infinite; }
+    & .mg-far:nth-of-type(1) { animation: mg-idle-far 11s ease-in-out 2s infinite; }
+  }
+
+  body:has(.mg-cue) .mg-hero[data-state="open"] {
+    & .mg-cover { visibility: visible; }
+    & .mg-shade-cover { animation: mg-open-off 0.7s ease 0.35s both; }
+    & .mg-cover-words { animation: mg-open-words 0.55s cubic-bezier(0.4, 0, 0.7, 1) 0.3s both; }
+    & .mg-ring { animation: mg-open-ring 0.4s ease-out both; }
+    & .mg-tap-words { animation: mg-open-off 0.28s ease both; }
+    & .mg-ripple { animation: mg-open-ripple 1.15s cubic-bezier(0.2, 0.6, 0.4, 1) 0.1s both; }
+    & .mg-ripple + .mg-ripple { animation-delay: 0.3s; }
+    & .mg-glow { animation: mg-open-glow 1.1s linear both; }
+    & .mg-lead { animation: mg-open-lead-x 2.6s linear both; }
+    & .mg-lead > span { animation: mg-open-lead-y 2.6s linear both; }
+    & .mg-second { animation: mg-open-second-x 2.6s linear both; }
+    & .mg-second > span { animation: mg-open-second-y 2.6s linear both; }
+    & .mg-far { animation: mg-open-far 1.5s ease-in-out calc(0.45s + var(--i, 0) * 0.22s) both; }
+    & .mg-spray { animation: mg-open-part 1.5s cubic-bezier(0.45, 0, 0.2, 1) 0.45s backwards; }
+    & .mg-shade { animation: mg-open-on 0.7s ease 0.9s both; }
+    & .mg-ink { animation: mg-open-ink 0.55s cubic-bezier(0.2, 0.6, 0.3, 1) calc(1.12s + var(--i, 0) * 0.17s) both; }
+    & .mg-portrait { animation: mg-open-portrait 0.8s cubic-bezier(0.2, 0.6, 0.3, 1) 1.2s both; }
+    & .mg-crescent { animation: mg-open-silver 0.62s cubic-bezier(0.4, 0, 0.3, 1) 1.83s both; mask-image: conic-gradient(from 100deg, transparent calc(242deg - var(--mg-sweep)), #000 calc(260deg - var(--mg-sweep))); }
+    & .mg-sprig { animation: mg-open-on 0.5s ease 1.75s both; }
+    & .mg-crescent-water { animation: mg-open-water 0.6s ease 2s both; }
+    & .mg-date { animation-delay: 2.05s; animation-duration: 0.5s; }
+    & .mg-rest { animation: mg-open-on 0.3s ease 2.2s both; }
+  }
+}
+
+@keyframes mg-breeze { from { transform: rotate(-0.7deg); } to { transform: rotate(0.9deg) translateX(0.5%); } }
+@keyframes mg-idle { 0%, 100% { opacity: 0.74; transform: translateY(2px); } 45% { opacity: 1; transform: translateY(-3px); } }
+@keyframes mg-idle-glow { 0%, 100% { opacity: 0.42; } 45% { opacity: 0.76; } }
+@keyframes mg-idle-far { 0%, 62%, 100% { opacity: 0; } 76%, 84% { opacity: 0.7; } }
+@keyframes mg-open-off { from { opacity: 1; } to { opacity: 0; } }
+@keyframes mg-open-on { from { opacity: 0; } }
+@keyframes mg-open-water { from { opacity: 0; } }
+@keyframes mg-open-words { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-10px); } }
+@keyframes mg-open-ring { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(1.3); } }
+@keyframes mg-open-ripple { from { opacity: 0.9; transform: scale(0.25); } to { opacity: 0; transform: scale(3.6); } }
+/* The reflection goes with its light and dims first; it never leaves the water. */
+@keyframes mg-open-glow { from { opacity: 0.8; transform: none; } 32% { opacity: 0.62; transform: translateY(16px); } to { opacity: 0; transform: translate(calc(var(--pw) * -0.33), 30px); } }
+@keyframes mg-open-lead-x {
+  0%, 13% { opacity: 1; transform: translateX(calc(var(--pw) * 0.5)); animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+  42% { transform: translateX(calc(var(--pw) * 0.17)); animation-timing-function: cubic-bezier(0.5, 0, 0.6, 1); }
+  58% { transform: translateX(calc(var(--pw) * 0.52)); animation-timing-function: cubic-bezier(0.3, 0.4, 0.4, 1); }
+  74% { transform: translateX(var(--rx)); }
+  88% { opacity: 1; transform: translateX(var(--rx)); }
+  100% { opacity: 0; transform: translateX(var(--rx)); }
+}
+@keyframes mg-open-lead-y {
+  0% { transform: translateY(var(--ly)); animation-timing-function: ease-out; }
+  13% { transform: translateY(calc(var(--ly) - 36px)); animation-timing-function: cubic-bezier(0.4, 0.1, 0.3, 1); }
+  42% { transform: translateY(calc(var(--ph) * 0.27)); animation-timing-function: cubic-bezier(0.4, 0, 0.4, 1); }
+  58% { transform: translateY(var(--ty)); animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+  74%, 100% { transform: translateY(var(--ry)); }
+}
+@keyframes mg-open-second-x {
+  0%, 40% { opacity: 0; transform: translateX(calc(var(--pw) * 0.9)); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  48% { opacity: 0.75; }
+  58% { transform: translateX(calc(var(--pw) * 0.48)); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1); }
+  72% { opacity: 0.6; }
+  78%, 100% { opacity: 0; transform: translateX(calc(var(--pw) * 0.12)); }
+}
+@keyframes mg-open-second-y {
+  0%, 40% { transform: translateY(calc(var(--ph) * 0.33)) scale(0.7); animation-timing-function: ease-out; }
+  58% { transform: translateY(calc(var(--ty) + 14px)) scale(0.7); animation-timing-function: ease-in; }
+  78%, 100% { transform: translateY(calc(var(--ph) * 0.3)) scale(0.6); }
+}
+@keyframes mg-open-far { 0%, 100% { opacity: 0; } 45%, 60% { opacity: 0.85; } }
+@keyframes mg-open-part { from { transform: none; } }
+@keyframes mg-open-ink { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+@keyframes mg-open-portrait { from { opacity: 0; transform: scale(0.955); } to { opacity: 1; transform: none; } }
+@keyframes mg-open-silver { from { --mg-sweep: 0deg; } to { --mg-sweep: 260deg; } }
+
+/*
+ * The closing: the light waits low over the water, then goes back to its branch once,
+ * when the waterline comes into view. Without motion it is simply home already.
+ */
+.mg-closing .mg-spray { transform: none; }
+.mg-closing-shade { position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 84% 30% at 50% 36%, rgb(24 22 41 / 56%), transparent), linear-gradient(transparent 74%, rgb(18 22 40 / 82%)); }
+.mg-home { position: absolute; top: 0; left: 0; z-index: 8; transform: translateX(calc(var(--pw) * 0.235)); }
+.mg-home > span { display: block; transform: translateY(calc(var(--ph) * 0.21)); }
+@media (prefers-reduced-motion: no-preference) {
+  .mg-home { transform: translateX(calc(var(--pw) * 0.62)); transition: transform 3s cubic-bezier(0.45, 0, 0.3, 1) 0.9s; }
+  .mg-home > span { transform: translateY(calc(var(--ph) * 0.6)); transition: transform 3s cubic-bezier(0.35, 0, 0.45, 1) 0.9s; }
+  .mg-closing .mg-glow { top: 6px; left: 62%; opacity: 0.6; transition: opacity 1.1s ease 0.5s; }
+  [data-home] .mg-home { transform: translateX(calc(var(--pw) * 0.235)); }
+  [data-home] .mg-home > span { transform: translateY(calc(var(--ph) * 0.21)); }
+  .mg-closing[data-home] .mg-glow { opacity: 0; }
+}

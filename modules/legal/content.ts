@@ -354,6 +354,13 @@ const parisianPhotoCredits = (uses: [string, string, string, string, string, str
   { use: uses[6], title: "Inoxcrom Sevilla Negro 2", href: "https://commons.wikimedia.org/wiki/File:Inoxcrom_Sevilla_Negro_2.jpg", author: "Enrique Íñiguez Rodríguez (Qoan)", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
 ];
 
+/** The same for the Moonlit Garden design's wisteria (modules/designs/moonlit-garden/README.md). */
+const moonlitPhotoCredits = (uses: [string, string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "Funchal, Monte - Wisteria sinensis (Chinesischer Blauregen) IMG 1926", href: "https://commons.wikimedia.org/wiki/File:Funchal,_Monte_-_Wisteria_sinensis_(Chinesischer_Blauregen)_IMG_1926.JPG", author: "Hedwig Storch", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  { use: uses[1], title: "Wisteria sinensis (Chinese wisteria), hanging violet flower racemes (SaatPilot)", href: "https://commons.wikimedia.org/wiki/File:Wisteria_sinensis_(Chinese_wisteria),_hanging_violet_flower_racemes_(SaatPilot).jpg", author: "Steffen Bauer SaatPilot", licence: "CC BY 4.0", licenceHref: "https://creativecommons.org/licenses/by/4.0/" },
+  { use: uses[2], title: "Atlas roslin pl Glicynia japońska 11267 8230", href: "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Glicynia_japo%C5%84ska_11267_8230.jpg", author: "Joanna Boisse", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
+
 /** Terms quote the live plan prices, so they are built per request from public.plans. */
 export function termsContent(prices: PlanPrices) {
 const basicEn = formatPlanPrice(prices.basic, "en");
@@ -462,6 +469,8 @@ const termsEn: LegalDoc = {
         { credits: orchidPhotoCredits(["Cascade of white orchids and orchid bud", "Cluster of white orchids", "Single orchid, petals and the wax seal's flower", "Eucalyptus leaves and their shadow"]) },
         "The Parisian Letters design uses these photos from Wikimedia Commons, some redrawn as engravings, edited and shared in the same way.",
         { credits: parisianPhotoCredits(["Blue hydrangea heads", "Single florets, leaves and the wax seal's flower", "Hydrangea on the closing page", "Deep-blue hydrangea in the corner", "Building engraved on the stamp", "Paris rooftops", "Fountain pen"]) },
+        "The Moonlit Garden design uses these wisteria photos from Wikimedia Commons, cut out and recoloured, and shared in the same way.",
+        { credits: moonlitPhotoCredits(["Hanging wisteria and falling petals", "Smaller wisteria further back", "Wisteria leaves"]) },
       ],
     },
   ],
@@ -568,6 +577,8 @@ const termsKm: LegalDoc = {
         { credits: orchidPhotoCredits(["ទងផ្កាអ័រគីដេស និងក្រពុំ", "បាច់ផ្កាអ័រគីដេស", "ផ្កាអ័រគីដេមួយទង ត្របកផ្កា និងផ្កាលើត្រាក្រមួន", "ស្លឹកអឺកាលីបទូស និងស្រមោលស្លឹក"]) },
         "គំរូ «សំបុត្រពីប៉ារីស» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកែ (រូបខ្លះគូរឡើងវិញជាចម្លាក់) និងចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: parisianPhotoCredits(["បាច់ផ្កាអ៊ីដ្រង់ហ្សាពណ៌ខៀវ", "ផ្កាតូចៗ ស្លឹក និងផ្កាលើត្រាក្រមួន", "ផ្កាអ៊ីដ្រង់ហ្សានៅទំព័រចុងក្រោយ", "ផ្កាអ៊ីដ្រង់ហ្សាពណ៌ខៀវចាស់នៅជ្រុង", "អគារលើតែមប្រៃសណីយ៍", "ដំបូលផ្ទះនៅទីក្រុងប៉ារីស", "ប៊ិចទឹកខ្មៅ"]) },
+        "គំរូ «សួនក្រោមពន្លឺចន្ទ» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ និងកែពណ៌ និងចែករំលែកតាមរបៀបដូចគ្នា។",
+        { credits: moonlitPhotoCredits(["ផ្កាវីស្តេរីយ៉ាដែលព្យួរចុះ និងត្របកផ្កា", "ផ្កាវីស្តេរីយ៉ាតូចៗនៅខាងក្រោយ", "ស្លឹកវីស្តេរីយ៉ា"]) },
       ],
     },
   ],

@@ -1,0 +1,61 @@
+/*
+ * Moonlit Garden's tab bar. Every tab is one share wide and the reply `--reply`
+ * shares, so the light over tab `--at` is placed by arithmetic, not by measuring.
+ */
+.mg-bar {
+  --pad: clamp(4px, 1.6vw, 10px);
+  position: relative;
+  display: grid;
+  padding: 9px var(--pad) max(8px, env(safe-area-inset-bottom));
+  background: #181629;
+}
+
+.mg-tab {
+  display: flex;
+  min-width: 0;
+  min-height: 54px;
+  cursor: pointer;
+  touch-action: manipulation;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border-radius: 14px;
+  font-size: clamp(10.5px, 3vw, 12.5px);
+  font-weight: 500;
+  line-height: 1.65;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #c9c3d9;
+  transition: color 0.3s ease, background-color 0.2s ease;
+}
+.mg-tab:hover { color: #f8f6fa; }
+.mg-tab[aria-current] { font-weight: 600; color: #f8f6fa; }
+.mg-tab:focus-visible { outline: 2px solid #dde5ee; outline-offset: -3px; }
+.mg-tab-reply { background: #6a578f; font-weight: 600; color: #f8f6fa; }
+.mg-tab-reply:hover { background: #77649b; }
+.mg-tab-reply:focus-visible { outline-offset: 2px; }
+
+/* The light, on the waterline over the tab, with its glow in the water under it. */
+.mg-bar-light {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: var(--pad);
+  width: calc((100% - var(--pad) * 2) / (var(--tabs) + var(--reply)));
+  pointer-events: none;
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform 0.75s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.mg-bar-light > .mg-fly { left: 50%; scale: 0.72; }
+.mg-bar-light::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  width: 46px;
+  height: 15px;
+  margin-left: -23px;
+  background: radial-gradient(ellipse 50% 100% at 50% 0, rgb(244 202 118 / 42%), transparent);
+}
+@media (prefers-reduced-motion: reduce) { .mg-bar-light, .mg-tab { transition: none; } }
