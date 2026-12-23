@@ -69,9 +69,10 @@ export type Template = {
  * "photo-story": full-width photo chapters (couple, day, place) with the details on white between them.
  * "modern-minimal": large type, white space, a huge Khmer day numeral, hairline dividers, almost no ornament.
  * "sapphire-night": a moonlit night sky with drifting sapphire light and star dust, gold flourishes, ivory panels in crested gold frames (Sapphire Night).
+ * "ocean-vows": a tropical shore from morning to sunset, white silk that parts on a mother-of-pearl seal, the couple in a pearl arch, pearl stationery chapters and real white hibiscus petals (Ocean Vows).
  * "angkor-dusk": a photograph of Angkor Wat at dusk reflected in its moat, real pink lotuses that bloom, a carved Apsara lintel, the gallery as a walk through temple gateways, night and real stars falling as the page scrolls (Angkor Dusk).
  */
-export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk"] as const;
+export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows"] as const;
 export type TemplateLayout = (typeof TEMPLATE_LAYOUTS)[number];
 
 const t = (
@@ -96,6 +97,8 @@ export const templates: Template[] = [
   t("pavilion", "ពន្លាពណ៌ផ្កាឈូក", "Blush Pavilion", "wedding", "premium", "#F7D7D3", "#2B2B2B", "#7A5A16", "#FFFFFF", "pavilion"),
   t("gilded", "លិខិតមាស", "Gilded Card", "wedding", "premium", "#FBF7EE", "#1F2A44", "#B08D3C", "#FFFFFF", "gilded-card"),
   t("sapphire", "រាត្រីត្បូងនីល", "Sapphire Night", "engagement", "premium", "#0E1F3A", "#F6EBD0", "#C9A24B", "#2B2B2B", "sapphire-night"),
+  t("ocean", "សច្ចាស្នេហ៍មាត់សមុទ្រ", "Ocean Vows", "wedding", "premium", "#FCFBF7", "#123F4B", "#247C80", "#FFFFFF", "ocean-vows"),
+  t("ocean-engagement", "សច្ចាស្នេហ៍មាត់សមុទ្រ", "Ocean Vows", "engagement", "premium", "#FCFBF7", "#123F4B", "#247C80", "#FFFFFF", "ocean-vows"),
 ];
 
 export type ScheduleItem = { id?: string; time: string; titleKm: string; titleEn: string };

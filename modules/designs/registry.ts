@@ -9,6 +9,7 @@ import { photoStory } from "./photo-story";
 import { royalFrame } from "./royal-frame";
 import { sapphireNight } from "./sapphire-night";
 import { angkorDusk } from "./angkor-dusk";
+import { oceanVows } from "./ocean-vows";
 
 /**
  * Every invitation design, by id (`theme.layout` in the templates table).
@@ -25,6 +26,7 @@ export const DESIGNS = {
   "photo-story": photoStory,
   "sapphire-night": sapphireNight,
   "angkor-dusk": angkorDusk,
+  "ocean-vows": oceanVows,
 } satisfies Record<TemplateLayout, DesignManifest>;
 
 export function getDesign(id: TemplateLayout): DesignManifest {

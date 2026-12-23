@@ -1,0 +1,116 @@
+/*
+ * Ocean Vows' ambient motion: water, light and silk. Transform and opacity only,
+ * long slow cycles (8–25 s), and nothing moves for "reduce motion".
+ */
+
+/* The shallows washing up the sand: a second copy of the shore, masked to the waterline. */
+.ov-wash {
+  opacity: 0;
+  mask-image: linear-gradient(to bottom, transparent 52%, #000 66%, #000 84%, transparent 96%);
+  transform-origin: 50% 100%;
+  animation: ov-wash 9s cubic-bezier(0.45, 0, 0.35, 1) infinite;
+}
+@keyframes ov-wash {
+  0% { opacity: 0; transform: translateY(0.6%) scale(1.004); }
+  35% { opacity: 0.55; }
+  60% { opacity: 0.4; transform: translateY(-1.1%) scale(1.012); }
+  100% { opacity: 0; transform: translateY(-1.4%) scale(1.014); }
+}
+
+/* Sun glints on the water near the horizon. */
+.ov-glint {
+  background:
+    radial-gradient(1.5px 1px at 18% 40%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 31% 70%, #fff 60%, transparent),
+    radial-gradient(2px 1px at 46% 30%, #fff 60%, transparent),
+    radial-gradient(1.5px 1px at 52% 62%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 63% 45%, #fff 60%, transparent),
+    radial-gradient(2px 1px at 74% 75%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 86% 38%, #fff 60%, transparent),
+    radial-gradient(60% 50% at 50% 40%, rgb(255 255 255 / 30%), transparent 70%);
+  mix-blend-mode: screen;
+  animation: ov-glint 6s ease-in-out infinite alternate;
+}
+@keyframes ov-glint {
+  from { opacity: 0.35; transform: translateX(-1.5%); }
+  to { opacity: 0.9; transform: translateX(1.5%); }
+}
+
+/* A slow band of light crossing the scene, as if the sun came out from a cloud. */
+.ov-sweep {
+  background: linear-gradient(90deg, transparent, rgb(255 250 240 / 22%) 45%, rgb(255 255 255 / 30%) 50%, transparent);
+  animation: ov-sweep 22s ease-in-out infinite;
+}
+@keyframes ov-sweep {
+  0%, 55% { transform: translateX(0); opacity: 0; }
+  60% { opacity: 1; }
+  95% { opacity: 1; }
+  100% { transform: translateX(300%); opacity: 0; }
+}
+
+/* Silk lifted by the sea breeze, from the rail at the top. */
+.ov-silk {
+  transform-origin: 50% 0;
+  animation: ov-breeze 11s ease-in-out infinite alternate;
+}
+.ov-silk-b { animation-duration: 14s; animation-delay: -5s; }
+@keyframes ov-breeze {
+  0% { transform: rotate(0deg) skewY(0deg) scaleX(1); }
+  50% { transform: rotate(0.8deg) skewY(-0.6deg) scaleX(1.03); }
+  100% { transform: rotate(-0.4deg) skewY(0.4deg) scaleX(0.99); }
+}
+
+/* The seal's invitation to tap: a pearl-white ring breathing out from it. */
+.ov-seal-hint {
+  animation: ov-hint 3.2s ease-out infinite;
+}
+@keyframes ov-hint {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  70%, 100% { transform: scale(1.35); opacity: 0; }
+}
+
+/* The light crossing the seal on the tap. */
+.ov-seal-sheen {
+  animation: ov-seal-sheen 0.7s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+@keyframes ov-seal-sheen {
+  from { transform: translateX(0) skewX(-12deg); }
+  to { transform: translateX(200%) skewX(-12deg); }
+}
+
+/* Hibiscus petals drifting down past the page. */
+.ov-petal {
+  position: absolute;
+  top: -8%;
+  animation: ov-fall var(--dur, 16s) linear var(--delay, 0s) infinite;
+  will-change: transform;
+}
+.ov-petal > img { animation: ov-tumble var(--spin, 7s) ease-in-out infinite alternate; }
+@keyframes ov-fall {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  8% { opacity: var(--alpha, 0.9); }
+  85% { opacity: var(--alpha, 0.9); }
+  100% { transform: translate3d(var(--drift, 40px), 118vh, 0); opacity: 0; }
+}
+@keyframes ov-tumble {
+  from { transform: rotate(-25deg) rotateX(0deg); }
+  to { transform: rotate(35deg) rotateX(55deg); }
+}
+/* Sea and petals rest when the tab is hidden or they are off screen (set from PauseOffscreen.tsx). */
+[data-ov-paused] :is(.ov-wash, .ov-glint, .ov-sweep, .ov-petal, .ov-petal > img) { animation-play-state: paused; }
+
+/* The music mark's two waves, rising and falling while the song plays. */
+.ov-music-waves { animation: ov-waves 1.6s ease-in-out infinite; transform-origin: 18px 10px; }
+@keyframes ov-waves {
+  0%, 100% { opacity: 0.35; transform: scaleY(0.8); }
+  50% { opacity: 1; transform: scaleY(1.1); }
+}
+
+/* The doors' seam line: the shared doors draw it in the accent colour; the silk tide has none. */
+button:has(.ov-silk-panel) > span { border-color: transparent !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-wash, .ov-glint, .ov-sweep, .ov-silk, .ov-seal-hint, .ov-seal-sheen, .ov-music-waves { animation: none; }
+  .ov-wash, .ov-sweep { opacity: 0; }
+  .ov-petal { display: none; }
+}

@@ -1,0 +1,26 @@
+/*
+ * Ocean Vows' top-right controls: a small pearl capsule (the KH/EN switch) and
+ * the music medallion, mother-of-pearl with a champagne edge and lagoon ink.
+ */
+[data-guest-controls="ocean-vows"] {
+  & > [role="group"] {
+    border: 1px solid rgb(184 160 120 / 60%);
+    background: rgb(252 251 247 / 88%);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 16px rgb(18 63 75 / 14%);
+  }
+  & > [role="group"] button { color: #123f4b; }
+  & > [role="group"] button[aria-pressed="true"] { background: #247c80; color: #fcfbf7; }
+  & button:focus-visible { outline: 2px solid #247c80; outline-offset: 2px; }
+
+  /* The music medallion: nacre, a champagne ring, the note in lagoon. */
+  & > button {
+    border: 1px solid rgb(184 160 120 / 75%);
+    color: #247c80;
+    background:
+      radial-gradient(circle at 34% 28%, rgb(255 255 255 / 95%), transparent 45%),
+      conic-gradient(from 210deg, #f7efe6, #e6f2f0, #f3e2df, #fbf7ee, #dcefe9, #efe3cf, #f7efe6);
+    box-shadow: inset 0 0 0 2px rgb(252 251 247 / 70%), 0 6px 16px rgb(18 63 75 / 16%);
+    backdrop-filter: none;
+  }
+}
