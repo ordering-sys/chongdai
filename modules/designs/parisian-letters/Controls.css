@@ -1,0 +1,29 @@
+/*
+ * Parisian Letters' top-right controls: the KH/EN switch as a paper label, and
+ * the music button as a French-blue enamel medallion in a brass ring.
+ */
+[data-guest-controls="parisian-letters"] {
+  & > [role="group"] {
+    border: 0;
+    border-radius: 6px;
+    background: #fbf8f1;
+    backdrop-filter: none;
+    box-shadow: 0 0 0 1px rgb(66 101 135 / 35%), 0 5px 14px rgb(32 54 76 / 22%);
+  }
+  & > [role="group"] button { border-radius: 4px; color: #20364c; }
+  & > [role="group"] button[aria-pressed="true"] { background: #294b6b; color: #fbf8f1; }
+  & button:focus-visible { outline: 2px solid #294b6b; outline-offset: 2px; }
+
+  & > button {
+    color: #fbf8f1;
+    background:
+      radial-gradient(ellipse 62% 36% at 42% 20%, rgb(255 255 255 / 52%), transparent 72%),
+      radial-gradient(circle at 50% 118%, #6f95b8 0, transparent 58%),
+      radial-gradient(circle, #426587 30%, #294b6b 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(18 32 48 / 55%),
+      0 0 0 1.5px #8d6f46, 0 0 0 2.5px #e7d6b3, 0 0 0 3.5px #ac895d,
+      0 6px 12px rgb(32 54 76 / 36%);
+    backdrop-filter: none;
+  }
+}

@@ -1,0 +1,82 @@
+/*
+ * Parisian Letters' papers and quiet motion. Papers are nine-slices, so their
+ * torn and scalloped edges keep their size however long the text is.
+ */
+
+/* The sheet the page is written on: laid paper, right down the invitation. */
+.pl-laid { background: #fbf8f1 url("/templates/parisian-letters/laid.webp") 0 0 / 256px; }
+
+/* Its torn upper edge, where it lies on the desk. */
+.pl-sheet-edge {
+  position: absolute;
+  inset-inline: 0;
+  top: -34px;
+  height: 36px;
+  background: url("/templates/parisian-letters/sheet-edge.webp") 0 0 / 720px 36px repeat-x;
+  filter: drop-shadow(0 -2px 2px rgb(32 54 76 / 13%)) drop-shadow(0 -10px 14px rgb(32 54 76 / 14%));
+  /* Its shadow falls on the desk only, not down on the sheet. */
+  clip-path: inset(-40px 0 1px);
+}
+
+.pl-paper {
+  border: 14px solid transparent;
+  border-image: url("/templates/parisian-letters/letter-paper.webp") 40 fill / 14px / 0 stretch;
+  filter: drop-shadow(0 1px 1px rgb(32 54 76 / 18%)) drop-shadow(0 14px 20px rgb(32 54 76 / 14%));
+}
+
+/* A leaf of the folded letter: the same paper, open where it meets the next leaf. */
+.pl-leaf {
+  border: 0 solid transparent;
+  border-inline-width: 14px;
+  border-image: url("/templates/parisian-letters/letter-paper.webp") 40 fill / 14px / 0 stretch;
+  backface-visibility: hidden;
+}
+.pl-leaf-first { border-top-width: 14px; }
+.pl-leaf-last { border-bottom-width: 14px; }
+/* The crease between two leaves: a lit ridge over a faint shade. */
+.pl-crease { position: absolute; inset-inline: -8px; height: 12px; pointer-events: none; background: linear-gradient(rgb(32 54 76 / 0%), rgb(32 54 76 / 7%) 46%, rgb(255 255 255 / 85%) 54%, rgb(255 255 255 / 0%)); }
+
+/* Scalloped photographic print; 48 px of the image is two scallops, so the edge repeats whole. */
+.pl-print {
+  border: 14px solid transparent;
+  border-image: url("/templates/parisian-letters/print.webp") 48 fill / 14px / 0 round;
+  filter: drop-shadow(0 1px 1.5px rgb(32 54 76 / 30%)) drop-shadow(0 12px 16px rgb(32 54 76 / 20%));
+}
+.pl-print-line { outline: 1px solid rgb(66 101 135 / 60%); outline-offset: 4px; }
+
+/* A photo as a stamp: punched edges round a white margin. */
+.pl-perforated {
+  --r: 6px;
+  padding: calc(2.6 * var(--r));
+  background: #fbf8f1;
+  mask:
+    radial-gradient(50% 50%, #0000 64%, #000 67%) round var(--r) var(--r) / calc(2 * var(--r)) calc(2 * var(--r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
+}
+
+/* French exercise paper: a firm line every 32 px with three faint ones between; text rows are 32 px too. */
+.pl-ruled {
+  background-image:
+    linear-gradient(rgb(66 101 135 / 34%) 1px, transparent 1px),
+    linear-gradient(rgb(66 101 135 / 11%) 1px, transparent 1px);
+  background-size: 100% 32px, 100% 8px;
+  background-position: 0 24px;
+}
+
+/* Rubber-stamp ink: a little starved in places. */
+.pl-inked { mask: url("/templates/parisian-letters/ink.webp") 0 0 / 190px; mix-blend-mode: multiply; }
+
+/* The letter's own envelope, still: open for the reply, closed on cards. */
+.pl-still { position: relative; display: block; aspect-ratio: 1000 / 1060; }
+.pl-still > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Handwriting: a signature appears as the pen passes over it. */
+.pl-write {
+  mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent) 0 0 / 100% 100% no-repeat;
+  padding-inline-end: 28px;
+}
+
+/* The light round the enamel music button, breathing while the song plays. */
+.pl-music-arcs { animation: pl-arcs 2.2s ease-in-out infinite; }
+@keyframes pl-arcs { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pl-music-arcs { animation: none; } }

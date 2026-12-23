@@ -1,0 +1,103 @@
+/*
+ * Parisian Letters' RSVP and gift sheets: the reply card from the return
+ * envelope. Porcelain paper, ink-blue writing on ruled lines, one deep-blue
+ * action. The shared sheets are drawn in the light tone; this restyles them (the
+ * panel carries data-design="parisian-letters").
+ */
+[data-design="parisian-letters"] {
+  padding-top: 26px;
+  color: #20364c;
+  background: #fbf8f1 url("/templates/parisian-letters/laid.webp") 0 0 / 256px;
+  box-shadow: inset 0 3px 0 #426587, inset 0 5px 0 #fbf8f1, inset 0 6px 0 rgb(66 101 135 / 45%), 0 -18px 50px rgb(32 54 76 / 34%);
+
+  & [data-sheet-handle] { background: #9bb3cc; }
+
+  & h2 {
+    padding-left: 62px;
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #294b6b;
+  }
+  & h2:lang(km) { font-family: var(--font-moul); font-size: 18px; font-weight: 400; line-height: 1.9; }
+
+  & [data-sheet-close] { border-radius: 4px; background: #e3eaf0; color: #20364c; }
+  & [data-sheet-close]:focus-visible { outline: 2px solid #294b6b; outline-offset: 2px; }
+
+  & label { color: #294b6b; }
+  & .text-ink-soft, & .text-charcoal { color: #20364c; }
+  & .text-muted { color: #426587; }
+
+  /* Writing lines, not boxes. */
+  & input, & textarea {
+    border: 0;
+    border-bottom: 1.5px solid #426587;
+    border-radius: 3px 3px 0 0;
+    background: rgb(198 215 230 / 24%);
+    color: #20364c;
+  }
+  & textarea { line-height: 28px; background: repeating-linear-gradient(transparent 0 27px, rgb(66 101 135 / 26%) 27px 28px) 0 10px local, rgb(198 215 230 / 20%); }
+  & input::placeholder, & textarea::placeholder { color: #587389; }
+  & input:focus, & textarea:focus { border-color: #294b6b; outline: 2px solid rgb(66 101 135 / 35%); outline-offset: 0; box-shadow: none; }
+
+  /* Coming / can't come, and the steppers. */
+  & [role="group"] > button { border-color: #9bb3cc; border-radius: 4px; background: #fdfbf6; color: #20364c; }
+  & [role="group"] > button[aria-pressed="true"] { border-color: #294b6b; background: #dde8f0; color: #20364c; box-shadow: inset 0 0 0 1px #294b6b; }
+  & .text-maroon { color: #294b6b; }
+  & [role="alert"], & p[id$="-err"] { color: #86394a; }
+  & .bg-rose-soft { background: #f2e2df; }
+
+  & .bg-maroon, & button[type="submit"] { border-radius: 4px; background: #294b6b; color: #fbf8f1; }
+  & .bg-maroon:hover, & button[type="submit"]:hover { background: #20364c; }
+  & .bg-gold { border: 1px solid #426587; border-radius: 4px; background: #fdfbf6; color: #294b6b; }
+  & .border-maroon { border-color: #426587; border-radius: 4px; color: #294b6b; }
+  & .bg-ivory { background: #f3eee2; }
+  & .bg-gold-soft { background: #dde8f0; color: #20364c; }
+
+  /* The gift KHQR's card stays plain white with square corners, its quiet zone untouched. */
+  & .bg-ivory.p-3 { border-radius: 2px; background: #fff; box-shadow: 0 0 0 1px rgb(66 101 135 / 30%); }
+
+  /*
+   * Sent: the reply goes into its envelope, the flap comes down and the wax is
+   * pressed on it (drawn over the shared badge, which keeps the thank-you's place).
+   */
+  & [role="status"] > svg { display: none; }
+  & [role="status"] .size-\[84px\] {
+    position: relative;
+    width: 168px;
+    height: 178px;
+    border-radius: 2px;
+    background: url("/templates/parisian-letters/env-pocket.webp") center / 100% 100%, url("/templates/parisian-letters/env-back.webp") center / 100% 100%;
+    filter: drop-shadow(0 10px 12px rgb(32 54 76 / 26%));
+  }
+  & [role="status"] .size-\[84px\] > svg { display: none; }
+  & [role="status"] .size-\[84px\]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/templates/parisian-letters/env-flap.webp") center / 100% 100%, url("/templates/parisian-letters/env-shade.webp") center / 100% 100%;
+    transform-origin: 50% 0;
+    animation: pl-seal-flap 0.6s cubic-bezier(0.5, 0, 0.3, 1) 0.35s both;
+  }
+  & [role="status"] .size-\[84px\]::after {
+    content: "";
+    position: absolute;
+    top: 51.5%;
+    left: 50%;
+    width: 42px;
+    height: 42px;
+    margin: -21px;
+    background: url("/templates/parisian-letters/wax-seal.webp") center / contain no-repeat;
+    filter: drop-shadow(0 2px 3px rgb(60 20 32 / 45%));
+    animation: pl-seal-press 0.42s cubic-bezier(0.5, 0, 0.75, 0.4) 0.95s both;
+  }
+}
+
+@keyframes pl-seal-flap { from { transform: perspective(600px) rotateX(100deg); } to { transform: perspective(600px) rotateX(0deg); } }
+@keyframes pl-seal-press { from { transform: scale(2.1) rotate(-12deg); opacity: 0; } 70% { opacity: 1; } to { transform: none; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-design="parisian-letters"] [role="status"] .size-\[84px\]::before,
+  [data-design="parisian-letters"] [role="status"] .size-\[84px\]::after { animation: none; }
+}

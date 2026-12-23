@@ -13,6 +13,7 @@ import { AngkorDuskLayout } from "./angkor-dusk/Layout";
 import { OceanVowsLayout } from "./ocean-vows/Layout";
 import { KhmerHeritageLayout } from "./khmer-heritage/Layout";
 import { OrchidMistLayout } from "./orchid-mist/Layout";
+import { ParisianLettersLayout } from "./parisian-letters/Layout";
 
 /**
  * Every design's invitation page, by id. Kept apart from `registry.ts` so screens
@@ -32,6 +33,7 @@ const LAYOUTS = {
   "ocean-vows": OceanVowsLayout,
   "khmer-heritage": KhmerHeritageLayout,
   "orchid-mist": OrchidMistLayout,
+  "parisian-letters": ParisianLettersLayout,
 } satisfies Record<TemplateLayout, ComponentType<LayoutProps>>;
 
 /** Renders the template's design. */
