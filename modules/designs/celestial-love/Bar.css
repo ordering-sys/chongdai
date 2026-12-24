@@ -1,0 +1,57 @@
+/*
+ * Celestial Love's bar. Every tab is one share wide and the reply `--reply`
+ * shares, so the star over tab `--at` is placed by arithmetic, not by measuring.
+ */
+.cl-menu {
+  --pad: clamp(4px, 1.6vw, 10px);
+  position: relative;
+  display: grid;
+  padding: 9px var(--pad) max(8px, env(safe-area-inset-bottom));
+  background: linear-gradient(#18204a, #10152d);
+  box-shadow: inset 0 1.5px 0 #b99a60, 0 -8px 24px rgb(8 10 26 / 45%);
+}
+
+.cl-tab {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  min-height: 54px;
+  cursor: pointer;
+  touch-action: manipulation;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-size: clamp(10.5px, 3vw, 12.5px);
+  font-weight: 500;
+  line-height: 1.65;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #d9dcec;
+  transition: color 0.2s ease;
+}
+.cl-tab:hover { color: #fff; }
+.cl-tab[aria-current] { font-weight: 600; color: #f0ddb4; }
+.cl-tab:focus-visible { outline: 2px solid #faf6ed; outline-offset: -3px; border-radius: 6px; }
+.cl-tab-reply, .cl-tab-reply:hover { font-weight: 600; color: #10152d; }
+.cl-tab-reply::before { content: ""; position: absolute; inset: 1px 0 0; z-index: -1; border-radius: 10px; background: linear-gradient(#ecd6a6, #d6b77c 60%, #c8a769); box-shadow: inset 0 0 0 1px rgb(255 246 220 / 55%), 0 2px 5px rgb(6 8 22 / 55%); }
+.cl-tab-reply:hover::before { filter: brightness(1.06); }
+.cl-tab-reply:active::before { translate: 0 1px; }
+.cl-tab-reply:focus-visible { outline-offset: 2px; }
+
+/* The star, on the line over the tab. */
+.cl-menu-mark {
+  position: absolute;
+  z-index: 1;
+  top: -9px;
+  left: var(--pad);
+  width: calc((100% - var(--pad) * 2) / (var(--tabs) + var(--reply)));
+  pointer-events: none;
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform 0.6s cubic-bezier(0.45, 0, 0.2, 1);
+}
+/* The bar waits below the screen while the cover is closed: the star, which rises above it, would show. */
+[inert] > .cl-menu > .cl-menu-mark { opacity: 0; }
+.cl-menu-star { display: block; width: 20px; height: 20px; margin-inline: auto; filter: drop-shadow(0 0 4px rgb(240 217 168 / 70%)); }
+@media (prefers-reduced-motion: reduce) { .cl-menu-mark, .cl-tab { transition: none; } }

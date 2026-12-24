@@ -1,0 +1,83 @@
+/*
+ * Celestial Love's reply and gift sheets: ivory atlas paper under a thin brass edge.
+ * The shared sheets are drawn in the light tone; this restyles them (the panel carries
+ * data-design="celestial-love").
+ */
+[data-design="celestial-love"] {
+  --sheet-scroll: #94733c;
+  border-radius: 14px 14px 0 0;
+  color: #1d2340;
+  background: #f4eee2 url("/templates/celestial-love/paper-512.webp") 0 0 / 256px;
+  box-shadow: inset 0 2px 0 #b99a60, 0 -18px 50px rgb(8 10 26 / 55%);
+  @media (min-width: 640px) { border-radius: 14px; }
+
+  & .cl-sheet-emboss { top: 6px; right: 70px; width: 96px; height: 42px; opacity: 0.9; }
+
+  & [data-sheet-handle] { background: #b7a884; }
+  & > div:has(> [data-sheet-close]) { position: relative; min-height: 62px; margin-bottom: 16px; border-bottom: 1px solid #cbbd99; padding-bottom: 8px; }
+  & > div:has(> [data-sheet-close]):not(:has(h2)) { border-bottom: 0; }
+
+  & h2 { font-family: var(--cl-serif, var(--font-serif)); font-size: 30px; font-weight: 400; line-height: 1.12; color: #1d2340; }
+  & .font-serif { font-family: var(--cl-serif, var(--font-serif)); }
+  & h2:lang(km) { font-family: var(--font-moul); font-size: clamp(14px, 4.1vw, 18px); line-height: 1.9; }
+
+  & [data-sheet-close] { background: #e6dcc6; color: #1d2340; }
+  & button:focus-visible, & input:focus-visible, & textarea:focus-visible { outline: 2px solid #10152d; outline-offset: 2px; }
+
+  & label, & .text-ink-soft, & .text-charcoal { color: #1d2340; }
+  & label { font-size: 15px; }
+  & .text-muted { color: #575a70; }
+
+  /* The number stepper folds away inside a clipped box: keep its bottom edge clear of the cut. */
+  & form .overflow-hidden > div { gap: 14px; padding-bottom: 2px; }
+  & input, & textarea { border: 1.5px solid #8c8468; border-radius: 8px; background: #fffdf8; color: #1d2340; font-size: 16px; }
+  & input::placeholder, & textarea::placeholder { color: #6d6a63; }
+  & input:focus, & textarea:focus { border-color: #344977; box-shadow: 0 0 0 3px rgb(52 73 119 / 20%); }
+  & input[aria-invalid="true"] { border-color: #a03328; }
+
+  /* Attending / not attending, and the steppers. A chosen answer is filled, not only outlined. */
+  & [role="group"] > button { border-color: #a79c7c; border-radius: 8px; background: #fffdf8; color: #1d2340; }
+  & [role="group"] > button[aria-pressed="true"] { border-color: #202c54; background: #202c54; color: #faf6ed; }
+  & [role="group"] > button[aria-pressed="true"] * { color: inherit; }
+  & .text-maroon { color: #344977; }
+  & p[id$="-err"] { font-weight: 600; color: #a03328; }
+  & [role="alert"] { border: 1px solid #a03328; border-radius: 8px; background: #fbeee9; color: #8a2a20; }
+  & .bg-gold-soft { border-radius: 8px; background: #e9dfc9; color: #1d2340; }
+
+  & .bg-maroon, & button[type="submit"] { border-radius: 999px; color: #faf6ed; background: #202c54; box-shadow: inset 0 0 0 1.5px #d6b77c, inset 0 0 0 4px #202c54; }
+  @media (hover: hover) { & .bg-maroon:hover, & button[type="submit"]:hover { background: #2c3c70; } }
+  & .border-maroon { border-color: #94733c; border-radius: 999px; background: transparent; color: #1d2340; }
+  & .bg-gold { border-radius: 8px; background: transparent; color: #344977; text-decoration: underline; text-underline-offset: 5px; }
+
+  /* The gift KHQR's card is plain white with square corners: no tint, grain, glow or shadow near the code.
+     It is positioned so that it always lies over the mount (ClGiftQrFrame), which is drawn first. */
+  & .bg-ivory.p-3 { position: relative; padding: 16px; border-radius: 0; background: #fff; box-shadow: none; }
+  & .cl-qr-frame { inset: -22px; border-radius: 6px; background: linear-gradient(150deg, #2b3b72, #1a2348 70%); box-shadow: inset 0 0 0 1px #d6b77c, 0 10px 16px -6px rgb(29 35 64 / 55%); }
+  & .cl-qr-frame > svg { clip-path: inset(1px); }
+  & div:has(> .cl-qr-frame) { margin-block: 30px 34px; }
+
+  /* Save and copy stand side by side; a phone too narrow for both stacks them. */
+  & [data-gift-details] { display: flex; width: 100%; flex-flow: row wrap; justify-content: center; gap: 10px; }
+  & [data-gift-details] > * { flex: 1 0 100%; }
+  & [data-gift-details] > button { width: auto; flex: 1 1 140px; padding-inline: 12px; white-space: nowrap; }
+  /* Wide screens: the QR at a size that scans easily, the words and buttons beside it, and nothing to scroll. */
+  @media (min-width: 760px) {
+    & div:has(> [data-gift-details]) { flex-direction: row; gap: 48px; padding: 0 12px 8px; }
+    & div:has(> [data-gift-details]) > :first-child { flex: none; margin: 32px 12px 30px 24px; }
+    & div:has(> [data-gift-details]) img[class*="max-h"] { width: 264px; max-height: clamp(200px, 85dvh - 220px, 400px); }
+    & [data-gift-details] { width: auto; min-width: 0; flex: 1; flex-direction: column; flex-wrap: nowrap; gap: 12px; }
+    & [data-gift-details] > *, & [data-gift-details] > button { flex: none; }
+  }
+
+  /* Sent: the pair of stars, joined by a third (drawn over the shared badge, which keeps its place). */
+  & [role="status"] > svg { display: none; }
+  & [role="status"] .size-\[84px\] { position: relative; width: 168px; height: 112px; border-radius: 0; background: none; }
+  & [role="status"] .size-\[84px\] > svg { display: none; }
+  & [role="status"] .size-\[84px\]::before { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 168 112'%3E%3Cpath d='M28 34 140 26' stroke='%2394733C' stroke-width='1.6'/%3E%3Cpath d='m28 12 2.6 19.4L50 34l-19.4 2.6L28 56l-2.6-19.4L6 34l19.4-2.6z' fill='%23B38C48'/%3E%3Cpath d='m140 5 2.5 18.5L161 26l-18.500 2.500L140 47l-2.500-18.500L119 26l18.500-2.500z' fill='%23C4718C'/%3E%3C/svg%3E") center / contain no-repeat; }
+  & [role="status"] .size-\[84px\]::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 168 112' fill='none'%3E%3Cpath d='M28 34 84 82 140 26' stroke='%2394733C' stroke-width='1.6'/%3E%3Cpath d='m84 50 4 28 28 4-28 4-4 28-4-28-28-4 28-4z' fill='%23202C54'/%3E%3Ccircle cx='84' cy='82' r='15' fill='%23202C54' stroke='%23D6B77C' stroke-width='1.8'/%3E%3Cpath d='m77.500 82.500 4.600 4.600 8.800-9.800' stroke='%23FAF6ED' stroke-width='2.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; animation: cl-third-star 0.6s ease 0.25s both; }
+}
+@keyframes cl-third-star { from { opacity: 0; translate: 0 8px; } }
+@media (prefers-reduced-motion: reduce) { [data-design="celestial-love"] [role="status"] .size-\[84px\]::after { animation: none; } }
+
+/* The gift sheet is wider than the reply sheet where there is room for two columns. */
+@media (min-width: 760px) { dialog:has(> [data-design="celestial-love"] [data-gift-details]) { max-width: 740px; } }

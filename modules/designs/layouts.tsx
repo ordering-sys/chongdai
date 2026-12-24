@@ -17,6 +17,7 @@ import { ParisianLettersLayout } from "./parisian-letters/Layout";
 import { MoonlitGardenLayout } from "./moonlit-garden/Layout";
 import { AutumnSerenadeLayout } from "./autumn-serenade/Layout";
 import { CrystalPalaceLayout } from "./crystal-palace/Layout";
+import { CelestialLoveLayout } from "./celestial-love/Layout";
 
 /**
  * Every design's invitation page, by id. Kept apart from `registry.ts` so screens
@@ -40,6 +41,7 @@ const LAYOUTS = {
   "moonlit-garden": MoonlitGardenLayout,
   "crystal-palace": CrystalPalaceLayout,
   "autumn-serenade": AutumnSerenadeLayout,
+  "celestial-love": CelestialLoveLayout,
 } satisfies Record<TemplateLayout, ComponentType<LayoutProps>>;
 
 /** Renders the template's design. */

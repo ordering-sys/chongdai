@@ -76,9 +76,10 @@ export type Template = {
  * "moonlit-garden": an evening by a garden pond: one firefly that lifts off the water at a tap, real lavender wisteria, the couple in a silver crescent over its reflection, pearl letter paper, a path of small lanterns, and the last light going home (Moonlit Garden).
  * "crystal-palace": a private glass ballroom at dusk: a crystal pendant that lights a chandelier from the middle outward at a tap, the couple in a diamond-cut eight-sided frame, white gardenias, a porcelain letter with cut corners, and a mirror hall of photographs (Crystal Palace).
  * "autumn-serenade": a private autumn concert at a country house: maple leaves lying on a walnut-framed portrait that a first breeze carries off at a tap, copper dahlias, a folio bound in oxblood cloth, the date pencilled on a score, and the photographs in a music book the guest turns (Autumn Serenade).
+ * "celestial-love": a private observatory at dusk: two stars that pass each other on crossing orbits at a tap and settle round the couple's portrait, blush cosmos, a leaf of the star atlas, the day on a brass dial, and the photographs as a chart whose stars the guest chooses (Celestial Love).
  * "angkor-dusk": a photograph of Angkor Wat at dusk reflected in its moat, real pink lotuses that bloom, a carved Apsara lintel, the gallery as a walk through temple gateways, night and real stars falling as the page scrolls (Angkor Dusk).
  */
-export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace", "autumn-serenade"] as const;
+export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace", "autumn-serenade", "celestial-love"] as const;
 export type TemplateLayout = (typeof TEMPLATE_LAYOUTS)[number];
 
 const t = (
@@ -117,6 +118,8 @@ export const templates: Template[] = [
   t("crystal-engagement", "វិមានគ្រីស្តាល់", "Crystal Palace", "engagement", "premium", "#1B293B", "#FCFAF5", "#DCE8F2", "#172337", "crystal-palace"),
   t("autumn", "បទភ្លេងរដូវស្លឹកឈើជ្រុះ", "Autumn Serenade", "wedding", "premium", "#FAF3E6", "#30221F", "#702F31", "#FFFFFF", "autumn-serenade"),
   t("autumn-engagement", "បទភ្លេងរដូវស្លឹកឈើជ្រុះ", "Autumn Serenade", "engagement", "premium", "#FAF3E6", "#30221F", "#702F31", "#FFFFFF", "autumn-serenade"),
+  t("celestial", "ស្នេហ៍ក្រោមពន្លឺតារា", "Celestial Love", "wedding", "premium", "#10152D", "#FAF6ED", "#D6B77C", "#10152D", "celestial-love"),
+  t("celestial-engagement", "ស្នេហ៍ក្រោមពន្លឺតារា", "Celestial Love", "engagement", "premium", "#10152D", "#FAF6ED", "#D6B77C", "#10152D", "celestial-love"),
 ];
 
 export type ScheduleItem = { id?: string; time: string; titleKm: string; titleEn: string };

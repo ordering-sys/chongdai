@@ -1,0 +1,71 @@
+/*
+ * "Our Constellation": one photo window and the chart that chooses it. Everything keeps
+ * its place while photos change. No `touch-action` here: a swipe always scrolls the page.
+ */
+.cl-chartroom { position: relative; padding: 64px 24px 72px; background: radial-gradient(120% 60% at 50% 38%, #202c54, #161d40 62%, #10152d); color: #faf6ed; scroll-margin-top: 0; }
+.cl-chart-words { text-align: center; }
+
+/* The window, never taller than leaves room for the chart under it. */
+.cl-window-place { margin: 26px auto 0; width: min(100%, 54svh * 0.8, 400px); min-width: min(100%, 220px); }
+.cl-window { position: relative; aspect-ratio: 4 / 5; }
+/* The print in it: the whole window, or a wide or tall photo's own shape in the middle. */
+.cl-print-flat { display: block; width: 100%; height: 100%; background: #0d1228; box-shadow: 0 0 0 1.5px #d6b77c, 0 0 0 7px #18204a, 0 0 0 8px rgb(214 183 124 / 50%), 0 22px 34px -14px rgb(5 7 20 / 85%); }
+.cl-shot { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
+.cl-shot[data-on] { opacity: 1; }
+
+.cl-chart-place { margin: 30px auto 0; max-width: 420px; }
+.cl-chart { position: relative; aspect-ratio: 340 / 200; }
+.cl-trace { stroke-dasharray: 1 1; filter: drop-shadow(0 0 3px rgb(246 227 184 / 60%)); }
+
+/* A star: 48 px to touch, whatever it looks like. */
+.cl-point { position: absolute; display: flex; width: 48px; height: 48px; translate: -50% -50%; cursor: pointer; align-items: center; justify-content: center; border-radius: 50%; color: #faf6ed; touch-action: manipulation; }
+.cl-point-star { fill: #d6b77c; }
+.cl-point-disc { fill: #1b2650; stroke: #d6b77c; }
+.cl-point-rings { stroke: #f0ddb4; opacity: 0; }
+.cl-point:hover .cl-point-disc { fill: #344977; }
+.cl-point[aria-pressed="true"] { color: #10152d; }
+.cl-point[aria-pressed="true"] :is(.cl-point-disc, .cl-point-star) { fill: #f0ddb4; stroke: #f0ddb4; }
+.cl-point[aria-pressed="true"] .cl-point-rings { opacity: 1; }
+.cl-point[data-blush] :is(.cl-point-star) { fill: #e9b7c8; }
+.cl-point[data-blush] .cl-point-disc { stroke: #e9b7c8; }
+.cl-point[data-blush][aria-pressed="true"] :is(.cl-point-disc, .cl-point-star) { fill: #f3ccd9; stroke: #f3ccd9; }
+.cl-point[data-blush] .cl-point-rings { stroke: #f3ccd9; }
+.cl-point:focus-visible { outline: 2.5px solid #fff; outline-offset: 3px; }
+
+.cl-chart-controls { margin: 22px auto 0; max-width: 420px; }
+.cl-chartroom .cl-round:disabled { cursor: default; color: rgb(250 246 237 / 45%); background: transparent; box-shadow: inset 0 0 0 1.5px rgb(185 154 96 / 45%); }
+
+/* Wide screens: the chart beside a larger photo, reaching past the column on both sides. */
+.cl-chartroom[data-side] {
+  --w: min(100vw - 56px, 1080px);
+  display: grid;
+  width: var(--w);
+  margin-left: calc(50% - var(--w) / 2);
+  grid-template: "words photo" auto "chart photo" auto "controls photo" 1fr / 1fr minmax(0, 440px);
+  column-gap: 56px;
+  padding: 64px 60px;
+  border-radius: 6px;
+  box-shadow: 0 30px 70px -24px rgb(5 7 20 / 85%), inset 0 0 0 1px rgb(214 183 124 / 35%);
+  & .cl-chart-words { grid-area: words; text-align: left; }
+  & .cl-window-place { grid-area: photo; width: min(100%, 72svh * 0.8); margin: 0 auto; align-self: center; }
+  & .cl-chart-place { grid-area: chart; width: 100%; max-width: 480px; margin: 34px 0 0; }
+  & .cl-chart-controls { grid-area: controls; width: 100%; max-width: 480px; margin: 26px 0 0; }
+}
+
+/* One photo: a print of its own shape, crossed by one orbit that passes outside its edges. */
+.cl-single { position: relative; width: min(74cqw, 58svh * var(--r)); aspect-ratio: var(--r); margin-inline: auto; background: #0d1228; box-shadow: 0 0 0 1.5px #d6b77c, 0 22px 34px -14px rgb(5 7 20 / 85%); }
+.cl-single-orbit { position: absolute; inset: 12% -13%; width: 126%; height: 76%; rotate: -14deg; overflow: visible; }
+.cl-single > .cl-photo { position: relative; }
+
+.cl-index { max-height: min(82dvh, 760px); width: min(100vw - 24px, 520px); max-width: none; margin: auto; overflow-y: auto; overscroll-behavior: contain; border: 1.5px solid #b99a60; border-radius: 10px; padding: 0; color: #faf6ed; background: #18204a; box-shadow: 0 30px 70px rgb(5 7 20 / 80%); }
+.cl-index::backdrop { background: rgb(8 10 26 / 78%); }
+.cl-index-item { display: block; width: 100%; cursor: pointer; background: #10152d; box-shadow: 0 0 0 1px rgb(214 183 124 / 45%); }
+.cl-index-item[aria-current] { color: #10152d; background: #f0ddb4; box-shadow: 0 0 0 3px #f0ddb4; font-weight: 600; }
+.cl-index-item:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cl-trace { animation: cl-traced 0.3s ease-out both; }
+  .cl-point :is(.cl-point-disc, .cl-point-star, .cl-point-rings) { transition: fill 0.2s ease 0.12s, opacity 0.2s ease 0.12s; }
+}
+@keyframes cl-traced { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .cl-shot { transition: none; } }

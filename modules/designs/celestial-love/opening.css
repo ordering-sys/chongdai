@@ -1,0 +1,166 @@
+/*
+ * The opening, "Two Stars Meet". The dome, the two orbits, their stars and the couple's
+ * portrait are all part of the page's first section, under clear doors, so there is no
+ * seam down the middle, nothing is swapped at the end and the portrait never moves.
+ *
+ * With no doors on screen (previews, after the opening) the plain rules apply: the
+ * settled section. While this design's own doors are up (`.cl-cue` inside them),
+ * `data-state` on the section is "closed" and then, on the tap, "open", which plays the
+ * sequence once and ends on the settled section. "sealed" is the closed cover held
+ * still, for preview cards and the Basic plan.
+ *
+ * Time line, 2.5 s (GuestShell removes the doors at 2.56 s):
+ * 0-.35 the clasp's pearl lights and the two stars brighten ·
+ * .35-1.15 each star follows its own orbit towards the other, the cover's words leave ·
+ * 1.15-1.7 they pass at the top, and a fine line joins the other stars into the gallery's shape ·
+ * 1.7-2.5 the orbits settle round the portrait, the names and the date come as whole lines.
+ *
+ * The paths themselves (cl-open-first, -second, -ring-a, -ring-b) are worked out in
+ * orbit.ts and written into the page by Scene.tsx.
+ */
+
+.cl-geo {
+  --pw: 100cqw;
+  --ph: max(100cqh, 540px); /* a preview frame's height; on the guest page, the window's (100svh) */
+  /* The stage is 400 units wide (orbit.ts); `--u` is one of them. */
+  --sw: min(var(--pw), var(--ph) * 0.505, 436px);
+  --u: calc(var(--sw) / 400);
+  /* The orbits' middle. Short screens give up the sky above it first. */
+  --cy: max(calc(var(--ph) * 0.372), calc(108px + var(--u) * 168));
+}
+.cl-geo-card { --ph: 100cqh; --cy: calc(var(--ph) * 0.36); }
+
+.cl-hero { isolation: isolate; background: #10152d; color: #faf6ed; }
+.cl-dome { position: absolute; top: 0; left: 50%; z-index: 0; width: max(100cqw, var(--ph) * 0.5625); height: max(var(--ph), 177.8cqw); translate: -50% 0; }
+.cl-dome > img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.cl-foot { position: absolute; inset: 0; z-index: 0; background: linear-gradient(rgb(16 21 45 / 30%), rgb(16 21 45 / 0%) 26% 52%, rgb(16 21 45 / 55%) 68%, #10152d calc(var(--ph) * 0.97)); }
+
+.cl-first { position: relative; z-index: 1; min-height: var(--ph); padding: calc(var(--cy) + var(--u) * 178) 20px 0; text-align: center; }
+
+/* Type on the first screen follows its height, so everything stays on it. */
+.cl-size-title { font-size: clamp(13px, calc(var(--ph) * 0.0192), 18px); }
+.cl-size-title-en { font-size: clamp(16px, calc(var(--ph) * 0.0245), 23px); }
+.cl-size-text { font-size: clamp(14.5px, calc(var(--ph) * 0.0192), 17.5px); }
+.cl-size-text-en { font-size: clamp(16px, calc(var(--ph) * 0.0218), 20px); }
+.cl-size-name { font-size: clamp(15px, calc(var(--ph) * 0.0214), 20px); }
+.cl-size-name-en { font-size: clamp(18.5px, calc(var(--ph) * 0.0278), 26px); }
+.cl-geo-card {
+  & .cl-size-title { font-size: calc(var(--ph) * 0.0165); }
+  & .cl-size-title-en { font-size: calc(var(--ph) * 0.019); }
+  & .cl-size-text { font-size: calc(var(--ph) * 0.0165); }
+  & .cl-size-text-en { font-size: calc(var(--ph) * 0.0175); }
+  & .cl-size-name { font-size: calc(var(--ph) * 0.0175); }
+  & .cl-size-name-en { font-size: calc(var(--ph) * 0.021); }
+}
+
+/* --- The stage: everything on it is placed from its middle. --- */
+.cl-stage { position: absolute; top: var(--cy); left: 50%; z-index: 1; width: 0; height: 0; }
+.cl-ring { position: absolute; top: calc(var(--u) * -140); left: calc(var(--u) * -210); width: calc(var(--u) * 420); height: calc(var(--u) * 280); max-width: none; }
+.cl-ring-a { transform: rotate(36deg); }
+.cl-ring-b { transform: rotate(-36deg); }
+/* Where ring A passes in front of the print: its lower left corner only, clear of faces. Both ends fade out over the ring behind, beside the print. */
+.cl-ring-front { position: absolute; inset: calc(var(--u) * -215); mask-image: conic-gradient(transparent 144deg, #000 161deg 260deg, transparent 274deg); filter: drop-shadow(calc(var(--u) * 1.5) calc(var(--u) * 4) calc(var(--u) * 3) rgb(8 10 26 / 60%)); pointer-events: none; }
+.cl-ring-front > .cl-ring { top: calc(var(--u) * 75); left: calc(var(--u) * 5); }
+.cl-sky { position: absolute; top: calc(var(--u) * -200); left: calc(var(--u) * -200); width: calc(var(--u) * 400); height: calc(var(--u) * 400); overflow: visible; pointer-events: none; }
+
+/* The print: an oval with a thin brass edge. A wide photograph (a group, a landscape) is shown whole, the orbits reaching past it above and below. */
+.cl-print { --px: 264; --py: 336; position: absolute; top: calc(var(--u) * var(--py) / -2); left: calc(var(--u) * var(--px) / -2); display: block; width: calc(var(--u) * var(--px)); height: calc(var(--u) * var(--py)); overflow: hidden; border-radius: 50%; background: #202c54; box-shadow: 0 0 0 calc(var(--u) * 2) #d6b77c, 0 0 0 calc(var(--u) * 3) #6e5126, 0 calc(var(--u) * 10) calc(var(--u) * 26) rgb(8 10 26 / 65%); }
+.cl-print::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 calc(var(--u) * 1) rgb(16 21 45 / 45%), inset 0 calc(var(--u) * 3) calc(var(--u) * 9) rgb(8 10 26 / 34%); pointer-events: none; }
+[data-wide] .cl-print { --px: 352; --py: calc(352 / var(--ar, 1.5)); border-radius: calc(var(--u) * 5); }
+/* No corner of a wide print is clear of people: there both orbits stay behind it. */
+[data-wide] .cl-ring-front { display: none; }
+/* The print waits, unseen, for its photo's shape, but no longer than a second (Hero.tsx). */
+[data-frame="waiting"] .cl-print { animation: cl-print-wait 0.3s ease 1s both; }
+[data-frame="shown"] .cl-print { animation: cl-print-wait 0.35s ease both; }
+@keyframes cl-print-wait { from { opacity: 0; } }
+
+.cl-star-1 { transform: translate(var(--s1)); }
+.cl-star-2 { transform: translate(var(--s2)); }
+.cl-geo { --s1: 152.9px, -127.9px; --s2: -152.9px, -127.9px; }
+.cl-figure-line { opacity: 0.6; }
+.cl-figure-stars { opacity: 0.85; }
+.cl-comet { opacity: 0; }
+
+/* --- Words --- */
+.cl-head { position: absolute; top: calc(var(--cy) - var(--u) * 112); left: 50%; z-index: 2; display: flex; width: calc(var(--u) * 296); height: calc(var(--u) * 224); flex-direction: column; align-items: center; justify-content: center; translate: -50% 0; }
+/* Preview cards carry both languages inside the same ellipse. */
+.cl-geo-card .cl-head { scale: 0.84; }
+.cl-open-title { position: absolute; inset: auto 20px calc(100% - var(--cy) + var(--u) * 178); z-index: 2; }
+.cl-words { position: relative; z-index: 2; display: grid; min-height: calc(var(--ph) - var(--cy) - var(--u) * 178); }
+.cl-words > * { grid-area: 1 / 1; }
+.cl-words-cover { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; padding-bottom: calc(var(--ph) * 0.02); margin-top: calc(var(--u) * -22); }
+.cl-words-open { display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--ph) * 0.012); padding-bottom: 88px; }
+
+/* The one button: blue enamel with an engraved brass edge, the compass clasp on its left. */
+.cl-tap { position: relative; display: flex; min-width: min(250px, 78cqw); min-height: max(54px, var(--ph) * 0.07); align-items: center; justify-content: center; padding: 4px 34px 4px 74px; border-radius: 999px; color: #faf6ed; background: linear-gradient(#2b3b72, #1b2650 55%, #202c5c); box-shadow: inset 0 0 0 1.5px #d6b77c, inset 0 0 0 4px #17204a, inset 0 0 0 5px rgb(214 183 124 / 45%), 0 10px 24px -6px rgb(6 8 22 / 85%); }
+.cl-geo-card .cl-tap { min-width: 0; min-height: calc(var(--ph) * 0.06); padding: 0 1.6em 0 3.6em; }
+.cl-clasp { position: absolute; top: 50%; left: 0; width: max(76px, var(--ph) * 0.096); aspect-ratio: 1; translate: -9% -50%; }
+.cl-geo-card .cl-clasp { width: calc(var(--ph) * 0.09); }
+.cl-clasp > img { width: 100%; height: 100%; filter: drop-shadow(0 4px 5px rgb(6 8 22 / 70%)); }
+.cl-clasp-pearl { position: absolute; inset: 30%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 250 236 / 95%), rgb(255 238 200 / 50%) 45%, transparent); opacity: 0; }
+
+/* The stems come up from the lower left corner. Once the page is open they step back, beside the names. */
+.cl-spray { position: absolute; bottom: calc(var(--ph) * -0.055); left: calc(var(--ph) * -0.095); z-index: 1; height: calc(var(--ph) * 0.29); scale: -1 1; filter: brightness(0.93) drop-shadow(0 6px 8px rgb(8 10 26 / 40%)); }
+
+/* The cover's words are only there while the page is closed. */
+.cl-cover { visibility: hidden; }
+
+:is(body:has(.cl-cue) .cl-hero[data-state="closed"], .cl-hero[data-state="sealed"]) {
+  --s1: -171.7px, -54px;
+  --s2: 153.5px, 94px;
+  & .cl-cover { visibility: visible; }
+  & .cl-ring-a { transform: rotate(7deg); }
+  & .cl-ring-b { transform: rotate(-7deg); }
+  & :is(.cl-print, .cl-ring-front, .cl-figure-line, .cl-figure-stars, .cl-open-title, .cl-words-open) { opacity: 0; animation: none; }
+  & .cl-star-light { scale: 0.86; }
+}
+
+/* A phone on its side: a small stage, with the words beside it. */
+@media (max-height: 520px) {
+  .cl-geo:not(.cl-geo-card) { --ph: max(100cqh, 340px); --sw: 236px; --cy: 122px; }
+  .cl-geo:not(.cl-geo-card) .cl-first { padding-top: 230px; }
+  .cl-geo:not(.cl-geo-card) .cl-words { min-height: 0; }
+  .cl-geo:not(.cl-geo-card) .cl-words-cover { height: calc(var(--ph) - 220px); margin-top: -18px; }
+  .cl-geo:not(.cl-geo-card) .cl-tap { min-height: 48px; }
+  .cl-geo:not(.cl-geo-card) .cl-open-title { inset: 14px auto auto 14px; max-width: 130px; text-align: left; }
+}
+
+/* No accent line down the middle of clear doors. */
+button:has(.cl-cue) > .w-1\/2 { border-color: transparent !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Waiting: the two stars breathe, out of step. */
+  body:has(.cl-cue) .cl-hero[data-state="closed"]:not([data-paused]) .cl-star-light { animation: cl-breathe 4.4s ease-in-out infinite; }
+  body:has(.cl-cue) .cl-hero[data-state="closed"]:not([data-paused]) .cl-star-2 .cl-star-light { animation-delay: -2.2s; }
+
+  body:has(.cl-cue) .cl-hero[data-state="open"] {
+    & .cl-cover { visibility: visible; }
+
+    & .cl-clasp-pearl { animation: cl-open-pearl 0.7s ease-out both; }
+    & .cl-star-light { animation: cl-open-brighten 2.5s ease both; }
+    & .cl-head { animation: cl-open-off 0.5s ease 0.4s both; }
+    & .cl-words-cover { animation: cl-open-off 0.45s ease 0.5s both; }
+
+    & .cl-star-1 { animation: cl-open-first 2.5s linear both; }
+    & .cl-star-2 { animation: cl-open-second 2.5s linear both; }
+    & .cl-ring-a { animation: cl-open-ring-a 2.5s linear both; }
+    & .cl-ring-b { animation: cl-open-ring-b 2.5s linear both; }
+
+    & .cl-figure-stars { animation: cl-open-in-stars 0.45s ease 0.95s both; }
+    & .cl-figure-line { animation: cl-open-line 0.55s cubic-bezier(0.4, 0.1, 0.4, 1) 1.15s both; }
+
+    & .cl-print { animation: cl-open-in 0.65s ease 1.7s both; }
+    & .cl-ring-front { animation: cl-open-in 0.35s ease 1.95s both; }
+    & .cl-open-title { animation: cl-open-in 0.5s ease 1.8s both; }
+    & .cl-words-open { animation: cl-open-rise 0.6s cubic-bezier(0.2, 0.6, 0.3, 1) 1.85s both; }
+  }
+}
+
+@keyframes cl-breathe { 0%, 100% { scale: 0.86; opacity: 0.9; } 50% { scale: 1.02; opacity: 1; } }
+@keyframes cl-open-off { from { opacity: 1; } to { opacity: 0; } }
+@keyframes cl-open-in { from { opacity: 0; } }
+@keyframes cl-open-in-stars { from { opacity: 0; } to { opacity: 0.85; } }
+@keyframes cl-open-line { from { opacity: 0.95; clip-path: inset(-20px 100% -20px -20px); } to { opacity: 0.6; clip-path: inset(-20px); } }
+@keyframes cl-open-rise { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+@keyframes cl-open-pearl { from { opacity: 0; scale: 0.6; } 50% { opacity: 1; scale: 1.25; } to { opacity: 0.55; scale: 1.1; } }
+@keyframes cl-open-brighten { from { scale: 0.86; } 14% { scale: 1.45; } 58% { scale: 1.6; } to { scale: 1; } }

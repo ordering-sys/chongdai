@@ -1,0 +1,35 @@
+/*
+ * What moves inside a StarReveal (Reveal.tsx). Only transforms, opacity and clips,
+ * 450 to 700 ms. Words and photographs are never hidden: they only settle by 12 px.
+ * Lines and ornaments may be drawn again.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-cl="below"] :is(.cl-lift, .cl-bloom) { translate: 0 12px; }
+  [data-cl="above"] :is(.cl-lift, .cl-bloom) { translate: 0 -12px; }
+  :is([data-cl="below"], [data-cl="above"]) .cl-bloom { opacity: 0; }
+  [data-cl^="play"] :is(.cl-lift, .cl-bloom) { transition: translate 0.6s cubic-bezier(0.22, 0.7, 0.2, 1) calc(var(--i, 0) * 70ms), opacity 0.5s ease calc(var(--i, 0) * 70ms); }
+
+  /* A line drawn from the side the guest comes from: down the page (`cl-draw`) or across it (`cl-draw-x`). */
+  .cl-draw, .cl-draw-x { clip-path: inset(-6px); }
+  [data-cl="below"] .cl-draw { clip-path: inset(-6px -6px 100% -6px); }
+  [data-cl="above"] .cl-draw { clip-path: inset(100% -6px -6px -6px); }
+  [data-cl="below"] .cl-draw-x { clip-path: inset(-6px 100% -6px -6px); }
+  [data-cl="above"] .cl-draw-x { clip-path: inset(-6px -6px -6px 100%); }
+  [data-cl^="play"] :is(.cl-draw, .cl-draw-x) { transition: clip-path 0.7s cubic-bezier(0.4, 0.1, 0.3, 1) calc(0.1s + var(--i, 0) * 70ms); }
+
+  /* A star that lights as the line reaches it. */
+  :is([data-cl="below"], [data-cl="above"]) .cl-kindle { opacity: 0.35; scale: 0.6; }
+  [data-cl^="play"] .cl-kindle { transition: opacity 0.4s ease calc(0.12s + var(--i, 0) * 70ms), scale 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.12s + var(--i, 0) * 70ms); }
+
+  /* The small star on the date's dial comes round to the top. */
+  [data-cl="below"] .cl-hand { rotate: -120deg; }
+  [data-cl="above"] .cl-hand { rotate: 120deg; }
+  [data-cl^="play"] .cl-hand { transition: rotate 0.7s cubic-bezier(0.3, 0.2, 0.2, 1); }
+
+  /* The closing: the arc between the two stars comes down and is the line under the thanks. */
+  .cl-settle { transform-origin: 50% 100%; }
+  :is([data-cl="below"], [data-cl="above"]) .cl-settle { transform: scaleY(1); }
+  [data-cl^="play"] .cl-settle { transition: transform 0.7s cubic-bezier(0.35, 0, 0.2, 1) 0.15s; }
+}
+/* The arc at rest is nearly flat. */
+.cl-settle { transform: scaleY(0.1); transform-origin: 50% 100%; }

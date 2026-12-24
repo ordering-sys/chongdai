@@ -1,0 +1,69 @@
+/*
+ * Celestial Love's materials: midnight sky, atlas paper, engraved brass, blue enamel.
+ * Brass is for lines and edges only, never a fill behind words except one button.
+ */
+/* In the components layer, so a utility on the element still wins. */
+@layer components {
+  .cl-paper { background: #f4eee2 url("/templates/celestial-love/paper-512.webp") 0 0 / 256px; color: #1d2340; }
+  .cl-bright { background: #faf6ed; color: #1d2340; }
+  .cl-night { background: linear-gradient(#202c54, #161d40); color: #faf6ed; }
+
+  .cl-btn { position: relative; display: flex; min-height: 50px; cursor: pointer; align-items: center; justify-content: center; gap: 9px; padding: 6px 24px; border-radius: 999px; font-size: 16px; font-weight: 600; line-height: 1.6; text-decoration: none; transition: background-color 0.2s ease, filter 0.2s ease; }
+  .cl-btn:focus-visible { outline: 2px solid #10152d; outline-offset: 3px; }
+  .cl-btn-ink { color: #faf6ed; background: #202c54; box-shadow: inset 0 0 0 1.5px #d6b77c, inset 0 0 0 4px #202c54; }
+  .cl-btn-ink:hover { background: #2c3c70; }
+  .cl-btn-line { color: #1d2340; box-shadow: inset 0 0 0 1.5px #94733c; }
+  .cl-btn-line:hover { background: rgb(214 183 124 / 22%); }
+  .cl-btn-night { color: #faf6ed; background: rgb(16 21 45 / 62%); box-shadow: inset 0 0 0 1.5px #d6b77c; }
+  .cl-btn-night:hover { background: rgb(16 21 45 / 88%); }
+  .cl-btn-quiet { padding-inline: 14px; color: #faf6ed; text-decoration: underline; text-decoration-color: #d6b77c; text-underline-offset: 6px; }
+  .cl-btn-quiet:hover { background: rgb(8 10 26 / 40%); }
+  :is(.cl-btn-night, .cl-btn-quiet):focus-visible { outline-color: #faf6ed; }
+  .cl-btn:active { translate: 0 1px; }
+
+  .cl-round { display: flex; flex: none; cursor: pointer; align-items: center; justify-content: center; border-radius: 999px; color: #faf6ed; background: #18204a; box-shadow: inset 0 0 0 1.5px #b99a60; }
+  .cl-round:hover { background: #2b3b72; }
+  .cl-round:focus-visible { outline: 2px solid #faf6ed; outline-offset: 3px; }
+
+  .cl-missing { display: flex; align-items: center; justify-content: center; background: linear-gradient(140deg, #2a386a, #1b2650); color: #c9d0ea; }
+}
+
+/* The hero without a photo: the names and one cosmos on the oval. */
+.cl-no-photo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(#263463, #1a2348); }
+
+/* The letter: a leaf laid over the sky's edge. */
+.cl-leaf { box-shadow: 0 -10px 22px -8px rgb(8 10 26 / 65%), 0 -1px 0 #fffdf6; }
+
+/* The dial of the day. The hand carries one star round its rim. */
+.cl-dial { position: relative; display: flex; aspect-ratio: 1; flex-direction: column; align-items: center; justify-content: center; }
+.cl-hand { position: absolute; inset: 0; pointer-events: none; }
+.cl-hand > svg { position: absolute; top: 1.5%; left: 50%; width: 24px; translate: -50% 0; }
+
+/* The countdown's four measures. */
+.cl-units > * + * { border-left: 1px solid rgb(148 115 60 / 50%); }
+
+/* The map, in a thin brass and blue edge. Its pin holds a compass point. */
+.cl-map { background: #e8e0cd; box-shadow: 0 0 0 1px #94733c, 0 0 0 7px #202c54, 0 0 0 8px #94733c, 0 16px 24px -10px rgb(29 35 64 / 45%); margin-inline: 8px; }
+.cl-map .leaflet-marker-icon > svg { display: none; }
+.cl-map .leaflet-marker-icon::before {
+  content: "";
+  position: absolute;
+  inset: -9px -4px 1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%23202C54' stroke='%23FAF6ED' stroke-width='1.8' stroke-linejoin='round' d='M21 40C12.3 30.6 8 23.6 8 16.5a13 13 0 0 1 26 0C34 23.6 29.7 30.6 21 40z'/%3E%3Cpath fill='%23F0DDB4' d='M21 7.5l1.9 7.1 7.1 1.9-7.1 1.9-1.9 7.1-1.9-7.1-7.1-1.9 7.1-1.9z'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+  filter: drop-shadow(0 3px 3px rgb(16 21 45 / 45%));
+}
+
+/* The reply sheet, with the gallery's line of stars pressed blind in its corner. */
+.cl-reply { position: relative; overflow: hidden; padding: 76px 26px 30px; box-shadow: 0 1px 2px rgb(8 10 26 / 45%), 0 22px 34px -12px rgb(8 10 26 / 70%); }
+.cl-emboss { position: absolute; top: 14px; right: 16px; width: 170px; height: 74px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 74' fill='none' stroke-width='1.5'%3E%3Cdefs%3E%3Cg id='a'%3E%3Cpath d='M10 48 40 18 74 44 104 14 134 38 160 60'/%3E%3Ccircle cx='10' cy='48' r='4'/%3E%3Ccircle cx='40' cy='18' r='4'/%3E%3Ccircle cx='74' cy='44' r='4'/%3E%3Ccircle cx='104' cy='14' r='4'/%3E%3Ccircle cx='134' cy='38' r='4'/%3E%3Ccircle cx='160' cy='60' r='4'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23a' stroke='%23C2B48F'/%3E%3Cuse href='%23a' stroke='%23fff' transform='translate(0 2)'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* The gift: a dark blue mount with a bevelled edge. */
+.cl-mount { position: relative; padding: 30px 26px 28px; border-radius: 6px; color: #faf6ed; background: linear-gradient(150deg, #2b3b72, #1a2348 70%); box-shadow: inset 0 0 0 1px rgb(214 183 124 / 75%), inset 0 0 0 7px rgb(8 10 26 / 22%), 0 22px 34px -12px rgb(8 10 26 / 75%); }
+
+/* Photos open full screen. A light and a dark ring together, so focus shows on any picture. */
+.cl-photo { position: relative; }
+.cl-photo:focus-visible { outline: none; }
+.cl-photo:focus-visible::after { content: ""; position: absolute; inset: 0; z-index: 3; border: 3px solid #faf6ed; box-shadow: inset 0 0 0 3px #10152d; border-radius: inherit; pointer-events: none; }
+.cl-print > .cl-photo { border-radius: inherit; }
+
+.cl-closing { background: #10152d; color: #faf6ed; }
