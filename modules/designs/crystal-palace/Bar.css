@@ -1,0 +1,58 @@
+/*
+ * Crystal Palace's tab bar. Every tab is one share wide and the reply `--reply`
+ * shares, so the stone over tab `--at` is placed by arithmetic, not by measuring.
+ */
+.cp-bar {
+  --pad: clamp(4px, 1.6vw, 10px);
+  position: relative;
+  display: grid;
+  padding: 9px var(--pad) max(8px, env(safe-area-inset-bottom));
+  background: #172337;
+  box-shadow: inset 0 1.5px 0 #b8c5d1, 0 -8px 22px rgb(17 28 43 / 28%);
+}
+
+.cp-tab {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  min-height: 54px;
+  cursor: pointer;
+  touch-action: manipulation;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-size: clamp(10.5px, 3vw, 12.5px);
+  font-weight: 500;
+  line-height: 1.65;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #c6d2dd;
+  transition: color 0.2s ease;
+}
+.cp-tab:hover { color: #fcfaf5; }
+.cp-tab[aria-current] { font-weight: 600; color: #fcfaf5; }
+.cp-tab:focus-visible { outline: 2px solid #fcfaf5; outline-offset: -3px; }
+.cp-tab-reply { font-weight: 600; color: #172337; }
+.cp-tab-reply:hover { color: #172337; }
+.cp-tab-reply::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#fcfaf5, #dce8f2); clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px); }
+.cp-tab-reply:hover::before { background: #fff; }
+.cp-tab-reply:focus-visible { outline-offset: 2px; }
+
+/* The stone, on the silver edge over the tab. */
+.cp-bar-mark {
+  position: absolute;
+  z-index: 1;
+  top: -3.5px;
+  left: var(--pad);
+  width: calc((100% - var(--pad) * 2) / (var(--tabs) + var(--reply)));
+  pointer-events: none;
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform 0.6s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.cp-bar-mark > span { display: block; width: 26px; height: 9px; margin-inline: auto; background: linear-gradient(100deg, #a9b8c7 26%, transparent 0 74%, #a9b8c7 0), linear-gradient(#fff 34%, #dce8f2 0 66%, #8fa1b3 0); clip-path: polygon(4.5px 0, calc(100% - 4.5px) 0, 100% 50%, calc(100% - 4.5px) 100%, 4.5px 100%, 0 50%); }
+@media (prefers-reduced-motion: reduce) { .cp-bar-mark, .cp-tab { transition: none; } }
+
+/* A tab glides to its part of the page: the browser's own smooth scrolling, on this page only. */
+@media (prefers-reduced-motion: no-preference) { html:has(.cp-bar) { scroll-behavior: smooth; } }

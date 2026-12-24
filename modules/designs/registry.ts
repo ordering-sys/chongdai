@@ -14,6 +14,7 @@ import { khmerHeritage } from "./khmer-heritage";
 import { orchidMist } from "./orchid-mist";
 import { parisianLetters } from "./parisian-letters";
 import { moonlitGarden } from "./moonlit-garden";
+import { crystalPalace } from "./crystal-palace";
 
 /**
  * Every invitation design, by id (`theme.layout` in the templates table).
@@ -35,6 +36,7 @@ export const DESIGNS = {
   "orchid-mist": orchidMist,
   "parisian-letters": parisianLetters,
   "moonlit-garden": moonlitGarden,
+  "crystal-palace": crystalPalace,
 } satisfies Record<TemplateLayout, DesignManifest>;
 
 export function getDesign(id: TemplateLayout): DesignManifest {

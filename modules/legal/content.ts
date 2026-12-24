@@ -361,6 +361,13 @@ const moonlitPhotoCredits = (uses: [string, string, string]): PhotoCredit[] => [
   { use: uses[2], title: "Atlas roslin pl Glicynia japońska 11267 8230", href: "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Glicynia_japo%C5%84ska_11267_8230.jpg", author: "Joanna Boisse", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
 ];
 
+/** The same for the Crystal Palace design's gardenia (modules/designs/crystal-palace/README.md). */
+const crystalPhotoCredits = (uses: [string, string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "Gardenia Jasminoides", href: "https://commons.wikimedia.org/wiki/File:Gardenia_Jasminoides.jpg", author: "KimLNo", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[1], title: "Gardenia jasminoides Double-flowered side", href: "https://commons.wikimedia.org/wiki/File:Gardenia_jasminoides_Double-flowered_side.JPG", author: "Alpsdake", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  { use: uses[2], title: "Gardenia jasminoides 1DS-II 2-6065", href: "https://commons.wikimedia.org/wiki/File:Gardenia_jasminoides_1DS-II_2-6065.jpg", author: "SAplants", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
+
 /** Terms quote the live plan prices, so they are built per request from public.plans. */
 export function termsContent(prices: PlanPrices) {
 const basicEn = formatPlanPrice(prices.basic, "en");
@@ -471,6 +478,8 @@ const termsEn: LegalDoc = {
         { credits: parisianPhotoCredits(["Blue hydrangea heads", "Single florets, leaves and the wax seal's flower", "Hydrangea on the closing page", "Deep-blue hydrangea in the corner", "Building engraved on the stamp", "Paris rooftops", "Fountain pen"]) },
         "The Moonlit Garden design uses these wisteria photos from Wikimedia Commons, cut out and recoloured, and shared in the same way.",
         { credits: moonlitPhotoCredits(["Hanging wisteria and falling petals", "Smaller wisteria further back", "Wisteria leaves"]) },
+        "The Crystal Palace design uses these gardenia photos from Wikimedia Commons, cut out, joined and recoloured, and shared in the same way.",
+        { credits: crystalPhotoCredits(["White gardenia", "Gardenia leaves and falling petals", "Gardenia bud"]) },
       ],
     },
   ],
@@ -579,6 +588,8 @@ const termsKm: LegalDoc = {
         { credits: parisianPhotoCredits(["បាច់ផ្កាអ៊ីដ្រង់ហ្សាពណ៌ខៀវ", "ផ្កាតូចៗ ស្លឹក និងផ្កាលើត្រាក្រមួន", "ផ្កាអ៊ីដ្រង់ហ្សានៅទំព័រចុងក្រោយ", "ផ្កាអ៊ីដ្រង់ហ្សាពណ៌ខៀវចាស់នៅជ្រុង", "អគារលើតែមប្រៃសណីយ៍", "ដំបូលផ្ទះនៅទីក្រុងប៉ារីស", "ប៊ិចទឹកខ្មៅ"]) },
         "គំរូ «សួនក្រោមពន្លឺចន្ទ» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ និងកែពណ៌ និងចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: moonlitPhotoCredits(["ផ្កាវីស្តេរីយ៉ាដែលព្យួរចុះ និងត្របកផ្កា", "ផ្កាវីស្តេរីយ៉ាតូចៗនៅខាងក្រោយ", "ស្លឹកវីស្តេរីយ៉ា"]) },
+        "គំរូ «វិមានគ្រីស្តាល់» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ ផ្គុំ និងកែពណ៌ និងចែករំលែកតាមរបៀបដូចគ្នា។",
+        { credits: crystalPhotoCredits(["ផ្កាហ្គាដេនីយ៉ាពណ៌ស", "ស្លឹក និងត្របកផ្កាហ្គាដេនីយ៉ា", "ក្រពុំផ្កាហ្គាដេនីយ៉ា"]) },
       ],
     },
   ],

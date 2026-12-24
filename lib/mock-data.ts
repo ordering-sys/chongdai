@@ -74,9 +74,10 @@ export type Template = {
  * "orchid-mist": a secret garden in morning mist: open wrought-iron gates that swing on a botanical wax seal, a glasshouse walk under white moth orchids, the couple in a champagne conservatory arch, cotton paper and vellum, the same view at golden hour to close (Orchid Mist).
  * "parisian-letters": a love letter from Paris: a wax-sealed envelope that opens on a desk by a window, the couple's portrait sliding out as a postcard, blue hydrangea, their own stamp and postmark, a postcard album and a reply by letter (Parisian Letters).
  * "moonlit-garden": an evening by a garden pond: one firefly that lifts off the water at a tap, real lavender wisteria, the couple in a silver crescent over its reflection, pearl letter paper, a path of small lanterns, and the last light going home (Moonlit Garden).
+ * "crystal-palace": a private glass ballroom at dusk: a crystal pendant that lights a chandelier from the middle outward at a tap, the couple in a diamond-cut eight-sided frame, white gardenias, a porcelain letter with cut corners, and a mirror hall of photographs (Crystal Palace).
  * "angkor-dusk": a photograph of Angkor Wat at dusk reflected in its moat, real pink lotuses that bloom, a carved Apsara lintel, the gallery as a walk through temple gateways, night and real stars falling as the page scrolls (Angkor Dusk).
  */
-export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden"] as const;
+export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace"] as const;
 export type TemplateLayout = (typeof TEMPLATE_LAYOUTS)[number];
 
 const t = (
@@ -111,6 +112,8 @@ export const templates: Template[] = [
   t("parisian-engagement", "សំបុត្រពីប៉ារីស", "Parisian Letters", "engagement", "premium", "#FBF8F1", "#20364C", "#426587", "#FFFFFF", "parisian-letters"),
   t("moonlit", "សួនក្រោមពន្លឺចន្ទ", "Moonlit Garden", "wedding", "premium", "#181629", "#F8F6FA", "#D6C9EC", "#282139", "moonlit-garden"),
   t("moonlit-engagement", "សួនក្រោមពន្លឺចន្ទ", "Moonlit Garden", "engagement", "premium", "#181629", "#F8F6FA", "#D6C9EC", "#282139", "moonlit-garden"),
+  t("crystal", "វិមានគ្រីស្តាល់", "Crystal Palace", "wedding", "premium", "#1B293B", "#FCFAF5", "#DCE8F2", "#172337", "crystal-palace"),
+  t("crystal-engagement", "វិមានគ្រីស្តាល់", "Crystal Palace", "engagement", "premium", "#1B293B", "#FCFAF5", "#DCE8F2", "#172337", "crystal-palace"),
 ];
 
 export type ScheduleItem = { id?: string; time: string; titleKm: string; titleEn: string };

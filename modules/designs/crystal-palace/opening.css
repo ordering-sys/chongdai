@@ -1,0 +1,176 @@
+/*
+ * The opening, "The First Light". The hall, the chandelier, the waiting pendant and
+ * the couple's portrait are all part of the page's first section, under clear doors,
+ * so nothing is swapped at the end.
+ *
+ * With no doors on screen (previews, the Basic cover, after the opening) the plain
+ * rules apply: the settled section. While Crystal Palace's own doors are up
+ * (`.cp-cue` inside them), `data-state` on the section is "closed" and then, on the
+ * tap, "open", which plays the sequence once and ends on the settled section.
+ * "sealed" is the closed cover held still, for preview cards and the Basic plan.
+ *
+ * Time line, 2.7 s (GuestShell removes the doors at 2.76 s):
+ * 0-.3 a warm point in the pendant · .3-.85 it runs up the silver line ·
+ * .85-1.45 the candles, inner tier first · 1.45-2.1 the floor answers, light climbs
+ * two edges of the frame, the pendant is drawn up into it · 2.1-2.7 the couple, their names, the date.
+ */
+
+.cp-geo {
+  --pw: 100cqw;
+  --ph: max(100cqh, 560px); /* a preview frame's height; on the guest page, the window's (100svh) */
+  /* The hall's picture is 9 : 16, large enough to cover the first screen. It never moves. */
+  --hh: max(var(--ph) * 1.07, var(--pw) * 1.78);
+  /* The chandelier: its width, and how far down its lowest point hangs. */
+  --cw: min(var(--pw) * 0.97, var(--ph) * 0.52, 470px);
+  --cb: calc(var(--ph) * 0.295);
+  /* The portrait frame (its picture is 1040 x 1290) and where it starts. */
+  --fw: min(var(--pw) * 0.7, var(--ph) * 0.33, 350px);
+  --fh: calc(var(--fw) * 1.2404);
+  --ft: calc(var(--ph) * 0.258);
+  /* The waiting pendant. */
+  --pd: clamp(70px, calc(var(--ph) * 0.128), 124px);
+  --pt: calc(var(--ph) * 0.728);
+  --rise: calc(var(--ft) + var(--fh) * 0.5 - var(--pt) - var(--pd) * 0.5);
+}
+/* Preview cards bring their own height. */
+.cp-geo-card { --ph: 100cqh; --pd: calc(var(--ph) * 0.128); }
+
+.cp-hero { isolation: isolate; background: #1b293b; color: #fcfaf5; }
+.cp-hall { position: absolute; top: 0; left: 50%; z-index: 0; width: calc(var(--hh) * 0.5625); height: var(--hh); margin-left: calc(var(--hh) * -0.28125); mask-image: linear-gradient(#000 88%, transparent); }
+.cp-hall > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+/* The lit picture, cut where the floor begins: the ceiling answers the lamps first. */
+.cp-lit-ceiling { opacity: 0.9; mask-image: linear-gradient(#000 54%, transparent 63%); }
+.cp-lit-floor { mask-image: linear-gradient(transparent 55%, #000 62%); }
+/* Quiet ground for type: the floor falls back into dusk under the names. */
+.cp-shade { position: absolute; inset: 0; z-index: 1; background:
+  linear-gradient(rgb(17 28 43 / 34%), transparent 11%),
+  linear-gradient(transparent calc(var(--ft) + var(--fh) * 0.88), rgb(27 41 59 / 72%) calc(var(--ft) + var(--fh) * 1.03), rgb(27 41 59 / 72%) calc(var(--ph) * 0.825), rgb(27 41 59 / 34%) calc(var(--ph) * 0.89), rgb(27 41 59 / 70%) 95%, #1b293b); }
+.cp-shade-cover { position: absolute; inset: 0; z-index: 1; opacity: 0; background:
+  radial-gradient(ellipse 92% 25% at 50% calc(var(--ph) * 0.45), rgb(23 35 55 / 72%) 25%, transparent),
+  linear-gradient(transparent 76%, rgb(17 28 43 / 62%)); }
+
+/* The chandelier: three pictures and its flames in one box, so they always line up. */
+.cp-chandelier { position: absolute; display: block; width: var(--cw); aspect-ratio: 885 / 640; pointer-events: none; }
+.cp-chandelier > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.cp-hang { z-index: 2; top: calc(var(--cb) - var(--cw) * 0.704); left: calc(50% - var(--cw) * 0.503); }
+/* The lit glass comes up in two parts: round the inner candles, then all of it. */
+.cp-glass-in { mask-image: radial-gradient(ellipse 34% 62% at 51% 50%, #000 45%, transparent); }
+/* Each lamp is a point on its wick: the flame stands up from it, its glow is centred on the flame. */
+.cp-lamp { --f: calc(var(--cw) * 0.034 * var(--s)); --g: calc(var(--cw) * 0.17 * var(--s)); position: absolute; width: 0; height: 0; }
+.cp-lamp > img { position: absolute; bottom: calc(var(--f) * -0.16); left: calc(var(--f) * -0.5); width: var(--f); max-width: none; }
+.cp-lamp::before { content: ""; position: absolute; top: calc(var(--g) * -0.5 - var(--f)); left: calc(var(--g) * -0.5); width: var(--g); height: var(--g); background: radial-gradient(circle, rgb(255 228 176 / 66%), rgb(245 215 161 / 24%) 30%, transparent 68%); }
+
+/* The silver line and the pendant at its end. The hoist shortens the line at the same pace as the pendant rises. */
+.cp-hoist { position: absolute; z-index: 2; top: calc(var(--cb) - var(--cw) * 0.022); left: calc(50% - 0.75px); display: block; width: 1.5px; height: calc(var(--pt) + var(--pd) * 0.02 - var(--cb) + var(--cw) * 0.022); transform-origin: top; opacity: 0; }
+.cp-line { position: absolute; inset: 0; background: linear-gradient(#8fa3b8, #e6eef5 30%, #a9bacb 60%, #e6eef5); }
+.cp-line-warm { opacity: 0; background: linear-gradient(#fff1d2, #f5d7a1); box-shadow: 0 0 7px 1px rgb(245 215 161 / 75%); transform-origin: bottom; }
+.cp-drop { position: absolute; z-index: 3; top: var(--pt); left: calc(50% - var(--pd) * 0.2857); display: block; height: var(--pd); opacity: 0; }
+.cp-pendant { position: relative; display: block; height: 100%; aspect-ratio: 240 / 420; }
+.cp-pendant > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.cp-drop .cp-pendant::before { content: ""; position: absolute; inset: 0 -70% -30%; background: radial-gradient(ellipse 50% 46% at 50% 58%, rgb(245 215 161 / 55%), rgb(245 215 161 / 16%) 48%, transparent 76%); }
+/* A point of light behind the facets. */
+.cp-drop .cp-pendant::after { content: ""; position: absolute; top: 57%; left: 50%; width: 30%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff6e0, rgb(250 222 168 / 85%) 28%, rgb(245 215 161 / 28%) 58%, transparent 72%); translate: -50% -50%; }
+
+/* The settled section: the frame hangs before the chandelier and ends at the floor; the names stand on it. */
+.cp-portrait { position: relative; width: var(--fw); height: var(--fh); }
+.cp-ledge-flower { position: absolute; right: -15%; bottom: -8.5%; z-index: 3; width: 52%; }
+.cp-title { padding-top: calc(var(--ph) * 0.02); }
+/* A wide photograph keeps its whole width, in a mount as wide as the page allows. */
+.cp-portrait-wide { display: flex; width: min(var(--pw) * 0.93, 430px); align-items: center; }
+.cp-portrait-wide .cp-mount { width: 100%; }
+.cp-portrait-wide .cp-ledge-flower { right: -2%; bottom: 0; width: 30%; }
+
+/* The light that climbs two edges of the frame, once: cut out by the frame's own picture, so it lies on the glass only. */
+.cp-trace { position: absolute; inset: 0; z-index: 3; overflow: hidden; opacity: 0; pointer-events: none; mask: url("/templates/crystal-palace/portrait-frame-480.webp") center / 100% 100%; }
+.cp-trace > span { position: absolute; inset: 0; background: linear-gradient(transparent 20%, rgb(255 240 210 / 85%) 48%, rgb(245 215 161 / 85%) 60%, transparent 92%) 0 0 / 11% 100% no-repeat, linear-gradient(transparent 20%, rgb(255 240 210 / 85%) 48%, rgb(245 215 161 / 85%) 60%, transparent 92%) 100% 0 / 11% 100% no-repeat; }
+.cp-portrait-wide .cp-trace { display: none; }
+
+/* The cover: only there while the page is closed. */
+.cp-cover { visibility: hidden; }
+.cp-cover-words { position: absolute; inset-inline: 20px; top: calc(var(--ph) * 0.318); z-index: 6; min-height: calc(var(--pt) - var(--ph) * 0.318); }
+.cp-thread { width: 1.5px; min-height: 10px; flex: 1; margin-top: calc(var(--ph) * 0.014); background: linear-gradient(transparent, #dce8f2 40%); }
+.cp-tap { position: absolute; z-index: 6; inset-inline: 0; top: calc(var(--pt) + var(--pd) * 1.06); }
+
+.cp-petal { position: absolute; top: 0; z-index: 6; max-width: none; opacity: 0; pointer-events: none; }
+
+:is(body:has(.cp-cue) .cp-hero[data-state="closed"], .cp-hero[data-state="sealed"]) {
+  & .cp-cover { visibility: visible; }
+  & .cp-shade-cover, & .cp-drop { opacity: 1; }
+  & :is(.cp-ink-in, .cp-portrait, .cp-shade, .cp-lit, .cp-glass, .cp-lamp, .cp-pendant-on, .cp-pendant::before, .cp-pendant::after) { opacity: 0; }
+}
+
+/* A phone on its side is shorter than the scene: the chandelier is cropped from above, the words move up and the pendant waits at the screen's own foot. */
+@media (max-height: 520px) {
+  .cp-geo:not(.cp-geo-card) { --pd: 62px; --pt: calc(100svh - 100px); --cb: 9svh; }
+  .cp-geo:not(.cp-geo-card) .cp-cover-words { top: 13svh; min-height: calc(var(--pt) - 13svh); }
+}
+
+/* No accent line down the middle of clear doors. */
+button:has(.cp-cue) > .w-1\/2 { border-color: transparent !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Waiting: the pendant takes a little light and gives it back, slowly. */
+  body:has(.cp-cue) .cp-hero[data-state="closed"]:not([data-paused]) .cp-pendant-on { animation: cp-idle 5.2s ease-in-out infinite; }
+
+  body:has(.cp-cue) .cp-hero[data-state="open"] {
+    & .cp-cover { visibility: visible; }
+    & .cp-tap { animation: cp-open-off 0.25s ease both; }
+    & .cp-shade-cover { animation: cp-open-off 0.8s ease 0.45s both; }
+    & .cp-cover-words { animation: cp-open-words 0.42s cubic-bezier(0.4, 0, 0.7, 1) 0.08s both; }
+
+    /* The pendant, then the line. */
+    & :is(.cp-pendant-on, .cp-pendant::before, .cp-pendant::after) { animation: cp-open-on 0.3s ease-out both; }
+    & .cp-hoist { animation: cp-open-line 0.35s ease 0.12s backwards, cp-open-hoist 0.85s cubic-bezier(0.5, 0, 0.25, 1) 1.3s both, cp-open-off 0.3s ease 2.1s forwards; }
+    & .cp-line-warm { animation: cp-open-climb 0.55s cubic-bezier(0.35, 0.1, 0.5, 1) 0.3s both; }
+    & .cp-drop { animation: cp-open-rise 0.85s cubic-bezier(0.5, 0, 0.25, 1) 1.3s both, cp-open-off 0.35s ease 2.12s forwards; }
+
+    /* The candles, from the middle outward, and the glass round them. */
+    & .cp-lamp { animation: cp-open-lamp 0.34s cubic-bezier(0.2, 0.6, 0.3, 1) calc(0.82s + var(--tier) * 0.12s) both; }
+    & .cp-glass-in { animation: cp-open-on 0.4s ease 0.84s both; }
+    & .cp-glass-out { animation: cp-open-on 0.45s ease 1.04s both; }
+    & .cp-lit-ceiling { animation: cp-open-on 0.75s ease 0.95s both; }
+
+    /* The floor answers, and light climbs the frame's two sides. */
+    & .cp-lit-floor { animation: cp-open-on 0.65s ease 1.42s both; }
+    & .cp-shade { animation: cp-open-on 0.55s ease 2s both; }
+    & .cp-portrait { animation: cp-open-on 0.5s ease 1.4s both; }
+    & .cp-trace { animation: cp-open-trace 0.72s linear 1.45s both; }
+    & .cp-trace > span { animation: cp-open-ascend 0.72s cubic-bezier(0.4, 0, 0.5, 1) 1.45s both; }
+
+    /* The couple, their names, the date. */
+    & .cp-shown { animation: cp-open-on 0.5s ease 2.08s both; }
+    & .cp-ledge-flower { animation: cp-open-on 0.45s ease 2.15s both; }
+    & .cp-ink-in { animation: cp-open-ink 0.42s cubic-bezier(0.2, 0.6, 0.3, 1) calc(2.1s + var(--i, 0) * 0.09s) both; }
+  }
+
+  .cp-hero[data-state="open"] .cp-petal { animation: cp-petal calc(6.4s + var(--i) * 0.9s) linear calc(3s + var(--i) * 0.75s) both; }
+  .cp-hero[data-paused] .cp-petal { animation-play-state: paused; }
+}
+
+@keyframes cp-idle { 0%, 100% { opacity: 0; } 50% { opacity: 0.55; } }
+@keyframes cp-open-off { from { opacity: 1; } to { opacity: 0; } }
+@keyframes cp-open-on { from { opacity: 0; } }
+@keyframes cp-open-words { from { opacity: 1; } to { opacity: 0; } }
+@keyframes cp-open-line { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cp-open-hoist { from { opacity: 1; transform: none; } to { opacity: 1; transform: scaleY(calc((var(--ft) + var(--fh) * 0.5 - var(--pd) * 0.5 - var(--cb)) / (var(--pt) - var(--cb)))); } }
+@keyframes cp-open-climb { from { opacity: 0.4; transform: scaleY(0); } 25% { opacity: 1; } to { opacity: 0.85; transform: none; } }
+@keyframes cp-open-rise { from { opacity: 1; transform: none; } to { opacity: 1; transform: translateY(var(--rise)); } }
+@keyframes cp-open-lamp { from { opacity: 0; transform: scaleY(0.6); } to { opacity: 1; transform: none; } }
+@keyframes cp-open-trace { 0%, 100% { opacity: 0; } 22%, 70% { opacity: 1; } }
+@keyframes cp-open-ascend { from { transform: translateY(100%); } to { transform: translateY(-100%); } }
+@keyframes cp-open-ink { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes cp-petal {
+  0% { opacity: 0; transform: translate3d(0, calc(var(--ph) * 0.3), 0) rotate(-30deg); }
+  9% { opacity: 0.95; }
+  38% { transform: translate3d(calc(var(--pw) * 0.03), calc(var(--ph) * 0.5), 0) rotate(40deg); }
+  70% { transform: translate3d(calc(var(--pw) * -0.025), calc(var(--ph) * 0.74), 0) rotate(110deg); }
+  88% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate3d(calc(var(--pw) * 0.012), calc(var(--ph) * 0.94), 0) rotate(150deg); }
+}
+
+/* The chandelier over the programme: hung so its lowest glass is on the programme's own line. */
+.cp-chandelier.cp-schedule-lamp { --cw: min(104cqw, 500px); top: auto; bottom: 0; left: calc(var(--cw) * -0.503); width: var(--cw); }
+
+/* The pendant at rest on the closing's ledge, on its side, with the shadow and the glint it leaves on the marble. */
+.cp-lying-pendant { position: absolute; top: min(15cqw, 72px); right: 13%; z-index: 2; width: min(19cqw, 90px); }
+.cp-lying-pendant > img { width: 100%; rotate: -68deg; filter: drop-shadow(6px 1px 5px rgb(17 28 43 / 62%)); }

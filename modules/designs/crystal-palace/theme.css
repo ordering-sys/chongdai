@@ -1,0 +1,118 @@
+/*
+ * Crystal Palace's papers, glass and lines. One shape repeats: a rectangle with its
+ * four corners cut, like a step-cut stone. Candlelight is only ever the chandelier,
+ * what it reflects in, and a finished action (Sheet.css).
+ */
+
+/* In the components layer, so a utility on the element (a different --cut, a width) still wins. */
+@layer components {
+  /* Bodoni's thin strokes, kept thick enough to read: the text cut for lines, a finer one for titles (--opsz: 26). */
+  .cp-serif { font-variation-settings: "opsz" var(--opsz, 12); }
+
+  /* The cut corner. Every use sets --cut; borders are a second, slightly smaller cut on top. */
+  .cp-plate, .cp-btn {
+    --cut: 20px;
+    --edge: #b8c5d1;
+    --fill: #fcfaf5;
+    --w: 1.25px;
+    position: relative;
+    isolation: isolate;
+  }
+  :is(.cp-plate, .cp-btn)::before, :is(.cp-plate, .cp-btn)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background: var(--edge);
+    clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
+    pointer-events: none;
+  }
+  :is(.cp-plate, .cp-btn)::after { --cut: inherit; inset: var(--w); z-index: -2; background: var(--fill); }
+  .cp-plate-night { --edge: rgb(208 219 229 / 72%); --fill: #1f2f45; }
+
+  /* Porcelain cotton paper; the tile is very faint, so small type stays clear on it. */
+  .cp-paper { background: #fcfaf5 url("/templates/crystal-palace/paper-400.webp") 0 0 / 300px; color: #172337; }
+  .cp-plate-paper { --fill: #fcfaf5 url("/templates/crystal-palace/paper-400.webp") 0 0 / 300px; color: #172337; }
+  .cp-card { filter: drop-shadow(0 1px 1px rgb(23 35 55 / 14%)) drop-shadow(0 16px 26px rgb(23 35 55 / 24%)); }
+
+  /* Grounds, from the hall's dusk to daylight and back. */
+  .cp-frost { background: linear-gradient(#d0dbe5, #dce8f2 30%, #eaf4fa 78%, #edf2f5); color: #172337; }
+  .cp-night { background: linear-gradient(#1b293b, #172337); color: #fcfaf5; }
+  .cp-moon { background: #edf2f5; color: #172337; }
+  .cp-marble { background: #e6ebf0 url("/templates/crystal-palace/marble-720.webp") 50% 0 / 720px; color: #172337; }
+
+  /* Buttons: ink (the one strong action on paper), frost (the same at night), and outlines for both. */
+  .cp-btn {
+    --cut: 11px;
+    display: flex;
+    min-height: 50px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 6px 24px;
+    font-size: 15.5px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .cp-btn:focus-visible { outline: 2px solid #172337; outline-offset: 3px; }
+  .cp-btn::after { transition: background-color 0.2s ease; }
+  .cp-btn-ink { --edge: #172337; --fill: #1b293b; color: #fcfaf5; }
+  .cp-btn-ink:hover { --fill: #334b64; }
+  .cp-btn-line { --edge: #334b64; --fill: #fcfaf5; color: #172337; }
+  .cp-btn-line:hover { --fill: #dce8f2; }
+  .cp-btn-night { --edge: #b8c5d1; --fill: #1b293b; color: #fcfaf5; }
+  .cp-btn-night:hover { --fill: #334b64; }
+  .cp-btn-night:focus-visible { outline-color: #fcfaf5; }
+
+  /* A fine silver line with one step-cut stone in the middle. */
+  .cp-rule { position: relative; display: block; height: 9px; background: linear-gradient(90deg, transparent, #8fa1b3 22% calc(50% - 15px), transparent calc(50% - 15px) calc(50% + 15px), #8fa1b3 calc(50% + 15px) 78%, transparent) center / 100% 1px no-repeat; }
+  .cp-rule::after { content: ""; position: absolute; inset: 0 calc(50% - 9px); background: linear-gradient(100deg, #8fa1b3 28%, transparent 0 72%, #8fa1b3 0), linear-gradient(#f4f8fb 34%, #c3cfda 0 66%, #8295a8 0); clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 50%, calc(100% - 4px) 100%, 4px 100%, 0 50%); }
+
+  /* The portrait's opening, measured from the frame's own picture: photo and glass share these corners. */
+  .cp-frame { position: absolute; inset: 0; z-index: 2; filter: drop-shadow(0 10px 20px rgb(17 28 43 / 55%)); width: 100%; height: 100%; max-width: none; pointer-events: none; }
+  .cp-aperture { position: absolute; inset: 7.3% 9.1%; z-index: 1; display: block; clip-path: polygon(12.3% 0, 87.7% 0, 100% 9.5%, 100% 90.5%, 87.7% 100%, 12.3% 100%, 0 90.5%, 0 9.5%); }
+
+  /* A bevelled glass mount for a photograph of any shape: four fixed corners, sides as long as they need to be. */
+  .cp-mount { --m: 40px; position: relative; padding: calc(var(--m) * 0.27); }
+  .cp-mount::after { content: ""; position: absolute; inset: 0; z-index: 2; border: var(--m) solid transparent; border-image: url("/templates/crystal-palace/mount-480.webp") 24% / var(--m) stretch; pointer-events: none; }
+  .cp-mount > * { --c: calc(var(--m) * 0.54); clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); }
+
+  /* The day, cut into the crystal's face: light catches the lower edge of each stroke. */
+  .cp-engraved { color: #2a3f57; text-shadow: 0 1px 0 #fff, 0 -0.6px 0.6px rgb(17 28 43 / 45%); }
+
+  /* The programme: a silver line, and a prism that takes the light as its hour comes into view. */
+  .cp-schedule-line { position: absolute; width: 1.5px; background: linear-gradient(#f2e3c4, #c6d2dd 90px, #8295a8 40%, #c6d2dd 70%, #8295a8 90%, transparent); }
+  .cp-prism { position: relative; display: block; aspect-ratio: 96 / 221; }
+  .cp-prism > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cp-prism > img + img { opacity: 0; transition: opacity 0.9s ease 0.15s; }
+  .cp-prism::before { content: ""; position: absolute; inset: 0 -120% -12%; background: radial-gradient(closest-side, rgb(245 215 161 / 34%), transparent); opacity: 0; transition: opacity 0.9s ease 0.15s; }
+  [data-lit] > .cp-prism > img + img, [data-lit] > .cp-prism::before { opacity: 1; }
+
+  /* The reply's place card: a folded card seen from the front, its back leaf just above the fold. */
+  .cp-fold { position: relative; padding-top: 74px; }
+  .cp-fold::before { content: ""; position: absolute; inset: 0 9px auto; height: 78px; background: linear-gradient(#e9e6de, #f6f3ec 70%, #d9d6cf); clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%, 0 16px); }
+}
+
+/* The venue map: its pin is a cut stone. */
+.cp-map .leaflet-marker-icon > svg { display: none; }
+.cp-map .leaflet-marker-icon::before {
+  content: "";
+  position: absolute;
+  inset: -9px -4px 1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%23172337' stroke='%23FCFAF5' stroke-width='1.6' stroke-linejoin='round' d='M14 2.5h14l7 7v11L21 40.5 7 20.5v-11z'/%3E%3Cpath fill='%23DCE8F2' d='M17 8h8l4 4v6l-4 4h-8l-4-4v-6z'/%3E%3Cpath fill='%23B8C5D1' d='M17 8h8l-4 7zM29 12v6l-8-3zM13 12v6l8-3z'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+  filter: drop-shadow(0 3px 3px rgb(23 35 55 / 40%));
+}
+
+/*
+ * The closing: the hall goes out of focus once, when the ledge comes into view, and
+ * the pendant stays sharp. Without motion it is simply out of focus already.
+ */
+.cp-closing-soft { transition: opacity 2.4s ease 0.2s; }
+@media (prefers-reduced-motion: no-preference) { .cp-closing:not([data-settled]) .cp-closing-soft { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cp-closing-soft, .cp-prism > img + img, .cp-prism::before { transition: none; } }
+
+/* Photos open full screen. A light and a dark ring together, so focus shows on any picture. */
+.cp-photo { position: relative; }
+.cp-photo:focus-visible { outline: none; }
+.cp-photo:focus-visible::after { content: ""; position: absolute; inset: 0; z-index: 3; border: 3px solid #fcfaf5; box-shadow: inset 0 0 0 3px #172337; pointer-events: none; }
