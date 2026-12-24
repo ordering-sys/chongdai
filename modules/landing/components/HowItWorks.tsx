@@ -9,6 +9,7 @@ import { ButtonLink, Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { CheckIcon, EyeIcon, PauseIcon, PlayIcon } from "@/components/ui/Icons";
 import { TemplateThumb } from "@/modules/designs/shared/TemplateThumb";
+import { useSmoothScrollIn } from "@/components/motion/useSmoothScrollIn";
 import { MockQr } from "@/components/invitation/MockQr";
 import { SampleBody } from "./SampleBody";
 import { PreviewDialog } from "@/modules/designs/shared/PreviewDialog";
@@ -20,6 +21,7 @@ import { landingContent } from "@/modules/landing/content";
 import { useStartHref } from "@/modules/landing/hooks/useStartHref";
 import { HowItWorksMobile } from "./HowItWorksMobile";
 import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
+import { isSameDesign, oneDesignEach } from "@/modules/templates/lib/one-design-each";
 
 /** How long each step stays up during autoplay. */
 const AUTOPLAY_MS = 6000;
@@ -198,7 +200,7 @@ export function HowItWorks() {
               tabIndex={0}
               id="how-panel"
               aria-labelledby={`how-tab-${step}`}
-              className="flex min-h-[560px] min-w-0 flex-col gap-[18px] rounded-[20px] bg-white p-8 shadow-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              className="flex min-h-176 min-w-0 flex-col gap-[18px] rounded-[20px] bg-white p-8 shadow-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
               <div className="flex items-center justify-between gap-3">
                 <AnimatePresence mode="wait" initial={false}>
@@ -289,7 +291,9 @@ export function HowItWorks() {
 
 /**
  * Template step: a large preview of the selected template beside a filterable
- * 3-column grid. A click selects; the preview button opens the full-screen preview.
+ * grid (3 columns, 4 from xl). The step has a fixed height, close to the other
+ * steps', and the grid scrolls inside it, so the featured preview stays beside it.
+ * A click selects; the preview button opens the full-screen preview.
  */
 function PanelTemplates() {
   const c = useContent(landingContent);
@@ -298,8 +302,12 @@ function PanelTemplates() {
   const [filter, setFilter] = useState<"all" | EventType>("all");
   const [selectedId, setSelectedId] = useState(templates[0].id);
   const [previewOpen, setPreviewOpen] = useState(false);
-  const shown = templates.filter((tpl) => filter === "all" || tpl.eventType === filter);
-  const selected = templates.find((tpl) => tpl.id === selectedId) ?? templates[0];
+  // The grid scrolls in its own box, back at the top when the filter changes.
+  const { ref: gridScroll } = useSmoothScrollIn(filter);
+  const shown = filter === "all" ? oneDesignEach(templates) : templates.filter((tpl) => tpl.eventType === filter);
+  // Changing the filter keeps the design and moves to its version in the list (wedding or engagement).
+  const picked = templates.find((tpl) => tpl.id === selectedId) ?? templates[0];
+  const selected = shown.find((tpl) => tpl.id === picked.id) ?? shown.find((tpl) => isSameDesign(tpl, picked)) ?? picked;
   const selectedName = lang === "km" ? selected.nameKm : selected.nameEn;
   const selectedPrice = plan.priceOf(selected.tier, lang);
   const filters: ReadonlyArray<readonly ["all" | EventType, string]> = [
@@ -308,7 +316,7 @@ function PanelTemplates() {
   ];
 
   return (
-    <div className="flex gap-7">
+    <div className="flex h-120 gap-7">
       {/* Featured preview on an ivory stage with a thin gold frame. */}
       <div className="relative flex w-[300px] shrink-0 flex-col items-center justify-center gap-4 overflow-hidden rounded-[20px] bg-ivory p-7 xl:w-[340px]">
         <span aria-hidden className="pointer-events-none absolute inset-3.5 rounded-[14px] border border-gold/40" />
@@ -319,7 +327,7 @@ function PanelTemplates() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.97 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="relative w-full max-w-[230px]"
+            className="relative w-full max-w-52.5"
           >
             <TemplateThumb template={selected} size="lg" className="aspect-[4/5] rounded-card shadow-lift ring-1 ring-charcoal/5 ring-inset" />
           </motion.div>
@@ -335,8 +343,8 @@ function PanelTemplates() {
         </Button>
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-4">
-        <div role="group" aria-label={c.how.filterLabel} className="flex gap-1 self-start rounded-full bg-sand-light p-1">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4">
+        <div role="group" aria-label={c.how.filterLabel} className="flex shrink-0 gap-1 self-start rounded-full bg-sand-light p-1">
           {filters.map(([value, label]) => (
             <button
               key={value}
@@ -356,7 +364,14 @@ function PanelTemplates() {
           ))}
         </div>
 
-        <ul className="grid grid-cols-3 gap-3.5">
+        {/* Padded inside (and pulled back out) so rings, hover lifts and shadows aren't clipped;
+            the bottom fades out to show there is more below. */}
+        <motion.div
+          ref={gridScroll}
+          layoutScroll
+          className="-mx-2 min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-color:var(--color-line-strong)_transparent] scrollbar-thin mask-[linear-gradient(to_bottom,black_calc(100%-48px),transparent)]"
+        >
+        <ul className="grid grid-cols-3 gap-3.5 px-2 pt-2 pb-12 xl:grid-cols-4">
           <AnimatePresence mode="popLayout" initial={false}>
             {shown.map((tpl) => {
               const name = lang === "km" ? tpl.nameKm : tpl.nameEn;
@@ -409,9 +424,10 @@ function PanelTemplates() {
             })}
           </AnimatePresence>
         </ul>
+        </motion.div>
 
         {/* Legend for the tier dots, with both prices. */}
-        <div className="mt-auto flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-muted">
+        <div className="flex shrink-0 flex-wrap gap-x-5 gap-y-1 text-[13px] text-muted">
           {(["basic", "premium"] as const).map((tier) => (
             <span key={tier} className="inline-flex items-center gap-1.5">
               <span aria-hidden className={cn("size-2 rounded-full", tier === "premium" ? "bg-gold" : "bg-line-strong")} />

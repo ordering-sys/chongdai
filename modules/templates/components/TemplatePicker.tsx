@@ -122,12 +122,14 @@ export function TemplatePicker({ session }: { session: Session }) {
       <ul className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-6">
         {shown.map((tpl) => {
           const name = lang === "km" ? tpl.nameKm : tpl.nameEn;
+          // A design made for both event types has two cards here, so each says which it is for.
+          const event = lang === "km" ? eventType(tpl.eventType).km : eventType(tpl.eventType).en;
           return (
             <li key={tpl.id}>
               <motion.button
                 type="button"
                 onClick={() => setSelected(tpl)}
-                aria-label={`${name} · ${t.tier[tpl.tier]} · ${plan.priceOf(tpl.tier, lang).both}`}
+                aria-label={`${name} · ${event} · ${t.tier[tpl.tier]} · ${plan.priceOf(tpl.tier, lang).both}`}
                 whileTap={{ scale: 0.97 }}
                 className="group flex w-full cursor-pointer flex-col gap-2 rounded-card bg-white p-2 text-left shadow-card transition-[box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
@@ -137,6 +139,7 @@ export function TemplatePicker({ session }: { session: Session }) {
                 <div className="flex flex-wrap items-center justify-between gap-x-1 px-0.5">
                   <span className="min-w-0 truncate text-sm font-semibold">{name}</span>
                   <span className="text-[13px] font-bold text-maroon">{plan.priceOf(tpl.tier, lang).usd}</span>
+                  {filter === "all" && <span className="w-full text-[13px] leading-[1.6] text-muted">{event}</span>}
                 </div>
                 <div className="flex items-center justify-between gap-1 px-0.5 pb-0.5">
                   <TierBadge tier={tpl.tier} className="text-[11px]" />

@@ -12,10 +12,11 @@ import { PreviewDialog } from "@/modules/designs/shared/PreviewDialog";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { formatNumber } from "@/lib/khmer";
-import { getRsvpStats, rsvps, sampleInvitation as inv, sampleViewCount, templates } from "@/lib/mock-data";
+import { getRsvpStats, rsvps, sampleInvitation as inv, sampleViewCount, templates, type Tier } from "@/lib/mock-data";
 import { landingContent } from "@/modules/landing/content";
 import { useStartHref } from "@/modules/landing/hooks/useStartHref";
 import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
+import { oneDesignEach } from "@/modules/templates/lib/one-design-each";
 
 /**
  * Mobile "How it works": an accordion where each step opens a compact version of
@@ -24,8 +25,16 @@ import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
 export function HowItWorksMobile() {
   const c = useContent(landingContent).how;
   const { lang } = useLanguage();
+  const plan = usePlanPrices();
   const [open, setOpen] = useState<number | null>(0);
   const start = useStartHref();
+  /** The live numbers in a step's line: "$10 (40,000 ៛)", how many designs there are. */
+  const price = (tier: Tier) => `${plan.priceOf(tier, lang).usd} (${plan.priceOf(tier, lang).riel})`;
+  const fill = (text: string) =>
+    text
+      .replace("{designs}", formatNumber(oneDesignEach(templates).length, lang))
+      .replace("{basic}", () => price("basic"))
+      .replace("{premium}", () => price("premium"));
 
   return (
     <Stagger as="ol" stagger={0.09} className="flex flex-col gap-2.5 lg:hidden">
@@ -57,7 +66,7 @@ export function HowItWorksMobile() {
                 </span>
                 <span className="min-w-0 grow">
                   <span className="block text-[15px] font-semibold">{s.title}</span>
-                  <span className="block text-[13px] text-muted">{s.sub}</span>
+                  <span className="block text-[13px] text-muted">{fill(s.sub)}</span>
                 </span>
                 <ChevronRightIcon size={18} className={cn("shrink-0 text-muted transition-transform duration-300", on && "rotate-90")} />
               </button>
@@ -103,7 +112,7 @@ function MobileTemplates() {
   return (
     <>
       <ul className="-mx-3.5 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-3.5 pb-1">
-        {templates.map((tpl) => {
+        {oneDesignEach(templates).map((tpl) => {
           const name = lang === "km" ? tpl.nameKm : tpl.nameEn;
           return (
             <li key={tpl.id} className="w-[104px] shrink-0 snap-start">

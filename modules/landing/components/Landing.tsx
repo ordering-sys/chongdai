@@ -18,6 +18,7 @@ import { TemplateThumb } from "@/modules/designs/shared/TemplateThumb";
 import { cn } from "@/lib/cn";
 import { COMPANY, isPlaceholder } from "@/lib/company";
 import { useContent, useLanguage } from "@/lib/i18n";
+import { formatNumber } from "@/lib/khmer";
 import { sampleInvitation, templates, type Template } from "@/lib/mock-data";
 import { PreviewDialog } from "@/modules/designs/shared/PreviewDialog";
 import { SampleBody } from "./SampleBody";
@@ -27,6 +28,7 @@ import { useStartHref } from "@/modules/landing/hooks/useStartHref";
 import { EnvelopeMock } from "./EnvelopeMock";
 import { HowItWorks } from "./HowItWorks";
 import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
+import { oneDesignEach } from "@/modules/templates/lib/one-design-each";
 
 const SAMPLE_INVITE = "/i/dara-sophea";
 
@@ -410,11 +412,10 @@ function Templates() {
   const { lang, t } = useLanguage();
   const plan = usePlanPrices();
   const [preview, setPreview] = useState<Template | null>(null);
-  const shown = templates;
+  const shown = oneDesignEach(templates);
   const start = useStartHref();
   const create = useContent(landingContent).create;
   const cheapest = plan.priceOf(plan.cheapestTier, lang);
-  const fromPrice = c.fromPrice.replace("{usd}", cheapest.usd).replace("{riel}", cheapest.riel);
   // Desktop field: deal the templates into staggered columns.
   const columns = COLUMN_OFFSETS.map((_, ci) => shown.filter((_, i) => i % COLUMN_OFFSETS.length === ci));
 
@@ -423,13 +424,30 @@ function Templates() {
       <div className="mx-auto max-w-[1200px] lg:grid lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:px-6">
       <Reveal className="mb-3 flex flex-col gap-4 px-5 lg:mb-0 lg:px-0">
         <div>
-          <h2 className="text-lg font-bold lg:font-moul lg:text-[40px] lg:leading-[1.6] lg:font-normal lg:text-maroon">{c.title}</h2>
+          <h2
+            className={cn(
+              "text-lg font-bold text-balance lg:text-maroon",
+              // The hero's pairing: Moul for Khmer, Playfair (set tighter) for English.
+              lang === "km"
+                ? "lg:font-moul lg:text-[40px] lg:leading-[1.6] lg:font-normal"
+                : "lg:font-serif lg:text-[48px] lg:leading-[1.15] lg:tracking-[-0.01em]",
+            )}
+          >
+            {c.title}
+          </h2>
           <GoldRule className="hidden lg:block" />
-          <p className="mt-3 hidden text-lg text-ink-soft lg:block">{c.sub}</p>
+          <p className="mt-3 hidden text-lg text-pretty text-ink-soft lg:block">{c.sub.replace("{designs}", formatNumber(shown.length, lang))}</p>
         </div>
-        <div className="mt-2 hidden items-center gap-4 lg:flex">
-          <ButtonLink href={start} className="min-h-[50px] px-6">{create}</ButtonLink>
-          <span className="text-sm text-ink-soft">{fromPrice}</span>
+        {/* The button keeps to one line; the price tag moves under it, whole, when a longer label needs the room. */}
+        <div className="mt-2 hidden flex-wrap items-center gap-x-5 gap-y-3 lg:flex">
+          <ButtonLink href={start} className="min-h-[50px] px-6 whitespace-nowrap">{create}</ButtonLink>
+          <p className="flex flex-col leading-[1.6]">
+            <span className="text-[13px] text-muted">{c.from}</span>
+            <span className="text-base font-semibold whitespace-nowrap text-charcoal">
+              {cheapest.usd}
+              <span className="text-sm font-normal text-ink-soft"> · {cheapest.riel}</span>
+            </span>
+          </p>
         </div>
       </Reveal>
 
