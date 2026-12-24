@@ -393,6 +393,13 @@ const lavenderPhotoCredits = (uses: [string, string]): PhotoCredit[] => [
   { use: uses[1], title: "Lavender field near Valensole", href: "https://commons.wikimedia.org/wiki/File:Lavender_field_near_Valensole.jpg", author: "Einaz80", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
 ];
 
+/** The same for the Pearl Sonata design's camellia (modules/designs/pearl-sonata/README.md). `uses`: the bloom, the bud, the leaves. */
+const pearlPhotoCredits = (uses: [string, string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "華東山茶-重瓣玫瑰型 Camellia japnonica Double Rose Form -昆明植物園 Kunming Botanic Gardens, China- (38473790660)", href: "https://commons.wikimedia.org/wiki/File:%E8%8F%AF%E6%9D%B1%E5%B1%B1%E8%8C%B6-%E9%87%8D%E7%93%A3%E7%8E%AB%E7%91%B0%E5%9E%8B_Camellia_japnonica_Double_Rose_Form_-%E6%98%86%E6%98%8E%E6%A4%8D%E7%89%A9%E5%9C%92_Kunming_Botanic_Gardens,_China-_(38473790660).jpg", author: "阿橋 HQ", licence: "CC BY-SA 2.0", licenceHref: "https://creativecommons.org/licenses/by-sa/2.0/" },
+  { use: uses[1], title: "Camellia bud (8489558855)", href: "https://commons.wikimedia.org/wiki/File:Camellia_bud_(8489558855).jpg", author: "Ruth Hartnup", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
+  { use: uses[2], title: "Camellia 'Bernadette Karsten' leaf top", href: "https://commons.wikimedia.org/wiki/File:Camellia_%27Bernadette_Karsten%27_leaf_top.png", author: "Eric Polk", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
+
 /** Terms quote the live plan prices, so they are built per request from public.plans. */
 export function termsContent(prices: PlanPrices) {
 const basicEn = formatPlanPrice(prices.basic, "en");
@@ -513,6 +520,8 @@ const termsEn: LegalDoc = {
         { credits: silkStonePhotoCredits("White anthurium on the gift card") },
         "The Lavender Château design uses these photos from Wikimedia Commons, retouched, recoloured and joined with our own drawings, and shared in the same way.",
         { credits: lavenderPhotoCredits(["Lavender fields seen from the window", "The lavender rows, trees and sky around the house, by day and at dusk"]) },
+        "The Pearl Sonata design uses these photos from Wikimedia Commons, cut out, retouched, recoloured and joined into one sprig, and shared in the same way.",
+        { credits: pearlPhotoCredits(["Blush camellia bloom, its loose petals and the flower pressed into the paper", "Camellia bud beside the bloom", "Camellia leaves"]) },
       ],
     },
   ],
@@ -631,6 +640,8 @@ const termsKm: LegalDoc = {
         { credits: silkStonePhotoCredits("ផ្កាអាន់ធូរីយ៉ូមពណ៌ស លើប័ណ្ណចំណងដៃ") },
         "គំរូ «ប្រាសាទផ្កាឡាវេនឌ័រ» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកែសម្រួល កែពណ៌ និងផ្គុំជាមួយគំនូររបស់យើង និងចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: lavenderPhotoCredits(["ចម្ការផ្កាឡាវេនឌ័រ មើលពីបង្អួច", "ជួរផ្កាឡាវេនឌ័រ ដើមឈើ និងមេឃជុំវិញផ្ទះ ពេលថ្ងៃ និងពេលព្រលប់"]) },
+        "គំរូ «បទភ្លេងគុជខ្យង» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល កែពណ៌ និងផ្គុំជាទងតែមួយ និងចែករំលែកតាមរបៀបដូចគ្នា។",
+        { credits: pearlPhotoCredits(["ផ្កាខាមេលៀពណ៌ផ្កាឈូកស្រាល ត្របកផ្កា និងផ្កាសង្កត់លើក្រដាស", "ក្រពុំផ្កាខាមេលៀនៅក្បែរផ្ការីក", "ស្លឹកផ្កាខាមេលៀ"]) },
       ],
     },
   ],
