@@ -21,7 +21,7 @@ export type InvitationStatus = "draft" | "live";
  * null means unlimited (the database still caps Premium at 2,000 against abuse, plans.max_rsvps).
  */
 export const PLANS = {
-  basic: { priceUsd: 9, priceKhr: 36_000, maxPhotos: 3, customMusic: false, onlineMonths: 3, openingAnimation: false, guestListDownload: false, maxRsvps: 150, personalLinks: false, giftLedger: false },
+  basic: { priceUsd: 10, priceKhr: 40_000, maxPhotos: 3, customMusic: false, onlineMonths: 3, openingAnimation: false, guestListDownload: false, maxRsvps: 150, personalLinks: false, giftLedger: false },
   premium: { priceUsd: 25, priceKhr: 100_000, maxPhotos: 6, customMusic: true, onlineMonths: 6, openingAnimation: true, guestListDownload: true, maxRsvps: null, personalLinks: true, giftLedger: true },
 } as const satisfies Record<
   Tier,

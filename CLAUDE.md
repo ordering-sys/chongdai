@@ -82,7 +82,7 @@ There is no test runner yet.
 
 ## Product rules
 
-- Pricing: Basic $9 (36,000 ៛), Premium $25 (100,000 ៛), paid once per invitation at publish. A live Basic invitation can upgrade to Premium by paying the difference ($16 / 64,000 ៛); the link stays the same. Building, previewing and editing after publishing are free. Always show both USD and riel.
+- Pricing: Basic $10 (40,000 ៛), Premium $25 (100,000 ៛), paid once per invitation at publish. A live Basic invitation can upgrade to Premium by paying the difference ($15 / 60,000 ៛); the link stays the same. Building, previewing and editing after publishing are free. Always show both USD and riel.
 - What each plan includes lives in `PLANS` (`lib/mock-data.ts`) and the `plans` table; keep them in sync, and with the pricing cards in `modules/landing/content.ts`:
 
   | | Basic | Premium |

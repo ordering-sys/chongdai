@@ -20,7 +20,7 @@ const en = {
     steps: [
       { title: "Pick a template", sub: "9 designs for weddings and engagements", time: "1 minute", note: "Tap any template to preview it full screen before you choose." },
       { title: "Add your details", sub: "Names, date, venue, schedule, photos, music and gift", time: "5–10 minutes", note: "The invitation updates as you type. The date is shown in Khmer numerals automatically." },
-      { title: "Pay by KHQR", sub: "$9 (36,000 ៛) or $25 (100,000 ៛), paid once", time: "30 seconds", note: "Building and previewing are free. You only pay when you want to publish." },
+      { title: "Pay by KHQR", sub: "$10 (40,000 ៛) or $25 (100,000 ៛), paid once", time: "30 seconds", note: "Building and previewing are free. You only pay when you want to publish." },
       { title: "Share and track", sub: "Send the link and watch guest replies arrive", time: "Until the big day", note: "Editing after publishing is free, and guests see changes right away." },
     ],
     form: [
@@ -131,7 +131,7 @@ const km: typeof en = {
     steps: [
       { title: "ជ្រើសរើសគំរូ", sub: "គំរូ ៩ ប្រភេទ សម្រាប់អាពាហ៍ពិពាហ៍ និងភ្ជាប់ពាក្យ", time: "១ នាទី", note: "ចុចលើគំរូណាមួយ ដើម្បីមើលជាមុនពេញអេក្រង់ មុនពេលជ្រើសរើស។" },
       { title: "បំពេញព័ត៌មាន", sub: "ឈ្មោះ កាលបរិច្ឆេទ ទីកន្លែង កម្មវិធី រូបថត តន្ត្រី និងចំណងដៃ", time: "៥–១០ នាទី", note: "លិខិតអញ្ជើញផ្លាស់ប្ដូរភ្លាមៗពេលអ្នកវាយ។ កាលបរិច្ឆេទបង្ហាញជាលេខខ្មែរដោយស្វ័យប្រវត្តិ។" },
-      { title: "បង់តាម KHQR", sub: "$9 (៣៦,០០០ ៛) ឬ $25 (១០០,០០០ ៛) បង់តែម្ដង", time: "៣០ វិនាទី", note: "ការបង្កើត និងមើលជាមុន ឥតគិតថ្លៃ។ អ្នកបង់តែពេលចង់ផ្សព្វផ្សាយ។" },
+      { title: "បង់តាម KHQR", sub: "$10 (៤០,០០០ ៛) ឬ $25 (១០០,០០០ ៛) បង់តែម្ដង", time: "៣០ វិនាទី", note: "ការបង្កើត និងមើលជាមុន ឥតគិតថ្លៃ។ អ្នកបង់តែពេលចង់ផ្សព្វផ្សាយ។" },
       { title: "ចែករំលែក និងតាមដាន", sub: "ផ្ញើតំណ ហើយមើលការឆ្លើយតបចូលមក", time: "រហូតដល់ថ្ងៃការ", note: "ការកែសម្រួលក្រោយផ្សព្វផ្សាយ ឥតគិតថ្លៃ ហើយភ្ញៀវឃើញការផ្លាស់ប្ដូរភ្លាមៗ។" },
     ],
     form: [

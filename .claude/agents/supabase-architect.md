@@ -13,7 +13,7 @@ Rules:
 - Enable RLS on every table. Hosts can read/write only their own invitations, photos, payments and the RSVPs of their invitations. Anonymous guests can read only **live** invitations by slug, and can insert RSVPs and views for live invitations only.
 - Invitation status changes from `draft` to `live` only through the payment webhook (server-side, service role), never from the client.
 - Webhooks must verify the provider signature and be idempotent on `provider_ref`.
-- Store amounts as integers (USD cents, whole riel). Basic = 900 cents / 36,000 KHR; Premium = 2500 cents / 100,000 KHR.
+- Store amounts as integers (USD cents, whole riel). Basic = 1000 cents / 40,000 KHR; Premium = 2500 cents / 100,000 KHR.
 - Enforce plan limits server-side: Basic 3 photos, Premium 6 photos and custom music.
 - Storage: separate buckets for photos, music and gift QR images, with policies matching table ownership.
 - Never put the service role key or provider secrets in client code; read them from env vars and list required vars in `.env.example`.

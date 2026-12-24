@@ -60,6 +60,7 @@ The migrations create:
 | `20261201100000_invitations_song_urls.sql` | Moves invitations saved with an old song url (`/music/<id>.mp3` or a YouTube link) to the current `music_tracks` url. Apply after the song urls point at the `songs` bucket. |
 | `20261125090000_gift_ledger.sql` | `plans.gift_ledger` and `gift_entries` (the host's gift ledger, Premium, owner-only RLS, read-only after the online period), and adds the ledger to the retention purge |
 | `20261203090000_plan_prices.sql` | New plan prices: Basic 900 cents / 36,000 riel, Premium 2,500 cents / 100,000 riel (upgrade 1,600 / 64,000) |
+| `20261223130000_basic_price_10.sql` | Raises Basic from $9 to $10 (1,000 cents / 40,000 riel; upgrade 1,500 / 60,000). Leaves any other price alone, so it never undoes one set in the admin console. |
 
 Optional: regenerate the TypeScript types once linked:
 
@@ -186,11 +187,11 @@ To test, publish an invitation with the sandbox, then in the SQL editor move it 
 
 ## 6. Payments
 
-Pricing comes from the `plans` table: Basic 900 cents / 36,000 riel (3 photos, 150 RSVPs), Premium 2,500 cents / 100,000 riel (6 photos, custom music, unlimited RSVPs). The server computes the amount from the invitation's template tier; the client never sends an amount.
+Pricing comes from the `plans` table, where staff can change it in the admin console: Basic 1,000 cents / 40,000 riel (3 photos, 150 RSVPs), Premium 2,500 cents / 100,000 riel (6 photos, custom music, unlimited RSVPs). The server computes the amount from the invitation's template tier; the client never sends an amount.
 
 ### Upgrades (Basic → Premium)
 
-A live Basic invitation can pay the difference (1,600 cents / 64,000 riel) from its pay page: POST `/api/payments/khqr` with `upgrade: true`. The payment row has `kind = 'upgrade'` and `plan = 'premium'`; `mark_payment_paid()` raises `paid_tier` to Premium and keeps `published_at`, so the link doesn't change. Purged invitations can't be upgraded.
+A live Basic invitation can pay the difference (1,500 cents / 60,000 riel) from its pay page: POST `/api/payments/khqr` with `upgrade: true`. The payment row has `kind = 'upgrade'` and `plan = 'premium'`; `mark_payment_paid()` raises `paid_tier` to Premium and keeps `published_at`, so the link doesn't change. Purged invitations can't be upgraded.
 
 ### RSVP limits
 

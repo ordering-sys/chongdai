@@ -10,7 +10,7 @@ Build a clickable, mobile-first web prototype for "Chongdai", a Cambodian digita
 ## 1. Product summary
 - Users: (a) Host, a couple or family planning a wedding or engagement in Cambodia. (b) Guest, who opens the link from Telegram or Facebook Messenger on a phone.
 - Core loop: pick a template, edit details, preview, pay by KHQR, share the link, guests RSVP, host watches the RSVP list.
-- Pricing: Basic $9 (36,000 ៛) and Premium $25 (100,000 ៛), paid once per invitation. Building and previewing are free.
+- Pricing: Basic $10 (40,000 ៛) and Premium $25 (100,000 ៛), paid once per invitation. Building and previewing are free.
 - Languages: Khmer first, with English beside it. A KH/EN toggle in the header switches the app interface. The invitation itself always shows both languages.
 
 ## 2. Style direction

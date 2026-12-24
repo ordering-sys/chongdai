@@ -9,7 +9,7 @@ A Cambodian digital invitation app. Hosts build a wedding or engagement invitati
 - Sign in with a 6-digit email code or Google. No passwords.
 - Pick a template, then fill in a 7-step editor (couple, date and time, venue, program, photos, music, gift) with a live phone preview and autosave.
 - Publishing is locked until every required field is filled in, in Khmer and English. The stepper shows a warning on each incomplete step and a green tick on each finished one.
-- Pay once by KHQR (Bakong) to publish: Basic $9 (36,000 ៛), Premium $25 (100,000 ៛). Editing after publishing is free.
+- Pay once by KHQR (Bakong) to publish: Basic $10 (40,000 ៛), Premium $25 (100,000 ៛). Editing after publishing is free.
 - Dashboard per invitation: share link (Telegram, Messenger, QR code), opens and RSVP stats, a searchable RSVP list, and exports as an editable Excel file (`.xlsx`) or a print-ready PDF.
 - Delete drafts that haven't been published. Their photos and uploads are removed too.
 

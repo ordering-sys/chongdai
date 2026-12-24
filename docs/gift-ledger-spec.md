@@ -13,7 +13,7 @@ The Gift Ledger replaces that notebook with a list on the invitation dashboard. 
 The ledger is a Premium feature. There is no new plan and no new template.
 
 - It builds on the Premium guest list (`invitation_guests`): an entry can point to an invited guest, so the host doesn't type the name again.
-- Two plans and one upgrade price ($16 / 64,000 ៛) stay simple. A third plan would add pricing cards, `plans` rows, upgrade combinations and legal copy.
+- Two plans and one upgrade price ($15 / 60,000 ៛) stay simple. A third plan would add pricing cards, `plans` rows, upgrade combinations and legal copy.
 - It gives Basic hosts a reason to upgrade after the wedding, when the existing Premium features no longer matter to them.
 
 Basic hosts see the ledger tab locked, with a Premium badge and the existing upgrade button (same pattern as the "Invited by name" tab). Premium hosts never see a badge.
