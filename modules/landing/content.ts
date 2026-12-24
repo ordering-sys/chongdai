@@ -41,7 +41,7 @@ const en = {
     pause: "Pause the walkthrough",
     play: "Play the walkthrough",
   },
-  templates: { title: "Templates", sub: "9 designs for weddings and engagements", all: "All", use: "Use this template", preview: "Preview", closePreview: "Close preview", fromPrice: "From {usd} · {riel}" },
+  templates: { title: "Templates", sub: "9 designs for weddings and engagements", all: "All", use: "Use this template", preview: "Preview", closePreview: "Close preview", fromPrice: "From {usd} · {riel}", paidOnce: "Paid once, when you publish. Building and previewing are free.", scrollHint: "Scroll inside the phone to see the whole invitation." },
   guests: {
     kicker: "For guests",
     title: "Guests open it instantly, no app needed",
@@ -152,7 +152,7 @@ const km: typeof en = {
     pause: "ផ្អាកការបង្ហាញ",
     play: "បន្តការបង្ហាញ",
   },
-  templates: { title: "គំរូលិខិតអញ្ជើញ", sub: "គំរូ ៩ ប្រភេទ សម្រាប់អាពាហ៍ពិពាហ៍ និងភ្ជាប់ពាក្យ", all: "ទាំងអស់", use: "ប្រើគំរូនេះ", preview: "មើលជាមុន", closePreview: "បិទការមើលជាមុន", fromPrice: "ចាប់ពី {usd} · {riel}" },
+  templates: { title: "គំរូលិខិតអញ្ជើញ", sub: "គំរូ ៩ ប្រភេទ សម្រាប់អាពាហ៍ពិពាហ៍ និងភ្ជាប់ពាក្យ", all: "ទាំងអស់", use: "ប្រើគំរូនេះ", preview: "មើលជាមុន", closePreview: "បិទការមើលជាមុន", fromPrice: "ចាប់ពី {usd} · {riel}", paidOnce: "បង់តែម្ដង ពេលផ្សព្វផ្សាយ។ ការបង្កើត និងមើលជាមុន ឥតគិតថ្លៃ។", scrollHint: "រំកិលក្នុងទូរសព្ទ ដើម្បីមើលលិខិតអញ្ជើញទាំងមូល។" },
   guests: {
     kicker: "សម្រាប់ភ្ញៀវ",
     title: "ភ្ញៀវបើកភ្លាម មិនចាំបាច់ដំឡើងកម្មវិធី",

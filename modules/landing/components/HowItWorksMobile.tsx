@@ -130,7 +130,7 @@ function MobileTemplates() {
         onClose={() => setPreviewId(null)}
         invitation={{ ...inv, templateId: previewId ?? inv.templateId }}
         photos={[]}
-        body={preview?.theme.layout === "sapphire-night" && <SampleBody template={preview} />}
+        body={preview && <SampleBody template={preview} />}
         label={c.preview}
         closeLabel={c.closePreview}
       />

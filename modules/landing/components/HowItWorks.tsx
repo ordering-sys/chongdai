@@ -426,7 +426,7 @@ function PanelTemplates() {
         onClose={() => setPreviewOpen(false)}
         invitation={{ ...inv, templateId: selected.id }}
         photos={[]}
-        body={selected.theme.layout === "sapphire-night" && <SampleBody template={selected} />}
+        body={<SampleBody template={selected} />}
         label={c.how.preview}
         closeLabel={c.how.closePreview}
       />

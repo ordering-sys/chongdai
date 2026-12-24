@@ -558,10 +558,26 @@ function Templates() {
         closeLabel={c.closePreview}
         body={preview && <SampleBody template={preview} />}
         footer={preview && (
-          <div className="flex flex-col gap-2">
-            <div className="flex justify-between gap-2 text-sm">
+          <div className="flex flex-col gap-2 lg:gap-5">
+            {/* Phones: one line under the invitation. */}
+            <div className="flex justify-between gap-2 text-sm lg:hidden">
               <span className="font-semibold">{lang === "km" ? preview.nameKm : preview.nameEn} · {t.tier[preview.tier]}</span>
               <span className="font-bold whitespace-nowrap">{plan.priceOf(preview.tier, lang).both}</span>
+            </div>
+            {/* Desktop: a panel beside the phone. */}
+            <div className="hidden flex-col gap-4 lg:flex">
+              <div>
+                <Badge tone={preview.tier === "premium" ? "gold" : "neutral"}>{t.tier[preview.tier]}</Badge>
+                <h2 lang={lang} className={cn("mt-2 text-2xl font-bold text-charcoal", lang === "km" && "leading-[1.6]")}>
+                  {lang === "km" ? preview.nameKm : preview.nameEn}
+                </h2>
+              </div>
+              <div className="border-y border-line py-4">
+                <div className="text-3xl leading-tight font-bold text-maroon">{plan.priceOf(preview.tier, lang).usd}</div>
+                <div className="text-sm text-muted">{plan.priceOf(preview.tier, lang).riel}</div>
+                <p className="mt-2 text-sm leading-[1.7] text-ink-soft">{c.paidOnce}</p>
+              </div>
+              <p className="text-sm leading-[1.7] text-muted">{c.scrollHint}</p>
             </div>
             {/* Choosing is where sign-in belongs: /app/new?template= signs in, then creates the draft. */}
             <ButtonLink href={`/app/new?template=${preview.id}`} fullWidth className="min-h-[52px]">{c.use}</ButtonLink>
