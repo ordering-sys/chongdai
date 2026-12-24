@@ -1,0 +1,20 @@
+/* The walk down the avenue and the date at its end (Walk.tsx). `--len` agrees with the times there. */
+.as-walk { --len: 1.6; }
+.as-walk-view { position: relative; height: min(92cqw, 430px); overflow: hidden; overflow: clip; mask-image: linear-gradient(transparent, #000 34% 52%, transparent 97%); }
+.as-walk-view :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.as-walk-view img { object-fit: cover; object-position: 42% 66%; transform-origin: 48% 60%; }
+.as-walk-date { position: relative; width: min(100%, 900px); margin: -56px auto 0; }
+.as-walk-leaf { position: absolute !important; top: 0; left: 0; z-index: 1; visibility: hidden; transform-origin: 50% 50% !important; }
+/* The first trees come out of the paper above them, and on a computer out of the piano's shade. */
+.as-walk-edge { display: none; }
+.as-walk[data-film] {
+  & .as-walk-view { position: absolute; inset: 0; height: auto; mask-image: none; }
+  & .as-walk-edge { position: absolute; inset: 0 0 auto; z-index: 2; display: block; height: 46%; background: linear-gradient(var(--before, #faf3e6), transparent); }
+  & .as-walk-date { position: absolute; inset: 0 0 calc(var(--bar) + var(--tall) / 2); z-index: 3; display: flex; margin: auto; flex-direction: column; justify-content: center; }
+}
+.as-hour { margin-top: 34px; padding-inline: 28px; text-align: center; }
+/* A phone on its side: the hour beside the date. */
+@media (max-height: 520px) {
+  .as-walk[data-film] .as-walk-date { display: grid; grid-template-columns: 1fr 1.6fr; align-content: center; align-items: center; column-gap: 12px; & > .as-score { grid-area: 1 / 2 / 3 / 3; } & > h2 { align-self: end; margin: 0; } }
+  .as-hour { margin-top: 8px; align-self: start; padding: 0 0 0 16px; }
+}

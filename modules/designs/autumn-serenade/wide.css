@@ -1,0 +1,53 @@
+/*
+ * The guest page on a tablet or a computer: the parts that are written in the column on a
+ * phone take the room there is. Only the guest page itself; previews are always a phone's.
+ */
+@media (min-width: 481px) {
+  body:has([data-guest-controls="autumn-serenade"]) {
+    & .as-letter { padding-bottom: 72px; }
+    & .as-folio { width: min(var(--full) - 48px, 560px); margin: 52px auto 0; box-shadow: 0 3px 6px rgb(29 14 9 / 55%), 0 30px 44px -14px rgb(29 14 9 / 80%); }
+    & .as-folio-page { padding-inline: 56px 40px; }
+    & .as-walk { --before: #43291f; }
+    & .as-programme-place, & .as-place { width: min(var(--full) - 48px, 640px); margin-left: calc(50% - min(var(--full) - 48px, 640px) / 2); }
+    & .as-programme-sheet { padding: 44px 48px 52px; }
+  }
+}
+@media (min-width: 900px) {
+  body:has([data-guest-controls="autumn-serenade"]) {
+    /* The folio lies open; its right-hand page is turned open as it comes. */
+    & .as-folio { --w: min(var(--full) - 96px, 1080px); display: grid; width: var(--w); grid-template-columns: 1fr 1fr; box-shadow: 0 0 0 9px #702f31, 0 6px 10px 6px rgb(29 14 9 / 55%), 0 40px 60px -10px rgb(29 14 9 / 85%); }
+    & .as-folio-page { display: flex; padding: 56px 52px; flex-direction: column; justify-content: center; }
+    & .as-folio-page:not(.as-folio-second) { box-shadow: inset -26px 0 26px -20px rgb(67 41 31 / 45%); }
+    & .as-folio-second { box-shadow: inset 26px 0 26px -20px rgb(67 41 31 / 45%); transform-origin: 0 50%; }
+    & .as-folio[data-up] > .as-folio-second { transform: perspective(2200px) rotateY(calc((1 - var(--up)) * (1 - var(--up)) * -88deg)); }
+    & .as-names { margin-top: 0; }
+    & .as-binding { inset: 0 calc(50% - 1px); z-index: 2; width: auto; background: none; box-shadow: none; }
+
+    & .as-score { --big: 1.5; }
+    & .as-score-leaf { right: 4px; bottom: 34px; }
+
+    & .as-programme-place { width: min(var(--full) - 96px, 1020px); margin-left: calc(50% - min(var(--full) - 96px, 1020px) / 2); }
+    & .as-programme-sheet { padding: 54px 72px 62px; }
+    /* Two columns, read down the first and then the second. */
+    & .as-programme:has(> :nth-child(4)) { display: block; columns: 2; column-gap: 72px; & > li { break-inside: avoid; padding-bottom: 28px; } }
+    & .as-programme:not(:has(> :nth-child(4))) { max-width: 520px; margin-inline: auto; }
+
+    & .as-place { position: relative; display: grid; width: min(var(--full) - 96px, 1080px); margin-left: calc(50% - min(var(--full) - 96px, 1080px) / 2); grid-template-columns: 1fr 1.15fr; column-gap: 72px; align-items: center; padding-block: 48px 24px; }
+    & .as-place > .as-branch { position: absolute; top: -96px; right: calc((var(--full) - min(var(--full) - 96px, 1080px)) / -2); z-index: 2; width: 440px; margin: 0; pointer-events: none; }
+    & .as-map-place { margin-top: 90px; }
+    & .as-map > * { height: 420px; }
+
+    & .as-tables { width: min(var(--full) - 96px, 980px); margin-left: calc(50% - min(var(--full) - 96px, 980px) / 2); grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); column-gap: 72px; align-items: center; }
+    & .as-table-place { max-width: 450px; }
+  }
+}
+/* A large monitor: the same things, larger. */
+@media (min-width: 1600px) and (min-height: 1050px) {
+  body:has([data-guest-controls="autumn-serenade"]) {
+    & .as-stage.as-geo { --pw: 640px; --sw: min(var(--ph) * 0.336, 460px); }
+    & .as-stage.as-geo[data-wide] { --fw: min(var(--pw) * 0.93, var(--sh) * var(--ar, 1.5)); }
+    & .as-strip { width: 500px; }
+    & .as-score { --big: 1.9; }
+    & :is(.as-folio, .as-programme-place, .as-place, .as-tables, .as-thanks > *, .as-book-head, .as-book-foot) { zoom: 1.25; }
+  }
+}

@@ -20,6 +20,9 @@
 /* The page's own scrollbar on computers: a slim brass line on walnut. Its place is kept while the cover is closed, so the page doesn't shift as it opens. */
 html:has([data-guest-controls="autumn-serenade"]) {
   background: #43291f;
+  /* Scenes are as wide as the window with its scrollbar: nothing to scroll to sideways, and `clip` keeps them pinned (`hidden` would not). */
+  overflow-x: clip;
+  & > body { overflow-x: clip; }
   scrollbar-gutter: stable;
   &::-webkit-scrollbar { width: 13px; }
   &::-webkit-scrollbar-track { background: #30221f; }

@@ -11,15 +11,17 @@ import { ART, coupleNames, fitLine, fitWords, oneLineName, type LeafKind, type N
 import "./opening.css";
 import "./theme.css";
 
-/** The music room. One picture that never moves; the light on it is quieter while the page is closed, so the words above the frame can be read. */
-export function Room({ lazy = false }: { lazy?: boolean }) {
+/**
+ * The music room, in two parts that meet at the back edge of the piano's top (`--ln`): the
+ * wall with its window, and the piano in front of it. A camera moves them by different
+ * amounts (push.ts, dusk.ts). `night` is the same room at blue hour. The light on it is
+ * quieter while the page is closed, so the words above the frame can be read.
+ */
+export function Room({ night = false }: { night?: boolean }) {
   return (
-    <span aria-hidden className="contents">
-      <span className="as-room">
-        <img src={ART.room.src} srcSet={ART.room.srcSet} sizes="(min-width: 480px) 560px, 134vw" alt="" loading={lazy ? "lazy" : "eager"} fetchPriority={lazy ? undefined : "high"} />
-      </span>
-      <span className="as-haze" />
-      <span className="as-foot" />
+    <span aria-hidden className={night ? "as-night" : "contents"}>
+      <span className="as-wall" />
+      <span className="as-table" />
     </span>
   );
 }
@@ -155,15 +157,13 @@ function TapLabel() {
   );
 }
 
-/** A row of old ivory keys at the foot of the scene. */
-export const Keys = ({ className }: { className?: string }) => <span aria-hidden className={cn("as-keys block", className)} />;
-
 /** The first screen's parts in order, shared by the page (open or closed) and the still covers. */
 export function FirstScreen({ names, date, type, guest, portrait, open }: { names: Names; date: string; type: EventType; guest?: InvitedGuest; portrait: ReactNode; open?: ReactNode }) {
   return (
     <div className="as-first">
       <CoverHead names={names} type={type} />
       {portrait}
+      <span aria-hidden data-leaf-stop="home" data-leaf-out="0.05" className="as-breeze-place" />
       <MusicStrip date={date} cover={<Greeting guest={guest} />}>{open}</MusicStrip>
       <TapLabel />
     </div>
@@ -174,7 +174,9 @@ export function FirstScreen({ names, date, type, guest, portrait, open }: { name
 export function SealedRoom({ invitation: inv, type, guest, card = false }: { invitation: Invitation; type: EventType; guest?: InvitedGuest; card?: boolean }) {
   return (
     <div data-state="sealed" className={cn("as-geo as-hero absolute inset-0 overflow-hidden text-center [container-type:size]", card && "as-geo-card")}>
-      <Room lazy={card} />
+      <Room />
+      <span aria-hidden className="as-haze" />
+      <span aria-hidden className="as-foot" />
       <FirstScreen names={coupleNames(inv)} date={inv.eventDate} type={type} guest={guest} portrait={<Portrait lazy={card}><span className="as-paper block size-full" /></Portrait>} />
     </div>
   );

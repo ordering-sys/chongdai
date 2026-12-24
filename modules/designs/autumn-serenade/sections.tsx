@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- static design art, sized by CSS */
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { VenueMap } from "@/components/ui/VenueMap";
 import { cn } from "@/lib/cn";
 import { eventType, type EventType } from "@/lib/event-types";
@@ -11,22 +11,26 @@ import { guestNameEn, guestNameKm, type InvitedGuest } from "@/modules/guest/lib
 import { KmName, Leaf, Monogram, Staff } from "./art";
 import { serif } from "./fonts";
 import { CalendarIcon, DirectionsIcon } from "./icons";
+import { Keys } from "./Keys";
 import { ART, fitWords, oneLineName } from "./palette";
-import { AutumnReveal } from "./Reveal";
+import { AutumnReveal, AutumnRise } from "./Reveal";
+import { Sway } from "./Sway";
 
 /** The parts of the page that render on the server. */
 
+type Title = { km: string; en: string; className?: string; id?: string };
+
 /** A section's title: Khmer in Moul, English in Garamond. */
-export function Heading({ km, en, className, id }: { km: string; en: string; className?: string; id?: string }) {
+export function Title({ km, en, className, id }: Title) {
   return (
-    <AutumnReveal className={className}>
-      <h2 id={id} className="as-lift">
-        <span lang="km" className="block font-moul text-[22px] leading-[1.9] text-balance">{km}</span>
-        <span lang="en" className={cn(serif.className, "block text-[clamp(34px,9.8cqw,42px)] leading-[1.08] text-balance")}>{en}</span>
-      </h2>
-    </AutumnReveal>
+    <h2 id={id} className={cn("as-lift", className)}>
+      <span lang="km" className="block font-moul text-[22px] leading-[1.9] text-balance">{km}</span>
+      <span lang="en" className={cn(serif.className, "block text-[clamp(34px,9.8cqw,42px)] leading-[1.08] text-balance")}>{en}</span>
+    </h2>
   );
 }
+/** The same, written as it comes into view. */
+export const Heading = ({ className, ...title }: Title) => <AutumnReveal className={className}><Title {...title} /></AutumnReveal>;
 
 /** A section's box: its own space, and an id for links. */
 export function Section({ id, children, className, labelledBy }: { id?: string; children: ReactNode; className?: string; labelledBy?: string }) {
@@ -69,9 +73,11 @@ function Families({ invitation: inv }: { invitation: Invitation }) {
 }
 
 /**
- * The formal invitation: the first leaf of a folio, bound in oxblood cloth on its left
- * side, laid over the piano's keys. It grows with its words. A dahlia has been pressed
- * between its pages, near the foot.
+ * The formal invitation, coming up over the portrait on the piano itself: its keys first,
+ * pressed one after the other as the page moves (./Keys), then a folio bound in oxblood
+ * cloth. On a phone it is one long leaf; on a computer it opens into two pages as it comes.
+ * It grows with its words. A dahlia has been pressed between its pages, near the foot, and
+ * the copper leaf stops beside it.
  */
 export function Letter({ invitation: inv, type, guest }: { invitation: Invitation; type: EventType; guest?: InvitedGuest }) {
   const t = eventType(type);
@@ -83,8 +89,12 @@ export function Letter({ invitation: inv, type, guest }: { invitation: Invitatio
     </>
   );
   return (
-    <section aria-labelledby="as-letter-title" className="as-folio as-paper relative z-4 -mt-11 overflow-hidden pt-11 pr-7 pb-14 pl-[44px] text-center">
+    <section aria-labelledby="as-letter-title" className="as-curtain as-letter as-walnut">
+      <div data-preview-section="card" />
+      <Keys />
+      <AutumnRise className="as-folio" from={1} to={0.24}>
       <span aria-hidden className="as-binding"><span className="as-stitch" /></span>
+      <div className="as-folio-page as-paper">
       <Monogram groomEn={inv.groomEn} brideEn={inv.brideEn} className="mx-auto" />
       <AutumnReveal className="mt-6">
         <h2 id="as-letter-title" className="as-lift">
@@ -108,7 +118,9 @@ export function Letter({ invitation: inv, type, guest }: { invitation: Invitatio
         </div>
       </AutumnReveal>
 
-      <AutumnReveal className="mt-7">
+      </div>
+      <div className="as-folio-page as-folio-second as-paper">
+      <AutumnReveal className="as-names">
         <div className="as-lift">
           {full(inv.groomKm, inv.groomEn)}
           <span aria-hidden className={cn(serif.className, "my-1 block text-[30px] leading-tight text-[#A6482E] italic")}>&amp;</span>
@@ -141,56 +153,66 @@ export function Letter({ invitation: inv, type, guest }: { invitation: Invitatio
         </AutumnReveal>
       )}
       {/* The pressed flower keeps its own place: it never lies under words. */}
-      <img src={ART.dahliaPressed} alt="" aria-hidden loading="lazy" decoding="async" className="mx-auto mt-9 w-[128px] rotate-12 opacity-80 mix-blend-multiply" />
+      <div aria-hidden className="relative mx-auto mt-9 w-[128px]">
+        <img src={ART.dahliaPressed} alt="" width={388} height={420} loading="lazy" decoding="async" className="w-full rotate-12 opacity-80 mix-blend-multiply" />
+        <span data-leaf-stop="letter" className="as-letter-leaf"><Leaf kind="copper" /></span>
+      </div>
+      </div>
+      </AutumnRise>
     </section>
   );
 }
 
 /**
- * The day, pencilled on the conductor's score: the weekday in the first measure, the
- * number between the bar lines with a ring drawn round it, the month and the year in
- * the last. A copper leaf has been left at the end of the line.
+ * The day, pencilled on the conductor's score at the end of the avenue (./Walk): the staff
+ * is drawn first, then the weekday in the first measure, the number between the bar lines
+ * with a ring drawn round it, and the month and the year in the last.
  */
-export function DateScore({ invitation: inv, url }: { invitation: Invitation; url: string }) {
-  const km = khmerDateParts(inv.eventDate);
-  const d = new Date(`${inv.eventDate}T00:00:00Z`);
+export function DateScore({ date }: { date: string }) {
+  const km = khmerDateParts(date);
+  const d = new Date(`${date}T00:00:00Z`);
   const en = (o: Intl.DateTimeFormatOptions) => d.toLocaleDateString("en-GB", { ...o, timeZone: "UTC" });
   const [month, year] = km.monthYear.split(" ");
+  const order = (i: number) => ({ "--i": i }) as CSSProperties;
   return (
-    <>
-      <AutumnReveal className="-mx-7">
-        <div className="as-score">
-          <Staff gap={15} className="as-score-lines" />
-          <span aria-hidden className="as-bar left-[31%]" /><span aria-hidden className="as-bar left-[69%]" />
-          <p className="as-lift relative grid grid-cols-[31%_38%_31%] items-center text-center">
-            <span className="as-measure">
-              <span lang="km" className="block text-[16.5px] leading-[1.75] font-semibold">{km.weekday}</span>
-              <span lang="en" className={cn(serif.className, "block text-[21px] leading-[1.3] italic")}>{en({ weekday: "long" })}</span>
-            </span>
-            <span className="relative flex min-h-[148px] items-center justify-center gap-2 text-[#702F31]">
-              <span lang="km" className="as-halo font-khmer text-[clamp(66px,20cqw,88px)] leading-[1.35] font-semibold">{km.day}</span>
-              <span lang="en" className={cn(serif.className, "as-halo text-[clamp(80px,24cqw,106px)] leading-none lining-nums")}>{en({ day: "numeric" })}</span>
-              {/* The pencil goes round once, and a little past where it began. */}
-              <svg aria-hidden viewBox="0 0 150 130" fill="none" className="absolute inset-[-3%] size-[106%] overflow-visible">
-                <path pathLength="1" className="as-trace" stroke="#A6482E" strokeWidth="2" strokeLinecap="round" d="M98 13C66 4 27 17 13 47-1 78 18 112 60 120c42 7 79-13 82-51C145 33 112 9 70 13c-12 1-22 4-31 9" vectorEffect="non-scaling-stroke" />
-              </svg>
-            </span>
-            <span className="as-measure">
-              <span lang="km" className="block text-[16.5px] leading-[1.75] font-semibold">{month}<span className="block">{year}</span></span>
-              <span lang="en" className={cn(serif.className, "block text-[21px] leading-[1.25] lining-nums")}>{en({ month: "long" })}<span className="block">{en({ year: "numeric" })}</span></span>
-            </span>
-          </p>
-          <span aria-hidden className="as-score-leaf"><Leaf kind="copper" className="[--w:44px]" /></span>
-        </div>
-      </AutumnReveal>
+    <div className="as-score">
+      <span aria-hidden className="as-rule-in as-score-lines"><Staff gap={15} /></span>
+      <span aria-hidden className="as-bar as-lift left-[31%]" style={order(1)} /><span aria-hidden className="as-bar as-lift left-[69%]" style={order(2)} />
+      <p className="relative grid grid-cols-[31%_38%_31%] items-center text-center">
+        <span className="as-measure as-lift" style={order(1)}>
+          <span lang="km" className="block text-[calc(16.5px*var(--big))] leading-[1.75] font-semibold">{km.weekday}</span>
+          <span lang="en" className={cn(serif.className, "block text-[calc(21px*var(--big))] leading-[1.3] italic")}>{en({ weekday: "long" })}</span>
+        </span>
+        <span className="as-lift relative flex min-h-[calc(148px*var(--big))] items-center justify-center gap-2 text-[#702F31]" style={order(2)}>
+          <span lang="km" className="as-halo font-khmer text-[calc(clamp(66px,20cqw,88px)*var(--big))] leading-[1.35] font-semibold">{km.day}</span>
+          <span lang="en" className={cn(serif.className, "as-halo text-[calc(clamp(80px,24cqw,106px)*var(--big))] leading-none lining-nums")}>{en({ day: "numeric" })}</span>
+          {/* The pencil goes round once, and a little past where it began. */}
+          <svg aria-hidden viewBox="0 0 150 130" fill="none" className="as-ring">
+            <path pathLength="1" className="as-trace" style={order(2.6)} stroke="#A6482E" strokeWidth="1.8" strokeLinecap="round" d="M98 13C66 4 27 17 13 47-1 78 18 112 60 120c42 7 79-13 82-51C145 33 112 9 70 13c-12 1-22 4-31 9" />
+          </svg>
+        </span>
+        <span className="as-measure as-lift" style={order(3)}>
+          <span lang="km" className="block text-[calc(16.5px*var(--big))] leading-[1.75] font-semibold">{month}<span className="block">{year}</span></span>
+          <span lang="en" className={cn(serif.className, "block text-[calc(21px*var(--big))] leading-[1.25] lining-nums")}>{en({ month: "long" })}<span className="block">{en({ year: "numeric" })}</span></span>
+        </span>
+      </p>
+      <span aria-hidden data-leaf-stop="score" data-leaf-in="1.32" className="as-score-leaf"><Leaf kind="copper" /></span>
+    </div>
+  );
+}
+
+/** Under the score: the hour, and the date for the guest's own calendar. */
+export function Hour({ invitation: inv, url }: { invitation: Invitation; url: string }) {
+  return (
+    <div className="as-hour">
       {inv.startTime && (
-        <p className="mt-6 text-center">
+        <p className="as-lift" style={{ "--i": 2.6 } as CSSProperties}>
           <span lang="km" className="block text-[19px] leading-[1.8] font-semibold">{formatTime(inv.startTime, "km")}</span>
           <span lang="en" className={cn(serif.className, "block text-[26px] leading-[1.3] lining-nums")}>{formatTime(inv.startTime, "en")}</span>
         </p>
       )}
-      <AddToCalendar invitation={inv} url={url} icon={<CalendarIcon size={22} />} className="as-btn as-btn-line mx-auto mt-4 w-fit" />
-    </>
+      <div className="as-lift" style={{ "--i": 2.9 } as CSSProperties}><AddToCalendar invitation={inv} url={url} icon={<CalendarIcon size={22} />} className="as-btn as-btn-line mx-auto mt-4 w-fit" /></div>
+    </div>
   );
 }
 
@@ -198,10 +220,9 @@ export function DateScore({ invitation: inv, url }: { invitation: Invitation; ur
 export function Venue({ invitation: inv }: { invitation: Invitation }) {
   const name = inv.venueNameKm || inv.venueNameEn, address = inv.venueAddressKm || inv.venueAddressEn;
   return (
-    <>
-      <AutumnReveal>
-        <img src={ART.branch} alt="" aria-hidden width={760} height={498} loading="lazy" decoding="async" className="as-bloom -mt-6 -mr-7 ml-auto w-[min(82cqw,380px)] max-w-none" />
-      </AutumnReveal>
+    <div className="as-place">
+      <Sway className="as-branch"><img src={ART.branch} alt="" aria-hidden width={760} height={498} loading="lazy" decoding="async" /></Sway>
+      <div>
       <Heading km="ទីកន្លែង" en="The venue" className="mt-1" />
       <AutumnReveal className="mt-5">
         <div className="as-lift">
@@ -225,12 +246,14 @@ export function Venue({ invitation: inv }: { invitation: Invitation }) {
           )}
         </div>
       </AutumnReveal>
+      {hasMapPin(inv) && <DirectionsLink invitation={inv} icon={<DirectionsIcon size={22} />} className="as-btn as-btn-cloth mt-6 w-full" />}
+      </div>
       {hasMapPin(inv) && (
-        <>
-          <DirectionsLink invitation={inv} icon={<DirectionsIcon size={22} />} className="as-btn as-btn-cloth mt-6 w-full" />
-          <div className="as-map mt-5"><VenueMap lat={inv.lat} lng={inv.lng} zoom={15} label={`ផែនទី · Map: ${inv.venueNameEn || inv.venueNameKm}`} className="h-64" /></div>
-        </>
+        <AutumnRise className="as-map-place" from={1} to={0.55}>
+          <div className="as-map"><VenueMap lat={inv.lat} lng={inv.lng} zoom={15} label={`ផែនទី · Map: ${inv.venueNameEn || inv.venueNameKm}`} className="h-64" /></div>
+          <span aria-hidden data-leaf-stop="venue" className="as-map-leaf"><Leaf kind="copper" /></span>
+        </AutumnRise>
       )}
-    </>
+    </div>
   );
 }

@@ -22,7 +22,7 @@ function AutumnSerenadeThumb({ size, className, style }: ComponentProps<NonNulla
   const w = small ? "min(72cqw, 62cqh)" : "min(60cqw, 47cqh)";
   return (
     <div aria-hidden className={cn("relative overflow-hidden rounded-lg [container-type:size]", className)} style={{ background: AS.paper, color: AS.espresso, ...style }}>
-      <img src={ART.room.small} alt="" loading="lazy" className="absolute inset-x-0 top-0 w-full max-w-none object-cover object-[50%_52%]" style={{ height: small ? "100cqh" : "76cqh" }} />
+      <img src={ART.room} alt="" loading="lazy" className="absolute inset-x-0 top-0 w-full max-w-none object-cover object-[50%_52%]" style={{ height: small ? "100cqh" : "76cqh" }} />
       {small ? <span className="absolute inset-0 bg-linear-to-t from-[#1D0E09]/50 to-[#FCF8EE]/25" /> : <span className="as-paper absolute inset-x-0 bottom-0 h-[25.5cqh] shadow-[0_-1px_6px_rgba(29,14,9,0.45)]" />}
       <span className="absolute left-1/2 block" style={{ top: small ? "50%" : "9cqh", translate: small ? "-50% -50%" : "-50% 0", width: w, aspectRatio: "281 / 337", "--fm": `calc(${w} * 0.098)`, "--sm": `calc(${w} * 0.098)`, "--sw": w } as CSSProperties}>
         <span className="absolute inset-0 bg-[#3A2117] shadow-[0_6px_14px_rgba(29,14,9,0.6)]" />

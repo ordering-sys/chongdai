@@ -7,9 +7,9 @@ import { momentIcon } from "./icons";
 import { AutumnReveal } from "./Reveal";
 
 /**
- * The day's programme, set like a concert's: the hour, a fine rule, and a brass
- * roundel at its end that catches the light as the entry comes into view. A moment the
- * icons know is drawn on the roundel; any other has a plain one.
+ * The day's programme, set like a concert's: the hour, a fine rule drawn from it as the
+ * entry comes up the page, and a brass roundel turned in at its end, catching the light. A
+ * moment the icons know is drawn on the roundel; any other has a plain one.
  */
 export function Schedule({ schedule }: { schedule: ScheduleItem[] }) {
   return (
@@ -17,7 +17,7 @@ export function Schedule({ schedule }: { schedule: ScheduleItem[] }) {
       {schedule.map((item, i) => {
         const icon = momentIcon(item.titleEn, item.titleKm);
         return (
-          <AutumnReveal as="li" key={item.id ?? i} className={cn(i > 0 && "mt-6")}>
+          <AutumnReveal as="li" key={item.id ?? i}>
             <div className="flex items-center gap-3">
               <p className="as-lift shrink-0 text-[#702F31]">
                 <span lang="km" className="block text-[17.5px] leading-[1.75] font-semibold">{formatTime(item.time, "km")}</span>

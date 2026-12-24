@@ -23,13 +23,10 @@ const set = (name: string, widths: number[]) => ({ src: `${DIR}/${name}-${widths
 
 /** Every image the design uses (public/templates/autumn-serenade/, sources in ./README.md). Materials that repeat are named in theme.css. */
 export const ART = {
-  /** The music room, 9 : 16. The piano's top begins 68.1% of the way down. */
-  room: set("room", [480, 720, 1080]),
-  /** The same picture at blue hour, with one lamp on. */
-  evening: set("evening", [480, 720, 1080]),
-  /** The room round the column on wide screens. */
-  wide: `${DIR}/room-wide-1600.webp`,
-  avenue: set("avenue", [480, 640]),
+  /** The music room as a card's picture; the scenes hang it from opening.css. */
+  room: `${DIR}/room-480.webp`,
+  /** The avenue the guest walks down, without the people on it. */
+  avenue: { src: `${DIR}/avenue-900.webp`, avif: `${DIR}/avenue-1200.avif` },
   /** The avenue again as an engraving, for a cover without a photo. */
   engraving: `${DIR}/engraving-600.webp`,
   branch: `${DIR}/branch-760.webp`,

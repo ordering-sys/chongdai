@@ -18,7 +18,7 @@
 
 .as-geo {
   --pw: 100cqw;
-  --ph: max(100cqh, 560px); /* a preview frame's height; on the guest page, the window's (100svh) */
+  --ph: max(100cqh / var(--sn-zoom, 1), 520px); /* the height of a screen, as in scene.css */
   /* The frame's own place: a 4 : 5 picture in a walnut moulding. */
   --sw: min(var(--pw) * 0.72, var(--ph) * 0.336, 350px);
   --sm: calc(var(--sw) * 0.098);
@@ -29,25 +29,35 @@
   --fw: var(--sw);
   --fh: var(--sh);
   --fm: var(--sm);
-  /* The room is 9 : 16 and hung so that the piano's top (68.1% down) is behind the frame's foot, wherever that is. */
-  --hh: max(var(--ph) * 1.1, var(--pw) * 1.78);
-  --rt: calc(var(--ft) + var(--sh) * 0.925 - var(--hh) * 0.681);
+  /* The back edge of the piano's top is behind the frame's foot, wherever that is. The picture of the room (`--ra` its shape, `--rl` how far down that edge is in it) is hung by it, and is large enough to reach every side. */
+  --ln: calc(var(--ft) + var(--sh) * 0.925);
+  --room: url("/templates/autumn-serenade/room-1080.webp");
+  --ra: 0.5625;
+  --rl: 0.681;
+  --hh: max(var(--ph) * 1.1, var(--pw) * 1.78, var(--ln) / var(--rl) + 2px);
   /* How large the leaves lie on the glass. */
   --lw: var(--sw);
 }
 /* A wide photograph (a group, a landscape) is shown whole, in a frame of its own shape standing on the same piano. */
 .as-geo[data-wide] { --fw: min(var(--pw) * 0.93, 446px, var(--sh) * var(--ar, 1.5)); --fm: calc(var(--fw) * 0.058); --fh: calc((var(--fw) - var(--fm) * 2) / var(--ar, 1.5) + var(--fm) * 2); --lw: calc(var(--sw) * 1.16); }
 /* Preview cards bring their own height. */
-.as-geo-card { --ph: 100cqh; --ft: calc(var(--ph) * 0.295); }
+.as-geo-card { --ph: 100cqh; --ft: calc(var(--ph) * 0.295); --room: url("/templates/autumn-serenade/room-720.webp"); }
+/* On the guest page of a tablet or a computer the scene is as wide as the window, and so is the room. */
+@media (min-width: 481px) { body:has([data-guest-controls="autumn-serenade"]) .as-stage.as-geo { --room: url("/templates/autumn-serenade/room-wide-2000.webp"); --ra: 1.7746; --rl: 0.742; --hh: max(var(--full) / var(--ra) * 1.03, var(--ln) / var(--rl) + 2px, (var(--ph) - var(--ln)) / (1 - var(--rl))); } }
 
 .as-hero { isolation: isolate; background: #1d0e09; color: #30221f; }
-.as-room { position: absolute; top: var(--rt); left: 50%; z-index: 0; width: calc(var(--hh) * 0.5625); height: var(--hh); margin-left: calc(var(--hh) * -0.28125); mask-image: linear-gradient(#000 90%, transparent); }
-.as-room > img { width: 100%; height: 100%; max-width: none; }
+:is(.as-wall, .as-table) { position: absolute; left: 50%; z-index: 0; width: calc(var(--hh) * var(--ra)); margin-left: calc(var(--hh) * var(--ra) / -2); background: var(--room) 0 0 / 100% var(--hh) no-repeat; }
+.as-wall { top: calc(var(--ln) - var(--hh) * var(--rl)); height: calc(var(--hh) * var(--rl) + 1px); transform-origin: 50% 100%; }
+.as-table { top: var(--ln); height: calc(var(--hh) * (1 - var(--rl))); background-position: 0 100%; transform-origin: 50% 0; }
 /* Window light over the wall, for the words of the cover. Open, only a breath of it stays. */
 .as-haze { position: absolute; inset: 0; z-index: 1; opacity: 0.16; background: linear-gradient(rgb(252 248 238 / 82%), rgb(252 248 238 / 88%) calc(var(--ft) * 0.72), rgb(252 248 238 / 0%) calc(var(--ft) + var(--sh) * 0.32)); }
+/* The camera's way in and the letter coming up over it (push.ts). */
+.as-first-scene { --len: 1.78; }
+.as-hero { --step: calc(63px + max(8px, env(safe-area-inset-bottom))); }
+.as-dim { position: absolute; inset: 0; z-index: 5; opacity: 0; background: #1d0e09; pointer-events: none; }
 .as-foot { position: absolute; inset: 0; z-index: 1; background: linear-gradient(transparent calc(var(--ft) + var(--sh) * 1.08), rgb(29 14 9 / 55%) calc(var(--ph) * 0.9), #1d0e09 var(--ph)); }
 
-.as-first { position: relative; z-index: 2; display: flex; min-height: var(--ph); flex-direction: column; align-items: center; padding-top: var(--ft); text-align: center; }
+.as-first { position: relative; z-index: 2; display: flex; width: min(100%, var(--pw)); margin-inline: auto; min-height: var(--ph); flex-direction: column; align-items: center; padding-top: var(--ft); text-align: center; }
 .as-head { position: absolute; inset: calc(var(--ph) * 0.022) 18px auto; display: flex; height: calc(var(--ft) + var(--sh) - var(--fh) - var(--ph) * 0.03); flex-direction: column; align-items: center; justify-content: center; }
 
 /* Type on the first screen follows its height, so everything stays on it. */
@@ -99,6 +109,10 @@
 .as-breeze { --rx: calc(var(--fw) * 0.5 - var(--sw) * 0.44); --ry: calc(var(--fh) * 0.5 - var(--sw) * 0.01); --rr: 118deg; --rs: 0.35; position: absolute; top: 50%; left: 50%; z-index: 5; width: 0; height: 0; pointer-events: none; transform: translate(var(--rx), var(--ry)) rotate(var(--rr)) scale(var(--rs)); }
 .as-breeze > .as-leaf { --w: calc(var(--lw) * 0.7); position: absolute; left: calc(var(--w) * -0.5); top: calc(var(--w) * -0.56); }
 
+/* The same place, outside the frame, which moves (push.ts): where the leaf sets off from when the guest goes down the page (Traveller.tsx). */
+.as-breeze-place { position: absolute; top: calc(var(--ft) + var(--sh) - var(--fh) * 0.5 + var(--fh) * 0.5 - var(--sw) * 0.01); left: calc(50% + var(--fw) * 0.5 - var(--sw) * 0.44); width: calc(var(--lw) * 0.245); height: 1px; translate: -50% 0; rotate: 0deg; --turn: 118deg; pointer-events: none; }
+.as-page[data-leaf-at]:not([data-leaf-at="home"]) .as-breeze { visibility: hidden; }
+
 /* Leaves over the glass: a point on the glass, with the leaf round it. */
 .as-cover-leaf { position: absolute; z-index: 4; width: 0; height: 0; pointer-events: none; }
 .as-cover-leaf > .as-leaf { position: absolute; left: calc(var(--w) * -0.5); top: calc(var(--w) * -0.52); rotate: var(--r); }
@@ -116,8 +130,6 @@
 .as-geo-card .as-tap-words { min-height: calc(var(--ph) * 0.058); padding: 0 0.9em 0 1.6em; }
 .as-clasp { position: absolute; top: calc(var(--ph) * -0.019); left: calc(var(--ph) * -0.024); z-index: 1; width: calc(var(--ph) * 0.064); max-width: none; transform-origin: 50% 78%; rotate: -24deg; filter: drop-shadow(0 2px 2px rgb(29 14 9 / 65%)); }
 
-.as-keys { height: clamp(74px, 23cqw, 112px); background: url("/templates/autumn-serenade/keys-672.webp") 50% 100% / auto 100% repeat-x; box-shadow: inset 0 14px 14px -8px rgb(29 14 9 / 75%), inset 0 2px 0 #702f31; }
-
 /* The cover's words and leaves are only there while the page is closed. */
 .as-cover { visibility: hidden; }
 .as-strip-cover { align-self: center; }
@@ -133,7 +145,7 @@
 
 /* A phone on its side: less wall and a small frame, so the words, the frame, the strip and the label are all on the screen. */
 @media (max-height: 520px) {
-  .as-geo:not(.as-geo-card) { --ph: max(100cqh, 340px); --ft: 66px; --sw: 122px; }
+  .as-geo:not(.as-geo-card) { --ph: max(100cqh / var(--sn-zoom, 1), 330px); --ft: 66px; --sw: 122px; }
 }
 
 /* No accent line down the middle of clear doors. */
