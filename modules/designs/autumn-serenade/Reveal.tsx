@@ -1,55 +1,50 @@
 "use client";
 
-import { useContext, useEffect, useRef, type ReactNode } from "react";
+import { useContext, useEffect, useRef, type ReactNode, type RefObject } from "react";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { DoorsOpenContext } from "@/modules/guest/components/reveal";
-import { scrollRoot } from "./scroll-root";
+import { going } from "./film";
 
-type Props = { as?: "div" | "li" | "p"; children: ReactNode; className?: string; lang?: string };
+type Props = { as?: "div" | "li" | "p"; children: ReactNode; className?: string; lang?: string; from?: number; to?: number };
 
-/**
- * A block that settles into place each time it comes back into view, from whichever
- * side the guest is coming: a breath from below on the way down, from above on the way up.
- *
- * The block itself never moves, so it can be watched; only what is marked inside it
- * does (reveal.css: `as-lift` for words and paper, `as-bloom`, `as-trace`, `as-glint`,
- * `as-sway` for ornaments). It is prepared again only once it has left the screen
- * completely, so a small change of direction replays nothing. `data-as`:
- * none (settled: on the server, without motion, or in view from the start) →
- * `below` / `above` (out of view, waiting on that side) → `play-below` / `play-above`.
- */
-export function AutumnReveal({ as: Tag = "div", children, className, lang }: Props) {
+/** Shows `el` as far as it has got: `--in` (or `--up`) from 0 to 1. Finished, it carries nothing. */
+export function write(el: HTMLElement, at: number, name: "in" | "up" = "in") {
+  if (at >= 1) {
+    delete el.dataset[name];
+    el.style.removeProperty(`--${name}`);
+  } else {
+    el.dataset[name] = "";
+    el.style.setProperty(`--${name}`, Math.max(0, at).toFixed(4));
+  }
+}
+
+function useWritten(ref: RefObject<HTMLElement | null>, from: number, to: number, name: "in" | "up") {
   const opened = useContext(DoorsOpenContext);
   const reduced = useReducedMotion();
-  const ref = useRef<HTMLElement>(null);
-
   useEffect(() => {
     const el = ref.current;
     if (!el || !opened || reduced) return;
-    const root = scrollRoot(el);
-    const wait = (side: "below" | "above") => { el.dataset.as = side; };
-    // Leaving: get ready on the side it left by. Entering: a fast scroll may have carried it past unseen, so ask again.
-    const edge = new IntersectionObserver(([e]) => {
-      const view = e.rootBounds;
-      if (!e.isIntersecting) return wait(e.boundingClientRect.top >= (view ? view.top + view.height / 2 : 0) ? "below" : "above");
-      if (!view || !el.dataset.as || el.dataset.as.startsWith("play")) return;
-      const { top, bottom } = e.boundingClientRect;
-      // Whole in view at once (a quick flick): it came from the side it was waiting on.
-      if (top < view.top && bottom < view.bottom) wait("above");
-      else if (top > view.top && bottom > view.bottom) wait("below");
-    }, { root });
-    // The bottom margin is the tab bar's height, more or less.
-    const play = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && (el.dataset.as === "below" || el.dataset.as === "above")) el.dataset.as = `play-${el.dataset.as}`;
-    }, { root, rootMargin: "-6% 0px -12% 0px" });
-    edge.observe(el);
-    play.observe(el);
-    return () => {
-      edge.disconnect();
-      play.disconnect();
-      delete el.dataset.as;
-    };
-  }, [opened, reduced]);
+    const stop = going(el, from, to, { draw: (at) => write(el, at, name) });
+    return () => { stop(); write(el, 1, name); };
+  }, [ref, opened, reduced, from, to, name]);
+}
 
+/**
+ * A block that is written as the page moves: it begins when its top comes up over the tab
+ * bar and is finished a quarter of a screen higher, and scrolling back up takes it away the
+ * same way. What that does to the things marked inside it is in reveal.css (`as-lift` for
+ * words and paper, `as-bloom`, `as-trace`, `as-rule-in`, `as-glint` for ornaments). The
+ * block itself never moves, so it can be measured. Never put one inside another.
+ */
+export function AutumnReveal({ as: Tag = "div", children, className, lang, from = 0.97, to = 0.7 }: Props) {
+  const ref = useRef<HTMLElement>(null);
+  useWritten(ref, from, to, "in");
   return <Tag ref={ref as never} lang={lang} className={className}>{children}</Tag>;
+}
+
+/** Something large that opens or stands up as it comes (`--up`): the folio, the programme, the guest book, the gift's box. Reveals may lie inside it. */
+export function AutumnRise({ as: Tag = "div", children, className, from = 1, to = 0.38 }: Props) {
+  const ref = useRef<HTMLElement>(null);
+  useWritten(ref, from, to, "up");
+  return <Tag ref={ref as never} className={className}>{children}</Tag>;
 }
