@@ -1,0 +1,107 @@
+/*
+ * Autumn Serenade's materials: ivory cotton paper, walnut, oxblood book cloth, brass.
+ * Brass is only ever a thing made of brass (a corner, a stud, a fillet), never a glow.
+ */
+
+/* In the components layer, so a utility on the element still wins. */
+@layer components {
+  .as-paper { background: #faf3e6 url("/templates/autumn-serenade/paper-512.webp") 0 0 / 256px; color: #30221f; }
+  .as-walnut { background: #43291f url("/templates/autumn-serenade/walnut-720.webp") 50% 0 / 480px; color: #fcf8ee; }
+  .as-cloth { background: #702f31 url("/templates/autumn-serenade/cloth-360.webp") 0 0 / 180px; color: #fcf8ee; }
+  .as-linen { background: linear-gradient(#efe5d3, #e8ddc9 40%, #e2d5bd); color: #30221f; }
+
+  /* Five lines, `--gap` apart. */
+  .as-staff { background: repeating-linear-gradient(#5c463b 0 1px, transparent 1px var(--gap)); }
+
+  .as-roundel { display: flex; width: 78px; height: 78px; align-items: center; justify-content: center; background: url("/templates/autumn-serenade/roundel-240.webp") center / contain no-repeat; font-size: 27px; font-weight: 600; color: #43291f; text-shadow: 0 1px 0 rgb(255 244 214 / 75%); filter: drop-shadow(0 3px 4px rgb(67 41 31 / 45%)); }
+
+  /* Buttons: cloth (the one strong action on paper), a pen line, and two for walnut. */
+  .as-btn { position: relative; display: flex; min-height: 50px; cursor: pointer; align-items: center; justify-content: center; gap: 9px; padding: 6px 22px; border-radius: 3px; font-size: 16px; font-weight: 600; line-height: 1.6; text-decoration: none; transition: background-color 0.2s ease, filter 0.2s ease; }
+  .as-btn:focus-visible { outline: 2px solid #30221f; outline-offset: 3px; }
+  .as-btn-cloth { color: #fcf8ee; background: #702f31 url("/templates/autumn-serenade/cloth-360.webp") 0 0 / 180px; box-shadow: inset 0 0 0 1px rgb(29 14 9 / 35%), inset 0 0 0 4px transparent, inset 0 0 0 5px rgb(220 187 125 / 55%), 0 2px 3px rgb(67 41 31 / 35%); }
+  .as-btn-cloth:hover { filter: brightness(1.14); }
+  .as-btn-line { color: #522e24; box-shadow: inset 0 0 0 1.5px #a07c63; }
+  .as-btn-line:hover { background: #efe3cd; }
+  .as-btn-wood { color: #fcf8ee; background: rgb(29 14 9 / 42%); box-shadow: inset 0 0 0 1.5px #b18b52; }
+  .as-btn-wood:hover { background: rgb(29 14 9 / 66%); }
+  .as-btn-quiet { color: #fcf8ee; text-decoration: underline; text-decoration-color: #b18b52; text-underline-offset: 6px; }
+  .as-btn-quiet:hover { background: rgb(29 14 9 / 35%); }
+  :is(.as-btn-wood, .as-btn-quiet):focus-visible { outline-color: #fcf8ee; }
+  .as-btn[aria-disabled="true"] { cursor: default; color: rgb(252 248 238 / 62%); background: transparent; box-shadow: inset 0 0 0 1.5px rgb(177 139 82 / 40%); }
+  .as-btn:active:not([aria-disabled="true"]) { translate: 0 1px; }
+
+  .as-round { display: flex; flex: none; cursor: pointer; align-items: center; justify-content: center; border-radius: 999px; color: #fcf8ee; background: #43291f; box-shadow: inset 0 0 0 1.5px #b18b52; }
+  .as-round:hover { background: #522e24; }
+  .as-round:focus-visible { outline: 2px solid #fcf8ee; outline-offset: 3px; }
+  .as-round-paper { color: #43291f; background: #efe3cd; box-shadow: none; }
+  .as-round-paper:hover { background: #e8ddc9; }
+  .as-round-paper:focus-visible { outline-color: #30221f; }
+
+  .as-missing { background: linear-gradient(140deg, #ede2cd, #d9cbb0); }
+}
+
+/* Brass corners on a mounted print. */
+.as-corners > span { position: absolute; z-index: 1; width: clamp(24px, 8.5%, 34px); aspect-ratio: 1; background: url("/templates/autumn-serenade/corner-120.webp") 0 0 / 100% no-repeat; pointer-events: none; }
+.as-corners > :nth-child(1) { top: -4px; left: -4px; }
+.as-corners > :nth-child(2) { top: -4px; right: -4px; transform: rotate(90deg); }
+.as-corners > :nth-child(3) { right: -4px; bottom: -4px; transform: rotate(180deg); }
+.as-corners > :nth-child(4) { bottom: -4px; left: -4px; transform: rotate(270deg); }
+
+/* The folio's oxblood binding, sewn with one pale thread. */
+.as-binding { position: absolute; inset: 0 auto 0 0; width: 17px; background: linear-gradient(90deg, rgb(29 14 9 / 30%), rgb(255 226 214 / 14%) 50%, rgb(29 14 9 / 34%)), url("/templates/autumn-serenade/cloth-360.webp") 0 0 / 180px; box-shadow: 1px 0 0 rgb(67 41 31 / 45%), 7px 0 10px -4px rgb(67 41 31 / 34%); }
+.as-stitch { position: absolute; inset: 14px auto 14px calc(50% - 0.75px); width: 1.5px; background: repeating-linear-gradient(#e8ddc9 0 9px, transparent 9px 15px); opacity: 0.62; }
+.as-folio { box-shadow: 0 -10px 18px -6px rgb(29 14 9 / 62%), 0 -1px 0 #fffaf0; }
+
+/* The avenue outside, printed on the same paper: no edges of its own. */
+.as-avenue { display: block; width: 100%; aspect-ratio: 1 / 0.92; object-fit: cover; object-position: 50% 70%; mask-image: linear-gradient(transparent, #000 34% 52%, transparent 97%); }
+
+/* The score with the date on it. */
+.as-score { position: relative; padding-inline: 10px; }
+.as-score-lines { position: absolute; inset-inline: 0; top: calc(50% - 31px); opacity: 0.5; mask-image: linear-gradient(90deg, transparent, #000 6% 90%, transparent); }
+.as-bar { position: absolute; top: calc(50% - 31px); width: 1.5px; height: 61px; background: #5c463b; opacity: 0.6; }
+.as-measure { padding: 2px 5px; background: radial-gradient(closest-side, #faf3e6 62%, rgb(250 243 230 / 0%)); text-wrap: balance; }
+.as-halo { text-shadow: 0 0 5px #faf3e6, 0 0 9px #faf3e6, 0 0 14px #faf3e6, 0 0 18px #faf3e6; }
+.as-score-leaf { position: absolute; right: 4px; bottom: -14px; rotate: 128deg; }
+
+/* The countdown's four measures. */
+.as-measures > * + * { border-left: 1.5px solid rgb(92 70 59 / 40%); }
+
+/* The programme: a printed sheet with a double rule, on linen. */
+.as-programme-sheet { position: relative; padding: 34px 26px 40px; background: #fcf8ee; box-shadow: 0 1px 2px rgb(67 41 31 / 26%), 0 16px 26px -10px rgb(67 41 31 / 38%); }
+.as-programme-sheet::before { content: ""; position: absolute; inset: 9px; border: 1px solid #b9a185; outline: 1px solid #d9c8ab; outline-offset: -4px; pointer-events: none; }
+.as-rule { background: #a07c63; }
+.as-stud { position: relative; display: flex; width: 46px; height: 46px; flex: none; align-items: center; justify-content: center; overflow: hidden; border-radius: 50%; color: #30221f; background: url("/templates/autumn-serenade/roundel-240.webp") center / contain no-repeat; }
+.as-stud-plain { width: 18px; height: 18px; margin-inline: 14px; }
+/* The light that crosses a piece of brass: out of sight until its moment (reveal.css). */
+.as-glint::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 34%, rgb(255 250 230 / 85%) 50%, transparent 66%); translate: -130% 0; pointer-events: none; }
+
+/* The venue's map in a walnut moulding; its pin is a maple leaf's copper. */
+.as-map { border: 13px solid transparent; border-image: url("/templates/autumn-serenade/walnut-frame-873.webp") 99 / 13px stretch; background: #e8ddc9 padding-box; box-shadow: 0 10px 18px -8px rgb(67 41 31 / 55%); }
+.as-map .leaflet-marker-icon > svg { display: none; }
+.as-map .leaflet-marker-icon::before {
+  content: "";
+  position: absolute;
+  inset: -9px -4px 1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%23702F31' stroke='%23FCF8EE' stroke-width='1.8' stroke-linejoin='round' d='M21 40C12.3 30.6 8 23.6 8 16.5a13 13 0 0 1 26 0C34 23.6 29.7 30.6 21 40z'/%3E%3Cpath fill='%23ECA46F' d='M21 8l1.9 3.4 2.3-.9-.6 4.5 2.9-1.7.4 1.7 2.6-.5-1.2 2.5 1.2.9-4.6 3 .3 1.5-4.5-.6v3.4h-1.4v-3.4l-4.5.6.3-1.5-4.6-3 1.2-.9-1.2-2.5 2.6.5.4-1.7 2.9 1.7-.6-4.5 2.3.9z'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+  filter: drop-shadow(0 3px 3px rgb(48 34 31 / 45%));
+}
+
+/* The guest book: ruled ivory pages in oxblood boards. */
+.as-guestbook { position: relative; padding: 8px 8px 8px 26px; border-radius: 3px 5px 5px 3px; box-shadow: inset 0 0 0 1px rgb(29 14 9 / 40%), 0 3px 5px rgb(67 41 31 / 40%), 0 24px 34px -12px rgb(67 41 31 / 65%); }
+.as-guestbook > .as-stitch { left: 12px; }
+.as-guestbook-page { position: relative; padding: 30px 22px 30px; box-shadow: inset 12px 0 12px -10px rgb(67 41 31 / 42%), 2px 2px 0 #e2d5bd, 4px 4px 0 #cdbd9f; }
+/* Lines to write on, at the foot of the page. */
+.as-writing { display: block; height: 58px; background: repeating-linear-gradient(transparent 0 28px, rgb(92 70 59 / 38%) 28px 29px); }
+
+/* The gift's enclosure: a walnut box with its lid closed and four brass corners. */
+.as-box { position: relative; padding: 30px 24px 26px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(29 14 9 / 70%), inset 0 0 0 9px rgb(29 14 9 / 22%), inset 0 0 0 10px rgb(177 139 82 / 65%), 0 3px 5px rgb(67 41 31 / 45%), 0 24px 34px -12px rgb(67 41 31 / 70%); }
+
+/* Photos open full screen. A light and a dark ring together, so focus shows on any picture. */
+.as-photo { position: relative; }
+.as-photo:focus-visible { outline: none; }
+.as-photo:focus-visible::after { content: ""; position: absolute; inset: 0; z-index: 3; border: 3px solid #fcf8ee; box-shadow: inset 0 0 0 3px #30221f; pointer-events: none; }
+
+/* The closing: the room at blue hour. */
+.as-closing { background: #0c0f16; color: #fcf8ee; }
+.as-last-page { position: relative; width: min(64cqw, 290px); aspect-ratio: 1.62; margin-inline: auto; rotate: -3deg; box-shadow: 0 2px 3px rgb(5 7 11 / 60%), 0 18px 26px -8px rgb(5 7 11 / 85%); }
+.as-last-page::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, rgb(41 56 74 / 46%), rgb(41 56 74 / 10%) 62%, rgb(255 214 150 / 16%)); pointer-events: none; }

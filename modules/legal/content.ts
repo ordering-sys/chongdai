@@ -368,6 +368,15 @@ const crystalPhotoCredits = (uses: [string, string, string]): PhotoCredit[] => [
   { use: uses[2], title: "Gardenia jasminoides 1DS-II 2-6065", href: "https://commons.wikimedia.org/wiki/File:Gardenia_jasminoides_1DS-II_2-6065.jpg", author: "SAplants", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
 ];
 
+/** The same for the Autumn Serenade design's dahlia, maple leaves and avenue (modules/designs/autumn-serenade/README.md). */
+const autumnPhotoCredits = (uses: [string, string, string, string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "DAVID HOWARDweb", href: "https://commons.wikimedia.org/wiki/File:DAVID_HOWARDweb.jpg", author: "Marktee1", licence: "CC BY 4.0", licenceHref: "https://creativecommons.org/licenses/by/4.0/" },
+  { use: uses[1], title: "Maple leaf in autumn", href: "https://commons.wikimedia.org/wiki/File:Maple_leaf_in_autumn.jpg", author: "Ron Clausen", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[2], title: "Autumn Norway Maple Leaf", href: "https://commons.wikimedia.org/wiki/File:Autumn_Norway_Maple_Leaf.jpg", author: "Ninjatacoshell", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  { use: uses[3], title: "Autumn Silver Maple Leaf", href: "https://commons.wikimedia.org/wiki/File:Autumn_Silver_Maple_Leaf.jpg", author: "Ninjatacoshell", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  { use: uses[4], title: "Linden der Max-Reger-Allee im Herbst", href: "https://commons.wikimedia.org/wiki/File:Linden_der_Max-Reger-Allee_im_Herbst.jpg", author: "Glitzerli", licence: "CC BY 4.0", licenceHref: "https://creativecommons.org/licenses/by/4.0/" },
+];
+
 /** Terms quote the live plan prices, so they are built per request from public.plans. */
 export function termsContent(prices: PlanPrices) {
 const basicEn = formatPlanPrice(prices.basic, "en");
@@ -480,6 +489,8 @@ const termsEn: LegalDoc = {
         { credits: moonlitPhotoCredits(["Hanging wisteria and falling petals", "Smaller wisteria further back", "Wisteria leaves"]) },
         "The Crystal Palace design uses these gardenia photos from Wikimedia Commons, cut out, joined and recoloured, and shared in the same way.",
         { credits: crystalPhotoCredits(["White gardenia", "Gardenia leaves and falling petals", "Gardenia bud"]) },
+        "The Autumn Serenade design uses these photos from Wikimedia Commons, cut out, retouched and recoloured (some redrawn), and shared in the same way.",
+        { credits: autumnPhotoCredits(["Copper dahlia", "Golden maple leaf and brass clasp", "Amber maple leaf and maple branch drawing", "Red maple leaf", "Autumn avenue"]) },
       ],
     },
   ],
@@ -590,6 +601,8 @@ const termsKm: LegalDoc = {
         { credits: moonlitPhotoCredits(["ផ្កាវីស្តេរីយ៉ាដែលព្យួរចុះ និងត្របកផ្កា", "ផ្កាវីស្តេរីយ៉ាតូចៗនៅខាងក្រោយ", "ស្លឹកវីស្តេរីយ៉ា"]) },
         "គំរូ «វិមានគ្រីស្តាល់» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ ផ្គុំ និងកែពណ៌ និងចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: crystalPhotoCredits(["ផ្កាហ្គាដេនីយ៉ាពណ៌ស", "ស្លឹក និងត្របកផ្កាហ្គាដេនីយ៉ា", "ក្រពុំផ្កាហ្គាដេនីយ៉ា"]) },
+        "គំរូ «បទភ្លេងរដូវស្លឹកឈើជ្រុះ» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ (រូបខ្លះគូរឡើងវិញ) និងចែករំលែកតាមរបៀបដូចគ្នា។",
+        { credits: autumnPhotoCredits(["ផ្កាដាលីយ៉ាពណ៌ទង់ដែង", "ស្លឹកម៉េផលពណ៌មាស និងក្ដាប់លង្ហិន", "ស្លឹកម៉េផលពណ៌លឿងទុំ និងគំនូរមែកម៉េផល", "ស្លឹកម៉េផលពណ៌ក្រហម", "ផ្លូវដើមឈើរដូវស្លឹកឈើជ្រុះ"]) },
       ],
     },
   ],

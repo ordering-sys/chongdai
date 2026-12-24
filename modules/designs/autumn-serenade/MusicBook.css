@@ -1,0 +1,96 @@
+/*
+ * The music book. Everything is measured from one page's width (`--pg`), so the book
+ * keeps its proportions on any screen; a page is always the same size, whatever
+ * photograph it holds.
+ */
+.as-bookroom {
+  --spine: 20px;
+  position: relative;
+  scroll-margin-top: 0;
+  overflow: clip;
+  padding-block: 64px 72px;
+  color: #fcf8ee;
+  box-shadow: inset 0 14px 18px -14px rgb(29 14 9 / 80%), inset 0 -14px 18px -14px rgb(29 14 9 / 80%);
+}
+/* Above the buttons: a turning page passes over them. */
+.as-book { --pg: min(100cqw - 78px, max(236px, 62cqh)); --pgh: calc(var(--pg) * 1.36); position: relative; z-index: 1; width: calc(var(--pg) + var(--spine) + 8px); margin-inline: auto; translate: -9px 0; }
+/* On wide screens the piano's top reaches past the column, and the book lies open on it. */
+.as-bookroom[data-wide] { width: min(100vw - 56px, 1120px); margin-left: calc(50% - min(100vw - 56px, 1120px) / 2); border-radius: 4px; box-shadow: 0 24px 60px -20px rgb(29 14 9 / 70%), inset 0 0 0 1px rgb(29 14 9 / 60%); }
+.as-bookroom[data-wide] .as-book { --pg: min(430px, 60cqh, (100vw - 220px) / 2); width: calc(var(--pg) * 2 + 16px); translate: 0 0; transition: translate 0.45s cubic-bezier(0.4, 0.1, 0.3, 1); }
+.as-bookroom[data-wide] .as-book[data-solo] { translate: calc(var(--pg) * 0.5) 0; }
+
+/* Oxblood boards, a little larger than the pages; under them the shadow on the walnut. */
+.as-boards { position: absolute; inset: -7px 0 -7px 0; border-radius: 3px 5px 5px 3px; background: url("/templates/autumn-serenade/cloth-360.webp") 0 0 / 180px; box-shadow: inset 0 0 0 1px rgb(29 14 9 / 35%), 0 3px 5px rgb(29 14 9 / 55%), 0 26px 34px -10px rgb(29 14 9 / 75%); transition: clip-path 0.45s ease; }
+.as-book[data-solo] .as-boards { clip-path: inset(-8px 50% -60px -30px); }
+/* The other pages, seen at the edge. */
+.as-edges { position: absolute; inset: 1px 3px 1px auto; width: 12px; border-radius: 0 2px 2px 0; background: repeating-linear-gradient(90deg, #fbf5e8 0 1.5px, #cfc0a4 1.5px 2.5px); box-shadow: inset -2px 0 2px rgb(67 41 31 / 20%); }
+[data-wide] .as-edges { inset: 1px 2px; width: auto; background: linear-gradient(90deg, transparent 12px, #43291f 12px calc(100% - 12px), transparent 0), repeating-linear-gradient(90deg, #fbf5e8 0 1.5px, #cfc0a4 1.5px 2.5px); }
+.as-book[data-solo] .as-edges { right: 50%; }
+.as-stage { position: relative; display: flex; width: var(--pg); height: var(--pgh); margin-left: var(--spine); touch-action: pan-y pinch-zoom; perspective: 1700px; perspective-origin: 50% 42%; user-select: none; }
+[data-wide] .as-stage { width: calc(var(--pg) * 2); margin-inline: auto; }
+.as-slot { position: relative; width: var(--pg); flex: none; }
+.as-slot-gone { visibility: hidden; }
+
+.as-page { position: relative; width: var(--pg); height: var(--pgh); overflow: hidden; }
+.as-page[data-side="right"] { border-radius: 0 2px 2px 0; }
+.as-page[data-side="left"] { border-radius: 2px 0 0 2px; }
+/* The page falls towards the binding. */
+.as-page::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(67 41 31 / 34%), rgb(67 41 31 / 12%) 3%, rgb(67 41 31 / 0%) 12%, rgb(255 255 255 / 0%) 96%, rgb(67 41 31 / 10%)); pointer-events: none; }
+.as-page[data-side="left"]::after { transform: scaleX(-1); }
+.as-page-staff { position: absolute; inset-inline: 7%; top: 3.6%; opacity: 0.62; }
+.as-print-area { position: absolute; inset: 11.2% 8% 11.2%; display: flex; align-items: center; justify-content: center; }
+/* The print: as large as fits the area in its own shape. */
+.as-print { position: relative; width: min(100%, var(--pgh) * 0.776 * var(--r)); aspect-ratio: var(--r); background: #e8ddc9; box-shadow: 0 1px 1px rgb(67 41 31 / 35%), 0 5px 10px -3px rgb(67 41 31 / 45%); }
+.as-print img { border: 5px solid #fdfaf2; }
+.as-page-number { position: absolute; right: 8%; bottom: 3%; font-size: 15px; line-height: 1.75; color: #522e24; }
+.as-page[data-side="left"] .as-page-number { right: auto; left: 8%; }
+.as-page-leaf { --w: 46px; position: absolute !important; bottom: 1.6%; left: 7%; rotate: -34deg; opacity: 0.92; }
+.as-page[data-side="left"] .as-page-leaf { right: 7%; left: auto; rotate: 28deg; }
+
+/* The turning leaf: two faces, turned about the binding. */
+.as-sheet { position: absolute; top: 0; right: 0; z-index: 2; width: var(--pg); height: var(--pgh); transform-origin: 0 50%; transform-style: preserve-3d; pointer-events: none; }
+.as-face { position: absolute; inset: 0; backface-visibility: hidden; }
+.as-face-back { transform: rotateY(180deg); }
+.as-shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.as-shade-right { background: linear-gradient(90deg, rgb(29 14 9 / 75%), rgb(29 14 9 / 32%) 34%, rgb(29 14 9 / 4%) 82%); }
+.as-shade-left { background: linear-gradient(270deg, rgb(29 14 9 / 75%), rgb(29 14 9 / 32%) 34%, rgb(29 14 9 / 4%) 82%); }
+.as-shade-face { background: linear-gradient(90deg, rgb(29 14 9 / 10%), rgb(255 252 240 / 45%) 38%, rgb(29 14 9 / 36%)); }
+
+/* The binding: cloth at the side of a single page, a sewn fold between two. */
+.as-spine { position: absolute; inset: -7px auto -7px 0; z-index: 3; width: calc(var(--spine) + 2px); border-radius: 3px 0 0 3px; background: linear-gradient(90deg, rgb(29 14 9 / 35%), rgb(255 226 214 / 16%) 45%, rgb(29 14 9 / 42%)), url("/templates/autumn-serenade/cloth-360.webp") 0 0 / 180px; }
+[data-wide] .as-spine { display: none; }
+.as-gutter { display: none; }
+[data-wide] .as-gutter { position: absolute; inset: 0 calc(50% - 1px); z-index: 3; display: block; background: repeating-linear-gradient(#b18b52 0 14px, transparent 14px 26px); opacity: 0.7; }
+[data-wide] .as-book[data-solo] .as-gutter { display: none; }
+
+/* The bookmark, at the outer edge. */
+.as-bookmark { position: absolute; top: calc(5% + 74% * var(--p)); right: -37px; z-index: 4; width: 54px; height: 54px; cursor: pointer; transition: top 0.35s cubic-bezier(0.3, 0.2, 0.2, 1); }
+[data-wide] .as-book[data-solo] .as-bookmark { right: calc(50% - 40px); }
+.as-bookmark > span { position: relative; transform-origin: 0 50%; }
+.as-ribbon { position: absolute; top: 19px; left: 6px; width: 27px; height: 17px; background: linear-gradient(rgb(255 226 214 / 18%), rgb(29 14 9 / 26%)), url("/templates/autumn-serenade/cloth-360.webp") 0 0 / 120px; box-shadow: 0 2px 3px rgb(29 14 9 / 55%); }
+.as-bookmark-leaf { --w: 39px; position: absolute !important; top: 7px; left: 16px; rotate: 90deg; transform-origin: 50% 50% !important; }
+.as-bookmark:focus-visible { outline: 2px solid #fcf8ee; outline-offset: 1px; border-radius: 6px; }
+
+.as-book-controls { display: grid; max-width: 420px; margin: 30px auto 0; padding-inline: 16px; grid-template-columns: 1fr auto 1fr; gap: 8px; }
+.as-book-controls .as-btn { min-width: 0; padding-inline: 10px; white-space: nowrap; }
+.as-book-controls svg { flex: none; }
+/* The narrowest phones: the words keep their size, the pictures beside them give way. */
+@container (max-width: 345px) {
+  .as-book-controls { padding-inline: 12px; gap: 5px; }
+  .as-book-controls .as-btn { padding-inline: 5px; gap: 4px; }
+  .as-book-controls .as-btn-wood svg { width: 16px; }
+  .as-book-controls .as-btn-quiet svg { display: none; }
+}
+
+/* One photo: a single print on a sheet of the same book's paper. */
+.as-single { position: relative; display: flex; width: min(100cqw - 44px, 400px); margin-inline: auto; justify-content: center; padding: 46px 24px 30px; box-shadow: 0 3px 5px rgb(29 14 9 / 55%), 0 26px 34px -10px rgb(29 14 9 / 75%); }
+.as-single .as-page-staff { top: 14px; }
+.as-print-single { width: min(100%, 72cqh * var(--r)); }
+
+.as-index { max-height: min(82dvh, 760px); width: min(100vw - 24px, 520px); max-width: none; margin: auto; overflow-y: auto; overscroll-behavior: contain; border: 0; border-left: 14px solid #702f31; border-radius: 3px; padding: 0; color: #30221f; box-shadow: 0 30px 70px rgb(29 14 9 / 70%); }
+.as-index::backdrop { background: rgb(31 18 13 / 72%); }
+.as-index-item { display: block; width: 100%; cursor: pointer; border: 4px solid #fdfaf2; background: #fdfaf2; box-shadow: 0 1px 2px rgb(67 41 31 / 40%); }
+.as-index-item[aria-current] { box-shadow: 0 0 0 2.5px #702f31, 0 3px 8px rgb(67 41 31 / 45%); font-weight: 600; }
+.as-index-item:focus-visible { outline: 3px solid #30221f; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) { .as-bookroom .as-book, .as-boards, .as-bookmark { transition: none !important; } }

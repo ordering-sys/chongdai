@@ -1,0 +1,38 @@
+/*
+ * What moves inside an AutumnReveal (Reveal.tsx). Only transforms, opacity and line
+ * dashes, 450 to 650 ms. Words and photographs are never hidden: they only settle
+ * by 12 px. Ornaments may appear.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-as="below"] :is(.as-lift, .as-bloom) { translate: 0 12px; }
+  [data-as="above"] :is(.as-lift, .as-bloom) { translate: 0 -12px; }
+  [data-as="below"] .as-bloom, [data-as="above"] .as-bloom { opacity: 0; }
+  [data-as^="play"] :is(.as-lift, .as-bloom) { transition: translate 0.6s cubic-bezier(0.22, 0.7, 0.2, 1) calc(var(--i, 0) * 70ms), opacity 0.5s ease calc(var(--i, 0) * 70ms); }
+
+  /* A line drawn from the side the guest comes from: an SVG path with pathLength="1", or a plain rule. */
+  .as-trace { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  [data-as="below"] .as-trace { stroke-dashoffset: 1; }
+  [data-as="above"] .as-trace { stroke-dashoffset: -1; }
+  [data-as^="play"] .as-trace { transition: stroke-dashoffset 0.65s cubic-bezier(0.4, 0.1, 0.3, 1) calc(0.12s + var(--i, 0) * 70ms); }
+  [data-as="below"] .as-rule-in { transform: scaleX(0); }
+  [data-as="above"] .as-rule-in { transform: scaleX(0); transform-origin: right; }
+  .as-rule-in { transform-origin: left; }
+  [data-as="play-above"] .as-rule-in { transform-origin: right; }
+  [data-as^="play"] .as-rule-in { transition: transform 0.6s cubic-bezier(0.4, 0.1, 0.3, 1) calc(var(--i, 0) * 70ms); }
+
+  /* Brass catching the light once. */
+  [data-as="play-below"] .as-glint::after { animation: as-glint 0.65s ease-in-out calc(0.2s + var(--i, 0) * 70ms) both; }
+  [data-as="play-above"] .as-glint::after { animation: as-glint 0.65s ease-in-out calc(0.2s + var(--i, 0) * 70ms) reverse both; }
+
+  /* The bookmark: one slow swing from its fastening. */
+  [data-as^="play"] .as-sway { animation: as-sway 0.65s ease-out both; }
+  [data-as="play-above"] .as-sway { --from: -5deg; }
+
+  /* The closing's leaf: a short fall on the way down, a shorter drift on the way back up. */
+  [data-as="below"] .as-fall { opacity: 0; translate: 26px -84px; rotate: -52deg; }
+  [data-as="above"] .as-fall { translate: -10px 8px; rotate: 12deg; }
+  [data-as="play-below"] .as-fall { transition: translate 0.65s cubic-bezier(0.3, 0.5, 0.3, 1), rotate 0.65s cubic-bezier(0.3, 0.5, 0.3, 1), opacity 0.16s ease; }
+  [data-as="play-above"] .as-fall { transition: translate 0.45s cubic-bezier(0.22, 0.7, 0.2, 1), rotate 0.45s cubic-bezier(0.22, 0.7, 0.2, 1); }
+}
+@keyframes as-glint { from { translate: -130% 0; } to { translate: 130% 0; } }
+@keyframes as-sway { from { rotate: var(--from, 5deg); } 55% { rotate: calc(var(--from, 5deg) * -0.35); } to { rotate: 0deg; } }

@@ -1,0 +1,196 @@
+/*
+ * The opening, "The First Breeze". The room, the walnut frame, the leaves on its glass
+ * and the couple's portrait are all part of the page's first section, under clear
+ * doors, so nothing is swapped at the end and the portrait never moves.
+ *
+ * With no doors on screen (previews, after the opening) the plain rules apply: the
+ * settled section. While Autumn Serenade's own doors are up (`.as-cue` inside them),
+ * `data-state` on the section is "closed" and then, on the tap, "open", which plays
+ * the sequence once and ends on the settled section. "sealed" is the closed cover
+ * held still, for preview cards and the Basic plan.
+ *
+ * Time line, 2.5 s (GuestShell removes the doors at 2.56 s):
+ * 0-.3 the brass clasp lets go, light on it, the paper lifts its shadow ·
+ * .3-.95 the top leaf rises by its stem and shows the brass rim, two more follow ·
+ * .95-1.8 the breeze carries them across and away, the couple is there ·
+ * 1.8-2.5 the copper leaf comes down beside the dahlia, light goes round the brass, the names settle.
+ */
+
+.as-geo {
+  --pw: 100cqw;
+  --ph: max(100cqh, 560px); /* a preview frame's height; on the guest page, the window's (100svh) */
+  /* The frame's own place: a 4 : 5 picture in a walnut moulding. */
+  --sw: min(var(--pw) * 0.72, var(--ph) * 0.336, 350px);
+  --sm: calc(var(--sw) * 0.098);
+  --sh: calc((var(--sw) - var(--sm) * 2) * 1.25 + var(--sm) * 2);
+  /* Short screens give up scenery first: the wall above the frame. */
+  --ft: calc(var(--ph) * 0.305 - max(0px, (760px - var(--ph)) * 0.24));
+  /* This frame: the same, unless its picture is wide. */
+  --fw: var(--sw);
+  --fh: var(--sh);
+  --fm: var(--sm);
+  /* The room is 9 : 16 and hung so that the piano's top (68.1% down) is behind the frame's foot, wherever that is. */
+  --hh: max(var(--ph) * 1.1, var(--pw) * 1.78);
+  --rt: calc(var(--ft) + var(--sh) * 0.925 - var(--hh) * 0.681);
+  /* How large the leaves lie on the glass. */
+  --lw: var(--sw);
+}
+/* A wide photograph (a group, a landscape) is shown whole, in a frame of its own shape standing on the same piano. */
+.as-geo[data-wide] { --fw: min(var(--pw) * 0.93, 446px, var(--sh) * var(--ar, 1.5)); --fm: calc(var(--fw) * 0.058); --fh: calc((var(--fw) - var(--fm) * 2) / var(--ar, 1.5) + var(--fm) * 2); --lw: calc(var(--sw) * 1.16); }
+/* Preview cards bring their own height. */
+.as-geo-card { --ph: 100cqh; --ft: calc(var(--ph) * 0.295); }
+
+.as-hero { isolation: isolate; background: #1d0e09; color: #30221f; }
+.as-room { position: absolute; top: var(--rt); left: 50%; z-index: 0; width: calc(var(--hh) * 0.5625); height: var(--hh); margin-left: calc(var(--hh) * -0.28125); mask-image: linear-gradient(#000 90%, transparent); }
+.as-room > img { width: 100%; height: 100%; max-width: none; }
+/* Window light over the wall, for the words of the cover. Open, only a breath of it stays. */
+.as-haze { position: absolute; inset: 0; z-index: 1; opacity: 0.16; background: linear-gradient(rgb(252 248 238 / 82%), rgb(252 248 238 / 88%) calc(var(--ft) * 0.72), rgb(252 248 238 / 0%) calc(var(--ft) + var(--sh) * 0.32)); }
+.as-foot { position: absolute; inset: 0; z-index: 1; background: linear-gradient(transparent calc(var(--ft) + var(--sh) * 1.08), rgb(29 14 9 / 55%) calc(var(--ph) * 0.9), #1d0e09 var(--ph)); }
+
+.as-first { position: relative; z-index: 2; display: flex; min-height: var(--ph); flex-direction: column; align-items: center; padding-top: var(--ft); text-align: center; }
+.as-head { position: absolute; inset: calc(var(--ph) * 0.022) 18px auto; display: flex; height: calc(var(--ft) + var(--sh) - var(--fh) - var(--ph) * 0.03); flex-direction: column; align-items: center; justify-content: center; }
+
+/* Type on the first screen follows its height, so everything stays on it. */
+.as-size-title { font-size: clamp(13px, calc(var(--ph) * 0.0182), 17px); }
+.as-size-title-en { font-size: clamp(18px, calc(var(--ph) * 0.0265), 25px); }
+.as-size-text { font-size: clamp(14.5px, calc(var(--ph) * 0.0185), 17px); }
+.as-size-text-en { font-size: clamp(16.5px, calc(var(--ph) * 0.0222), 20.5px); }
+.as-size-name { font-size: clamp(15px, calc(var(--ph) * 0.0205), 19px); }
+.as-size-name-en { font-size: clamp(20px, calc(var(--ph) * 0.0285), 27px); }
+.as-size-tap-en { font-size: clamp(18px, calc(var(--ph) * 0.0236), 22px); }
+.as-geo-card {
+  & .as-size-title { font-size: calc(var(--ph) * 0.0165); }
+  & .as-size-title-en { font-size: calc(var(--ph) * 0.022); }
+  & .as-size-text { font-size: calc(var(--ph) * 0.0165); }
+  & .as-size-text-en { font-size: calc(var(--ph) * 0.0195); }
+  & .as-size-name { font-size: calc(var(--ph) * 0.0175); }
+  & .as-size-name-en { font-size: calc(var(--ph) * 0.022); }
+  & .as-size-tap-en { font-size: calc(var(--ph) * 0.0195); }
+}
+
+/* The frame: photograph, vellum, walnut with its brass fillet, then what lies on it. */
+/* The dark behind it hides the hairlines a browser may leave between the pieces of the moulding. */
+.as-portrait { position: relative; z-index: 2; background: #3a2117; width: var(--fw); height: var(--fh); flex: none; margin-top: calc(var(--sh) - var(--fh)); box-shadow: 0 calc(var(--sm) * 0.35) var(--sm) rgb(29 14 9 / 55%), calc(var(--sm) * 0.2) calc(var(--sm) * 0.1) calc(var(--sm) * 0.35) rgb(29 14 9 / 45%); }
+/* The frame waits, unseen, for its photo's shape, but no longer than a second (Hero.tsx). */
+[data-frame="waiting"] > .as-first > .as-portrait { animation: as-frame-wait 0.3s ease 1s both; }
+[data-frame="shown"] > .as-first > .as-portrait { animation: as-frame-show 0.35s ease both; }
+@keyframes as-frame-wait { from { opacity: 0; } }
+@keyframes as-frame-show { from { opacity: 0; } }
+.as-aperture { position: absolute; inset: calc(var(--fm) - 1px); z-index: 1; display: block; overflow: hidden; background: #e8ddc9; }
+.as-frame { position: absolute; inset: 0; z-index: 2; border: var(--fm) solid transparent; border-image: url("/templates/autumn-serenade/walnut-frame-873.webp") 99 / var(--fm) stretch; pointer-events: none; }
+/* The picture sits a little under the rim. */
+.as-aperture::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 calc(var(--fm) * 0.12) calc(var(--fm) * 0.24) rgb(29 14 9 / 42%), inset calc(var(--fm) * 0.08) 0 calc(var(--fm) * 0.16) rgb(29 14 9 / 26%); pointer-events: none; }
+/* A light that travels over the brass fillet and nothing else. */
+.as-fillet { position: absolute; inset: calc(var(--fm) * 0.82); z-index: 3; overflow: hidden; padding: calc(var(--fm) * 0.18); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.as-fillet-light { position: absolute; inset: 0 -60%; background: linear-gradient(105deg, transparent 40%, rgb(255 246 218 / 95%) 50%, transparent 60%); translate: -75% 0; }
+
+.as-leaf { position: relative; display: block; width: var(--w); }
+.as-leaf > img { position: absolute; max-width: none; }
+.as-leaf-face { inset: 0; width: 100%; height: 100%; }
+.as-leaf-shadow { opacity: 0.5; translate: 3% 4%; }
+
+.as-frame-dahlia { position: absolute; right: calc(var(--sw) * -0.135); bottom: calc(var(--sw) * -0.115); z-index: 6; width: calc(var(--sw) * 0.44); filter: drop-shadow(0 calc(var(--sw) * 0.02) calc(var(--sw) * 0.022) rgb(29 14 9 / 55%)); }
+[data-wide] > .as-first .as-frame-dahlia { right: calc(var(--sw) * -0.02); width: calc(var(--sw) * 0.38); }
+
+/*
+ * The copper leaf. Its box is as large as it lies on the glass, in the middle of the
+ * frame, so its picture stays sharp; at rest it is small, beside the dahlia.
+ */
+.as-breeze { --rx: calc(var(--fw) * 0.5 - var(--sw) * 0.44); --ry: calc(var(--fh) * 0.5 - var(--sw) * 0.01); --rr: 118deg; --rs: 0.35; position: absolute; top: 50%; left: 50%; z-index: 5; width: 0; height: 0; pointer-events: none; transform: translate(var(--rx), var(--ry)) rotate(var(--rr)) scale(var(--rs)); }
+.as-breeze > .as-leaf { --w: calc(var(--lw) * 0.7); position: absolute; left: calc(var(--w) * -0.5); top: calc(var(--w) * -0.56); }
+
+/* Leaves over the glass: a point on the glass, with the leaf round it. */
+.as-cover-leaf { position: absolute; z-index: 4; width: 0; height: 0; pointer-events: none; }
+.as-cover-leaf > .as-leaf { position: absolute; left: calc(var(--w) * -0.5); top: calc(var(--w) * -0.52); rotate: var(--r); }
+/* Under them, a sheet of music: five lines and a space, five lines and a space. */
+.as-vellum { --g: calc(var(--sw) * 0.021); position: absolute; inset: 0; z-index: 2; opacity: 0; background: linear-gradient(transparent calc(var(--g) * 5), #f6eedd 0) 0 calc(var(--g) * 2) / 100% calc(var(--g) * 9.6), repeating-linear-gradient(rgb(92 70 59 / 62%) 0 1px, transparent 1px var(--g)) 0 calc(var(--g) * 2) / 100% calc(var(--g) * 9.6), #f6eedd; pointer-events: none; }
+.as-vellum::after { content: ""; position: absolute; inset: 0; background: linear-gradient(150deg, rgb(252 248 238 / 40%), rgb(214 199 170 / 45%)); }
+
+/* The strip of music paper on the piano's edge. */
+.as-strip { position: relative; z-index: 3; width: min(100% - 28px, 400px); margin-top: calc(var(--ph) * 0.02); padding: calc(var(--ph) * 0.0125) 18px calc(var(--ph) * 0.0135); border-radius: 2px; box-shadow: 0 1px 2px rgb(29 14 9 / 45%), 0 10px 18px -6px rgb(29 14 9 / 70%); }
+.as-strip-staff { position: absolute; inset-inline: 0; top: 50%; translate: 0 -50%; opacity: 0.5; mask-image: linear-gradient(90deg, #000, transparent 17% 83%, #000); }
+
+/* The label. The clasp holds it at its upper corner. */
+.as-tap { position: relative; z-index: 4; display: block; width: fit-content; margin-block: auto calc(var(--ph) * 0.03); }
+.as-tap-words { display: flex; min-width: calc(var(--ph) * 0.26); min-height: max(44px, var(--ph) * 0.058); align-items: center; justify-content: center; gap: 0.6em; padding: 2px 30px 2px 40px; border-radius: 3px; color: #fcf8ee; background: url("/templates/autumn-serenade/cloth-360.webp") 0 0 / 180px; box-shadow: inset 0 0 0 1px rgb(29 14 9 / 40%), inset 0 0 0 4px rgb(112 47 49 / 0%), inset 0 0 0 5px rgb(220 187 125 / 60%), 0 2px 3px rgb(29 14 9 / 50%), 0 12px 20px -8px rgb(29 14 9 / 80%); }
+.as-geo-card .as-tap-words { min-height: calc(var(--ph) * 0.058); padding: 0 0.9em 0 1.6em; }
+.as-clasp { position: absolute; top: calc(var(--ph) * -0.019); left: calc(var(--ph) * -0.024); z-index: 1; width: calc(var(--ph) * 0.064); max-width: none; transform-origin: 50% 78%; rotate: -24deg; filter: drop-shadow(0 2px 2px rgb(29 14 9 / 65%)); }
+
+.as-keys { height: clamp(74px, 23cqw, 112px); background: url("/templates/autumn-serenade/keys-672.webp") 50% 100% / auto 100% repeat-x; box-shadow: inset 0 14px 14px -8px rgb(29 14 9 / 75%), inset 0 2px 0 #702f31; }
+
+/* The cover's words and leaves are only there while the page is closed. */
+.as-cover { visibility: hidden; }
+.as-strip-cover { align-self: center; }
+
+:is(body:has(.as-cue) .as-hero[data-state="closed"], .as-hero[data-state="sealed"]) {
+  & .as-cover { visibility: visible; }
+  & .as-haze { opacity: 1; }
+  & .as-vellum { opacity: 0.96; }
+  & .as-strip-open { opacity: 0; }
+  & .as-breeze { transform: rotate(-7deg); }
+}
+/* A sealed strip has nothing under its words, so it needs no more room than they do. */
+
+/* A phone on its side: less wall and a small frame, so the words, the frame, the strip and the label are all on the screen. */
+@media (max-height: 520px) {
+  .as-geo:not(.as-geo-card) { --ph: max(100cqh, 340px); --ft: 66px; --sw: 122px; }
+}
+
+/* No accent line down the middle of clear doors. */
+button:has(.as-cue) > .w-1\/2 { border-color: transparent !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Waiting: a little air under the top leaf. */
+  body:has(.as-cue) .as-hero[data-state="closed"]:not([data-paused]) .as-breeze > .as-leaf { animation: as-stir 6s ease-in-out infinite; }
+
+  body:has(.as-cue) .as-hero[data-state="open"] {
+    & .as-cover { visibility: visible; }
+
+    & .as-clasp { animation: as-open-clasp 0.32s cubic-bezier(0.3, 0, 0.5, 1) both, as-open-off 0.24s ease 0.46s forwards; }
+    & .as-tap-words { animation: as-open-off 0.34s ease 0.26s both; }
+    & .as-strip { animation: as-open-paper 0.6s ease both; }
+    & .as-head { animation: as-open-off 0.5s ease 0.55s both; }
+    & .as-strip-cover { animation: as-open-off 0.4s ease 1.3s both; }
+    & .as-haze { animation: as-open-haze 1.1s ease 0.7s both; }
+
+    & .as-cover-leaf { animation: as-open-carry 0.72s cubic-bezier(0.45, 0.05, 0.75, 0.6) var(--at) both; }
+    & .as-cover-leaf-rise { animation: as-open-rise calc(1.76s - var(--at)) linear var(--at) both; }
+    & .as-vellum { animation: as-open-vellum 0.75s ease-out 0.85s both; }
+
+    & .as-breeze { animation: as-open-settle 2.2s linear 0.3s both; }
+    & .as-breeze .as-leaf-shadow { animation: as-open-shadow 2.2s ease 0.3s both; }
+    & .as-fillet-light { animation: as-open-gleam 0.62s ease-in-out 1.82s both; }
+    & .as-strip-open { animation: as-open-ink 0.5s cubic-bezier(0.2, 0.6, 0.3, 1) 1.95s both; }
+  }
+}
+
+@keyframes as-stir { 0%, 100% { rotate: 0deg; } 40% { rotate: 1.6deg; } 70% { rotate: -0.8deg; } }
+@keyframes as-open-off { from { opacity: 1; } to { opacity: 0; } }
+@keyframes as-open-clasp { from { rotate: -24deg; } 55% { rotate: -52deg; filter: drop-shadow(0 5px 4px rgb(29 14 9 / 55%)) brightness(1.35); } to { rotate: -46deg; translate: -3px -5px; filter: drop-shadow(0 6px 5px rgb(29 14 9 / 45%)) brightness(1); } }
+@keyframes as-open-paper { 45% { translate: 0 -2.5px; } }
+@keyframes as-open-haze { from { opacity: 1; } }
+@keyframes as-open-vellum { from { opacity: 0.96; } to { opacity: 0; } }
+/* Lifted by the stem, held a moment, then taken. */
+@keyframes as-open-rise {
+  from { opacity: 1; transform: none; }
+  34% { transform: translate(0, calc(var(--sw) * -0.05)) rotate(-7deg) scale(1.06); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.7); }
+  96% { opacity: 1; }
+  to { opacity: 0; transform: translate(calc(var(--pw) * 0.95), calc(var(--sw) * -0.8)) rotate(128deg) scale(1.12); }
+}
+@keyframes as-open-carry {
+  from { opacity: 1; transform: none; }
+  94% { opacity: 1; }
+  to { opacity: 0; transform: translate(calc(var(--pw) * 0.9), calc(var(--sw) * -0.62)) rotate(104deg) scale(1.1); }
+}
+/* The copper leaf's whole way: up by its stem, over the frame's shoulder, and down beside the dahlia. */
+@keyframes as-open-settle {
+  from { transform: rotate(-7deg); animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+  29% { transform: translate(calc(var(--sw) * 0.02), calc(var(--sw) * -0.07)) rotate(-16deg) scale(1.07); animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.6); }
+  56% { transform: translate(calc(var(--fw) * 0.4), calc(var(--fh) * -0.4)) rotate(48deg) scale(0.72); animation-timing-function: cubic-bezier(0.3, 0.5, 0.6, 1); }
+  69% { transform: translate(calc(var(--fw) * 0.56), calc(var(--fh) * -0.12)) rotate(96deg) scale(0.5); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1); }
+  90% { transform: translate(calc(var(--rx) + var(--sw) * 0.03), calc(var(--ry) - var(--sw) * 0.035)) rotate(126deg) scale(0.37); animation-timing-function: ease-out; }
+  to { transform: translate(var(--rx), var(--ry)) rotate(var(--rr)) scale(var(--rs)); }
+}
+@keyframes as-open-shadow { 29% { translate: 9% 13%; opacity: 0.32; } 60%, 80% { translate: 14% 20%; opacity: 0.12; } }
+@keyframes as-open-gleam { from { translate: -75% 0; } to { translate: 75% 0; } }
+@keyframes as-open-ink { from { opacity: 0; translate: 0 7px; } to { opacity: 1; translate: 0 0; } }

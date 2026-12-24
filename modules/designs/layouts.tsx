@@ -15,6 +15,7 @@ import { KhmerHeritageLayout } from "./khmer-heritage/Layout";
 import { OrchidMistLayout } from "./orchid-mist/Layout";
 import { ParisianLettersLayout } from "./parisian-letters/Layout";
 import { MoonlitGardenLayout } from "./moonlit-garden/Layout";
+import { AutumnSerenadeLayout } from "./autumn-serenade/Layout";
 import { CrystalPalaceLayout } from "./crystal-palace/Layout";
 
 /**
@@ -38,6 +39,7 @@ const LAYOUTS = {
   "parisian-letters": ParisianLettersLayout,
   "moonlit-garden": MoonlitGardenLayout,
   "crystal-palace": CrystalPalaceLayout,
+  "autumn-serenade": AutumnSerenadeLayout,
 } satisfies Record<TemplateLayout, ComponentType<LayoutProps>>;
 
 /** Renders the template's design. */
