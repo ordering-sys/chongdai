@@ -1,0 +1,36 @@
+/*
+ * What moves inside a `Settle` block (Settle.tsx) each time it comes on screen, from the edge
+ * it comes over: transforms and opacity only. Nothing is moved unless the script has said the
+ * block is off screen (`data-rest`), so without it, and for less motion, everything simply
+ * stands there. Words are never made invisible, only quiet, so a jump down the page can't find
+ * an empty one. `--i` is a part's place in the order.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-rest="below"] { --edge: 1; }
+  [data-rest="above"] { --edge: -1; }
+  :is([data-rest="below"], [data-rest="above"]) {
+    & .ps-rise { opacity: 0.4; translate: 0 calc(var(--edge) * 36px); }
+    /* The setting is laid down: it comes from nearer the eye, with its shadow following. */
+    & .ps-land { opacity: 0.4; scale: 1.24; rotate: calc(var(--edge) * -7deg); }
+    /* A card tips forward off the satin. */
+    & .ps-turn { opacity: 0.4; transform: perspective(1200px) translateY(calc(var(--edge) * 52px)) rotateX(calc(var(--edge) * -20deg)); }
+    & .ps-emerge { opacity: 0; }
+  }
+  [data-rest^="from"] {
+    & .ps-rise { transition: translate 1.15s cubic-bezier(0.16, 0.84, 0.3, 1) calc(var(--i, 0) * 95ms), opacity 0.85s ease calc(var(--i, 0) * 95ms); }
+    & .ps-land { transition: scale 1s cubic-bezier(0.3, 0.7, 0.25, 1), rotate 1.2s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.5s ease; }
+    & .ps-turn { transition: transform 1.25s cubic-bezier(0.16, 0.84, 0.3, 1), opacity 0.7s ease; }
+    & .ps-emerge { transition: opacity 1.9s ease 0.25s; }
+    /* One reflection goes round the seed pearls as the setting comes to rest. */
+    & .ps-setting-light { animation: ps-round 1.5s cubic-bezier(0.4, 0.1, 0.3, 1) 0.35s both; }
+    /* And one comes to rest on the small locket's clasp. */
+    & .ps-clasp-light { animation: ps-clasp 1.7s cubic-bezier(0.3, 0.1, 0.2, 1) 0.6s both; }
+  }
+  .ps-turn { transform-origin: 50% 0; }
+  /* The countdown: a number that changes comes down into its place. */
+  .ps-tick { animation: ps-tick 0.45s cubic-bezier(0.2, 0.8, 0.3, 1); }
+}
+@property --ps-turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes ps-round { 0% { opacity: 0; --ps-turn: -70deg; } 18%, 72% { opacity: 1; } 100% { opacity: 0; --ps-turn: 300deg; } }
+@keyframes ps-clasp { 0% { opacity: 0; translate: calc(var(--l) * -2.6) calc(var(--l) * -0.8); scale: 0.6; } 25% { opacity: 0.8; } 70% { opacity: 1; translate: 0 0; scale: 1.25; } 100% { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes ps-tick { from { opacity: 0.15; translate: 0 -0.24em; } }

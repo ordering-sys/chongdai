@@ -1,0 +1,217 @@
+/*
+ * The page's measures, its held scenes, and the first of them: the jewellery case, "The
+ * Jewellery Box" opening on it, and the layers the camera goes down through (dive.ts).
+ *
+ * `--u` is one unit of the modelled case (which is 3.3 by 4.7 of them, about 100 px each on
+ * a phone) and every layer is placed from the middle of the case (`.ps-at`), y downwards.
+ * The artwork was made with one camera 14 units above it, so the lid's `perspective` is 14u.
+ *
+ * All of it belongs to the page. The shared doors over it carry only the words and are
+ * otherwise clear, so nothing is swapped at the end of the opening: the lid that turns is the
+ * lid that stays. Without the doors (previews, after the opening) the plain rules apply. While
+ * they are up (`.ps-cue` inside them), `data-state` on the section is "closed", then "open" on
+ * the tap, which plays the sequence once and ends on the plain rules.
+ *
+ * Time line, 2.5 s (Doors.tsx):
+ * 0-.25 the pearl is pressed and the tongue lets go; the words leave ·
+ * .25-1.2 the lid tips back on its hinge, its shadow goes from the lining, the camellia slides
+ * down beside the case · 1.2-1.85 one light runs along the strand to the pendant (light.ts) ·
+ * 1.85-2.5 the names and the date come as whole lines.
+ */
+
+/*
+ * `--full` is how wide a scene may be: the column, or the whole window on the guest page of
+ * a tablet or a computer. `--bar` is the guest page's tab bar (Bar.css); previews have none.
+ * `--tall` is what a phone's screen gains when the browser's own bar folds away.
+ */
+.ps-page { --full: 100cqw; --bar: 0px; --tall: 0px; overflow-x: clip; }
+body:has([data-guest-controls="pearl-sonata"]) .ps-page { --bar: calc(64px + max(8px, env(safe-area-inset-bottom))); --tall: calc(100lvh - 100svh); }
+@media (min-width: 481px) { body:has([data-guest-controls="pearl-sonata"]) .ps-page { --full: 100vw; overflow-x: visible; } }
+
+/* A scene: its stage stays on screen while the reel goes by. `--len`: how long its film is, in screens (none without the film). */
+.ps-reel { position: relative; z-index: 1; display: flow-root; }
+.ps-stage { position: sticky; top: 0; width: var(--full); height: calc(var(--ph) + var(--tall)); margin-left: calc(50% - var(--full) / 2); overflow: hidden; overflow: clip; isolation: isolate; }
+.ps-reel[data-film] > .ps-run { height: calc((var(--ph) + var(--tall)) * var(--len, 1)); }
+.ps-reel:not([data-film]) > .ps-stage { position: relative; }
+.ps-first { --len: 0.84; /* END in dive.ts */ --paper: #fbf6ee; background: var(--paper); }
+
+.ps-geo { --pw: 100cqw; --ph: max(100cqh / var(--sn-zoom, 1), 380px); } /* a preview frame's size (divided back by the zoom of the editor's side preview); on the guest page, the column and the window's height */
+.ps-geo-doors { --pw: min(100vw, 480px); --ph: max(100svh, 380px); } /* the doors are a fixed box, not a container */
+.ps-geo, .ps-geo-doors {
+  /* The tab bar's height (Bar.css), kept clear under the names. */
+  --step: calc(64px + max(8px, env(safe-area-inset-bottom)));
+  --head: clamp(46px, var(--ph) * 0.104, 112px);
+  /* How far beside the middle the case lies (a phone on its side, below). */
+  --out: 0px;
+  /* What the title, the names and the date need under the case. */
+  --room: clamp(118px, var(--ph) * 0.2, 190px);
+  --u: min(var(--pw) / 3.9, (var(--ph) - var(--step) - var(--head) - var(--room)) / 4.7);
+  --top: calc(var(--head) + (var(--ph) - var(--step) - var(--head) - var(--room) - var(--u) * 4.7) * 0.34);
+  --cy: calc(var(--top) + var(--u) * 2.35);
+}
+.ps-geo[data-long], .ps-geo-doors[data-long] { --room: clamp(156px, var(--ph) * 0.25, 224px); } /* names that take two lines */
+.ps-geo-card, .ps-geo-card[data-long] { --ph: 100cqh; --step: calc(var(--ph) * 0.02); --head: calc(var(--ph) * 0.105); --room: calc(var(--ph) * 0.25); }
+
+.ps-hero { color: #392936; background: #efe6da; }
+/* The bridal satin. It lies loose at the edges and flat in the middle. */
+/* A little wider than the scene, so that no edge of it shows when the camera leans. */
+.ps-table { position: absolute; inset: -8%; background: #efe6da url("/templates/pearl-sonata/table-1080.webp") 50% 50% / cover; }
+@media (min-width: 481px) { body:has([data-guest-controls="pearl-sonata"]) .ps-hero .ps-table { background-image: url("/templates/pearl-sonata/table-wide.webp"); } }
+.ps-camera { position: absolute; inset: 0; }
+/* The middle of the case: everything on it is placed from here. */
+.ps-at { position: absolute; top: var(--cy); left: calc(50% + var(--out)); width: 0; height: 0; }
+.ps-at > * { position: absolute; max-width: none; }
+
+/* The modelled layers share one frame: 5 by 6.7 units, a little right of and below the middle. */
+.ps-frame { top: calc(var(--u) * -3.03); left: calc(var(--u) * -2.28); width: calc(var(--u) * 5); height: calc(var(--u) * 6.7); }
+.ps-strand, .ps-glow { pointer-events: none; }
+/* The open lid keeps a little of the window's light from the back of the case. */
+.ps-lidshade { top: calc(var(--u) * -2.2); left: calc(var(--u) * -1.5); width: calc(var(--u) * 3); height: calc(var(--u) * 1.1); border-radius: calc(var(--u) * 0.2) calc(var(--u) * 0.2) 0 0; background: linear-gradient(rgb(106 70 66 / 24%), rgb(106 70 66 / 7%) 38%, rgb(106 70 66 / 0%)); pointer-events: none; }
+.ps-plate { top: calc(var(--u) * 2.19); left: calc(var(--u) * -0.36); width: calc(var(--u) * 0.72); height: calc(var(--u) * 0.62); }
+
+/* --- The portrait: a mounted print in the padded well, inside the strand. --- */
+.ps-print { top: calc(var(--u) * -2.005); left: calc(var(--u) * -1.21); display: block; width: calc(var(--u) * 2.42); height: calc(var(--u) * 3.17); padding: calc(var(--u) * 0.07); border-radius: calc(var(--u) * 0.09) calc(var(--u) * 0.09) calc(var(--u) * 0.52) calc(var(--u) * 0.52); background: linear-gradient(105deg, #fffdf9, #f3ebe0); box-shadow: 0 0 0 0.5px rgb(110 84 76 / 40%), calc(var(--u) * 0.03) calc(var(--u) * 0.05) calc(var(--u) * 0.09) rgb(92 58 64 / 46%); }
+.ps-print > button { width: 100%; height: 100%; border-radius: calc(var(--u) * 0.04) calc(var(--u) * 0.04) calc(var(--u) * 0.46) calc(var(--u) * 0.46); overflow: hidden; }
+.ps-print img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+/* A square or a wide photograph (a family, a landscape) is shown whole on the same tall card, with the camellia pressed under it. */
+[data-wide] .ps-print { padding: calc(var(--u) * 0.1); }
+[data-wide] .ps-print > button { height: auto; aspect-ratio: var(--ar, 1.5); margin-top: calc((var(--u) * 2.44 - var(--u) * 2.22 / var(--ar, 1.5)) * 0.42); border-radius: calc(var(--u) * 0.02); box-shadow: 0 0 0 1px rgb(110 84 76 / 22%); }
+[data-wide] .ps-print::after { content: ""; position: absolute; right: 0; bottom: calc(var(--u) * 0.1); left: 0; height: calc(var(--u) * 0.6); background: url("/templates/pearl-sonata/impression.webp") 50% 50% / contain no-repeat; }
+[data-frame="waiting"] .ps-print > button { opacity: 0; animation: ps-photo-in 0.3s ease 1s both; }
+[data-frame="shown"] .ps-print > button { animation: ps-photo-in 0.4s ease both; }
+@keyframes ps-photo-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* No photograph: the names on the padded lining. */
+.ps-inlay { top: calc(var(--u) * -1.9); left: calc(var(--u) * -1.14); display: flex; width: calc(var(--u) * 2.28); height: calc(var(--u) * 2.9); flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #52293c; text-shadow: 0 1px 0 rgb(255 250 246 / 70%); }
+
+/* The way to the photographs: a card tag lying beside the pendant. */
+.ps-tag { top: calc(var(--u) * 1.55); left: calc(var(--u) * 0.36); display: flex; min-height: 44px; align-items: center; translate: 0 -2px; color: #52293c; text-decoration: none; }
+.ps-tag > span { display: flex; align-items: center; gap: 5px; padding: 3px 11px 2px 9px; border-radius: 15px 4px 4px 15px; background: linear-gradient(105deg, #fffdf9, #f4ece2); box-shadow: 0 0 0 0.5px rgb(110 84 76 / 45%), 1px 2px 4px rgb(92 58 64 / 38%); font-size: 14px; font-weight: 600; line-height: 1.8; white-space: nowrap; }
+.ps-tag:hover > span { background: #fffefb; }
+.ps-tag:focus-visible { outline: none; }
+.ps-tag:focus-visible > span { outline: 2.5px solid #67394e; outline-offset: 2px; }
+
+/* --- The lid, in its own space over the case. At rest it leans back on its hinge, past upright, showing its lining. --- */
+.ps-lidroom { perspective: calc(var(--u) * 14); perspective-origin: 0 0; pointer-events: none; }
+.ps-lidroom > * { position: absolute; }
+.ps-lid { top: calc(var(--u) * -2.35); left: calc(var(--u) * -1.65); width: calc(var(--u) * 3.3); height: calc(var(--u) * 4.7); transform-style: preserve-3d; transform-origin: 50% 0; transform: rotateX(112deg); }
+.ps-lid > * { position: absolute; inset: 0; display: block; backface-visibility: hidden; }
+.ps-lid img { display: block; width: 100%; height: 100%; max-width: none; }
+.ps-lid-front { transform: translateZ(calc(var(--u) * 0.42)); }
+.ps-lid-back { transform: rotateX(180deg); }
+.ps-lid-back::after { content: ""; position: absolute; inset: 0; border-radius: calc(var(--u) * 0.3); background: linear-gradient(rgb(70 48 56 / 0%), rgb(70 48 56 / 26%)); }
+.ps-lid > .ps-lid-wall { top: auto; height: calc(var(--u) * 0.42); transform-origin: 50% 100%; transform: rotateX(-90deg); border-radius: 0 0 calc(var(--u) * 0.26) calc(var(--u) * 0.26); overflow: hidden; }
+/* It turns the corners of the box, and ends in a piped edge. */
+.ps-lid-wall::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, rgb(104 78 74 / 42%), rgb(104 78 74 / 0%) 9% 91%, rgb(104 78 74 / 46%)), linear-gradient(rgb(104 78 74 / 0%) 45%, rgb(104 78 74 / 24%)); box-shadow: inset 0 calc(var(--u) * -0.035) 0 #fbf5ec, inset 0 calc(var(--u) * -0.05) calc(var(--u) * 0.02) rgb(92 66 62 / 55%); }
+/* The names lie on the panel let into the silk. */
+.ps-lid-words { position: absolute; top: calc(var(--u) * 0.72); left: calc(var(--u) * 0.5); display: flex; width: calc(var(--u) * 2.3); height: calc(var(--u) * 2.94); flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #52293c; text-shadow: 0 1px 0 rgb(255 253 248 / 85%); }
+.ps-lid-date { display: block; width: 100%; margin-top: calc(var(--u) * 0.13); padding-top: calc(var(--u) * 0.09); font-size: max(12px, var(--u) * 0.15); background: linear-gradient(90deg, transparent, rgb(103 57 78 / 60%) 30% 70%, transparent) 50% 0 / 62% 1px no-repeat; }
+/* The clasp: its plate stays on the case, its tongue belongs to the lid, and one pearl is what you press. */
+.ps-lid > .ps-tongue { top: calc(var(--u) * 4.23); right: auto; bottom: auto; left: calc(var(--u) * 1.39); width: calc(var(--u) * 0.56); height: calc(var(--u) * 0.82); transform-origin: 50% 12%; transform: translateZ(calc(var(--u) * 0.43)); }
+.ps-tongue > .ps-press { position: absolute; top: calc(var(--u) * 0.39); left: calc(var(--u) * 0.17); width: calc(var(--u) * 0.18); height: calc(var(--u) * 0.18); }
+.ps-sprig { top: calc(var(--u) * -2.5); left: calc(var(--u) * 0.77); width: calc(var(--u) * 2.25); height: calc(var(--u) * 2.25); transform: translateZ(1px); transform-origin: 53.7% 46.7%; }
+.ps-sprig > img { width: 100%; height: 100%; max-width: none; }
+
+/* Type on the first screen follows its height, so everything stays on it. */
+.ps-size-title { font-size: clamp(14px, var(--ph) * 0.0195, 18px); }
+.ps-size-title-en { font-size: clamp(17px, var(--ph) * 0.0255, 24px); }
+.ps-size-text { font-size: clamp(15px, var(--ph) * 0.0195, 17px); }
+.ps-size-text-en { font-size: clamp(17px, var(--ph) * 0.0232, 20px); }
+.ps-size-guest { font-size: clamp(16px, var(--ph) * 0.022, 20px); }
+.ps-size-guest-en { font-size: clamp(20px, var(--ph) * 0.029, 27px); }
+.ps-geo-card {
+  & .ps-size-title { font-size: calc(var(--ph) * 0.0185); }
+  & .ps-size-title-en { font-size: calc(var(--ph) * 0.0215); }
+  & .ps-size-text { font-size: calc(var(--ph) * 0.0175); }
+  & .ps-size-guest { font-size: calc(var(--ph) * 0.0185); }
+  & .ps-size-guest-en { font-size: calc(var(--ph) * 0.0235); }
+  & .ps-lid-words { scale: 0.86; }
+  & .ps-lid-date { font-size: calc(var(--u) * 0.15); }
+  & .ps-tap { min-height: calc(var(--ph) * 0.06); padding: 0 1.2em; gap: 0.6em; font-size: calc(var(--ph) * 0.0155); white-space: nowrap; & > svg { width: 1.5em; height: 1.5em; } }
+}
+
+/* --- The words over the closed case, and those under the open one. --- */
+.ps-over { position: absolute; top: 0; right: 16px; left: 16px; display: flex; height: calc(var(--top) + var(--u) * 0.02); flex-direction: column; align-items: center; justify-content: center; padding-top: calc(var(--ph) * 0.01); text-align: center; }
+/* A long greeting scrolls here rather than get small. */
+.ps-under { position: absolute; top: calc(var(--cy) + var(--u) * 2.82); right: 18px; bottom: 8px; left: 18px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; text-align: center; }
+.ps-under-in { display: flex; min-height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--ph) * 0.017); }
+.ps-over, .ps-under-in > :first-child, .ps-words { text-shadow: 0 0 10px #f6eee4, 0 0 3px #f6eee4; }
+.ps-words { position: absolute; top: calc(var(--cy) + var(--u) * 2.35); right: 0; left: 50%; z-index: 3; display: flex; width: min(var(--pw), var(--full)); min-height: calc(var(--ph) - var(--step) - var(--cy) - var(--u) * 2.35); flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--ph) * 0.003); translate: -50%; padding: calc(var(--u) * 0.3) 22px 6px; text-align: center; pointer-events: none; }
+
+/* --- What the camera goes down to: the pendant seen from close by, its cover, and the paper inside. --- */
+.ps-close { position: absolute; top: 50%; left: 50%; width: 0; height: 0; visibility: hidden; }
+.ps-close > * { position: absolute; max-width: none; }
+.ps-close .ps-macro { max-width: none; translate: -50% -50%; }
+.ps-cover { perspective: 900px; perspective-origin: 50% 50%; }
+.ps-cover > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transform-origin: 14.8% 50%; }
+.ps-paper { position: absolute; top: 50%; left: 50%; background: radial-gradient(closest-side, var(--paper) 73%, transparent); visibility: hidden; }
+/* Drawn once, then only moved: the film never repaints them. */
+.ps-reel[data-film] :is(.ps-close, .ps-paper, .ps-near, .ps-at) { will-change: transform; }
+/* Blush petals nearer than the case, passing the lens. */
+.ps-near { position: absolute; top: 50%; left: 50%; visibility: hidden; width: calc(var(--pw) * 0.34); height: auto; max-width: none; pointer-events: none; }
+
+/* --- "A Ripple of Light": once, on the way back to the top. A reflection crosses the satin, three pearls take it, and the pendant keeps it a moment. --- */
+.ps-glow { visibility: hidden; }
+.ps-sweep { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ps-sweep > i { position: absolute; top: -20%; bottom: -20%; left: 0; width: 34%; opacity: 0; background: linear-gradient(90deg, rgb(255 252 244 / 0%), rgb(255 252 244 / 62%) 45% 55%, rgb(255 252 244 / 0%)); }
+.ps-glints > i { position: absolute; width: calc(var(--u) * 0.5); height: calc(var(--u) * 0.5); margin: calc(var(--u) * -0.25); border-radius: 50%; opacity: 0; background: radial-gradient(#fff 8%, rgb(255 247 232 / 85%) 18%, rgb(255 240 220 / 0%) 66%); }
+.ps-glints > :nth-child(1) { top: calc(var(--u) * -0.9); left: calc(var(--u) * -1.325); }
+.ps-glints > :nth-child(2) { top: calc(var(--u) * 0.72); left: calc(var(--u) * -1.29); }
+.ps-glints > :nth-child(3) { top: calc(var(--u) * 1.42); left: calc(var(--u) * -0.52); }
+.ps-glints > :nth-child(4) { top: calc(var(--u) * 1.82); left: 0; width: calc(var(--u) * 0.9); height: calc(var(--u) * 0.9); margin: calc(var(--u) * -0.45); }
+
+/* A phone on its side: the words stand beside the case, not over and under it. */
+@media (max-height: 460px) and (min-width: 481px) {
+  .ps-geo:not(.ps-geo-card), .ps-geo-doors { --step: 72px; --head: 24px; --room: 8px; --out: calc(var(--u) * -2.05); }
+  .ps-geo:not(.ps-geo-card), .ps-geo-doors { & .ps-over { top: 12%; right: 6px; left: calc(50% + 26px); height: auto; } & .ps-under { top: 24%; right: 6px; bottom: 10px; left: calc(50% + 26px); } }
+  .ps-words { top: 0; left: calc(50% + 26px); width: 208px; min-height: calc(var(--ph) - var(--step)); translate: none; padding: 46px 0 0; & > h1 { zoom: 1.15; } }
+}
+
+/* The shared doors are clear, with no accent line between them. */
+button:has(.ps-cue) > .w-1\/2 { border-width: 0; }
+/* Skipped: the words go at once, and the case is already open. */
+button:has(.ps-cue[data-skip]) { opacity: 0; transition: opacity 0.12s linear; }
+
+/* --- While the words are up: the case is shut, with the camellia against its corner. --- */
+.ps-closed .ps-lid { transform: none; }
+.ps-closed .ps-lidshade { opacity: 0; }
+.ps-closed .ps-sprig { transform: translate3d(calc(var(--u) * -0.42), calc(var(--u) * -0.72), calc(var(--u) * 0.56)) rotate(-14deg); }
+body:has(.ps-cue) .ps-hero[data-state="closed"] {
+  & .ps-lid { transform: none; }
+  & .ps-sprig { transform: translate3d(calc(var(--u) * -0.42), calc(var(--u) * -0.72), calc(var(--u) * 0.56)) rotate(-14deg); }
+  & :is(.ps-line, .ps-tag) { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ps-cue[data-opening] :is(.ps-over, .ps-under) { animation: ps-open-away 0.3s ease both; }
+  body:has(.ps-cue) .ps-hero[data-state="open"] {
+    & .ps-camera { animation: ps-open-breath 2.5s cubic-bezier(0.35, 0, 0.3, 1) both; }
+    & .ps-press { animation: ps-open-press 0.25s cubic-bezier(0.4, 0, 0.4, 1) both; }
+    & .ps-tongue { animation: ps-open-tongue 0.42s cubic-bezier(0.4, 0.1, 0.3, 1) 0.1s both; }
+    & .ps-lid { animation: ps-open-lid 0.95s linear 0.25s both; }
+    & .ps-lidshade { transform-origin: 50% 0; animation: ps-open-shade 0.95s cubic-bezier(0.5, 0, 0.4, 1) 0.25s both; }
+    & .ps-sprig { animation: ps-open-sprig 0.85s cubic-bezier(0.4, 0.05, 0.3, 1) 0.16s both; }
+    & :is(.ps-line, .ps-tag) { animation: ps-open-line 0.5s cubic-bezier(0.2, 0.6, 0.3, 1) calc(1.85s + var(--i, 0) * 70ms) both; }
+  }
+  .ps-hero[data-ripple] .ps-sweep > i { animation: ps-sweep 0.62s cubic-bezier(0.35, 0.1, 0.5, 1) both; }
+  .ps-hero[data-ripple] .ps-glints > i { animation: ps-glint 0.3s ease-out calc(0.12s + var(--n) * 0.13s) both; }
+  .ps-hero[data-ripple] .ps-glints > :nth-child(4) { animation: ps-glint 0.36s ease-out 0.49s both; }
+}
+
+@keyframes ps-open-away { to { opacity: 0; translate: 0 -6px; } }
+@keyframes ps-open-breath { 0% { scale: 1; } 42% { scale: 1.045; } 100% { scale: 1; } }
+@keyframes ps-open-press { 0% { scale: 1; } 60%, 100% { scale: 0.86; translate: 0 1px; filter: brightness(0.86); } }
+@keyframes ps-open-tongue { from { transform: translateZ(calc(var(--u) * 0.43)); } to { transform: translateZ(calc(var(--u) * 0.43)) rotateX(38deg); } }
+/* It is heavy to start, falls back past upright, and gives once against its hinge. */
+@keyframes ps-open-lid {
+  0% { transform: rotateX(0deg); animation-timing-function: cubic-bezier(0.6, 0, 0.75, 0.6); }
+  46% { transform: rotateX(52deg); animation-timing-function: cubic-bezier(0.3, 0.45, 0.5, 1); }
+  82% { transform: rotateX(116deg); animation-timing-function: ease-in-out; }
+  100% { transform: rotateX(112deg); }
+}
+/* The shadow under the lid covers the whole case at first, and draws back towards the hinge. */
+@keyframes ps-open-shade { from { transform: scaleY(4.1); opacity: 1; } }
+@keyframes ps-open-sprig { from { transform: translate3d(calc(var(--u) * -0.42), calc(var(--u) * -0.72), calc(var(--u) * 0.56)) rotate(-14deg); } }
+@keyframes ps-open-line { from { opacity: 0; translate: 0 10px; } }
+@keyframes ps-sweep { 0% { opacity: 0; transform: translateX(-120%) skewX(-18deg); } 25%, 70% { opacity: 1; } 100% { opacity: 0; transform: translateX(330%) skewX(-18deg); } }
+@keyframes ps-glint { 0% { opacity: 0; scale: 0.3; } 40% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0.8; } }

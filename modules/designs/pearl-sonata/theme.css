@@ -1,0 +1,222 @@
+/*
+ * Pearl Sonata's materials (ivory paper, stitched satin, nacre, dusk), the locket, and its
+ * buttons. Mulberry is for actions only, rose gold for metal.
+ */
+/* In the components layer, so a utility on the element still wins. */
+@layer components {
+  /* A section's ground reaches as wide as the page's scenes do (`--full` in case.css). */
+  .ps-ground { position: relative; z-index: 1; isolation: isolate; color: #392936; }
+  .ps-ground::before { content: ""; position: absolute; inset: 0 calc(50% - var(--full) / 2); z-index: -2; background: var(--ground-is, #fcfaf6); }
+  /* Where one ends the next begins with a piped edge and its line of stitches, like the case. */
+  .ps-seam::after { content: ""; position: absolute; top: 0; left: calc(50% - var(--full) / 2); z-index: -1; width: var(--full); height: 18px; pointer-events: none; background: repeating-linear-gradient(90deg, #c9b3ac 0 7px, transparent 7px 12px) 0 14px / 100% 1.5px no-repeat, linear-gradient(#fff, #f3ebe3 3px, #cfbdb4 6px, rgb(207 189 180 / 0%) 13px) 0 0 / 100% 13px no-repeat; }
+  .ps-blushing { --ground-is: linear-gradient(#fcfaf6, #f8ecea 70%, #f6e8e6); }
+  .ps-silk { --ground-is: linear-gradient(#f7f1ea, #f1e7de); }
+
+  .ps-btn { display: flex; min-height: 50px; cursor: pointer; align-items: center; justify-content: center; gap: 10px; padding: 7px 20px 6px; border-radius: 10px; font-size: 16px; font-weight: 600; line-height: 1.6; text-decoration: none; color: #fcfaf6; background: #67394e; box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%), 0 8px 14px -8px rgb(57 24 40 / 85%); transition: background-color 0.2s ease; }
+  .ps-btn:hover { background: #562d40; }
+  .ps-btn > svg { flex: none; }
+  .ps-btn-line { color: #67394e; background: rgb(255 254 251 / 72%); box-shadow: inset 0 0 0 1.5px #67394e; }
+  .ps-btn-line:hover { background: #fffefb; }
+  .ps-btn-choice { color: #67394e; background: rgb(255 254 251 / 72%); box-shadow: inset 0 0 0 1.5px rgb(103 57 78 / 55%); }
+  .ps-btn-choice:hover { background: #fffefb; }
+  .ps-btn-choice[aria-pressed="true"] { color: #fcfaf6; background: #67394e; box-shadow: none; }
+  .ps-btn-dusk { color: #fcfaf6; background: rgb(48 36 50 / 62%); box-shadow: inset 0 0 0 1.5px rgb(252 250 246 / 72%); }
+  .ps-btn-dusk:hover { background: rgb(48 36 50 / 88%); }
+  .ps-btn:active { translate: 0 1px; }
+  .ps-btn:focus-visible { outline: 2.5px solid #67394e; outline-offset: 3px; }
+  .ps-btn-dusk:focus-visible { outline-color: #fff; }
+
+  /* A square control with one icon in it. */
+  .ps-key { display: inline-flex; width: 46px; height: 46px; flex: none; cursor: pointer; align-items: center; justify-content: center; border-radius: 10px; color: #fcfaf6; background: #67394e; transition: background-color 0.2s ease; }
+  .ps-key:hover { background: #562d40; }
+  .ps-key:focus-visible { outline: 2.5px solid #67394e; outline-offset: 3px; }
+  .ps-key-line { color: #67394e; background: rgb(255 254 251 / 72%); box-shadow: inset 0 0 0 1.5px #67394e; }
+  .ps-key-line:hover { background: #fffefb; }
+  .ps-key-dark { background: rgb(252 250 246 / 8%); box-shadow: inset 0 0 0 1.5px rgb(235 211 211 / 70%); }
+  .ps-key-dark:hover { background: rgb(252 250 246 / 20%); }
+  .ps-key-dark[aria-disabled="true"] { cursor: default; color: rgb(252 250 246 / 45%); background: none; box-shadow: inset 0 0 0 1.5px rgb(235 211 211 / 28%); }
+  .ps-key-dark:focus-visible { outline-color: #fff; }
+
+  .ps-missing { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; background: #efe4e0; color: #79505f; }
+}
+
+/* A photo opens full screen. A light and a dark ring together, so focus shows on any picture. */
+.ps-open-photo { position: relative; }
+.ps-open-photo:focus-visible { outline: none; }
+.ps-open-photo:focus-visible::after { content: ""; position: absolute; inset: 0; z-index: 3; border: 3px solid #fff; border-radius: inherit; box-shadow: inset 0 0 0 3px #67394e; pointer-events: none; }
+
+/* --- The letter: a flat ivory sheet with a fine double line, one of them stitched, and a camellia pressed under the last words. --- */
+.ps-sheet { position: relative; z-index: 1; margin: 0 clamp(10px, 3.2cqw, 16px) 84px; padding: 62px clamp(26px, 8cqw, 36px) 40px; border-radius: 3px; text-align: center; color: #392936; background: #fdf9f2 url("/templates/pearl-sonata/paper-512.webp") 50% 0 / 256px; box-shadow: 0 0 0 0.5px rgb(120 92 84 / 38%), 0 2px 4px rgb(92 58 64 / 12%), 0 26px 50px -26px rgb(92 58 64 / 55%); }
+.ps-sheet::before { content: ""; position: absolute; inset: 11px; border: 1px solid #c6a7a4; border-radius: 2px; pointer-events: none; }
+.ps-sheet::after { content: ""; position: absolute; inset: 16px; border: 1px dashed #c6a7a4; border-radius: 2px; pointer-events: none; }
+.ps-pressed { display: block; width: min(56cqw, 230px); aspect-ratio: 1; margin: 22px auto 0; background: url("/templates/pearl-sonata/impression.webp") 50% 50% / contain no-repeat; }
+.ps-first:not([data-film]) > .ps-sheet { margin-top: 56px; }
+
+/* --- The date: a round setting of seed pearls (its picture is 2.2 by 2.3 units; the white in it is 1.54 across). --- */
+.ps-setting { position: relative; display: flex; width: clamp(158px, 47cqw, 214px); aspect-ratio: 660 / 690; align-items: center; justify-content: center; padding-top: 2.6%; text-align: center; }
+.ps-setting > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.ps-setting-day { position: relative; display: block; color: #52293c; }
+/* A window's reflection, seen only on the ring of pearls. */
+.ps-setting-light { position: absolute; inset: 0; opacity: 0; background: conic-gradient(from var(--ps-turn) at 49.1% 51.3%, transparent 0 8%, rgb(255 255 255 / 95%) 14%, transparent 21%); mask: radial-gradient(circle at 49.1% 51.3%, transparent 0 36.4%, #000 37.2% 41.8%, transparent 42.8%); mask-size: 100% 100%; }
+
+/* The countdown's strand: a fine thread over the numbers, with a pearl between each two. */
+.ps-count { position: relative; display: grid; grid-template-columns: minmax(min-content, 1.2fr) 14px 1fr 14px 1fr 14px 1fr; margin-top: 18px; padding-top: 16px; transition: opacity 0.3s ease; }
+.ps-count::before { content: ""; position: absolute; top: 6px; right: 4%; left: 4%; height: 1.5px; border-radius: 1px; background: linear-gradient(90deg, transparent, #cdaea9 12% 88%, transparent); }
+.ps-bead { position: relative; width: 14px; height: 14px; margin-top: -16px; border-radius: 50%; background: url("/templates/pearl-sonata/beads.webp") 0 0 / 400% 100%; filter: drop-shadow(1px 2px 1.5px rgb(92 58 64 / 55%)); }
+.ps-bead[data-between="2"] { background-position: 33.33% 0; }
+.ps-bead[data-between="3"] { background-position: 66.66% 0; }
+@container (max-width: 300px) { .ps-count { grid-template-columns: 1fr 14px 1fr; row-gap: 12px; } .ps-bead[data-between="2"] { display: none; } .ps-bead[data-between="3"] { margin-top: 0; opacity: 0; } }
+
+/* --- The programme's silk cord. --- */
+.ps-strandway { --axis: 13px; }
+@container (min-width: 372px) { .ps-strandway { --axis: 121px; } }
+.ps-cord { position: absolute; top: 4px; bottom: 6px; left: calc(var(--axis) - 2px); width: 4px; }
+.ps-cord::before { content: ""; position: absolute; inset: 0 1.5px; background: #ddc8c4; }
+.ps-cord > b { position: absolute; inset: 0; border-radius: 2px; background: repeating-linear-gradient(118deg, #f4e4e1 0 2px, #dcb9b6 2px 4px, #b98f90 4px 5px); box-shadow: 1px 1px 2px rgb(92 58 64 / 45%); }
+.ps-cord > i { position: absolute; top: -13px; left: -11px; width: 26px; height: 26px; border-radius: 50%; opacity: 0; background: radial-gradient(#fff 12%, rgb(255 246 232 / 90%) 26%, rgb(255 236 214 / 0%) 70%); }
+.ps-pearl { position: relative; display: block; width: 26px; height: 26px; border-radius: 50%; background: url("/templates/pearl-sonata/beads.webp") calc(var(--b) * 33.333%) 0 / 400% 100%; filter: drop-shadow(2px 3px 2px rgb(92 58 64 / 50%)); }
+.ps-pearl > i { position: absolute; inset: -9px; border-radius: 50%; opacity: 0; background: radial-gradient(#fff 14%, rgb(255 248 236 / 80%) 30%, rgb(255 240 220 / 0%) 68%); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-drawn] .ps-pearl > i { animation: ps-lit-again 0.8s ease-out; }
+  [data-drawn] .ps-pearl[data-lit] > i { animation: ps-lit 0.8s ease-out; }
+}
+@keyframes ps-lit { 0% { opacity: 0; scale: 0.5; } 30% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1.15; } }
+@keyframes ps-lit-again { 0% { opacity: 0; scale: 0.5; } 30% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1.15; } }
+
+/* --- The gallery: blush satin, and the locket on it. --- */
+.ps-gallery { padding: 84px 0 76px; --ground-is: #efdedb; }
+.ps-drape { position: absolute; inset: 0 calc(50% - var(--full) / 2); z-index: -1; overflow: hidden; overflow: clip; box-shadow: inset 0 14px 18px -12px rgb(92 48 58 / 45%), inset 0 -14px 18px -12px rgb(92 48 58 / 38%); }
+.ps-drape > i { position: absolute; inset: -9% 0; background: url("/templates/pearl-sonata/drape-1080.webp") 50% 50% / cover; }
+@media (min-width: 700px) { body:has([data-guest-controls="pearl-sonata"]) .ps-drape > i { background-image: url("/templates/pearl-sonata/drape-wide.webp"); } }
+/* What there is to read lies on lighter satin, so it stays easy to read over any fold. */
+.ps-gallery h2, .ps-gallery h2 + *, .ps-gallery p { text-shadow: 0 0 9px #f3e5e2, 0 0 3px #f3e5e2; }
+.ps-locket-room { scroll-margin-top: max(64px, 13svh); padding: 34px 0 0; }
+.ps-locket { --l: min(100cqw / 4.16, 122px); position: relative; display: block; width: calc(var(--l) * 4.06); height: calc(var(--l) * 2.36); margin-inline: auto; perspective: calc(var(--l) * 11); }
+.ps-locket-small { --l: min(15.6cqw, 62px); }
+.ps-locket > * { position: absolute; }
+.ps-locket-shadow { top: calc(var(--l) * -0.32); left: calc(var(--l) * -0.17); width: calc(var(--l) * 4.6); height: calc(var(--l) * 3.2); background: url("/templates/pearl-sonata/locket-shadow.webp") 0 0 / 100% 100%; }
+.ps-half { top: 0; display: block; width: calc(var(--l) * 2.06); height: 100%; }
+[data-half="left"] { left: 0; }
+[data-half="right"] { left: calc(var(--l) * 2); }
+.ps-half[data-half="left"] { transform-origin: 98.5% 50%; }
+.ps-half[data-half="right"] { transform-origin: 1.5% 50%; }
+.ps-oval { position: absolute; top: calc(var(--l) * 0.14); display: block; width: calc(var(--l) * 1.6); height: calc(var(--l) * 2.08); overflow: hidden; border-radius: 50%; background: #e6d8d2; }
+.ps-half[data-half="left"] > .ps-oval { left: calc(var(--l) * 0.29); }
+.ps-half[data-half="right"] > .ps-oval { left: calc(var(--l) * 0.17); }
+/* The rim stands higher than the print and shades it. */
+.ps-oval::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset calc(var(--l) * 0.035) calc(var(--l) * 0.055) calc(var(--l) * 0.09) rgb(48 24 34 / 48%); pointer-events: none; }
+.ps-mounted { position: absolute; inset: 0; display: block; background: #f6eee8; & > img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 26%; } }
+.ps-rim { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.ps-hinge { top: calc(var(--l) * 0.83); left: calc(var(--l) * 1.89); width: calc(var(--l) * 0.28); height: calc(var(--l) * 0.7); max-width: none; }
+.ps-engraved { position: absolute; inset: 0; display: block; & > img { width: 100%; height: 100%; max-width: none; } & > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: calc(var(--l) * 0.62); line-height: 1; color: #6f4231; text-shadow: 0 1px 0 rgb(255 226 205 / 85%), 0 -1px 1px rgb(80 40 26 / 55%); } & small { margin: 0 0.12em; font-size: 0.6em; } }
+/* A print goes in behind the rim: its paper edge casts a narrow shade that moves with it. */
+@media (prefers-reduced-motion: no-preference) {
+  .ps-goes-in { box-shadow: 0 0 calc(var(--l) * 0.12) calc(var(--l) * 0.03) rgb(48 24 34 / 60%); animation: ps-goes-in 0.32s cubic-bezier(0.3, 0.05, 0.25, 1); }
+  .ps-goes-in::after { content: ""; position: absolute; inset: 0; border-inline: 2px solid #fffdf8; }
+  .ps-goes-in[data-from="left"] { --from: -104%; }
+  .ps-goes-in[data-from="right"] { --from: 104%; }
+}
+@keyframes ps-goes-in { from { transform: translateX(var(--from)); } }
+
+/* What a tap does lies over the metal, and doesn't turn with it. */
+.ps-over-half { position: absolute; top: 0; width: calc(min(100cqw / 4.16, 122px) * 2.06); height: 100%; }
+.ps-over-half[data-half="left"] { left: calc(50% - min(100cqw / 4.16, 122px) * 2.03); }
+.ps-over-half[data-half="right"] { left: calc(50% - min(100cqw / 4.16, 122px) * 0.03); }
+.ps-over-oval { position: absolute; inset: 6% 8%; cursor: pointer; border-radius: 50%; }
+.ps-loupe { position: absolute; bottom: -20px; border-radius: 50%; color: #67394e; background: radial-gradient(circle at 34% 28%, #fff, #f7f0ec 62%, #eadcd9); box-shadow: 0 0 0 1.5px #ba896e, 0 4px 8px -1px rgb(92 48 58 / 55%); }
+.ps-loupe:hover { background: #fff; }
+[data-half="left"] > .ps-loupe { left: 4px; }
+[data-half="right"] > .ps-loupe { right: 4px; }
+.ps-locket-controls { display: grid; max-width: 430px; grid-template-columns: 1fr 1fr; gap: 12px; margin: 42px auto 0; padding-inline: 18px; }
+.ps-locket-controls > .ps-btn { padding-inline: 10px; }
+.ps-pairs { display: flex; grid-column: 1 / -1; align-items: center; gap: 8px; margin-block: 8px; }
+.ps-beside { display: none; }
+@container (max-width: 330px) { .ps-locket-controls { grid-template-columns: 1fr; } }
+
+/* The contact sheet: small prints in the host's own order. */
+.ps-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 10px; }
+.ps-thumb { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; cursor: pointer; border-radius: 4px; background: #efe4e0; box-shadow: 0 0 0 1px rgb(110 84 76 / 35%); & > img, & > .ps-missing { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: 50% 26%; } }
+.ps-thumb:hover { box-shadow: 0 0 0 2px #a3707f; }
+.ps-thumb[aria-pressed="true"] { box-shadow: 0 0 0 2px #fcfaf6, 0 0 0 5px #67394e; }
+.ps-thumb:focus-visible { outline: 2.5px solid #67394e; outline-offset: 6px; }
+.ps-thumb-no { position: absolute; bottom: 0; left: 0; min-width: 24px; padding: 1px 6px 0; border-radius: 0 4px 0 4px; background: rgb(252 250 246 / 92%); font-size: 15px; line-height: 1.5; text-align: center; color: #392936; }
+.ps-thumb-mark { position: absolute; top: 4px; right: 4px; display: flex; width: 26px; height: 26px; align-items: center; justify-content: center; border-radius: 50%; background: #fcfaf6; color: #67394e; box-shadow: 0 0 0 1px #67394e; }
+.ps-thumb-now { background: #67394e; color: #fcfaf6; }
+
+.ps-contact-sheet { position: fixed; inset: auto 0 0; width: 100%; max-width: 480px; max-height: 72dvh; margin: 0 auto; padding: 0; overflow: hidden; border: 0; border-radius: 16px 16px 0 0; color: #392936; background: #fdf9f2 url("/templates/pearl-sonata/paper-512.webp") 50% 0 / 256px; box-shadow: 0 0 0 1px #d9cbbe, 0 -18px 50px rgb(48 36 50 / 45%); }
+.ps-contact-sheet::backdrop { background: rgb(48 36 50 / 42%); }
+.ps-contact-sheet:focus-visible { outline: 2.5px solid #67394e; outline-offset: -2.5px; }
+.ps-contact-in { max-height: 72dvh; padding: 18px 18px max(20px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #a3707f transparent; }
+@media (min-width: 640px) { .ps-contact-sheet { inset: 0; max-width: 560px; margin: auto; border-radius: 12px; height: fit-content; } .ps-contact-in { padding: 24px; } .ps-thumbs { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); } }
+@media (prefers-reduced-motion: no-preference) { .ps-contact-sheet[open] { animation: ps-sheet-up 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); } }
+@keyframes ps-sheet-up { from { opacity: 0; transform: translateY(28px); } }
+
+/* --- The venue: plain pearl white. --- */
+.ps-disc { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 50%; color: #67394e; background: radial-gradient(circle at 34% 28%, #fff, #f7f0ec 62%, #eadcd9); box-shadow: 0 0 0 1px #ba896e, 0 4px 7px -3px rgb(92 58 64 / 60%); }
+/* The map. Its pin is mulberry with a pearl in it. */
+.ps-map { padding: 7px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px #ddcdc6, 0 14px 22px -14px rgb(92 58 64 / 50%); }
+.ps-map .leaflet-control-attribution { background: #fcfaf6; color: #392936; }
+.ps-map .leaflet-control-attribution a { color: #67394e; text-decoration: underline; }
+.ps-map .leaflet-marker-icon > svg { display: none; }
+.ps-map .leaflet-marker-icon::before {
+  content: "";
+  position: absolute;
+  inset: -11px -5px 1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3CradialGradient id='p' cx='.38' cy='.32' r='.75'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.55' stop-color='%23f1e7e1'/%3E%3Cstop offset='1' stop-color='%23a8948f'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill='%2367394E' stroke='%23FCFAF6' stroke-width='1.8' stroke-linejoin='round' d='M22 42C12.7 32 8 24.5 8 17a14 14 0 0 1 28 0c0 7.5-4.7 15-14 25z'/%3E%3Ccircle cx='22' cy='17' r='7.4' fill='%23BA896E'/%3E%3Ccircle cx='22' cy='17' r='6.2' fill='url(%23p)'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+  filter: drop-shadow(0 3px 3px rgb(57 36 45 / 45%));
+}
+
+/* --- The reply card, bound with blush satin along its side, and the gift's paper. --- */
+.ps-card, .ps-gift { position: relative; padding: 32px 24px 28px; border-radius: 4px; background: #fdf9f2 url("/templates/pearl-sonata/paper-512.webp") 50% 0 / 256px; box-shadow: 0 0 0 0.5px rgb(120 92 84 / 42%), 0 20px 30px -16px rgb(92 58 64 / 60%); }
+.ps-card { padding-left: 44px; }
+.ps-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 20px; border-radius: 4px 0 0 4px; background: linear-gradient(90deg, rgb(140 86 94 / 34%), rgb(255 250 247 / 55%) 40%, rgb(140 86 94 / 24%)), #ebd3d3 url("/templates/pearl-sonata/drape-1080.webp") 88% 20% / 300px; box-shadow: 1px 0 2px rgb(92 58 64 / 32%); }
+.ps-card::after { content: ""; position: absolute; inset: 9px auto 9px 25px; border-left: 1.5px dashed #c9b3ac; }
+.ps-card-pressed { position: absolute; top: 8px; right: 6px; width: 98px; height: 98px; background: url("/templates/pearl-sonata/impression.webp") 50% 50% / contain no-repeat; }
+@container (max-width: 300px) { .ps-card-pressed { display: none; } }
+.ps-gift::before { content: ""; position: absolute; inset: 8px; border: 1px dashed #d3bcb6; border-radius: 2px; pointer-events: none; }
+.ps-little-case { position: relative; display: block; width: 82px; flex: none; margin-top: 6px; filter: drop-shadow(4px 7px 7px rgb(92 58 64 / 42%)); & > img { width: 100%; height: auto; } & > :nth-child(2) { position: absolute; top: 90%; left: 42.1%; width: 17%; } & > :nth-child(3) { position: absolute; top: 98.4%; left: 47.3%; width: 5.5%; } }
+
+/* A few petals at the seam between two sections, in the margins and under the words. */
+.ps-petals { position: absolute; top: -40px; right: calc(50% - var(--full) / 2); left: calc(50% - var(--full) / 2); z-index: -1; height: 420px; pointer-events: none; & > img { position: absolute; top: 0; height: auto; max-width: none; opacity: 0; } }
+
+/* --- Dusk: the names, the thanks and the locket stand over the same table. --- */
+.ps-closing { --len: 1.1; /* DUSK in dusk.ts */ background: #34262f; color: #fcfaf6; }
+.ps-closing .ps-stage { background: #34262f; }
+.ps-closing:not([data-film]) { box-shadow: 0 0 0 100vmax #34262f; clip-path: inset(0 -100vmax); }
+/* The table's picture is larger than the screen and stands a little high, so that the pearl lies between the locket and the last button. */
+.ps-evening { --h: calc(var(--ph) + var(--tall)); position: absolute; top: calc(var(--h) * -0.394); left: 50%; width: max(var(--full), var(--h) * 0.7875); aspect-ratio: 1080 / 1920; margin-left: calc(max(var(--full), var(--h) * 0.7875) / -2); transform-origin: 36% 74%; }
+.ps-evening > i { position: absolute; inset: 0; }
+.ps-day { background: url("/templates/pearl-sonata/final-pearl.webp") 34.6% 78.5% / 20.41% auto no-repeat, url("/templates/pearl-sonata/table-1080.webp") 0 0 / 100% 100%; }
+/* A low sun from the window: gold along one side, rose over the rest, plum in the far corner. */
+.ps-evening > .ps-sunset { inset: 0 -12%; opacity: 0; background: radial-gradient(90% 60% at 12% 34%, rgb(255 206 150 / 78%), rgb(240 158 132 / 52%) 42%, rgb(168 92 116 / 46%) 78%, rgb(98 52 84 / 56%)); }
+.ps-night { background: url("/templates/pearl-sonata/dusk-1080.webp") 0 0 / 100% 100%; }
+.ps-last-petal { position: absolute; top: 74.4%; left: 46%; width: 9%; height: auto; max-width: none; filter: drop-shadow(4px 4px 3px rgb(48 24 34 / 42%)); }
+@media (min-width: 700px) {
+  body:has([data-guest-controls="pearl-sonata"]) .ps-evening { top: calc(var(--h) * -0.22); width: max(var(--full), var(--h) * 2); aspect-ratio: 2000 / 1250; margin-left: calc(max(var(--full), var(--h) * 2) / -2); transform-origin: 46% 70%; }
+  body:has([data-guest-controls="pearl-sonata"]) .ps-day { background: url("/templates/pearl-sonata/final-pearl.webp") 46.1% 73.8% / 6.1% auto no-repeat, url("/templates/pearl-sonata/table-wide.webp") 0 0 / 100% 100%; }
+  body:has([data-guest-controls="pearl-sonata"]) .ps-night { background-image: url("/templates/pearl-sonata/dusk-wide.webp"); }
+  body:has([data-guest-controls="pearl-sonata"]) .ps-last-petal { top: 71.6%; left: 48.6%; width: 2.9%; }
+}
+.ps-thanks { position: relative; z-index: 1; display: flex; min-height: calc(var(--ph) + var(--tall)); flex-direction: column; margin-top: calc((var(--ph) + var(--tall)) * -0.5); padding: 74px 28px calc(var(--bar) + 12px); text-align: center; text-shadow: 0 1px 8px rgb(36 22 30 / 85%); }
+.ps-closing:not([data-film]) .ps-thanks { margin-top: calc((var(--ph) + var(--tall)) * -1); }
+.ps-thanks::before { content: ""; position: absolute; inset: -60px calc(50% - var(--full) / 2) 0; z-index: -1; background: linear-gradient(rgb(48 36 50 / 0%), rgb(48 36 50 / 66%) 130px 44%, rgb(48 36 50 / 16%) 60% 70%, rgb(48 36 50 / 74%) 86%); }
+.ps-thanks-end { margin-top: auto; padding-top: clamp(110px, var(--ph) * 0.2, 190px); text-shadow: none; }
+/* In lamplight the prints are a little darker and warmer. */
+.ps-keepsake .ps-oval::after { background: linear-gradient(200deg, rgb(48 30 44 / 34%), rgb(214 142 92 / 16%)); }
+.ps-keepsake .ps-rim, .ps-keepsake .ps-hinge { filter: brightness(0.84); }
+.ps-clasp-light { top: calc(var(--l) * 0.87); left: calc(var(--l) * 3.62); width: calc(var(--l) * 0.6); height: calc(var(--l) * 0.6); background: radial-gradient(#fffdf6 5%, rgb(255 232 198 / 62%) 11%, rgb(255 214 168 / 0%) 46%), radial-gradient(50% 3.5% at 50% 50%, rgb(255 246 226 / 92%), transparent), radial-gradient(3.5% 50% at 50% 50%, rgb(255 246 226 / 80%), transparent); pointer-events: none; }
+
+/* Computers: the table beside the column. */
+.ps-beyond { background: #efe6da url("/templates/pearl-sonata/table-wide.webp") 50% 50% / cover; }
+
+/* Tablets and computers, on the page itself: what belongs together stands side by side, wider than the column. */
+@media (min-width: 900px) {
+  body:has([data-guest-controls="pearl-sonata"]) .ps-page {
+    & .ps-wide { --row: min(100vw - 96px, 940px); display: grid; width: var(--row); margin-left: calc(50% - var(--row) / 2); grid-template-columns: 1fr 1fr; align-items: center; column-gap: 64px; }
+    & .ps-wide > * { margin-top: 0; min-width: 0; }
+    & .ps-sheet { --row: min(100vw - 96px, 640px); width: var(--row); margin-left: calc(50% - var(--row) / 2); margin-right: 0; padding: 84px 84px 52px; }
+    & .ps-map .h-64 { height: 380px; }
+    & .ps-locket-room:has(.ps-beside) { --row: min(100vw - 96px, 1000px); display: grid; width: var(--row); margin-left: calc(50% - var(--row) / 2); grid-template-columns: minmax(0, 480px) minmax(0, 1fr); align-items: start; column-gap: 44px; }
+    & .ps-beside { display: block; max-height: 640px; padding: 22px; overflow-y: auto; border-radius: 6px; background: #fdf9f2 url("/templates/pearl-sonata/paper-512.webp") 50% 0 / 256px; box-shadow: 0 0 0 0.5px rgb(120 92 84 / 42%), 0 20px 30px -16px rgb(92 58 64 / 60%); scrollbar-width: thin; scrollbar-color: #a3707f transparent; }
+  }
+}

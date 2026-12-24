@@ -1,0 +1,107 @@
+/*
+ * Pearl Sonata's reply and gift sheets: the ivory card from the page, now open, with its edge
+ * of blush satin above, a camellia pressed in its corner, and mulberry for whatever is chosen
+ * or done. The shared sheets are drawn in the light tone; this restyles them (the panel
+ * carries data-design="pearl-sonata").
+ */
+[data-design="pearl-sonata"] {
+  --sheet-scroll: #a3707f;
+  --side: 20px; /* the panel's own side padding */
+  border-radius: 16px 16px 0 0;
+  color: #392936;
+  background: #fdf9f2 url("/templates/pearl-sonata/paper-512.webp") 50% 0 / 256px;
+  box-shadow: 0 0 0 1px #d9cbbe, 0 -18px 50px rgb(48 36 50 / 45%);
+  /* As a dialog its box ends at the panel, which would cut a soft shadow into hard bands. */
+  @media (min-width: 640px) { --side: 24px; border-radius: 12px; box-shadow: inset 0 0 0 1px #d9cbbe; }
+
+  & .ps-sheet-satin { position: absolute; top: 0; right: 0; left: 0; height: 9px; background: linear-gradient(rgb(255 250 247 / 70%), rgb(140 86 94 / 30%)), #ebd3d3 url("/templates/pearl-sonata/drape-1080.webp") 70% 12% / 420px; box-shadow: 0 1px 2px rgb(92 58 64 / 35%); pointer-events: none; }
+  & [data-sheet-handle] { position: relative; background: #a3707f; }
+
+  /* The title and the close button, over one stitched line. */
+  & > div:has(> [data-sheet-close]) { position: relative; min-height: 78px; margin: -6px 0 20px; padding: 0 0 12px; border-bottom: 1.5px dashed #c9b3ac; }
+  & .ps-sheet-pressed { position: absolute; top: 14px; right: calc(var(--side) + 54px); width: 78px; height: 78px; background: url("/templates/pearl-sonata/impression.webp") 50% 50% / contain no-repeat; pointer-events: none; }
+  @media (max-width: 389px) { & .ps-sheet-pressed { display: none; } }
+
+  & h2 { font-family: var(--ps-serif, var(--font-serif)); font-size: 32px; font-weight: 400; line-height: 1.1; color: #392936; }
+  & h2:lang(km) { font-family: var(--font-moul); font-size: clamp(14px, 4.1vw, 18px); line-height: 1.95; }
+  & .font-serif { font-family: var(--ps-serif, var(--font-serif)); font-style: normal; font-size: 25px; }
+
+  & [data-sheet-close] { border-radius: 10px; background: rgb(255 254 251 / 72%); box-shadow: inset 0 0 0 1.5px #67394e; color: #67394e; }
+  & button:focus-visible, & input:focus-visible, & textarea:focus-visible { outline: 2.5px solid #67394e; outline-offset: 2px; }
+  /* A sheet taller than the screen takes the keyboard's focus itself, so that the arrow keys scroll it. */
+  &:focus-visible { outline: 2.5px solid #67394e; outline-offset: -2.5px; }
+
+  & label, & .text-ink-soft, & .text-charcoal { color: #392936; }
+  & label { font-size: 15px; line-height: 1.8; }
+  & .text-muted { color: #6d5563; }
+  /* The shared marks, in the line of this page's own icons. */
+  & button svg { stroke-width: 1.7; }
+
+  /* The number stepper folds away inside a clipped box: keep its bottom edge clear of the cut. */
+  & form .overflow-hidden > div { gap: 14px; padding-bottom: 2px; }
+  & input, & textarea { border: 1.5px solid #957380; border-radius: 9px; background: #fffefb; color: #392936; font-size: 16px; }
+  & input::placeholder, & textarea::placeholder { color: #7a626e; }
+  & input:focus, & textarea:focus { border-color: #67394e; box-shadow: 0 0 0 3px rgb(103 57 78 / 20%); }
+
+  /* What went wrong, in words and with a mark. */
+  & input[aria-invalid="true"] { border-color: #9a2230; }
+  & p[id$="-err"], & [role="alert"] {
+    display: flex; align-items: flex-start; gap: 8px; font-size: 14.5px; font-weight: 600; line-height: 1.75; color: #8e1f2c;
+    &::before { content: ""; width: 20px; height: 20px; flex: none; margin-top: 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E1F2C' stroke-width='1.7' stroke-linecap='round'%3E%3Cellipse cx='12' cy='12' rx='7.6' ry='9'/%3E%3Cpath d='M12 7.6v5.4M12 16.3v.3'/%3E%3C/svg%3E") center / contain no-repeat; }
+  }
+  & [role="alert"] { border-radius: 9px; background: #f9e7e7; box-shadow: inset 0 0 0 1px #cf9094; }
+  & .bg-gold-soft { border-radius: 9px; background: #f3e3e1; color: #392936; }
+
+  /* Coming or not, and how many. A chosen answer is filled, not only outlined. */
+  & [role="group"] > button { border-color: #b195a0; border-radius: 9px; background: #fffefb; color: #392936; }
+  & [role="group"] > button[aria-pressed="true"] { border-color: #67394e; background: #67394e; color: #fff; }
+  & [role="group"] > button[aria-pressed="true"] * { color: inherit; }
+  & .text-maroon { color: #67394e; }
+
+  & .bg-maroon, & button[type="submit"] { border-radius: 10px; background: #67394e; color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%), 0 8px 14px -8px rgb(57 24 40 / 85%); }
+  @media (hover: hover) { & .bg-maroon:hover, & button[type="submit"]:hover { background: #562d40; } }
+  /* The way to send it stays in reach above a phone's keyboard, on the card's own paper. */
+  & form > button[type="submit"] { position: sticky; bottom: 0; z-index: 1; }
+  & .border-maroon { border-color: #67394e; border-radius: 10px; background: rgb(255 254 251 / 72%); color: #67394e; }
+  & .bg-gold { background: transparent; color: #67394e; text-decoration: underline; text-underline-offset: 5px; }
+
+  /* The gift KHQR's card: plain white, square, unscaled and still, with no tint, grain or shadow near the code. It lies over
+     the tray's floor (PsGiftQrFrame, drawn first), whose silk rim begins well outside the code's own quiet zone. */
+  & .bg-ivory.p-3 { position: relative; padding: 14px; border-radius: 0; background: #fff; box-shadow: none; }
+  & div:has(> .ps-qr-tray) { margin-block: 30px 36px; }
+  /* The picture is 3.9 across with a white floor of 2.8, a little right of and below its middle. */
+  & .ps-qr-tray { position: absolute; inset: -20.8% -18.4% -18.4% -20.8%; background: url("/templates/pearl-sonata/gift.webp") 0 0 / 100% 100% no-repeat; pointer-events: none; }
+  & .ps-qr-clasp { position: absolute; right: 45.8%; bottom: 1.6%; width: 9.4%; aspect-ratio: 235 / 344; background: url("/templates/pearl-sonata/clasp-pearl.webp") 50% 62% / 32% no-repeat, url("/templates/pearl-sonata/clasp-tongue.webp") 0 0 / 100% 100%; }
+  & .ps-qr-petal { position: absolute; top: 1.5%; right: 3%; width: 12%; aspect-ratio: 300 / 290; background: url("/templates/pearl-sonata/petal-a.webp") 0 0 / contain no-repeat; filter: drop-shadow(1px 3px 2px rgb(92 58 64 / 45%)); }
+  & .bg-ivory:not(.p-3) { border-radius: 9px; background: #f3e9e3; color: #392936; }
+
+  /* Save and copy stand side by side; a phone too narrow for both stacks them. */
+  & [data-gift-details] {
+    display: flex; width: 100%; flex-flow: row wrap; justify-content: center; gap: 10px;
+    & > * { flex: 1 0 100%; }
+    & > p { font-size: 14px; line-height: 1.75; }
+    & > button { width: auto; flex: 1 1 140px; padding-inline: 12px; white-space: nowrap; }
+  }
+  /* Wide screens: the QR at a size that scans easily, the words and buttons beside it, and nothing to scroll. */
+  @media (min-width: 760px) {
+    & div:has(> [data-gift-details]) { flex-direction: row; align-items: flex-start; gap: 74px; padding: 0 12px 8px; }
+    & div:has(> [data-gift-details]) > :first-child { flex: none; margin: 44px 12px 52px 52px; }
+    & div:has(> [data-gift-details]) img[class*="max-h"] { width: 250px; max-height: clamp(200px, 85dvh - 260px, 400px); }
+    & [data-gift-details] { width: auto; min-width: 0; flex: 1; flex-flow: column nowrap; align-self: center; gap: 12px; }
+    & [data-gift-details] > *, & [data-gift-details] > button { flex: none; }
+  }
+
+  /* Sent: one pearl settles into a small rose-gold setting (drawn over the shared badge, which keeps its place). */
+  &:has([role="status"] .size-\[84px\]) {
+    & .ps-sheet-pressed { display: none; }
+    & > div:has(> [data-sheet-close]) { min-height: 0; margin-bottom: 0; border: 0; }
+  }
+  & [role="status"] > svg { display: none; }
+  & [role="status"] .size-\[84px\] { position: relative; width: 136px; height: 136px; margin-bottom: 8px; border-radius: 0; background: url("/templates/pearl-sonata/cup.webp") 0 0 / 100% 100%; box-shadow: none; }
+  & [role="status"] .size-\[84px\] > svg { position: absolute; top: 23.6%; left: 23.6%; width: 49%; height: 49%; background: url("/templates/pearl-sonata/pearl.webp") 0 0 / 100% 100%; filter: drop-shadow(2px 4px 3px rgb(92 48 58 / 50%)); animation: ps-into-setting 0.95s cubic-bezier(0.35, 0, 0.3, 1) 0.2s both; & > * { display: none; } }
+}
+@keyframes ps-into-setting { 0% { opacity: 0; translate: -26px -74px; scale: 1.34; } 22% { opacity: 1; } 66% { translate: 0 2px; scale: 0.97; } 82% { translate: 0 -2px; scale: 1.015; } 100% { opacity: 1; translate: 0 0; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { [data-design="pearl-sonata"] [role="status"] .size-\[84px\] > svg { animation: none; } }
+
+/* The gift sheet is wider than the reply sheet where there is room for two columns. */
+@media (min-width: 760px) { dialog:has(> [data-design="pearl-sonata"] [data-gift-details]) { max-width: 800px; } }

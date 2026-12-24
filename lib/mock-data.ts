@@ -79,9 +79,10 @@ export type Template = {
  * "celestial-love": a private observatory at dusk: two stars that pass each other on crossing orbits at a tap and settle round the couple's portrait, blush cosmos, a leaf of the star atlas, the day on a brass dial, and the photographs as a chart whose stars the guest chooses (Celestial Love).
  * "silk-and-stone": a contemporary courtyard of honed marble in morning sun: two marble walls that slide into their pockets at a tap on a bronze pull, the couple's portrait in a stone arch beside one length of silk, white anthurium, cotton paper, the programme engraved like a directory, and the photographs on marble panels the guest slides along a bronze rail (Silk & Stone).
  * "lavender-chateau": a French country house in summer: tall windows that open on a brass latch over fields of lavender, the couple's portrait on the limestone sill, a letter with a pressed stem, the date on a porcelain plaque, the photographs behind the shutters of the house seen from its garden, and one lamp lit upstairs at dusk (Lavender Château).
+ * "pearl-sonata": a bride's jewellery case on a satin dressing table: a lid with the couple's names that tips back at a tap, their portrait inside a pearl necklace, a camera move down into its pendant where the letter lies, a rose-gold locket in which guests put two photographs of their choice, and the same two at dusk in the thank-you (Pearl Sonata).
  * "angkor-dusk": a photograph of Angkor Wat at dusk reflected in its moat, real pink lotuses that bloom, a carved Apsara lintel, the gallery as a walk through temple gateways, night and real stars falling as the page scrolls (Angkor Dusk).
  */
-export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace", "autumn-serenade", "celestial-love", "silk-and-stone", "lavender-chateau"] as const;
+export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace", "autumn-serenade", "celestial-love", "silk-and-stone", "lavender-chateau", "pearl-sonata"] as const;
 export type TemplateLayout = (typeof TEMPLATE_LAYOUTS)[number];
 
 const t = (
@@ -126,6 +127,8 @@ export const templates: Template[] = [
   t("silk-stone-engagement", "សូត្រ និង សិលា", "Silk & Stone", "engagement", "premium", "#FAF8F3", "#282723", "#38483D", "#FFFFFF", "silk-and-stone"),
   t("lavender", "ប្រាសាទផ្កាឡាវេនឌ័រ", "Lavender Château", "wedding", "premium", "#FCF9F2", "#483653", "#28483F", "#FFFFFF", "lavender-chateau"),
   t("lavender-engagement", "ប្រាសាទផ្កាឡាវេនឌ័រ", "Lavender Château", "engagement", "premium", "#FCF9F2", "#483653", "#28483F", "#FFFFFF", "lavender-chateau"),
+  t("pearl", "បទភ្លេងគុជខ្យង", "Pearl Sonata", "wedding", "premium", "#FCFAF6", "#392936", "#67394E", "#FFFFFF", "pearl-sonata"),
+  t("pearl-engagement", "បទភ្លេងគុជខ្យង", "Pearl Sonata", "engagement", "premium", "#FCFAF6", "#392936", "#67394E", "#FFFFFF", "pearl-sonata"),
 ];
 
 export type ScheduleItem = { id?: string; time: string; titleKm: string; titleEn: string };

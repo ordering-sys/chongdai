@@ -19,6 +19,7 @@ import { AutumnSerenadeLayout } from "./autumn-serenade/Layout";
 import { CrystalPalaceLayout } from "./crystal-palace/Layout";
 import { CelestialLoveLayout } from "./celestial-love/Layout";
 import { LavenderChateauLayout } from "./lavender-chateau/Layout";
+import { PearlSonataLayout } from "./pearl-sonata/Layout";
 import { SilkAndStoneLayout } from "./silk-and-stone/Layout";
 
 /**
@@ -46,6 +47,7 @@ const LAYOUTS = {
   "celestial-love": CelestialLoveLayout,
   "silk-and-stone": SilkAndStoneLayout,
   "lavender-chateau": LavenderChateauLayout,
+  "pearl-sonata": PearlSonataLayout,
 } satisfies Record<TemplateLayout, ComponentType<LayoutProps>>;
 
 /** Renders the template's design. */

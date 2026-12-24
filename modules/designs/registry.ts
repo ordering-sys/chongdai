@@ -18,6 +18,7 @@ import { autumnSerenade } from "./autumn-serenade";
 import { crystalPalace } from "./crystal-palace";
 import { celestialLove } from "./celestial-love";
 import { lavenderChateau } from "./lavender-chateau";
+import { pearlSonata } from "./pearl-sonata";
 import { silkAndStone } from "./silk-and-stone";
 
 /**
@@ -45,6 +46,7 @@ export const DESIGNS = {
   "celestial-love": celestialLove,
   "silk-and-stone": silkAndStone,
   "lavender-chateau": lavenderChateau,
+  "pearl-sonata": pearlSonata,
 } satisfies Record<TemplateLayout, DesignManifest>;
 
 export function getDesign(id: TemplateLayout): DesignManifest {
