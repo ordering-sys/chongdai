@@ -1,266 +1,239 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- static design art, sized by CSS */
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type RefObject } from "react";
+import { useCallback, useContext, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { cn } from "@/lib/cn";
 import { useLanguage } from "@/lib/i18n";
 import { toKhmerNumerals } from "@/lib/khmer";
+import { DoorsOpenContext } from "@/modules/guest/components/reveal";
 import { Corners, Leaf, Staff } from "./art";
+import { clamp, cue, ease, held, span } from "./film";
 import { serif } from "./fonts";
-import { ChevronIcon, CloseIcon, PagesIcon } from "./icons";
+import { CloseIcon, PagesIcon } from "./icons";
+import { ART } from "./palette";
 import "./MusicBook.css";
-import { AutumnReveal } from "./Reveal";
 import { scrollRoot } from "./scroll-root";
-import { Heading } from "./sections";
 import { Photo, PhotoButton, useHeldPage, type Shot } from "./Viewer";
 
-/** One turn of a page, in ms. */
-const TURN = 450;
+/** The book's film, in screens: the cover opens until `OPEN`, then every page is held for `HOLD` and turned in `TURN`. */
+const COVER = -0.16, OPEN = 0.4, HOLD = 0.36, TURN = 0.46;
+/** How many strips a page is made of as it curls, and how far its outer edge is ahead of the rest. */
+const STRIPS = { narrow: 9, wide: 12 }, CURL = 0.42;
 /** Before a photo has loaded, its place has this shape. */
 const GUESS = 0.8;
-type Dir = 1 | -1;
-type Turn = { from: number; to: number; dir: Dir };
 type Ratios = Record<number, number | null>;
+/** What lies on one side of the open book: a photo, or one of the pages without one. */
+type Side = number | "cover" | "end" | "blank" | "dahlia";
 
-/** How far a page has turned after `t` of its time: the corner lifts slowly, the page swings over, and it settles. */
-const swing = (t: number) => t ** 2.2 / (t ** 2.2 + (1 - t) ** 1.9);
-/** A page let go by a finger only has to finish. */
-const settle = (t: number) => 1 - (1 - t) ** 2;
+/** What the guest sees with `s` leaves turned (the cover is the first): the left side and the right side. */
+function sides(s: number, n: number, wide: boolean): [Side | null, Side] {
+  if (s === 0) return [null, "cover"];
+  if (!wide) return [s === 1 ? "end" : "blank", s - 1];
+  const left = 2 * (s - 1);
+  return [left, left + 1 < n ? left + 1 : "dahlia"];
+}
+const statesOf = (n: number, wide: boolean) => (wide ? Math.ceil(n / 2) : n);
+/** The moment the book has `s` leaves turned and lies still. */
+const restAt = (s: number) => (s === 0 ? COVER : OPEN + (s - 1) * (HOLD + TURN) + HOLD * 0.45);
+/** How many leaves have been turned at a moment, the one on its way counted in part. */
+function turnedAt(at: number, last: number) {
+  if (at < OPEN) return ease(COVER, OPEN, at);
+  const page = Math.floor((at - OPEN) / (HOLD + TURN));
+  return Math.min(last, 1 + page + span(HOLD, HOLD + TURN, at - OPEN - page * (HOLD + TURN)));
+}
 
-/** One side of a leaf: staff lines, a print held by brass corners, and its number. `index` null is a blank side. Every photo keeps its own shape inside the same area, so turning never moves the page. */
-function PageSide({ index, n, side, shots, ratios, onRatio, still = false }: { index: number | null; n: number; side: "left" | "right"; shots: Shot[]; ratios: Ratios; onRatio: (i: number, r: number | null) => void; still?: boolean }) {
-  const shot = index === null ? undefined : shots[index];
-  const width = Math.max(2, String(n).length);
-  const label = (v: number) => String(v).padStart(width, "0");
+/** One side of a leaf: staff lines, a print held by brass corners, and its number. Every photo keeps its own shape inside the same area, so turning never moves the page. */
+function PageSide({ what, n, side, shots, ratios, onRatio, still = false }: { what: Side; n: number; side: "left" | "right"; shots: Shot[]; ratios: Ratios; onRatio: (i: number, r: number | null) => void; still?: boolean }) {
+  if (what === "cover") return <Cover />;
+  if (what === "end") return <div className="as-side as-endpaper" data-side={side} />;
+  const label = (v: number) => String(v).padStart(2, "0");
   return (
-    <div className="as-page as-paper" data-side={side}>
-      <Staff gap={5} className="as-page-staff" />
-      {shot && index !== null && (
+    <div className="as-side as-paper" data-side={side}>
+      <Staff gap={5} className="as-side-staff" />
+      {what === "dahlia" && <img src={ART.dahliaPressed} alt="" aria-hidden decoding="async" className="as-side-dahlia" />}
+      {typeof what === "number" && (
         <>
           <div className="as-print-area">
-            <div className="as-print" style={{ "--r": ratios[index] || GUESS } as CSSProperties}>
+            <div className="as-print" style={{ "--r": ratios[what] || GUESS } as CSSProperties}>
               {still
-                ? <Photo src={shot.src} alt="" eager className="size-full object-cover" />
-                : <PhotoButton index={index} className="size-full"><Photo src={shot.src} alt={shot.alt} eager={index > 0} onRatio={(r) => onRatio(index, r)} className="size-full object-cover" /></PhotoButton>}
+                ? <Photo src={shots[what].src} alt="" eager className="size-full object-cover" />
+                : <PhotoButton index={what} className="size-full"><Photo src={shots[what].src} alt={shots[what].alt} onRatio={(r) => onRatio(what, r)} className="size-full object-cover" /></PhotoButton>}
               <Corners />
             </div>
           </div>
-          {index === n - 1 && <Leaf kind="wine" className="as-page-leaf" />}
-          <p className="as-page-number">
-            <span lang="km">{toKhmerNumerals(label(index + 1))} / {toKhmerNumerals(label(n))}</span>
-            <span lang="en" className={cn(serif.className, "text-[1.22em] lining-nums tabular-nums")}>{label(index + 1)} / {label(n)}</span>
-          </p>
+          {what === n - 1 && n > 1 && <Leaf kind="wine" className="as-side-leaf" />}
+          {n > 1 && (
+            <p className="as-side-number">
+              <span lang="km">{toKhmerNumerals(label(what + 1))}</span>
+              <span lang="en" className={cn(serif.className, "text-[1.22em] lining-nums")}>{label(what + 1)}</span>
+            </p>
+          )}
         </>
       )}
     </div>
   );
 }
 
+/** The book's front board: oxblood cloth, a brass fillet, and one maple leaf pressed into it in brass. */
+function Cover() {
+  return (
+    <div aria-hidden className="as-side as-cloth as-board">
+      <span className="as-board-rule" />
+      <span className="as-board-leaf" />
+      <Corners />
+    </div>
+  );
+}
+
+/** A leaf on its way over, in strips that follow one another round a curl. The cover is one stiff board. */
+function Turning({ strips, front, back, name }: { strips: number; front: ReactNode; back: ReactNode; name: number }) {
+  const strip = (k: number): ReactNode => (
+    <span className="as-strip-of" style={{ "--k": k } as CSSProperties}>
+      <span className="as-cut"><span>{front}</span><span className="as-cut-shade" /></span>
+      <span className="as-cut as-cut-back"><span>{back}</span><span className="as-cut-shade" /></span>
+      {k + 1 < strips && strip(k + 1)}
+    </span>
+  );
+  return <div aria-hidden inert data-leaf={name} className={cn("as-turning", name === 0 && "as-turning-board")} style={{ "--n": strips } as CSSProperties}>{strip(0)}</div>;
+}
+
 /**
- * The photographs, in the couple's own music book lying open on the piano. The guest
- * turns the pages: with the buttons, a sideways swipe, the arrow keys while the book
- * has focus, or the maple-leaf bookmark, which opens every page at once. Nothing turns
- * by itself or with the scroll, and the book stays open at the page it was left on.
+ * The photographs, in the couple's own music book. It comes in closed, opens, and turns its
+ * pages by itself as the guest goes down the page; going up turns them back. Each photo is
+ * held still for a while on the way. Nothing has to be tapped, but a sideways swipe, the
+ * arrow keys and the index go straight to a page, and a tap on a photo opens it whole.
  *
- * One page at a time on phones and in previews; a bound spread of two on wide screens.
- * One photo is a single mounted print. No photo: the page leaves this part out.
+ * One page at a time on phones and in previews, with the binding at the screen's edge; a
+ * bound spread of two where there is room. Without motion, all the pages lie side by side.
  */
 export function MusicBook({ shots }: { shots: Shot[] }) {
   const n = shots.length;
-  const section = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const sheet = useRef<HTMLDivElement>(null);
+  const reel = useRef<HTMLDivElement>(null), stage = useRef<HTMLElement>(null);
   const index = useRef<HTMLDialogElement>(null);
+  const opened = useContext(DoorsOpenContext);
   const reduced = useReducedMotion();
   const km = useLanguage().lang === "km";
-  const [page, setPage] = useState(0);
-  const [turn, setTurn] = useState<Turn | null>(null);
-  const [said, setSaid] = useState<number | null>(null);
   const [wide, setWide] = useState(false);
+  const [near, setNear] = useState(0);
   const [ratios, setRatios] = useState<Ratios>({});
   const [choosing, setChoosing] = useState(false);
+  const [said, setSaid] = useState<number | null>(null);
   useHeldPage(choosing);
-
-  /** What handlers and animations need at once, between renders. */
-  const now = useRef({ page: 0, turn: null as Turn | null, at: 0, held: false, refocus: false, swiped: false, running: [] as Animation[], flight: 0 });
-
+  const now = useRef({ at: -1, shown: -1, near: 0, refocus: false, swiped: false });
   const onRatio = useCallback((i: number, r: number | null) => setRatios((all) => (all[i] === r ? all : { ...all, [i]: r })), []);
 
-  // A spread needs the page itself (not a preview's box) and room for two pages.
+  // A spread needs the page itself (not a preview's box) and room for two pages; a phone on its side has it too.
   useEffect(() => {
-    if (!section.current || scrollRoot(section.current)) return;
-    const q = window.matchMedia("(min-width: 960px)");
-    const sync = () => setWide(q.matches && n > 1);
+    if (!stage.current || scrollRoot(stage.current)) return;
+    const q = window.matchMedia("(min-width: 700px), (min-width: 560px) and (max-height: 520px)");
+    const sync = () => setWide(q.matches);
     sync();
     q.addEventListener("change", sync);
     return () => q.removeEventListener("change", sync);
-  }, [n]);
-
-  const per = wide ? 2 : 1;
-  const spreads = Math.ceil(n / per);
-  const spreadOf = (i: number) => Math.floor(i / per);
-
-  // Load the neighbours of the open page once the book is near, and no more than that.
-  useEffect(() => {
-    const el = section.current;
-    if (!el || n < 2) return;
-    const near = [page - per, page - 1, page + 1, page + per, page + per + 1].filter((i) => i >= 0 && i < n && i !== page);
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      for (const i of new Set(near)) {
-        const img = new Image();
-        img.onload = () => onRatio(i, img.naturalWidth / img.naturalHeight);
-        img.onerror = () => onRatio(i, null);
-        img.src = shots[i].src;
-      }
-    }, { rootMargin: "500px" });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [page, per, n, shots, onRatio]);
-
-  /** How a leaf looks when it is `a` of the way over (0: lying on the right, 1: on the left). */
-  const look = useCallback((a: number) => {
-    const up = Math.sin(Math.PI * a);
-    return {
-      sheet: { transform: `rotateY(${(-180 * a).toFixed(2)}deg) skewY(${(-2.4 * up).toFixed(2)}deg)` },
-      // A single page fades once it is past the binding. The faces fade, not the sheet: that would flatten it, and its photo would show through from behind.
-      face: { opacity: wide ? "1" : Math.min(1, Math.max(0, (0.97 - a) / 0.22)).toFixed(3) },
-      shade: { opacity: (up * 0.62).toFixed(3) },
-    };
-  }, [wide]);
-
-  const shades = () => [...(stage.current?.querySelectorAll<HTMLElement>("[data-shade]") ?? [])];
-  const faces = () => [...(sheet.current?.querySelectorAll<HTMLElement>(".as-face") ?? [])];
-  const place = useCallback((p: number) => {
-    const t = now.current.turn;
-    if (!t || !sheet.current) return;
-    now.current.at = p;
-    const l = look(t.dir > 0 ? p : 1 - p);
-    Object.assign(sheet.current.style, l.sheet);
-    for (const f of faces()) Object.assign(f.style, l.face);
-    for (const s of shades()) Object.assign(s.style, l.shade);
-  }, [look]);
-
-  const halt = useCallback(() => {
-    now.current.flight += 1;
-    for (const a of now.current.running) a.cancel();
-    now.current.running = [];
   }, []);
-  /** The page has landed: it is the open one, the number and the bookmark follow, and it is said once. */
-  const land = useCallback((to: number) => {
-    halt();
-    now.current.turn = null;
-    now.current.page = to;
-    setTurn(null);
-    setPage(to);
-    setSaid(to);
-  }, [halt]);
-  /** Back where it was: a swipe let go too early, or taken over by the browser. */
-  const giveUp = useCallback(() => {
-    halt();
-    now.current.turn = null;
-    setTurn(null);
-  }, [halt]);
 
-  const run = useCallback((goal: 0 | 1, ms: number, ease: (t: number) => number) => {
-    const t = now.current.turn, el = sheet.current;
-    if (!t || !el) return;
-    halt();
-    const start = now.current.at;
-    const frames = Array.from({ length: 19 }, (_, i) => look(t.dir > 0 ? start + (goal - start) * ease(i / 18) : 1 - start - (goal - start) * ease(i / 18)));
-    const main = el.animate(frames.map((f) => f.sheet), { duration: ms, fill: "forwards" });
-    now.current.running = [main, ...faces().map((s) => s.animate(frames.map((f) => f.face), { duration: ms, fill: "forwards" })), ...shades().map((s) => s.animate(frames.map((f) => f.shade), { duration: ms, fill: "forwards" }))];
-    const flight = now.current.flight;
-    // Only if nothing has taken over since.
-    main.onfinish = () => { if (now.current.flight !== flight) return; if (goal) land(t.to); else giveUp(); };
-  }, [halt, look, land, giveUp]);
+  const last = statesOf(n, wide), strips = wide ? STRIPS.wide : STRIPS.narrow;
 
-  /** Opens another page. A turn already under way lands first, so quick taps are never lost. */
-  const open = useCallback((to: number, held = false) => {
+  /** Puts the book where it is at a moment of its film. */
+  const draw = useCallback((at: number) => {
+    const el = stage.current;
+    if (!el) return;
     const s = now.current;
-    if (s.turn) land(s.turn.to);
-    if (to < 0 || to >= n || to === s.page) return false;
-    s.refocus = !!stage.current?.contains(document.activeElement);
-    if (reduced && !held) { land(to); return true; }
-    if (wide && Math.floor(to / 2) === Math.floor(s.page / 2)) { land(to); return true; }
-    s.turn = { from: s.page, to, dir: to > s.page ? 1 : -1 };
-    s.at = 0;
-    s.held = held;
-    setTurn(s.turn);
-    return true;
-  }, [n, reduced, wide, land]);
+    const turned = turnedAt(at, last), leaf = Math.min(last - 1, Math.floor(turned)), p = turned - leaf, state = Math.floor(turned + 1e-6);
+    s.at = at;
+    const book = el.querySelector<HTMLElement>(".as-book")!, open = clamp(turned);
+    // It comes up a little turned, and lies straight once it opens. A closed book lies in the middle, an open one by its binding.
+    const come = 1 - ease(-0.95, 0.02, at);
+    book.style.transform = `translate3d(calc(var(--pg) * ${(wide ? -0.5 * (1 - ease(0, 1, open)) : 0).toFixed(4)}), ${(come * 16).toFixed(2)}vh, 0) rotate(${(come * -7).toFixed(2)}deg) scale(${(1 - come * 0.1).toFixed(4)})`;
 
-  /** The page (or the spread's first page) next to the one open, or being opened. -1: there is none. */
-  const beside = (dir: Dir) => {
-    const s = now.current, at = spreadOf(s.turn ? s.turn.to : s.page) + dir;
-    return at < 0 || at >= spreads ? -1 : at * per;
-  };
-  const step = (dir: Dir) => { const to = beside(dir); if (to >= 0) open(to); };
-
-  useLayoutEffect(() => {
-    const s = now.current;
-    if (turn) {
-      place(s.at);
-      if (!s.held) run(1, TURN, swing);
+    // The pages that lie flat: under a leaf on its way, what it will uncover and what it will cover.
+    const moving = p > 0 && p < 1, under = moving ? leaf + 1 : state;
+    const left = sides(moving ? leaf : state, n, wide)[0], right = state === 0 && !moving ? sides(1, n, wide)[1] : sides(under, n, wide)[1];
+    for (const page of el.querySelectorAll<HTMLElement>("[data-lies]")) {
+      const [side, what] = page.dataset.lies!.split(":");
+      page.style.visibility = String(side === "left" ? left : right) === what ? "visible" : "hidden";
     }
-    // The photo that had focus has been turned away: focus goes to the one now open.
-    if (s.refocus && !stage.current?.contains(document.activeElement)) stage.current?.querySelector<HTMLElement>("[data-photo]")?.focus({ preventScroll: true });
-    if (!turn) s.refocus = false;
-    // A change of layout or motion setting must not start the turn again: only a new turn does.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [turn, page]);
-  useEffect(() => halt, [halt]);
+    for (const t of el.querySelectorAll<HTMLElement>("[data-leaf]")) {
+      const k = Number(t.dataset.leaf), here = k === leaf && (moving || (k === 0 && p < 1));
+      t.style.visibility = here ? "visible" : "hidden";
+      if (!here) continue;
+      const parts = t.querySelectorAll<HTMLElement>(".as-strip-of"), count = parts.length;
+      // On a phone the end of a turn is off the screen: more of the way is given to what is seen of it.
+      const over = wide || k === 0 ? p : p * (0.72 + 0.28 * p * p);
+      let before = 0, edge = 0;
+      parts.forEach((part, i) => {
+        // The outer edge is lifted first; the binding follows.
+        const lag = count > 1 ? CURL * (1 - i / (count - 1)) : 0;
+        const angle = -180 * ease(0, 1, over * (count > 1 ? 1 + CURL : 1) - lag);
+        part.style.transform = `rotateY(${(angle - before).toFixed(3)}deg)`;
+        // A page darkens as it stands up, evenly from strip to strip, and its other side more (MusicBook.css).
+        const up = Math.sin((-angle * Math.PI) / 180);
+        part.style.setProperty("--a", (count > 1 && i > 0 ? edge : up).toFixed(3));
+        part.style.setProperty("--b", up.toFixed(3));
+        before = angle;
+        edge = up;
+      });
+    }
+    el.querySelector<HTMLElement>(".as-boards-left")!.style.visibility = state > 0 && leaf + p >= 1 ? "visible" : "hidden";
+    const lift = moving ? Math.sin(Math.PI * p) : 0;
+    el.style.setProperty("--uncover", moving && leaf >= 0 ? ((1 - p) * 0.55 * clamp(p * 8)).toFixed(3) : "0");
+    el.style.setProperty("--land", (lift * p * 0.7).toFixed(3));
+    el.style.setProperty("--open", open.toFixed(4));
+    // Where in the photographs: the leaf on the staff, and the number.
+    const way = last > 1 ? clamp((turned - 1) / (last - 1)) : open;
+    el.style.setProperty("--p", way.toFixed(4));
+    const shown = Math.max(0, Math.round(turned) - 1);
+    if (shown !== s.shown) {
+      s.shown = shown;
+      for (const c of el.querySelectorAll<HTMLElement>("[data-count]")) c.hidden = Number(c.dataset.count) !== shown;
+    }
+    // The next leaves are made ready while a page is held, not while one turns.
+    const want = !moving ? state : leaf === s.near || leaf === s.near - 1 ? s.near : leaf;
+    if (want !== s.near) { s.near = want; setNear(want); }
+    if (!moving && state > 0 && s.refocus) {
+      s.refocus = false;
+      el.querySelector<HTMLElement>(`[data-lies="${wide ? "left" : "right"}:${wide ? 2 * (state - 1) : state - 1}"] [data-photo]`)?.focus({ preventScroll: true });
+    }
+  }, [n, wide, last]);
 
-  /*
-   * A finger on the page. Until it has clearly gone sideways the browser may scroll
-   * (`touch-action: pan-y pinch-zoom`), so an upward or a slanted swipe is always the page's.
-   */
-  const finger = useRef<{ id: number; x: number; y: number; t: number; mode: "ask" | "turn" | "leave" } | null>(null);
+  useEffect(() => {
+    if (!reel.current || !stage.current || !opened || reduced) return;
+    const el = stage.current;
+    const stop = held(reel.current, el, { draw, lag: 120 });
+    return () => { stop(); el.querySelector<HTMLElement>(".as-book")?.style.removeProperty("transform"); };
+  }, [draw, opened, reduced]);
+  // The leaves just made ready have to be where the book is.
+  useEffect(() => { if (opened && !reduced) draw(now.current.at); }, [near, ratios, draw, opened, reduced]);
+
+  /** Goes to the page with a photo, or to the next or the one before. */
+  const goTo = (i: number, cut = false) => {
+    if (!reel.current || !stage.current) return;
+    cue(reel.current, stage.current, restAt(wide ? Math.floor(i / 2) + 1 : i + 1), cut);
+    setSaid(i);
+  };
+  const step = (dir: 1 | -1) => {
+    const state = Math.round(turnedAt(now.current.at, last)) + dir;
+    if (state < 1 || state > last) return;
+    goTo(wide ? 2 * (state - 1) : state - 1);
+  };
+
+  /* A finger drawn sideways over the book. Up and down is always the page's (`touch-action: pan-y pinch-zoom`). */
+  const finger = useRef<{ id: number; x: number; y: number } | null>(null);
   const onPointerDown = (e: PointerEvent) => {
     now.current.swiped = false;
-    if (e.pointerType === "mouse" || n < 2) return;
-    // A second finger: this is a pinch.
-    if (finger.current) { letGo(false); finger.current = { ...finger.current, mode: "leave" }; return; }
-    finger.current = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, mode: "ask" };
+    finger.current = e.pointerType === "mouse" || finger.current ? null : { id: e.pointerId, x: e.clientX, y: e.clientY };
   };
   const onPointerMove = (e: PointerEvent) => {
     const f = finger.current;
-    if (!f || f.id !== e.pointerId || f.mode === "leave") return;
-    const dx = e.clientX - f.x, dy = e.clientY - f.y;
-    if (f.mode === "ask") {
-      if (Math.abs(dy) > 12 && Math.abs(dx) <= Math.abs(dy) * 1.6) { f.mode = "leave"; return; }
-      if (Math.abs(dx) <= 12 || Math.abs(dx) <= Math.abs(dy) * 1.6) return;
-      now.current.swiped = true;
-      const to = beside(dx < 0 ? 1 : -1);
-      if (to < 0 || !open(to, true)) { f.mode = "leave"; return; }
-      f.mode = "turn";
-      stage.current?.setPointerCapture(e.pointerId);
-    }
-    const t = now.current.turn;
-    if (!t || !stage.current) return;
-    place(Math.min(0.94, Math.max(0, ((t.dir > 0 ? -dx : dx) - 10) / (stage.current.clientWidth / per))));
-  };
-  /** The finger has left the page: it finishes if it had gone far or fast enough, and falls back if not. */
-  const letGo = (done: boolean) => {
-    if (finger.current?.mode !== "turn" || !now.current.turn) return;
-    now.current.held = false;
-    if (reduced) { if (done) land(now.current.turn.to); else giveUp(); return; }
-    const rest = done ? 1 - now.current.at : now.current.at;
-    run(done ? 1 : 0, Math.max(120, TURN * 0.85 * rest), settle);
-  };
-  const onPointerUp = (e: PointerEvent) => {
-    const f = finger.current;
     if (!f || f.id !== e.pointerId) return;
-    const dx = Math.abs(e.clientX - f.x), fast = dx > 28 && dx / Math.max(1, e.timeStamp - f.t) > 0.45;
-    letGo(fast || now.current.at > 0.3);
+    const dx = e.clientX - f.x, dy = e.clientY - f.y;
+    if (Math.abs(dx) < 34 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
     finger.current = null;
+    now.current.swiped = true;
+    step(dx < 0 ? 1 : -1);
   };
-  const onPointerCancel = (e: PointerEvent) => {
-    if (finger.current?.id !== e.pointerId) return;
-    letGo(false);
-    finger.current = null;
-  };
+  const onPointerEnd = () => { finger.current = null; };
   // A swipe that ends on a photo doesn't open it.
   const onClickCapture = (e: MouseEvent) => {
     if (!now.current.swiped) return;
@@ -269,129 +242,127 @@ export function MusicBook({ shots }: { shots: Shot[] }) {
     e.stopPropagation();
   };
 
-  const num = (v: number) => (km ? toKhmerNumerals(v) : String(v));
-  const sides = { n, shots, ratios, onRatio };
-  const at = (i: number) => (i >= 0 && i < n ? i : null);
-  const shown = turn ? turn.to : page;
-
   if (n === 0) return null;
+  const each = { n, shots, ratios, onRatio };
+  const title = (
+    <div className="as-book-head">
+      <h2 id="as-gallery-title">
+        <span lang="km" className="block font-moul text-[22px] leading-[1.9] text-balance">រូបភាពរបស់យើង</span>
+        <span lang="en" className={cn(serif.className, "block text-[clamp(34px,9.8cqw,42px)] leading-[1.08] text-balance")}>{n === 1 ? "Our photograph" : "Our photographs"}</span>
+      </h2>
+      {!reduced && n > 1 && (
+        <p className="as-book-hint">
+          <span lang="km" className="leading-[1.8]">រំកិលឡើងចុះ ទំព័របើកដោយខ្លួនឯង</span>
+          <span lang="en" className="leading-[1.5]">Scroll, and the pages turn by themselves</span>
+        </p>
+      )}
+    </div>
+  );
 
-  if (n === 1) {
+  if (reduced) {
     return (
-      <section ref={section} id="as-gallery" aria-labelledby="as-gallery-title" className="as-bookroom as-walnut">
-        <Heading id="as-gallery-title" km="រូបភាពរបស់យើង" en="Our photograph" className="text-center" />
-        <AutumnReveal className="mt-8">
-          <figure className="as-single as-paper as-lift">
-            <Staff gap={5} className="as-page-staff" />
-            <div className="as-print as-print-single" style={{ "--r": ratios[0] || GUESS } as CSSProperties}>
-              <PhotoButton index={0} className="size-full"><Photo src={shots[0].src} alt={shots[0].alt} onRatio={(r) => onRatio(0, r)} className="size-full object-cover" /></PhotoButton>
-              <Corners />
-            </div>
-          </figure>
-        </AutumnReveal>
+      <section id="as-gallery" aria-labelledby="as-gallery-title" className="as-bookroom as-bookroom-still as-walnut">
+        {title}
+        <ul className="as-all-pages">{shots.map((_, i) => <li key={i}><PageSide what={i} side="right" {...each} /></li>)}</ul>
       </section>
     );
   }
 
-  // Which photo each side shows. While a page turns, the sides under it already show what it will uncover.
-  const forward = !turn || turn.dir > 0;
-  const f = spreadOf(turn ? turn.from : page), t = spreadOf(shown);
-  const under = wide
-    ? { left: at(2 * (forward ? f : t)), right: at(2 * (forward ? t : f) + 1) }
-    : { left: null, right: at(forward ? shown : turn!.from) };
-  const front = turn && (wide ? at(2 * (forward ? f : t) + 1) : at(forward ? turn.from : turn.to));
-  const back = turn && wide ? at(2 * (forward ? t : f)) : null;
-  // A last page without a partner lies in the middle, by itself.
-  const solo = wide && at(2 * t + 1) === null;
-  const progress = spreads > 1 ? spreadOf(page) / (spreads - 1) : 0;
-  const first = spreadOf(shown) === 0, last = spreadOf(shown) === spreads - 1;
+  // Every page that ever lies flat, each once; `draw` says which are seen.
+  const flat = new Map<string, ["left" | "right", Side]>();
+  for (let s = 1; s <= last; s++) {
+    const [l, r] = sides(s, n, wide);
+    if (l !== null) flat.set(`left:${l}`, ["left", l]);
+    flat.set(`right:${r}`, ["right", r]);
+  }
+  const leaves = [near - 1, near].filter((k) => k >= 0 && k < last);
+  const num = (v: number) => (km ? toKhmerNumerals(v) : String(v));
+  const two = (v: number) => String(v).padStart(2, "0");
 
   return (
-    <section ref={section} id="as-gallery" aria-labelledby="as-gallery-title" data-wide={wide || undefined} className="as-bookroom as-walnut">
-      <Heading id="as-gallery-title" km="រូបភាពរបស់យើង" en="Our photographs" className="px-7 text-center" />
-      <p className="mt-1 px-7 text-center text-[16px] text-[#E8DDC9]">
-        <span lang="km" className="block leading-[1.85] text-balance"><span className="pointer-coarse:hidden">បើកទំព័រ ឬចុចរូបដើម្បីពង្រីក</span><span className="not-pointer-coarse:hidden">អូសទំព័រទៅចំហៀង ឬចុចរូបដើម្បីពង្រីក</span></span>
-        <span lang="en" className="mt-2.5 block leading-[1.6] text-balance"><span className="pointer-coarse:hidden">Turn the pages, or click a photo to enlarge it</span><span className="not-pointer-coarse:hidden">Swipe to turn the page, tap a photo to enlarge it</span></span>
-      </p>
-
-      <AutumnReveal className="mt-7">
-        <div
-          role="group"
-          aria-label={km ? "សៀវភៅរូបភាព" : "Photo book"}
-          onKeyDown={(e) => {
-            if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-            e.preventDefault();
-            step(e.key === "ArrowRight" ? 1 : -1);
-          }}
-        >
-          <div className="as-book as-lift" data-solo={solo || undefined} style={{ "--p": progress } as CSSProperties}>
+    <div ref={reel} data-film="" className="as-scene as-bookreel" style={{ "--len": (restAt(last) + HOLD * 0.75).toFixed(3) } as CSSProperties}>
+      <span id="as-gallery" data-preview-section="gallery" className="as-anchor" style={{ "--rest": restAt(1) } as CSSProperties} />
+      <section
+        ref={stage}
+        aria-labelledby="as-gallery-title"
+        data-wide={wide || undefined}
+        className="as-stage as-bookroom as-walnut"
+        onKeyDown={(e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          now.current.refocus = !!(e.target as HTMLElement).closest?.("[data-photo]");
+          step(e.key === "ArrowRight" ? 1 : -1);
+        }}
+      >
+        {title}
+        <div className="as-book-place">
+          <div className="as-book" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd} onClickCapture={onClickCapture}>
+            <span aria-hidden className="as-boards as-boards-left" />
             <span aria-hidden className="as-boards" />
-            <span aria-hidden className="as-edges" />
-            {/* The turning is by finger; the same turns are on the buttons below and the arrow keys. */}
-            <div ref={stage} className="as-stage" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} onClickCapture={onClickCapture}>
-              {wide && <div className="as-slot as-slot-left"><PageSide key={under.left} index={under.left} side="left" {...sides} /><span aria-hidden data-shade className="as-shade as-shade-left" /></div>}
-              <div className={cn("as-slot as-slot-right", wide && under.right === null && "as-slot-gone")}><PageSide key={under.right} index={under.right} side="right" {...sides} /><span aria-hidden data-shade className="as-shade as-shade-right" /></div>
-              {turn && (
-                <div ref={sheet} key={`${turn.from}-${turn.to}`} aria-hidden inert className="as-sheet">
-                  <div className="as-face"><PageSide index={front} side="right" still {...sides} /><span data-shade className="as-shade as-shade-face" /></div>
-                  <div className="as-face as-face-back"><PageSide index={back} side="left" still {...sides} /><span data-shade className="as-shade as-shade-face" /></div>
-                </div>
-              )}
-              <span aria-hidden className="as-gutter" />
-            </div>
-            <span aria-hidden className="as-spine"><span className="as-stitch" /></span>
-            <Bookmark km={km} onOpen={() => { index.current?.showModal(); setChoosing(true); }} />
+            {[...flat].map(([key, [side, what]]) => (
+              <div key={key} data-lies={key} className={cn("as-lies", side === "left" ? "as-lies-left" : "as-lies-right")}><PageSide what={what} side={side} {...each} /></div>
+            ))}
+            <span aria-hidden className="as-falls as-falls-left" />
+            <span aria-hidden className="as-falls as-falls-right" />
+            {leaves.map((k) => (
+              <Turning key={`${k}-${strips}`} name={k} strips={k === 0 ? 1 : strips} front={<PageSide what={sides(k, n, wide)[1]} side="right" still {...each} />} back={<PageSide what={sides(k + 1, n, wide)[0]!} side="left" still {...each} />} />
+            ))}
           </div>
-
-          <div className="as-book-controls">
-            <button type="button" onClick={() => step(-1)} aria-disabled={first} className="as-btn as-btn-wood"><ChevronIcon dir="left" size={21} /><span lang="km">រូបមុន</span><span lang="en">Previous</span></button>
-            <button type="button" aria-haspopup="dialog" onClick={() => { index.current?.showModal(); setChoosing(true); }} className="as-btn as-btn-quiet"><PagesIcon size={21} /><span lang="km">ទាំងអស់</span><span lang="en">All</span></button>
-            <button type="button" onClick={() => step(1)} aria-disabled={last} className="as-btn as-btn-wood"><span lang="km">រូបបន្ទាប់</span><span lang="en">Next</span><ChevronIcon dir="right" size={21} /></button>
-          </div>
+        </div>
+        <div className="as-book-foot">
+          {n > 1 && (
+            <>
+              <span aria-hidden className="as-way"><Staff gap={5} /><span className="as-way-leaf" data-leaf-stop="book" data-leaf-in="0.42"><Leaf kind="copper" /></span></span>
+              <p aria-hidden className="as-count lang-both">
+                {Array.from({ length: last }, (_, s) => {
+                  const a = wide ? 2 * s + 1 : s + 1, b = wide && a < n ? a + 1 : a;
+                  return <span key={s} data-count={s} hidden={s > 0}><span lang="km">{toKhmerNumerals(two(a))}{b > a && `–${toKhmerNumerals(two(b))}`} / {toKhmerNumerals(two(n))}</span><span lang="en" className={cn(serif.className, "text-[1.2em] lining-nums tabular-nums")}>{two(a)}{b > a && `–${two(b)}`} / {two(n)}</span></span>;
+                })}
+              </p>
+              <button type="button" aria-haspopup="dialog" onClick={() => { index.current?.showModal(); setChoosing(true); }} className="as-btn as-btn-wood as-btn-all"><PagesIcon size={20} /><span lang="km" className="leading-[1.7]">ទាំងអស់</span><span lang="en">All</span></button>
+            </>
+          )}
           <p className="sr-only lang-both" aria-live="polite">{said === null ? "" : km ? `រូបភាពទី${num(said + 1)} ក្នុងចំណោម ${num(n)}` : `Photo ${num(said + 1)} of ${num(n)}`}</p>
         </div>
-      </AutumnReveal>
-
-      <PageIndex dialog={index} shots={shots} page={page} km={km} open={choosing} onClose={() => setChoosing(false)} onPick={(i) => { index.current?.close(); open(i); }} />
-    </section>
+      </section>
+      <div className="as-run" />
+      {n > 1 && <PageIndex dialog={index} shots={shots} km={km} open={choosing} page={() => { const s = Math.max(0, now.current.shown); return wide ? 2 * s : s; }} onClose={() => setChoosing(false)} onPick={(i) => { index.current?.close(); goTo(i, true); }} />}
+    </div>
   );
 }
 
-/** An oxblood ribbon with a golden maple leaf at its end. It rests lower the further on the book is open, and opens every page at once. */
-function Bookmark({ km, onOpen }: { km: boolean; onOpen: () => void }) {
-  return (
-    <button type="button" aria-haspopup="dialog" aria-label={km ? "ជ្រើសរើសទំព័រ" : "Choose a page"} onClick={onOpen} className="as-bookmark">
-      <span aria-hidden className="as-sway block size-full"><span className="as-ribbon" /><Leaf kind="gold" className="as-bookmark-leaf" /></span>
-    </button>
-  );
-}
-
-/** Every page, small, in the couple's own order. Choosing one closes the index and turns the book there; focus returns to the button that opened it. */
-function PageIndex({ dialog, shots, page, km, open, onClose, onPick }: { dialog: RefObject<HTMLDialogElement | null>; shots: Shot[]; page: number; km: boolean; open: boolean; onClose: () => void; onPick: (i: number) => void }) {
-  const num = (v: number) => String(v).padStart(Math.max(2, String(shots.length).length), "0");
+/** Every page, small, in the couple's own order. Choosing one closes the index and opens the book there; focus returns to the button that opened it. */
+function PageIndex({ dialog, shots, page, km, open, onClose, onPick }: { dialog: RefObject<HTMLDialogElement | null>; shots: Shot[]; page: () => number; km: boolean; open: boolean; onClose: () => void; onPick: (i: number) => void }) {
+  const num = (v: number) => String(v).padStart(2, "0");
   return (
     <dialog ref={dialog} aria-labelledby="as-index-title" onClose={onClose} onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }} className="as-index as-paper">
-      {open && (
-        <div className="p-5">
-          <div className="flex items-center justify-between gap-3">
-            <h3 id="as-index-title">
-              <span lang="km" className="block font-moul text-[17px] leading-[1.9]">រូបភាពទាំងអស់</span>
-              <span lang="en" className={cn(serif.className, "block text-[27px] leading-[1.2]")}>All photographs</span>
-            </h3>
-            <button type="button" onClick={() => dialog.current?.close()} aria-label={km ? "បិទ" : "Close"} className="as-round as-round-paper size-11"><CloseIcon size={20} /></button>
-          </div>
-          <ol className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
-            {shots.map((s, i) => (
-              <li key={i}>
-                <button type="button" onClick={() => onPick(i)} aria-current={i === page ? "true" : undefined} aria-label={km ? `រូបភាពទី${toKhmerNumerals(i + 1)}` : `Photo ${i + 1}`} className="as-index-item">
-                  <Photo src={s.src} alt="" className="aspect-3/4 w-full object-cover" />
-                  <span aria-hidden className="block pt-1 pb-0.5 text-center text-[15px]"><span lang="km" className="leading-[1.7]">{toKhmerNumerals(num(i + 1))}</span><span lang="en" className={cn(serif.className, "leading-[1.4] lining-nums")}>{num(i + 1)}</span></span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </div>
-      )}
+      {open && <IndexPages {...{ dialog, shots, km, onPick, num }} page={page()} />}
     </dialog>
+  );
+}
+
+function IndexPages({ dialog, shots, page, km, onPick, num }: { dialog: RefObject<HTMLDialogElement | null>; shots: Shot[]; page: number; km: boolean; onPick: (i: number) => void; num: (v: number) => string }) {
+  // The page open when the index was opened: it stays marked while the index is up.
+  const [here] = useState(page);
+  return (
+    <div className="p-5">
+      <div className="flex items-center justify-between gap-3">
+        <h3 id="as-index-title">
+          <span lang="km" className="block font-moul text-[17px] leading-[1.9]">រូបភាពទាំងអស់</span>
+          <span lang="en" className={cn(serif.className, "block text-[27px] leading-[1.2]")}>All photographs</span>
+        </h3>
+        <button type="button" onClick={() => dialog.current?.close()} aria-label={km ? "បិទ" : "Close"} className="as-round as-round-paper size-11"><CloseIcon size={20} /></button>
+      </div>
+      <ol className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
+        {shots.map((s, i) => (
+          <li key={i}>
+            <button type="button" onClick={() => onPick(i)} aria-current={i === here ? "true" : undefined} aria-label={km ? `រូបភាពទី${toKhmerNumerals(i + 1)}` : `Photo ${i + 1}`} className="as-index-item">
+              <Photo src={s.src} alt="" className="aspect-3/4 w-full object-cover" />
+              <span aria-hidden className="block pt-1 pb-0.5 text-center text-[15px]"><span lang="km" className="leading-[1.7]">{toKhmerNumerals(num(i + 1))}</span><span lang="en" className={cn(serif.className, "leading-[1.4] lining-nums")}>{num(i + 1)}</span></span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
