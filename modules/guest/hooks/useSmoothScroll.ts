@@ -9,12 +9,16 @@ import { createSmoothScroll } from "@/components/motion/smooth-scroll";
  * motion's useScroll parallax keeps working). Paused while `paused` is true
  * (doors closed, a sheet open). Off for "reduce motion" and touch-only
  * phones keep their native momentum, which Lenis leaves alone by default.
+ *
+ * A design with `scroll: { native: true }` in its manifest gets the browser's own
+ * scrolling: no Lenis is made, and `paused` holds the page still by itself.
  */
-export function useSmoothScroll(paused: boolean, feel?: { lerp?: number; wheelMultiplier?: number }) {
+export function useSmoothScroll(paused: boolean, feel?: { lerp?: number; wheelMultiplier?: number; native?: boolean }) {
   const lenis = useRef<Lenis | null>(null);
+  const native = !!feel?.native;
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (native || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const scroll = createSmoothScroll({
       ...feel,
       anchors: true,
@@ -26,12 +30,16 @@ export function useSmoothScroll(paused: boolean, feel?: { lerp?: number; wheelMu
       scroll.destroy();
       lenis.current = null;
     };
-    // The feel is read once, when the page starts.
+    // The rest of the feel is read once, when the page starts.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [native]);
 
   useEffect(() => {
     if (paused) lenis.current?.stop();
     else lenis.current?.start();
-  }, [paused]);
+    if (!native || !paused) return;
+    // What Lenis does to the page while it is stopped (lenis.css), for a page without it.
+    document.documentElement.classList.add("overflow-clip");
+    return () => document.documentElement.classList.remove("overflow-clip");
+  }, [paused, native]);
 }

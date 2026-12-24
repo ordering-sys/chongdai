@@ -114,9 +114,10 @@ export type DesignManifest = {
   /**
    * How the guest page's smooth scroll feels (Lenis, wheel and trackpad): `lerp` is how much of
    * the way it moves each frame (lower glides longer; the app's default is 0.085), `wheelMultiplier`
-   * scales each wheel step (default 0.9). Unset: the app's feel.
+   * scales each wheel step (default 0.9). Unset: the app's feel. `native: true` leaves scrolling to
+   * the browser: no Lenis at all, and the other two are ignored.
    */
-  scroll?: { lerp?: number; wheelMultiplier?: number };
+  scroll?: { lerp?: number; wheelMultiplier?: number; native?: boolean };
   /**
    * The Basic plan's still "tap to open" cover in this design's own artwork. `Frame` replaces
    * the plain rounded border; `Content` replaces the words in the middle (heading, names, "tap to open").
