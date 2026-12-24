@@ -3,12 +3,11 @@ import { Dahlia, Leaf } from "./art";
 import { serif } from "./fonts";
 import { CloseIcon } from "./icons";
 
-/** The guest book's cloth spine and a golden leaf kept between its pages (Sheet.css is the paper itself). The panel sits outside the page, so it is handed the design's serif here. */
+/** A golden leaf kept between the guest book's pages (Sheet.css is the paper itself, with its cloth spine). The panel sits outside the page, so it is handed the design's serif here. */
 export function AsSheetDecor() {
   return (
     <>
       <style>{`[data-design="autumn-serenade"]{--as-serif:${serif.family}}`}</style>
-      <span aria-hidden className="as-sheet-spine" />
       <Leaf kind="gold" className="as-sheet-leaf" />
     </>
   );
