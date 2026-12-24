@@ -4,7 +4,8 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE, Stagger, StaggerItem } from "@/components/motion/Motion";
 import { ButtonLink } from "@/components/ui/Button";
-import { CheckIcon, ChevronRightIcon, EyeIcon } from "@/components/ui/Icons";
+import { ChevronRightIcon, EyeIcon } from "@/components/ui/Icons";
+import { GiltCheck } from "./GiltIcons";
 import { TemplateThumb } from "@/modules/designs/shared/TemplateThumb";
 import { MockQr } from "@/components/invitation/MockQr";
 import { SampleBody } from "./SampleBody";
@@ -181,7 +182,7 @@ function MobilePay() {
       <ul className="flex w-full flex-col gap-2">
         {c.payPoints.map((p) => (
           <li key={p} className="flex gap-2 text-sm">
-            <CheckIcon size={18} className="mt-0.5 shrink-0 text-jade-ink" />
+            <GiltCheck size={18} className="mt-0.5" />
             <span>{p}</span>
           </li>
         ))}

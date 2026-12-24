@@ -7,7 +7,8 @@ import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { EASE, Reveal, SPRING } from "@/components/motion/Motion";
 import { ButtonLink, Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { CheckIcon, EyeIcon, PauseIcon, PlayIcon } from "@/components/ui/Icons";
+import { CheckIcon, EyeIcon, PauseIcon, PlayIcon, QrIcon } from "@/components/ui/Icons";
+import { GiltCheck, MessengerGlyph, TelegramGlyph } from "./GiltIcons";
 import { TemplateThumb } from "@/modules/designs/shared/TemplateThumb";
 import { useSmoothScrollIn } from "@/components/motion/useSmoothScrollIn";
 import { MockQr } from "@/components/invitation/MockQr";
@@ -155,7 +156,7 @@ export function HowItWorks() {
                       <span
                         className={cn(
                           "relative z-2 flex size-10 shrink-0 items-center justify-center rounded-full font-bold transition-colors",
-                          i < step ? "bg-jade text-white" : on ? "bg-maroon text-white" : "bg-sand text-maroon",
+                          i < step ? "bg-gold text-maroon-dark" : on ? "bg-maroon text-white" : "bg-sand text-maroon",
                         )}
                       >
                         {i < step ? <CheckIcon size={18} /> : formatNumber(i + 1, lang)}
@@ -180,9 +181,9 @@ export function HowItWorks() {
                         <span className="text-[13px] text-muted">{s.time}</span>
                       </span>
                       <span className={cn("relative text-[17px] leading-[1.7] font-bold", on ? "text-maroon" : "text-charcoal")}>{s.title}</span>
-                      {/* Progress: full jade once done, filling maroon while autoplay runs on this step. */}
+                      {/* Progress: full gold once done, filling maroon while autoplay runs on this step. */}
                       <span aria-hidden className="relative block h-[3px] overflow-hidden rounded-full bg-line-strong">
-                        {i < step && <span className="block size-full bg-jade" />}
+                        {i < step && <span className="block size-full bg-gold" />}
                         {on && (
                           <motion.span
                             className="block size-full origin-left bg-maroon"
@@ -273,7 +274,7 @@ export function HowItWorks() {
                       c.fromPrice.replace("{usd}", basicPrice.usd).replace("{riel}", basicPrice.riel),
                     ].map((item) => (
                       <li key={item} className="flex items-center gap-1.5">
-                        <CheckIcon size={14} className="shrink-0 text-jade-ink" />
+                        <GiltCheck size={16} />
                         {item}
                       </li>
                     ))}
@@ -493,7 +494,7 @@ function PanelPay() {
       <ul className="flex max-w-[300px] flex-col gap-3">
         {c.payPoints.map((p) => (
           <li key={p} className="flex gap-2.5">
-            <CheckIcon size={20} className="mt-[3px] shrink-0 text-jade-ink" />
+            <GiltCheck size={20} className="mt-[3px]" />
             <span>{p}</span>
           </li>
         ))}
@@ -501,6 +502,12 @@ function PanelPay() {
     </div>
   );
 }
+
+const SHARE_TARGETS = [
+  { label: "Telegram", Glyph: TelegramGlyph },
+  { label: "Messenger", Glyph: MessengerGlyph },
+  { label: "QR", Glyph: QrIcon },
+] as const;
 
 function PanelShare() {
   const c = useContent(landingContent).how;
@@ -516,10 +523,14 @@ function PanelShare() {
     <div className="flex flex-wrap gap-6">
       <div className="flex flex-[1_1_260px] flex-col gap-3">
         <div className="rounded-card bg-sand-light px-3.5 py-3 font-semibold">chongdai.com/i/{inv.slug}</div>
-        <div className="flex flex-wrap gap-2 text-[13px] font-semibold text-white">
-          <span className="rounded-full bg-telegram px-3.5 py-2">Telegram</span>
-          <span className="rounded-full bg-messenger px-3.5 py-2">Messenger</span>
-          <span className="rounded-full bg-charcoal px-3.5 py-2">QR</span>
+        {/* Where the link goes, as maroon pills with each app's mark in gold. */}
+        <div className="flex flex-wrap gap-2 text-[13px] font-semibold text-ivory">
+          {SHARE_TARGETS.map(({ label, Glyph }) => (
+            <span key={label} className="inline-flex items-center gap-1.5 rounded-full bg-maroon py-2 pr-3.5 pl-3">
+              <Glyph size={15} className="text-gold-light" />
+              {label}
+            </span>
+          ))}
         </div>
         <div className="grid grid-cols-2 gap-2.5">
           {stats.map((st) => (

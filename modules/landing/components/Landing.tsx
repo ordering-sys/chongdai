@@ -11,8 +11,9 @@ import { Logo } from "@/components/ui/Header";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import { Badge } from "@/components/ui/Badge";
 import {
-  ArrowUpIcon, CheckIcon, ChevronRightIcon, ClockIcon, CloseIcon, FacebookIcon, GiftIcon, GridIcon, MailIcon, MenuIcon, PhoneIcon, PinIcon, PlusIcon, MessengerIcon, SendIcon, TelegramIcon, UserIcon,
+  ArrowUpIcon, ChevronRightIcon, CloseIcon, FacebookIcon, GridIcon, MailIcon, MenuIcon, PhoneIcon, PinIcon, PlusIcon, SendIcon, UserIcon,
 } from "@/components/ui/Icons";
+import { GiftBoxIcon, GiltCheck, GiltSeal, OpeningDoorsIcon, PaperPlaneFlight, ReplyEnvelopeIcon, VenuePinIcon } from "./GiltIcons";
 import { PhoneMock } from "@/modules/landing/components/PhoneMock";
 import { TemplateThumb } from "@/modules/designs/shared/TemplateThumb";
 import { cn } from "@/lib/cn";
@@ -147,7 +148,8 @@ function LandingHeader() {
             <account.Icon size={18} strokeWidth={2} />
             <span className="lg:hidden xl:inline">{account.label}</span>
           </Link>
-          <ButtonLink href={start} size="sm" className="group hidden whitespace-nowrap lg:inline-flex">
+          {/* max-lg:hidden, not hidden: the button's own inline-flex would win over a plain hidden. */}
+          <ButtonLink href={start} size="sm" className="group whitespace-nowrap max-lg:hidden">
             <span className="flex size-5 items-center justify-center rounded-full bg-white/20">
               <PlusIcon size={13} strokeWidth={2.6} />
             </span>
@@ -296,19 +298,26 @@ function GoldRule({ center = false, className }: { center?: boolean; className?:
 }
 
 /**
- * Slow, endless bob and sway for the hero's background logos, starting after their fade-in.
- * drift (1 or -1) mirrors the sway so the two logos move out of step. Still when the
- * device asks for reduced motion.
+ * The hero's gilded paper plane on its dotted flight path, above the title: the
+ * invitation on its way to the guests. It glides in, then drifts very slightly.
+ * Still when the device asks for reduced motion.
  */
-function FloatingMark({ drift, delay, children }: { drift: 1 | -1; delay: number; children: React.ReactNode }) {
+function HeroFlight() {
   const reduce = useReducedMotion();
-  if (reduce) return <>{children}</>;
   return (
     <motion.div
-      animate={{ y: [0, -12, 0, 6, 0], x: [0, 4 * drift, 0, -3 * drift, 0], rotate: [0, 5 * drift, 0, -4 * drift, 0] }}
-      transition={{ duration: 7 + (drift > 0 ? 1.5 : 0), ease: "easeInOut", repeat: Infinity, delay }}
+      aria-hidden
+      className="pointer-events-none absolute -top-28 -left-8 -z-10 hidden w-90 lg:block"
+      initial={{ opacity: 0, x: -24, y: 10 }}
+      animate={{ opacity: 1, x: 0, y: 0 }}
+      transition={{ duration: 1.1, ease: EASE, delay: 0.6 }}
     >
-      {children}
+      <motion.div
+        animate={reduce ? undefined : { y: [0, -5, 0] }}
+        transition={{ duration: 6, ease: "easeInOut", repeat: Infinity, delay: 1.8 }}
+      >
+        <PaperPlaneFlight className="w-full" />
+      </motion.div>
     </motion.div>
   );
 }
@@ -328,29 +337,7 @@ function Hero() {
 
       <section className="relative mx-auto flex max-w-[1200px] flex-col items-center gap-6 px-5 pt-7 pb-2 lg:flex-row lg:gap-8 lg:px-6 lg:py-[72px]">
         <Stagger onMount stagger={0.12} delay={0.1} className="relative isolate min-w-0 text-center lg:flex-[1_1_480px] lg:text-left">
-          {/* Telegram and Messenger marks behind the text: where hosts send the invitation. */}
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute -top-10 -left-10 -z-10 lg:-top-20 lg:-left-24"
-            initial={{ opacity: 0, scale: 0.8, rotate: -12 }}
-            animate={{ opacity: 0.3, scale: 1, rotate: -12 }}
-            transition={{ duration: 0.9, ease: EASE, delay: 0.6 }}
-          >
-            <FloatingMark drift={-1} delay={1.5}>
-              <TelegramIcon className="size-20 lg:size-32" />
-            </FloatingMark>
-          </motion.div>
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute -right-4 -bottom-6 -z-10 lg:right-0 lg:-bottom-16"
-            initial={{ opacity: 0, scale: 0.8, rotate: 10 }}
-            animate={{ opacity: 0.3, scale: 1, rotate: 10 }}
-            transition={{ duration: 0.9, ease: EASE, delay: 0.75 }}
-          >
-            <FloatingMark drift={1} delay={2.2}>
-              <MessengerIcon className="size-[72px] lg:size-28" />
-            </FloatingMark>
-          </motion.div>
+          <HeroFlight />
           <StaggerItem
             as="h1"
             className={cn(
@@ -367,13 +354,12 @@ function Hero() {
           <StaggerItem as="p" className="mb-5 text-[15px] text-ink-soft lg:mb-7 lg:max-w-[540px] lg:text-lg">{c.sub}</StaggerItem>
           <StaggerItem className="flex flex-col gap-2.5 lg:flex-row lg:gap-3">
             <ButtonLink href={start} fullWidth className="lg:min-h-[50px] lg:w-auto lg:px-6">{create}</ButtonLink>
-            <ButtonLink href={SAMPLE_INVITE} variant="secondary" fullWidth className="lg:hidden">{c.sample}</ButtonLink>
-            <ButtonLink href={SAMPLE_INVITE} variant="secondary" className="hidden min-h-[50px] px-6 lg:inline-flex">{c.sample}</ButtonLink>
+            <ButtonLink href={SAMPLE_INVITE} variant="secondary" fullWidth className="lg:min-h-[50px] lg:w-auto lg:px-6">{c.sample}</ButtonLink>
           </StaggerItem>
           <Stagger as="ul" onMount stagger={0.1} delay={0.75} className="mt-8 hidden flex-wrap gap-6 text-sm text-ink-soft lg:flex">
             {c.trust.map((item) => (
               <StaggerItem as="li" key={item} className="flex items-center gap-2">
-                <CheckIcon size={16} className="shrink-0 text-tick" />
+                <GiltCheck size={18} />
                 {item}
               </StaggerItem>
             ))}
@@ -606,7 +592,8 @@ function Templates() {
   );
 }
 
-const guestIcons = [ClockIcon, MailIcon, PinIcon, GiftIcon];
+/** One gold seal per guest feature, in the order of `guests.features`: opening, reply, map, gift. */
+const guestIcons = [OpeningDoorsIcon, ReplyEnvelopeIcon, VenuePinIcon, GiftBoxIcon];
 
 function ForGuests() {
   const c = useContent(landingContent).guests;
@@ -632,8 +619,8 @@ function ForGuests() {
                 whileHover={{ backgroundColor: "rgba(255,255,255,0.14)" }}
                 className="group rounded-[14px] border border-gold/50 bg-white/8 p-3.5 lg:p-[18px]"
               >
-                <Icon size={24} className="text-gold-light" />
-                <div className="mt-2 font-bold">{f.title}</div>
+                <GiltSeal size={44}><Icon size={24} /></GiltSeal>
+                <div className="mt-3 font-bold">{f.title}</div>
                 <div className="text-[13px] opacity-85 lg:text-sm">{f.sub}</div>
               </StaggerItem>
             );
@@ -666,7 +653,7 @@ function Pricing() {
         >
           <PlanHeader name={t.tier.basic} tagline={c.basicTagline} price={basic} once={c.once} taglineClass="text-muted" priceClass="text-maroon" />
           <div aria-hidden className="my-5 h-px bg-line" />
-          <Checklist items={[c.photos.basic, c.rsvps.basic, ...c.shared, c.online.basic]} tick="jade" />
+          <Checklist items={[c.photos.basic, c.rsvps.basic, ...c.shared, c.online.basic]} tick="soft" />
           <div className="mt-auto pt-6">
             <ButtonLink href={start} variant="secondary" fullWidth>{c.startBasic}</ButtonLink>
           </div>
@@ -685,9 +672,9 @@ function Pricing() {
             <PlanHeader name={t.tier.premium} tagline={c.premiumTagline} price={premium} once={c.once} taglineClass="pr-28 text-ivory/75" priceClass="text-gold-light" />
             <div aria-hidden className="my-5 h-px bg-ivory/15" />
             {/* One summary row instead of repeating Basic's list, then what Premium adds. */}
-            <Checklist items={[c.everythingBasic]} tick="soft" strong />
+            <Checklist items={[c.everythingBasic]} tick="glass" strong />
             <p className="mt-5 mb-2.5 text-xs font-semibold text-gold-light">{c.plus}</p>
-            <Checklist items={[c.photos.premium, c.rsvps.premium, ...c.extras, c.online.premium]} tick="gold" strong />
+            <Checklist items={[c.photos.premium, c.rsvps.premium, ...c.extras, c.online.premium]} tick="gilt" strong />
             <div className="mt-auto pt-6">
               <ButtonLink href={start} variant="gold" fullWidth>{c.startPremium}</ButtonLink>
             </div>
@@ -707,9 +694,9 @@ function Pricing() {
             </div>
           </div>
           <div aria-hidden className="my-5 h-px bg-line-strong" />
-          <Checklist items={[c.custom.everything]} tick="jade" strong />
+          <Checklist items={[c.custom.everything]} tick="soft" strong />
           <p className="mt-5 mb-2.5 text-xs font-semibold text-gold-ink">{c.plus}</p>
-          <Checklist items={c.custom.items} tick="jade" />
+          <Checklist items={c.custom.items} tick="soft" />
           {!isPlaceholder(COMPANY.email) && (
             <div className="mt-auto pt-6">
               <ButtonLink href={contactHref} variant="secondary" fullWidth>
@@ -725,7 +712,7 @@ function Pricing() {
       <Reveal as="ul" className="mt-6 flex flex-col items-center gap-2 text-sm text-ink-soft lg:mt-8 lg:flex-row lg:flex-wrap lg:justify-center lg:gap-x-8">
         {c.trust.map((item) => (
           <li key={item} className="flex items-center gap-2">
-            <CheckIcon size={16} className="shrink-0 text-tick" />
+            <GiltCheck size={18} />
             {item}
           </li>
         ))}
@@ -754,23 +741,16 @@ function PlanHeader({
   );
 }
 
-/** Benefit list with a round tick per line: jade (Basic), soft gold or solid gold (Premium). */
-function Checklist({ items, tick, strong }: { items: string[]; tick: "jade" | "soft" | "gold"; strong?: boolean }) {
+/**
+ * Benefit list with a gold tick per line: pale gold (Basic, Custom), a gold seal
+ * (what Premium adds) or translucent (Premium's "everything in Basic" row, on maroon).
+ */
+function Checklist({ items, tick, strong }: { items: string[]; tick: "soft" | "gilt" | "glass"; strong?: boolean }) {
   return (
     <ul className="flex flex-col gap-2.5">
       {items.map((label) => (
         <li key={label} className={cn("flex items-center gap-2.5 text-sm", strong && "font-semibold")}>
-          <span
-            aria-hidden
-            className={cn(
-              "flex size-5 shrink-0 items-center justify-center rounded-full",
-              tick === "jade" && "bg-jade-soft text-jade-ink",
-              tick === "soft" && "bg-white/15 text-gold-light",
-              tick === "gold" && "bg-gold text-charcoal",
-            )}
-          >
-            <CheckIcon size={12} />
-          </span>
+          <GiltCheck size={20} tone={tick} />
           {label}
         </li>
       ))}
@@ -804,14 +784,17 @@ function Faq() {
                 )}
               >
                 <span>{item.q}</span>
-                {/* The plus rotates into an × when open. */}
+                {/* A pale gold disc with a plus that turns into a maroon × when open. */}
                 <motion.span
                   aria-hidden
                   animate={{ rotate: isOpen ? 45 : 0 }}
                   transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                  className="text-lg text-maroon lg:text-[22px]"
+                  className={cn(
+                    "flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-300",
+                    isOpen ? "bg-maroon text-ivory" : "bg-gold-soft text-gold-ink",
+                  )}
                 >
-                  +
+                  <PlusIcon size={16} strokeWidth={2.4} />
                 </motion.span>
               </button>
               <AnimatePresence initial={false}>
@@ -874,7 +857,7 @@ function Footer() {
   const heading = "mb-2 text-xs font-semibold text-gold";
 
   return (
-    <footer className="relative mt-7 bg-charcoal text-[13px] text-footer lg:mt-0 lg:text-sm">
+    <footer className="relative mt-7 bg-wine text-[13px] text-footer lg:mt-0 lg:text-sm">
       {/* Thin gold line along the top edge. */}
       <div aria-hidden className="h-px bg-linear-to-r from-transparent via-gold/60 to-transparent" />
       <div className="mx-auto max-w-[1200px] px-5 pt-8 pb-6 lg:px-6 lg:pt-14 lg:pb-8">

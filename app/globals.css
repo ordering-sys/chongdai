@@ -59,11 +59,11 @@
   /* Extra palette used only in the prototypes' small details. */
   --color-ink-soft: #4a4a4a;
   --color-gold-deep: #8a6a1f;
-  --color-footer: #e8e2d8;
-  --color-footer-muted: #a8a29a;
+  /* The landing footer: deep wine (the maroon at night) with warm ivory text. */
+  --color-wine: #2a0c12;
+  --color-footer: #efe5dc;
+  --color-footer-muted: #bfa8a1;
   --color-jade-light: #8fc1ac;
-  /* Bright green for the landing page's tick marks. */
-  --color-tick: #16a34a;
   --color-scrim: rgba(20, 12, 12, 0.55);
   /* Placeholder map on the guest invitation. */
   --color-map-land: #e8e4d8;
