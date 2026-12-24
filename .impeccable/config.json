@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "modules/designs/autumn-serenade/Sheet.css"
+        ],
+        "createdAt": "2026-12-24T16:37:50.250Z",
+        "reason": "The guest book's cloth spine: a border-image of oxblood cloth with a stitched thread, not an accent bar on a card."
+      }
+    ]
+  }
+}
