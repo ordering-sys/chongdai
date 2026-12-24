@@ -1,0 +1,130 @@
+/*
+ * Lavender Château's materials (linen paper, porcelain, enamel, limestone in the sun,
+ * dusk) and its buttons, whose upper edge has the shallow curve of the window's lintel.
+ * Deep cypress is for actions only, brass for hardware.
+ */
+/* In the components layer, so a utility on the element still wins. */
+@layer components {
+  /* A section's ground reaches as wide as the page's scenes do (`--full` in scene.css). */
+  .lc-ground { --head: 0px; --foot: 0px; position: relative; z-index: 1; isolation: isolate; color: #483653; }
+  .lc-ground::before { content: ""; position: absolute; inset: 0 calc(50% - var(--full) / 2); z-index: -1; border-radius: 50% / var(--head) var(--head) var(--foot) var(--foot); background: var(--ground-is); }
+  /* It comes up over what is before it, with the lintel's curve along its edge. */
+  .lc-over { --head: 26px; z-index: 2; margin-top: -26px; }
+  .lc-over::before { box-shadow: 0 -14px 34px -10px rgb(40 30 60 / 32%); }
+  /* It rises off the scene behind it, with the same curve below. */
+  .lc-lifts { --foot: 26px; }
+  .lc-lifts::before { box-shadow: 0 16px 34px -8px rgb(40 30 60 / 42%); }
+  .lc-paper { background: #fbf7ee url("/templates/lavender-chateau/paper-512.webp") 50% 0 / 256px; color: #483653; }
+  .lc-linen-white { --ground-is: #fcf9f2; }
+  .lc-haze { --ground-is: linear-gradient(#fcf9f2, #ece7f3 160px); }
+
+  .lc-btn { display: flex; min-height: 50px; cursor: pointer; align-items: center; justify-content: center; gap: 10px; padding: 7px 22px 6px; border-radius: 50% 50% 5px 5px / 7px 7px 5px 5px; font-size: 16px; font-weight: 600; line-height: 1.6; text-decoration: none; color: #fff; background: #28483f; box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), 0 7px 14px -7px rgb(24 40 36 / 80%); transition: background-color 0.2s ease; }
+  .lc-btn:hover { background: #1f3932; }
+  .lc-btn > svg { flex: none; }
+  .lc-btn-line { color: #28483f; background: rgb(255 254 250 / 55%); box-shadow: inset 0 0 0 1.5px #28483f; }
+  .lc-btn-line:hover { background: #fffefb; }
+  .lc-btn-dusk { color: #fcf9f2; background: rgb(26 32 58 / 45%); box-shadow: inset 0 0 0 1.5px rgb(252 249 242 / 72%); }
+  .lc-btn-dusk:hover { background: rgb(26 32 58 / 75%); }
+  .lc-btn:active { translate: 0 1px; }
+  .lc-btn:focus-visible { outline: 2.5px solid #28483f; outline-offset: 3px; }
+  .lc-btn-dusk:focus-visible { outline-color: #fff; }
+
+  /* A square control with one icon in it. */
+  .lc-key { display: inline-flex; width: 46px; height: 46px; flex: none; cursor: pointer; align-items: center; justify-content: center; border-radius: 50% 50% 5px 5px / 6px 6px 5px 5px; color: #fff; background: #28483f; transition: background-color 0.2s ease; }
+  .lc-key:hover { background: #1f3932; }
+  .lc-key[aria-disabled="true"] { cursor: default; color: rgb(40 72 63 / 55%); background: none; box-shadow: inset 0 0 0 1.5px rgb(40 72 63 / 30%); }
+  .lc-key:focus-visible { outline: 2.5px solid #28483f; outline-offset: 3px; }
+  .lc-key-dark { color: #fcf9f2; background: rgb(252 249 242 / 8%); box-shadow: inset 0 0 0 1.5px rgb(217 210 232 / 70%); }
+  .lc-key-dark:hover { background: rgb(252 249 242 / 20%); }
+  .lc-key-dark[aria-disabled="true"] { color: rgb(252 249 242 / 45%); background: none; box-shadow: inset 0 0 0 1.5px rgb(217 210 232 / 28%); }
+  .lc-key-dark:focus-visible { outline-color: #fff; }
+
+  .lc-missing { display: flex; align-items: center; justify-content: center; background: #e6e0ec; color: #6a5580; }
+}
+
+/* A photo opens full screen. A light and a dark ring together, so focus shows on any picture. */
+.lc-open-photo { position: relative; }
+.lc-open-photo:focus-visible { outline: none; }
+.lc-open-photo:focus-visible::after { content: ""; position: absolute; inset: 0; z-index: 3; border: 3px solid #fff; border-radius: inherit; box-shadow: inset 0 0 0 3px #28483f; pointer-events: none; }
+
+/* The letter's stem: pressed flat, in the margin, as tall as the margin's width allows. */
+.lc-pressed { position: absolute; top: 74px; left: clamp(8px, 2.6cqw, 14px); width: clamp(48px, 15.4cqw, 72px); aspect-ratio: 260 / 952; background: url("/templates/lavender-chateau/pressed-260.webp") 0 0 / 100% 100%; pointer-events: none; }
+.lc-pressed-small { position: absolute; background: url("/templates/lavender-chateau/pressed-260.webp") 50% 0 / contain no-repeat; pointer-events: none; }
+.lc-ray { position: relative; display: block; height: 1px; max-width: 220px; overflow: hidden; background: #796499; }
+.lc-ray > i { position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, transparent, #fffdf4 40% 60%, transparent) center / 120px 100% no-repeat; }
+
+/* The porcelain plaque with its painted line and two brass screws. */
+.lc-plaque { position: relative; min-width: 1.9em; padding: 10px clamp(24px, 7.4cqw, 34px) 6px; border-radius: 50% 50% 12px 12px / 20px 20px 12px 12px; text-align: center; color: #483653; background: linear-gradient(135deg, #fff 30%, #f1eef6 78%, #e6e1ee); box-shadow: inset 0 0 0 5px #fdfcfe, inset 0 0 0 6.5px #796499, inset 0 -3px 5px 3px rgb(72 54 83 / 9%), 0 0 0 0.5px rgb(72 54 83 / 40%), 0 10px 16px -8px rgb(72 54 83 / 55%), 0 1px 2px rgb(72 54 83 / 30%); }
+.lc-plaque::before, .lc-plaque::after { content: ""; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -3px; border-radius: 50%; background: linear-gradient(35deg, transparent 44%, #6d5530 44% 56%, transparent 56%), radial-gradient(circle at 35% 30%, #ecd7a6, #a78956 60%, #7d6238); box-shadow: 0 1px 1px rgb(72 54 83 / 45%); }
+.lc-plaque::before { left: 12px; }
+.lc-plaque::after { right: 12px; }
+
+/* The countdown's measures, in one row; two rows of two on a very narrow screen. */
+.lc-units > * + * { border-left: 1px solid rgb(121 100 153 / 38%); }
+@container (max-width: 300px) { .lc-units > :nth-child(odd) { border-left: 0; } }
+
+/* The garden path: limestone markers on a slender line of gravel. */
+.lc-path { --axis: 11px; }
+@container (min-width: 372px) { .lc-path { --axis: 113px; } }
+.lc-path-way { position: absolute; top: 14px; bottom: 74px; left: calc(var(--axis) - 1px); width: 2px; border-radius: 2px; transform-origin: 50% 0; background: linear-gradient(#d9c9a9, #d9c9a9 70%, #b9adc9); }
+.lc-marker { position: relative; display: block; width: 22px; height: 26px; border-radius: 50% 50% 3px 3px / 7px 7px 3px 3px; background: linear-gradient(115deg, #f8f0de, #dfceae 70%, #ccb890); box-shadow: 0 0 0 4px #fcf9f2, inset 0 1px 0 #fffaf0, 0 2px 3px rgb(84 64 40 / 45%); }
+.lc-path-end { display: block; width: 46px; margin: -4px 0 0 calc(var(--axis) - 20px); }
+.lc-path-end > img { width: 100%; height: auto; }
+
+/* The pin on its enamel plaque. */
+.lc-enamel { display: flex; width: 44px; height: 52px; align-items: center; justify-content: center; border-radius: 50% 50% 7px 7px / 9px 9px 7px 7px; color: #28483f; background: linear-gradient(140deg, #fff, #ebe6f1); box-shadow: inset 0 0 0 3px #fdfcfe, inset 0 0 0 4px #52746d, 0 0 0 0.5px rgb(40 72 63 / 40%), 0 4px 7px -3px rgb(40 60 55 / 55%); }
+
+/* The map. Its pin is cypress, with the latch's oval plate in it. */
+.lc-map { padding: 7px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px #d9d2e8, 0 14px 22px -14px rgb(72 54 83 / 50%); }
+.lc-map .leaflet-control-attribution { background: #fcf9f2; color: #483653; }
+.lc-map .leaflet-control-attribution a { color: #28483f; text-decoration: underline; }
+.lc-map .leaflet-marker-icon > svg { display: none; }
+.lc-map .leaflet-marker-icon::before {
+  content: "";
+  position: absolute;
+  inset: -11px -5px 1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath fill='%2328483F' stroke='%23FCF9F2' stroke-width='1.8' stroke-linejoin='round' d='M22 42C12.7 32 8 24.5 8 17a14 14 0 0 1 28 0c0 7.5-4.7 15-14 25z'/%3E%3Cellipse cx='22' cy='17' rx='5' ry='7.4' fill='%23A78956' stroke='%23E8D3A2' stroke-width='1.2'/%3E%3Ccircle cx='22' cy='17' r='1.9' fill='%235C4623'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+  filter: drop-shadow(0 3px 3px rgb(40 32 45 / 45%));
+}
+
+.lc-card { position: relative; padding: 34px 26px 28px; border-radius: 3px; box-shadow: 0 0 0 0.5px rgb(110 88 62 / 40%), inset 0 0 0 6px #fbf7ee, inset 0 0 0 7px rgb(121 100 153 / 30%), 0 20px 30px -16px rgb(72 54 83 / 55%); }
+/* The gift's linen envelope: its flap folded down over the top. */
+.lc-enclosure { position: relative; padding: 38px 26px 28px; border-radius: 4px; background: linear-gradient(174deg, #fffdf8, #f3ecdf); box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgb(110 88 62 / 45%), 0 20px 30px -16px rgb(72 54 83 / 55%); }
+
+/* The letter, lying over the lavender it was brought through: a sheet of linen paper with the lintel's curve at its head. */
+.lc-sheet { position: relative; z-index: 1; margin: 0 clamp(8px, 2.6cqw, 14px) calc(var(--ph) * 0.3); padding: 72px clamp(16px, 5cqw, 26px) 60px clamp(60px, 19.5cqw, 96px); border-radius: 50% 50% 4px 4px / 30px 30px 4px 4px; box-shadow: 0 0 0 0.5px rgb(110 88 62 / 50%), inset 0 0 0 6px #fbf7ee, inset 0 0 0 7px rgb(121 100 153 / 26%), 0 -4px 26px rgb(44 32 62 / 20%), 0 30px 60px -20px rgb(44 32 62 / 70%); }
+
+.lc-first:not([data-film]) > .lc-sheet { margin-bottom: 64px; }
+
+/* The evening: the names and the thanks go by over the dark rows. */
+.lc-closing { --len: 1.95; /* RISE + DUSK in evening.ts */ background: #1b2036; color: #fcf9f2; text-shadow: 0 1px 8px rgb(18 20 38 / 85%); }
+.lc-closing .lc-stage { background: #1b2036; }
+/* The house stands higher here, so the words have the rows to themselves. */
+.lc-closing .lc-estate { --ground: calc(var(--ph) * 0.47); --hw: min(var(--full) * 0.95, var(--ph) * 0.44); }
+.lc-closing:not([data-film]) { box-shadow: 0 0 0 100vmax #1b2036; clip-path: inset(0 -100vmax); }
+.lc-closing:not([data-film]) .lc-thanks { margin-top: calc(var(--ph) * -0.46); }
+.lc-thanks::before { content: ""; position: absolute; inset: -40px calc(50% - var(--full) / 2) 0; z-index: -1; background: linear-gradient(rgb(20 23 42 / 0%), rgb(20 23 42 / 46%) 110px); }
+.lc-thanks { position: relative; z-index: 1; padding: 0 28px calc(var(--bar) + 30px); text-align: center; }
+
+/* A few florets on the air. Each crosses the scene by itself, slowly, and only now and then. */
+.lc-drifting { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+.lc-drifting > i { position: absolute; top: -6%; left: calc(var(--n) * 21% + 4%); width: 15px; height: 13px; opacity: 0; background: url("/templates/lavender-chateau/floret-a.webp") 0 0 / contain no-repeat; }
+.lc-drifting > :nth-child(even) { width: 12px; height: 10px; background-image: url("/templates/lavender-chateau/floret-b.webp"); }
+@media (prefers-reduced-motion: no-preference) {
+  .lc-hero[data-away] .lc-drifting > i { animation: lc-float 11s linear calc(var(--n) * 1.7s) infinite; }
+}
+@keyframes lc-float { 0% { opacity: 0; translate: 0 0; rotate: 0deg; } 8% { opacity: 1; } 50% { translate: 60px 48vh; rotate: 210deg; } 88% { opacity: 1; } 100% { opacity: 0; translate: -10px 104vh; rotate: 430deg; } }
+
+/* Computers: the wall beside the column, with the light of its own window on it. */
+.lc-beyond::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(255 249 232 / 60%), rgb(255 249 232 / 0%) 45%, rgb(92 72 52 / 16%)); }
+
+/* Tablets and computers, on the page itself: what belongs together stands side by side, wider than the column. */
+@media (min-width: 900px) {
+  body:has([data-guest-controls="lavender-chateau"]) .lc-page {
+    & .lc-wide { --row: min(100vw - 96px, 940px); display: grid; width: var(--row); margin-left: calc(50% - var(--row) / 2); grid-template-columns: 1fr 1fr; align-items: center; column-gap: 64px; }
+    & .lc-wide > * { margin-top: 0; min-width: 0; }
+    & .lc-sheet { --row: min(100vw - 96px, 660px); width: var(--row); margin-left: calc(50% - var(--row) / 2); margin-right: 0; padding: 92px 64px 80px 150px; }
+    & .lc-pressed { top: 92px; left: 42px; width: 84px; }
+    & .lc-map .h-64 { height: 380px; }
+  }
+}

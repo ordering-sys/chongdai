@@ -1,0 +1,85 @@
+/*
+ * "The Shuttered Château" (Gallery.tsx). A bay is one window with room for its own open
+ * shutters, so no leaf ever reaches its neighbour. `--b` is the bay's width and `--s` one
+ * pixel of the stone surround's picture (540 x 690); everything in a bay follows from it.
+ *
+ * As written here it is still: the garden, and under it every window standing open. While
+ * the film runs (`data-film` on the section) walk.ts places the bays on one long wall and
+ * moves the camera; those rules are at the end.
+ */
+.lc-gallery { color: #483653; }
+.lc-gallery .lc-stage { background: #dfe6ec; }
+.lc-gallery-title { position: absolute; top: calc(var(--ph) * 0.085); right: 0; left: 0; z-index: 2; padding: 0 28px; text-align: center; text-shadow: 0 0 18px rgb(255 252 246 / 90%), 0 0 5px rgb(255 252 246 / 80%); }
+
+.lc-wall { --s: calc(var(--b) / 540); }
+.lc-face { background: #e2d2b3 url("/templates/lavender-chateau/wall-out-800.webp") 50% 0 / max(400px, calc(var(--b) * 1.3)); }
+.lc-cornice { height: calc(var(--b) * 0.2); background: url("/templates/lavender-chateau/cornice-720.webp") 50% 0 / auto 100%; filter: drop-shadow(0 7px 7px rgb(84 60 34 / 45%)); }
+
+.lc-bay { position: relative; width: var(--b); height: calc(var(--b) * 1.39); }
+.lc-bay > span { position: absolute; display: block; }
+/* The print reaches a little under the stone on every side. It never moves. */
+.lc-print { top: calc(var(--s) * 70); left: calc(var(--s) * 84); width: calc(var(--s) * 372); height: calc(var(--s) * 543); overflow: hidden; background: #e6e0ec; }
+.lc-print > :first-child { transform-origin: 50% 40%; }
+.lc-print::after { content: ""; position: absolute; inset: 0; box-shadow: inset calc(var(--s) * 20) calc(var(--s) * 34) calc(var(--s) * 34) rgb(62 44 40 / 42%); pointer-events: none; }
+.lc-surround { inset: 0 0 auto; height: calc(var(--s) * 690); background: url("/templates/lavender-chateau/bay-540.webp") 0 0 / 100% 100%; filter: drop-shadow(1px 3px 3px rgb(84 60 34 / 35%)); }
+
+/* The shutters hang on the outer edges of the opening and swing towards the guest. */
+.lc-shutter { top: calc(var(--s) * 49); width: calc(var(--s) * 206); height: calc(var(--s) * 576); background-size: 100% 100%; filter: brightness(0.86); }
+.lc-shutter[data-side="left"] { left: calc(var(--s) * 64.5); background-image: url("/templates/lavender-chateau/shutter-l.webp"); transform-origin: 10% 50%; transform: perspective(calc(var(--b) * 3.4)) rotateY(-114deg); }
+.lc-shutter[data-side="right"] { left: calc(var(--s) * 269.5); background-image: url("/templates/lavender-chateau/shutter-r.webp"); transform-origin: 90% 50%; transform: perspective(calc(var(--b) * 3.4)) rotateY(114deg); }
+/* Their shade on the print, which goes with them. */
+.lc-cast { position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, rgb(40 30 44 / 72%), rgb(40 30 44 / 50%) 50%, rgb(40 30 44 / 72%)); }
+
+/* The window's number, on enamel, under its sill. */
+.lc-number { bottom: 2px; left: 50%; min-width: 2.3em; translate: -50%; padding: 0 0.55em; border-radius: 50% 50% 6px 6px / 6px 6px 6px 6px; text-align: center; font-size: clamp(15px, calc(var(--b) * 0.062), 24px); font-weight: 600; line-height: 1.7; color: #28483f; background: linear-gradient(140deg, #fff, #ebe6f1); box-shadow: inset 0 0 0 2px #fdfcfe, inset 0 0 0 3px #52746d, 0 2px 3px rgb(62 44 30 / 45%); }
+.lc-number > span { display: block; }
+[data-one] .lc-number { display: none; }
+
+.lc-press { position: absolute; inset: calc(var(--s) * 20) calc(var(--s) * 24) 0; cursor: zoom-in; touch-action: manipulation; border-radius: 6px; scroll-margin: 72px 0 calc(var(--bar) + 20px); }
+.lc-press:focus-visible { outline: 3px solid #28483f; outline-offset: -1px; box-shadow: 0 0 0 5px #fcf9f2; }
+
+/* Which photo the camera is at, and the way to all of them: linen paper, clear of the tab bar. */
+.lc-caption { display: flex; width: fit-content; align-items: center; gap: 6px; margin: 0 auto; padding: 5px 6px 5px 10px; border-radius: 50% 50% 7px 7px / 8px 8px 7px 7px; background: rgb(252 249 242 / 94%); box-shadow: 0 0 0 0.5px rgb(110 88 62 / 45%), 0 10px 22px -10px rgb(52 38 40 / 60%); }
+.lc-caption > .lc-btn { min-height: 44px; padding: 5px 16px 4px; font-size: 15px; }
+.lc-caption:empty { display: none; }
+
+.lc-index { width: min(100vw - 24px, 560px); max-width: none; max-height: min(84dvh, 780px); margin: auto; overflow-y: auto; overscroll-behavior: contain; padding: 0; border: 0; border-radius: 6px; box-shadow: 0 0 0 1px #d9cdb8, 0 30px 70px rgb(35 29 46 / 55%); scrollbar-width: thin; scrollbar-color: #796499 transparent; }
+.lc-index::backdrop { background: rgb(35 29 46 / 72%); }
+.lc-small { display: block; width: 100%; cursor: pointer; padding: 5px 5px 0; border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px #d9d2e8; font-size: 15px; line-height: 1.8; }
+.lc-small:hover { background: #f2eef7; }
+.lc-small[aria-current] { font-weight: 600; color: #fff; background: #6a5580; box-shadow: 0 0 0 2px #6a5580; }
+.lc-small:focus-visible { outline: 2.5px solid #28483f; outline-offset: 4px; }
+
+/* --- Standing still --- */
+.lc-gallery:not([data-film]) {
+  & .lc-stage { height: auto; background: #dccba9; }
+  & .lc-estate { position: relative; height: calc(var(--ph) * 0.72); }
+  & .lc-wall { --b: min(50cqw - 6px, 232px); position: relative; padding: 0 0 26px; }
+  & .lc-face { position: absolute; inset: 0; }
+  & .lc-roof, & .lc-foot { display: none; }
+  & .lc-cornice { position: relative; display: block; }
+  & .lc-facade { position: relative; display: grid; grid-template-columns: repeat(2, var(--b)); justify-content: center; row-gap: 14px; padding: 16px 0 8px; }
+  & .lc-facade > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; }
+  & .lc-caption { position: relative; margin-bottom: 26px; margin-top: -10px; }
+}
+.lc-gallery[data-one]:not([data-film]) .lc-wall { --b: min(88cqw, 420px); & .lc-facade { grid-template-columns: var(--b); } }
+
+/* --- The film --- */
+.lc-gallery[data-film] {
+  & .lc-front { position: absolute; top: calc((var(--ph) + var(--tall)) * var(--front, 1)); }
+  & .lc-wall { position: absolute; top: 0; left: 0; z-index: 1; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+  & :is(.lc-face, .lc-roof, .lc-cornice, .lc-foot) { position: absolute; left: var(--from); width: var(--across); }
+  & .lc-face { top: var(--up); height: calc(var(--down) - var(--up) + var(--b) * 0.4); }
+  & .lc-cornice { top: var(--up); }
+  & .lc-roof { top: calc(var(--up) - var(--beyond)); height: calc(var(--beyond) + 6px); background: linear-gradient(rgb(255 246 230 / 30%), rgb(60 30 24 / 12%)), url("/templates/lavender-chateau/roof.webp") 50% 100% / calc(var(--b) * 1.1); }
+  /* The lavender at the foot of the wall: the same rows as in the garden, close by. */
+  & .lc-foot { top: calc(var(--down) - var(--b) * 0.16); z-index: 2; height: var(--beyond); background: url("/templates/lavender-chateau/field-1200.webp") 50% 0 / max(100%, calc(var(--b) * 6)) auto no-repeat; }
+  & .lc-bay { position: absolute; }
+  /* Even while the wall is hidden behind the garden, the Tab key and a screen reader find its windows. */
+  & .lc-press { visibility: visible; }
+  /* With one photo there is nothing to count, but its place still tells how low the windows may go. */
+  & .lc-caption:empty { display: flex; visibility: hidden; }
+  & .lc-caption { position: absolute; bottom: calc(var(--bar) + var(--tall) + 14px); left: 50%; z-index: 3; translate: -50%; white-space: nowrap; }
+}
+/* A phone on its side: the height is for the windows, so the count goes to the corner. */
+@media (max-height: 520px) { .lc-gallery[data-film] .lc-caption { right: 10px; bottom: calc(var(--bar) + var(--tall) + 8px); left: auto; translate: none; } }

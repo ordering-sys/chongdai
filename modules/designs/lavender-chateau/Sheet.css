@@ -1,0 +1,105 @@
+/*
+ * Lavender Château's reply and gift sheets: the linen card from the page, now open, with a
+ * sprig pressed in its corner and cypress for whatever is chosen or done. The shared
+ * sheets are drawn in the light tone; this restyles them (the panel carries
+ * data-design="lavender-chateau").
+ */
+[data-design="lavender-chateau"] {
+  --sheet-scroll: #796499;
+  --side: 20px; /* the panel's own side padding */
+  border-radius: 50% 50% 0 0 / 14px 14px 0 0;
+  color: #483653;
+  background: #fbf7ee url("/templates/lavender-chateau/paper-512.webp") 50% 0 / 256px;
+  box-shadow: 0 0 0 1px #d9cdb8, 0 -18px 50px rgb(45 34 56 / 45%);
+  /* As a dialog its box ends at the panel, which would cut a soft shadow into hard bands. */
+  @media (min-width: 640px) { --side: 24px; border-radius: 6px; box-shadow: inset 0 0 0 1px #d9cdb8; }
+
+  & [data-sheet-handle] { background: #b9adc9; }
+
+  /* The title and the close button, over one plum hairline. */
+  & > div:has(> [data-sheet-close]) { position: relative; min-height: 74px; margin: -8px 0 20px; padding: 0 0 12px; border-bottom: 1px solid rgb(121 100 153 / 45%); }
+  & .lc-sheet-sprig { top: 14px; right: calc(var(--side) + 62px); width: 24px; height: 78px; }
+  @media (max-width: 359px) { & .lc-sheet-sprig { display: none; } }
+
+  & h2 { font-family: var(--lc-serif, var(--font-serif)); font-size: 28px; font-weight: 400; line-height: 1.16; color: #483653; }
+  & h2:lang(km) { font-family: var(--font-moul); font-size: clamp(14px, 4.1vw, 18px); line-height: 1.95; }
+  & .font-serif { font-family: var(--lc-serif, var(--font-serif)); font-style: normal; font-size: 22px; }
+
+  & [data-sheet-close] { border-radius: 50% 50% 5px 5px / 6px 6px 5px 5px; background: rgb(255 254 250 / 70%); box-shadow: inset 0 0 0 1.5px #28483f; color: #28483f; }
+  & button:focus-visible, & input:focus-visible, & textarea:focus-visible { outline: 2.5px solid #28483f; outline-offset: 2px; }
+  /* A sheet taller than the screen takes the keyboard's focus itself, so that the arrow keys scroll it. */
+  &:focus-visible { outline: 2.5px solid #28483f; outline-offset: -2.5px; }
+
+  & label, & .text-ink-soft, & .text-charcoal { color: #483653; }
+  & label { font-size: 15px; line-height: 1.8; }
+  & .text-muted { color: #655571; }
+  /* The shared marks, in the line of this page's own icons. */
+  & button svg { stroke-width: 1.7; }
+
+  /* The number stepper folds away inside a clipped box: keep its bottom edge clear of the cut. */
+  & form .overflow-hidden > div { gap: 14px; padding-bottom: 2px; }
+  & input, & textarea { border: 1.5px solid #8b7c9c; border-radius: 5px; background: #fffefb; color: #483653; font-size: 16px; }
+  & input::placeholder, & textarea::placeholder { color: #74667f; }
+  & input:focus, & textarea:focus { border-color: #28483f; box-shadow: 0 0 0 3px rgb(40 72 63 / 20%); }
+
+  /* What went wrong, in words and with a mark. */
+  & input[aria-invalid="true"] { border-color: #972f33; }
+  & p[id$="-err"], & [role="alert"] {
+    display: flex; align-items: flex-start; gap: 8px; font-size: 14.5px; font-weight: 600; line-height: 1.75; color: #8c272c;
+    &::before { content: ""; width: 20px; height: 20px; flex: none; margin-top: 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238C272C' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 19.8V7c4.6-2.6 10.4-2.6 15 0v12.8zM12 8.6v5M12 16.300v.4'/%3E%3C/svg%3E") center / contain no-repeat; }
+  }
+  & [role="alert"] { border-radius: 5px; background: #f9e9e9; box-shadow: inset 0 0 0 1px #cf9094; }
+  & .bg-gold-soft { border-radius: 5px; background: #ebe5f2; color: #483653; }
+
+  /* Coming or not, and how many. A chosen answer is filled, not only outlined. */
+  & [role="group"] > button { border-color: #a99dba; border-radius: 5px; background: #fffefb; color: #483653; }
+  & [role="group"] > button[aria-pressed="true"] { border-color: #28483f; background: #28483f; color: #fff; }
+  & [role="group"] > button[aria-pressed="true"] * { color: inherit; }
+  & .text-maroon { color: #28483f; }
+
+  & .bg-maroon, & button[type="submit"] { border-radius: 50% 50% 5px 5px / 7px 7px 5px 5px; background: #28483f; color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), 0 7px 14px -7px rgb(24 40 36 / 80%); }
+  @media (hover: hover) { & .bg-maroon:hover, & button[type="submit"]:hover { background: #1f3932; } }
+  & .border-maroon { border-color: #28483f; border-radius: 50% 50% 5px 5px / 7px 7px 5px 5px; background: rgb(255 254 250 / 55%); color: #28483f; }
+  & .bg-gold { background: transparent; color: #28483f; text-decoration: underline; text-underline-offset: 5px; }
+
+  /* The gift KHQR's card: plain white, square, unscaled and still, with no tint, grain or shadow near the code. It is
+     positioned so that it always lies over the border and the stem (LcGiftQrFrame), which are drawn first. */
+  & .bg-ivory.p-3 { position: relative; padding: 18px; border-radius: 0; background: #fff; box-shadow: none; }
+  & div:has(> .lc-qr-frame) { margin-block: 22px 30px; }
+  & .lc-qr-frame { position: absolute; inset: -14px; pointer-events: none; }
+  & .lc-qr-border { position: absolute; inset: 0; border: 1.5px solid #6a5580; border-radius: 2px; background: #fff; box-shadow: 0 14px 18px -12px rgb(72 54 83 / 50%); }
+  /* The stem stands outside the border, at its right; its box ends inside the sheet, so the sheet never scrolls sideways. A narrow phone has no room for it. */
+  & .lc-qr-stem { position: absolute; bottom: 0; left: calc(100% + 1px); width: 38px; height: 92%; background: url("/templates/lavender-chateau/sprig-300.webp") 50% 100% / contain no-repeat; }
+  @media (max-width: 379px) { & .lc-qr-stem { display: none; } }
+  & .bg-ivory:not(.p-3) { border-radius: 5px; background: #ebe5f2; color: #483653; }
+
+  /* Save and copy stand side by side; a phone too narrow for both stacks them. */
+  & [data-gift-details] {
+    display: flex; width: 100%; flex-flow: row wrap; justify-content: center; gap: 10px;
+    & > * { flex: 1 0 100%; }
+    & > p { font-size: 14px; line-height: 1.75; }
+    & > button { width: auto; flex: 1 1 140px; padding-inline: 12px; white-space: nowrap; }
+  }
+  /* Wide screens: the QR at a size that scans easily, the words and buttons beside it, and nothing to scroll. */
+  @media (min-width: 760px) {
+    & div:has(> [data-gift-details]) { flex-direction: row; align-items: flex-start; gap: 62px; padding: 0 12px 8px; }
+    & div:has(> [data-gift-details]) > :first-child { flex: none; margin: 22px 12px 28px 18px; }
+    & div:has(> [data-gift-details]) img[class*="max-h"] { width: 264px; max-height: clamp(200px, 85dvh - 220px, 400px); }
+    & [data-gift-details] { width: auto; min-width: 0; flex: 1; flex-flow: column nowrap; align-self: center; gap: 12px; }
+    & [data-gift-details] > *, & [data-gift-details] > button { flex: none; }
+  }
+
+  /* Sent: the sprig lies on the card and a small linen tie settles round its stems (drawn over the shared badge, which keeps its place). */
+  &:has([role="status"] .size-\[84px\]) {
+    & .lc-sheet-sprig { display: none; }
+    & > div:has(> [data-sheet-close]) { min-height: 0; margin-bottom: 0; border: 0; }
+  }
+  & [role="status"] > svg { display: none; }
+  & [role="status"] .size-\[84px\] { position: relative; width: 120px; height: 190px; margin-bottom: 10px; border-radius: 0; background: url("/templates/lavender-chateau/sprig-300.webp") 50% 0 / contain no-repeat; box-shadow: none; }
+  & [role="status"] .size-\[84px\] > svg { position: absolute; top: 118px; left: 38px; width: 42px; height: 85px; background: url("/templates/lavender-chateau/tie-220.webp") 0 0 / 100% 100%; filter: drop-shadow(1px 2px 1.5px rgb(72 54 83 / 45%)); transform-origin: 50% 20%; animation: lc-tie 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both; & > * { display: none; } }
+}
+@keyframes lc-tie { from { opacity: 0; translate: 0 -16px; rotate: -8deg; scale: 1.18; } to { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { [data-design="lavender-chateau"] [role="status"] .size-\[84px\] > svg { animation: none; } }
+
+/* The gift sheet is wider than the reply sheet where there is room for two columns. */
+@media (min-width: 760px) { dialog:has(> [data-design="lavender-chateau"] [data-gift-details]) { max-width: 760px; } }
