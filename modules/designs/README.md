@@ -61,6 +61,7 @@ The pages are listed in `layouts.tsx`, apart from `registry.ts`, so screens that
 2. Edit `index.ts` (id, name, `eventTypes`), `Layout.tsx` and `Thumb.tsx`. Put images in `public/templates/lotus-garden/`.
 3. Add `"lotus-garden"` to `TEMPLATE_LAYOUTS` in `lib/mock-data.ts`, then add the design to `registry.ts` and `layouts.tsx`. TypeScript fails until all three agree.
 4. Add a template that uses it: a migration in `supabase/migrations/` inserting the row with `theme.layout = "lotus-garden"`, and the same row in `templates` in `lib/mock-data.ts`.
+   The planned Premium designs already have their rows (`20261223120000_template_collection.sql`), so they need no insert: use the same ids in `lib/mock-data.ts` (`velvet`, `parisian`, `moonlit`, `crystal`, `autumn`, `celestial`, `silk-stone`, `lavender`, `pearl`, `emerald`, `scarlet`, `harvest`, each with an `-engagement` twin). If the finished design changes a name or colour, `update` those rows in a new migration; an insert with `on conflict do nothing` would change nothing.
 5. Add it to the table above.
 
 ## Add an event type

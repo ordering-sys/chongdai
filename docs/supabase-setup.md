@@ -60,6 +60,7 @@ The migrations create:
 | `20261201100000_invitations_song_urls.sql` | Moves invitations saved with an old song url (`/music/<id>.mp3` or a YouTube link) to the current `music_tracks` url. Apply after the song urls point at the `songs` bucket. |
 | `20261125090000_gift_ledger.sql` | `plans.gift_ledger` and `gift_entries` (the host's gift ledger, Premium, owner-only RLS, read-only after the online period), and adds the ledger to the retention purge |
 | `20261203090000_plan_prices.sql` | New plan prices: Basic 900 cents / 36,000 riel, Premium 2,500 cents / 100,000 riel (upgrade 1,600 / 64,000) |
+| `20261223120000_template_collection.sql` | Rows for the 15 designs of the Premium collection, wedding and engagement (30 rows). Also fills in the design (`theme.layout`) of the older templates where it is missing, for databases that skipped the `template_layout` migrations. Can run more than once; don't run a `template_layout` file by hand after it. A design appears in the app only when it is added to `lib/mock-data.ts`. |
 | `20261223130000_basic_price_10.sql` | Raises Basic from $9 to $10 (1,000 cents / 40,000 riel; upgrade 1,500 / 60,000). Leaves any other price alone, so it never undoes one set in the admin console. |
 
 Optional: regenerate the TypeScript types once linked:
