@@ -1,0 +1,211 @@
+/*
+ * The courtyard, and "The Sliding Walls" that open on it.
+ *
+ * The courtyard is one scene of 1080 x 1920 units (`--u` is one), made of separate
+ * layers that each know their place on it (`--x`, `--y`, `--w`). It is the page's own
+ * first section and lies behind the two marble walls, which are the doors' panels
+ * (Walls.tsx). So the portrait the walls uncover is the real one: the arch never moves,
+ * nothing is swapped at the end, and the crop is the same before and after.
+ *
+ * With no walls on screen (previews, after the opening) the plain rules apply. While
+ * they are up (`.ss-cue` inside the doors), `data-state` on the section is "closed",
+ * then "open" on the tap, which plays the sequence once and ends on the plain rules.
+ *
+ * Time line, 2.3 s (Doors.tsx; GuestShell removes the doors at 2.34 s):
+ * 0-.25 light catches the bronze pull and its shadow draws in ·
+ * .25-.65 the walls part by a hair and daylight runs along the seam, the words leave ·
+ * .65-1.65 both walls glide into the jambs, and the long shadow travels over the arch ·
+ * 1.65-2.3 light crosses the silk, the portrait settles, the names come as whole lines.
+ */
+
+.ss-geo { --pw: 100cqw; --ph: max(100cqh / var(--sn-zoom, 1), 500px); } /* a preview frame's size (divided back by the zoom of the editor's side preview); on the guest page, the column and the window's height (100svh) */
+.ss-geo-doors { --pw: min(100vw, 480px); --ph: 100svh; } /* the doors are a fixed box, not a container */
+.ss-geo, .ss-geo-doors {
+  /* As tall as the window, but never so large that the silk and the flower leave the column. */
+  --sw: min(max(var(--pw), var(--ph) * 0.5625), var(--pw) * 1.218);
+  --u: calc(var(--sw) / 1080);
+  /* The threshold in front of the walls' track. Once the page is open the tab bar stands on it. */
+  --step: calc(64px + max(8px, env(safe-area-inset-bottom)));
+  --jamb: clamp(9px, var(--pw) * 0.03, 14px);
+  /* A short screen gives up blank wall above the arch before the words lose any room. */
+  --lift: clamp(0px, var(--u) * 1117 - var(--ph) + 236px, var(--u) * 112);
+  --pull: clamp(42px, var(--ph) * 0.071, 68px);
+}
+.ss-geo-card { --ph: 100cqh; --step: calc(var(--ph) * 0.045); --jamb: calc(var(--pw) * 0.03); --pull: calc(var(--ph) * 0.071); }
+
+/* --- The courtyard --- */
+.ss-hero { isolation: isolate; overflow: hidden; background: #b3a99a; color: #282723; }
+.ss-stage { position: absolute; top: calc(var(--lift) * -1); left: 50%; z-index: 0; width: 0; height: 0; }
+/* In a window taller than the scene, its floor simply runs on. */
+.ss-stage::after { content: ""; position: absolute; top: calc(var(--u) * 1750); left: calc(var(--pw) / -2); width: var(--pw); height: calc(var(--u) * 170); background: linear-gradient(rgb(179 169 154 / 0%), #b3a99a); }
+/* The same wall and floor past both sides of the column (Backdrop.tsx). However large the picture, its floor line, at 0.5817 of its height, meets the column's. */
+.ss-beyond { --floor: calc(var(--u) * 1117 - var(--lift)); --h: max(var(--u) * 1920, 56.25vw, (100vh - var(--floor)) / 0.4183); position: absolute; top: calc(var(--floor) - var(--h) * 0.5817); left: 50%; width: auto; height: var(--h); max-width: none; translate: -50%; }
+.ss-at { position: absolute; top: calc(var(--u) * var(--y)); left: calc(var(--u) * (var(--x) - 540)); width: calc(var(--u) * var(--w)); height: auto; max-width: none; }
+.ss-yard { --x: 0; --y: 0; --w: 1080; }
+.ss-niche { --x: 232; --y: 208; --w: 574; height: calc(var(--u) * 888); border-radius: calc(var(--u) * 287) calc(var(--u) * 287) 0 0; } /* a little larger than the opening, so no line of wall shows round it */
+.ss-arch { --x: 120; --y: 100; --w: 810; }
+.ss-vase { --x: 790; --y: 590; --w: 290; }
+.ss-shade { --x: -480; --y: 0; --w: 1560; }
+.ss-silk { --x: 80; --y: 0; --w: 250; height: calc(var(--u) * 1110); }
+.ss-silk > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* The portrait fills the arch's opening, one shape for both. The stone's edge shades its upper left, where the sun comes from. */
+.ss-photo { --x: 234; --y: 210; --w: 570; display: block; height: calc(var(--u) * 882); overflow: hidden; border-radius: calc(var(--u) * 285) calc(var(--u) * 285) 0 0; background: #d8cdbd; }
+.ss-photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset calc(var(--u) * 9) calc(var(--u) * 13) calc(var(--u) * 24) rgb(56 44 34 / 38%), inset 0 0 0 1px rgb(56 44 34 / 16%); pointer-events: none; }
+/* A wide photograph (a family, a landscape) is shown whole, in a broad recess instead of the arch. */
+.ss-hero[data-wide] { --h: calc(584 / var(--ar, 1.5)); }
+[data-wide] .ss-photo { --x: 227; --y: calc(540 - var(--h) / 2); --w: 584; height: calc(var(--u) * var(--h)); border-radius: calc(var(--u) * 14); }
+.ss-recess { --x: 122.3; --y: calc(445 - var(--h) / 2); --w: 795.2; height: calc(var(--u) * (var(--h) + 216.2)); border: 1px solid transparent; border-image: url("/templates/silk-and-stone/recess-1260.webp") 173 188 210 183 / calc(var(--u) * 115) calc(var(--u) * 125) calc(var(--u) * 140) calc(var(--u) * 122); }
+/* The portrait waits, unseen, for its photo's shape, but no longer than a second (Hero.tsx). */
+[data-frame="waiting"] .ss-photo { animation: ss-photo-in 0.3s ease 1s both; }
+[data-frame="shown"] .ss-photo { animation: ss-photo-in 0.4s ease both; }
+@keyframes ss-photo-in { from { opacity: 0; } }
+
+/* No photograph: the names inside the arch, and the one anthurium stands under them. */
+[data-empty] .ss-vase { --x: 471; --y: 700; --w: 176; }
+.ss-inscription { --x: 262; --y: 300; --w: 514; display: flex; height: calc(var(--u) * 410); flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+
+/* The band of light: one slanting line crossing the whole scene, seen only where it falls on the silk and on the arch's stone (useFold.ts, and once as the walls open). */
+.ss-fold { overflow: hidden; pointer-events: none; }
+.ss-fold-silk { --x: 80; --y: 0; --w: 250; height: calc(var(--u) * 1110); mask: url("/templates/silk-and-stone/silk-375.webp") 0 0 / 100% 100%; }
+.ss-fold-arch { --x: 178; --y: 150; --w: 681; height: calc(var(--u) * 967); border-radius: calc(var(--u) * 341) calc(var(--u) * 341) 0 0; }
+[data-wide] .ss-fold-arch { --x: 190; --y: calc(500 - var(--h) / 2); --w: 660; height: calc(var(--u) * (var(--h) + 86)); border-radius: calc(var(--u) * 40); }
+.ss-fold > i { position: absolute; top: calc(var(--u) * (0 - var(--y))); left: calc(var(--u) * (0 - var(--x))); width: calc(var(--u) * 1080); height: calc(var(--u) * 1200); opacity: 0; }
+.ss-fold > i::before { content: ""; position: absolute; inset: -40%; background: linear-gradient(33deg, transparent 43%, rgb(255 233 180 / 55%) 47%, rgb(255 246 218 / 95%) 50%, rgb(255 233 180 / 55%) 53%, transparent 57%); }
+
+/* --- The words under the arch --- */
+/* A pool of light lies under them, where the floor's joints would run through the letters. The box reaches up over the portrait, so only the lines themselves take a touch. */
+.ss-words { position: relative; z-index: 3; display: flex; min-height: var(--ph); flex-direction: column; align-items: center; justify-content: center; padding: calc(var(--u) * 1158 - var(--lift)) calc(var(--jamb) + 16px) calc(var(--step) + 20px); text-align: center; pointer-events: none; & > * { pointer-events: auto; } }
+.ss-words::before { content: ""; position: absolute; inset: calc(var(--u) * 1130 - var(--lift)) 0 calc(var(--step) + 6px); z-index: -1; background: radial-gradient(closest-side, rgb(218 210 196 / 82%) 30%, rgb(218 210 196 / 0%)); }
+
+/* Type on the first screen follows its height, so everything stays on it. */
+.ss-size-title { font-size: clamp(14px, calc(var(--ph) * 0.0195), 18px); }
+/* Set closer on a narrow phone, where the vase's foot stands beside this line. */
+.ss-size-title-en { font-size: clamp(13px, calc(var(--ph) * 0.0165), 15.5px); letter-spacing: clamp(0.5px, calc((var(--pw) - 300px) * 0.025), 0.16em); text-transform: uppercase; }
+.ss-size-text { font-size: clamp(15.5px, calc(var(--ph) * 0.0202), 18px); }
+.ss-size-text-en { font-size: clamp(17px, calc(var(--ph) * 0.0228), 20.5px); }
+.ss-size-guest { font-size: clamp(16px, calc(var(--ph) * 0.0222), 20px); }
+.ss-size-guest-en { font-size: clamp(19px, calc(var(--ph) * 0.0278), 25px); }
+.ss-geo-card {
+  & .ss-size-title { font-size: calc(var(--ph) * 0.019); }
+  & .ss-size-title-en { font-size: calc(var(--ph) * 0.0145); letter-spacing: 0.16em; }
+  & .ss-size-text { font-size: calc(var(--ph) * 0.0185); }
+  & .ss-size-text-en { font-size: calc(var(--ph) * 0.02); }
+  & .ss-size-guest { font-size: calc(var(--ph) * 0.0195); }
+  & .ss-size-guest-en { font-size: calc(var(--ph) * 0.0215); }
+}
+
+/* --- The threshold: the jambs the walls slide into, their bronze track, and the step before it --- */
+.ss-jamb { position: absolute; top: 0; bottom: var(--step); z-index: 4; width: var(--jamb); pointer-events: none; }
+.ss-jamb[data-side="left"] { left: 0; background: linear-gradient(90deg, #f1ebdf, #d9cfbf); box-shadow: 1px 0 0 #b5a792, calc(var(--jamb) * 0.55) 0 calc(var(--jamb) * 1.5) rgb(58 47 37 / 30%); }
+.ss-jamb[data-side="right"] { right: 0; background: linear-gradient(90deg, #fdf8ec, #ece4d6); box-shadow: -1px 0 0 #cdc0ac, calc(var(--jamb) * -0.25) 0 calc(var(--jamb) * 0.8) rgb(58 47 37 / 17%); }
+.ss-track { position: absolute; inset-inline: 0; bottom: var(--step); z-index: 4; height: 11px; background: url("/templates/silk-and-stone/track-768.webp") 0 0 / auto 100%; box-shadow: 0 -1px 0 rgb(58 47 37 / 38%), 0 2px 3px rgb(58 47 37 / 30%); pointer-events: none; }
+.ss-step { position: absolute; inset: auto 0 0; z-index: 3; height: var(--step); background: linear-gradient(rgb(250 244 232 / 55%), rgb(250 244 232 / 0%) 55%), url("/templates/silk-and-stone/limestone-800.webp") 0 0 / 400px; pointer-events: none; }
+.ss-geo-card .ss-track { height: calc(var(--ph) * 0.012); }
+
+/* --- The walls. Each shows its own half of one slab, twice its width, so the vein meets itself at the seam. --- */
+.ss-wall, .ss-wall-face { position: absolute; inset: 0; display: block; }
+.ss-wall { bottom: var(--step); isolation: isolate; }
+.ss-wall-face { isolation: isolate; overflow: hidden; background: #e9e3d8; }
+.ss-wall-face > img { position: absolute; top: 0; width: 200%; height: 100%; max-width: none; object-fit: cover; }
+.ss-wall-face::after { content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, rgb(255 251 241 / 42%), transparent 38% 60%, rgb(84 69 54 / 13%)) 0 0 / 200% 100%; }
+/* The arris of each slab: the left one turns from the light, the right one takes it. Fainter behind the words, so it never strikes them through. */
+.ss-wall-face::before { content: ""; position: absolute; inset-block: 0; z-index: 1; width: 1.5px; mask-image: linear-gradient(#000 3%, rgb(0 0 0 / 22%) 7% 27%, #000 32% 62%, rgb(0 0 0 / 22%) 66% 97%, #000); }
+[data-side="left"] {
+  & .ss-wall-face > img { left: 0; }
+  & .ss-wall-face::before { right: 0; background: rgb(74 60 46 / 78%); }
+  & .ss-wall-edge { right: 0; background: linear-gradient(90deg, #a99a85, #8f8069); }
+  & .ss-wall-cast { left: 100%; width: calc(var(--u) * 150); background: linear-gradient(90deg, rgb(52 42 33 / 52%), rgb(52 42 33 / 16%) 42%, transparent); }
+}
+[data-side="right"] {
+  & .ss-wall-face > img { right: 0; }
+  & .ss-wall-face::after { background-position: 100% 0; }
+  & .ss-wall-face::before { left: 0; width: 1px; background: rgb(255 253 246); }
+  & .ss-wall-edge { left: 0; background: linear-gradient(90deg, #fffaf0, #efe7da); }
+  & .ss-wall-cast { right: 100%; width: calc(var(--u) * 70); background: linear-gradient(270deg, rgb(52 42 33 / 34%), transparent); }
+}
+/* A slab's thickness, and the shadow it casts: only there once the walls have parted. */
+.ss-wall-edge { position: absolute; inset-block: 0; width: 7px; }
+.ss-wall-cast { position: absolute; inset-block: 0; opacity: 0; }
+
+/* The bronze pull stands across the seam, half on each wall. */
+.ss-pull { position: absolute; top: 47%; width: calc(var(--pull) / 2); height: calc(var(--pull) * 2.2); translate: 0 -50%; overflow: hidden; }
+.ss-pull > * { position: absolute; top: 0; width: 200%; height: 100%; max-width: none; }
+[data-side="left"] > .ss-pull { right: 0; & > * { left: 0; } &::after { content: ""; position: absolute; inset: 1px 0 1px auto; width: 1px; background: rgb(46 28 16 / 78%); } }
+[data-side="right"] > .ss-pull { left: 0; & > * { right: 0; } }
+.ss-glint { overflow: hidden; mask: url("/templates/silk-and-stone/pull-260.webp") 0 0 / 100% 100%; }
+.ss-glint::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, transparent 38%, rgb(255 238 204 / 90%) 50%, transparent 62%); opacity: 0; }
+
+.ss-daylight { position: absolute; top: 0; bottom: var(--step); left: 50%; z-index: 3; width: 3px; translate: -50%; background: #fffaf0; box-shadow: 0 0 9px 2px rgb(255 246 220 / 95%), 0 0 34px 11px rgb(255 238 198 / 60%); opacity: 0; pointer-events: none; }
+
+/* What is said on the walls: the event and the couple in the top quarter, the rest under the pull. */
+.ss-carved { text-shadow: 0 1px 0 rgb(255 255 255 / 75%), 0 0 5px #ebe5da, 0 0 5px #ebe5da; }
+.ss-head, .ss-low { position: absolute; inset-inline: calc(var(--jamb) + 14px); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ss-head { top: 0; height: calc((var(--ph) - var(--step)) * 0.285); justify-content: center; padding-top: max(env(safe-area-inset-top), var(--ph) * 0.03); }
+/* A long greeting scrolls here, under the pull, rather than get small. */
+.ss-low { top: calc((var(--ph) - var(--step)) * 0.47 + var(--pull) * 1.12 + 4px); bottom: calc(var(--step) + 14px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.ss-low-in { display: flex; min-height: 100%; width: 100%; flex-direction: column; align-items: center; justify-content: space-evenly; gap: calc(var(--ph) * 0.012); }
+.ss-geo-card .ss-tap { min-height: calc(var(--ph) * 0.06); padding: 0 1.3em; font-size: calc(var(--ph) * 0.018); }
+
+/* A phone on its side: the walls fill the window, and the page scrolls on from the portrait to the names. The closing keeps its full step, since the page ends there and the tab bar stands on it. */
+@media (max-height: 520px) {
+  .ss-geo:not(.ss-geo-card, .ss-dusk) { --step: 12px; --ph: max(100cqh / var(--sn-zoom, 1), 360px); }
+  .ss-geo-doors { --step: 0px; }
+}
+
+/* The two halves meet at their own seam: none of the shared doors' accent line between them. */
+button:has(.ss-cue) > .w-1\/2 { border-width: 0; }
+/* Skipped: the walls go at once, and what is under them is already settled. */
+button:has(.ss-cue[data-skip]) { opacity: 0; transition: opacity 0.12s linear; }
+
+/* --- While the walls are up --- */
+body:has(.ss-cue) .ss-hero[data-state="closed"] {
+  & .ss-shade { translate: calc(var(--u) * 260) 0; }
+  & .ss-photo { animation: none; }
+  & .ss-photo > * { scale: 1.035; }
+  & .ss-line { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Waiting: now and then the sun finds the pull. */
+  .ss-wall:not([data-opening]) .ss-glint::before { animation: ss-idle-glint 5.2s ease-in-out 1.6s infinite; }
+
+  .ss-wall[data-opening] {
+    & .ss-glint::before { animation: ss-open-glint 0.42s ease-out both; }
+    & .ss-pull-shadow { animation: ss-open-recede 0.25s ease-out both; }
+    & .ss-wall-cast { animation: ss-open-in 0.3s ease 0.55s both; }
+  }
+  .ss-wall[data-opening][data-side="left"] { animation: ss-open-part-left 0.4s ease-out 0.25s both; & .ss-wall-edge { animation: ss-open-edge-left 0.8s ease-out 0.7s both; } }
+  .ss-wall[data-opening][data-side="right"] { animation: ss-open-part-right 0.4s ease-out 0.25s both; & .ss-wall-edge { animation: ss-open-edge-right 0.8s ease-out 0.7s both; } }
+  .ss-daylight[data-opening] { animation: ss-open-day 0.95s linear 0.25s both; }
+  .ss-cue[data-opening] :is(.ss-head, .ss-low) { animation: ss-open-away 0.34s ease 0.22s both; }
+
+  body:has(.ss-cue) .ss-hero[data-state="open"] {
+    & .ss-shade { animation: ss-open-shade 1.05s cubic-bezier(0.45, 0.05, 0.3, 1) 0.65s both; }
+    & .ss-photo { animation: none; }
+    & .ss-photo > * { animation: ss-open-settle 1s cubic-bezier(0.25, 0.5, 0.25, 1) 1.3s both; }
+    & .ss-fold-silk > i { animation: ss-open-fold 0.75s cubic-bezier(0.4, 0.1, 0.5, 1) 1.5s both; }
+    & .ss-line { animation: ss-open-line 0.5s cubic-bezier(0.2, 0.6, 0.3, 1) calc(1.62s + var(--i, 0) * 90ms) both; }
+  }
+}
+
+@keyframes ss-idle-glint { 0%, 72% { opacity: 0; translate: 0 -46%; } 80% { opacity: 0.75; } 92%, 100% { opacity: 0; translate: 0 46%; } }
+@keyframes ss-open-glint { from { opacity: 0.2; translate: 0 -46%; } 45% { opacity: 1; } to { opacity: 0; translate: 0 46%; } }
+@keyframes ss-open-recede { to { opacity: 0.4; scale: 0.955; } }
+@keyframes ss-open-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ss-open-away { from { opacity: 1; } to { opacity: 0; } }
+@keyframes ss-open-part-left { to { translate: -1.5px 0; } }
+@keyframes ss-open-part-right { to { translate: 1.5px 0; } }
+@keyframes ss-open-edge-left { to { translate: 7px 0; } }
+@keyframes ss-open-edge-right { to { translate: -7px 0; } }
+@keyframes ss-open-day {
+  0% { opacity: 0; clip-path: inset(46% -50px 52% -50px); }
+  10% { opacity: 1; }
+  42% { opacity: 1; clip-path: inset(0 -50px); }
+  52% { opacity: 1; }
+  100% { opacity: 0; clip-path: inset(0 -50px); }
+}
+@keyframes ss-open-shade { from { translate: calc(var(--u) * 260) 0; } to { translate: 0 0; } }
+@keyframes ss-open-settle { from { scale: 1.035; filter: brightness(0.94); } to { scale: 1; filter: brightness(1); } }
+@keyframes ss-open-fold { from { opacity: 1; translate: calc(var(--u) * -260) calc(var(--u) * -400); } 80% { opacity: 1; } to { opacity: 0; translate: calc(var(--u) * 200) calc(var(--u) * 310); } }
+@keyframes ss-open-line { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }

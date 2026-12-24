@@ -1,0 +1,26 @@
+/*
+ * What moves inside a `Lit` block (Reveal.tsx): transforms and opacity only, 600 to
+ * 900 ms. Words and photographs are never hidden, they only settle by 10 px. The light
+ * that travels along a seam or a rail is an ornament over a line that is always there.
+ */
+
+/* The seam: a groove cut in the stone or pressed in the paper, and the light that runs along it. */
+.ss-seam { position: absolute; width: 3px; overflow: hidden; border-radius: 2px; background: linear-gradient(90deg, rgb(92 74 55 / 58%) 1px, rgb(145 130 114 / 34%) 1px 2px, rgb(255 253 247 / 95%) 2px); }
+.ss-seam-dark { background: linear-gradient(90deg, rgb(20 18 20 / 60%) 1px, rgb(214 178 140 / 42%) 1px 2px, rgb(255 236 210 / 22%) 2px); }
+.ss-seam > i, .ss-rule > i { position: absolute; inset: 0; opacity: 0; background: linear-gradient(transparent, #fff1cd 38% 62%, transparent) center / 100% 130px no-repeat; }
+/* The same light on a level line: a fine bronze rule. */
+.ss-rule { position: relative; display: block; height: 1px; overflow: hidden; background: #8c694a; }
+.ss-rule > i { background: linear-gradient(90deg, transparent, #fff1cd 38% 62%, transparent) center / 130px 100% no-repeat; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-light="below"] .ss-settle { translate: 0 10px; }
+  [data-light="above"] .ss-settle { translate: 0 -10px; }
+  [data-light^="play"] .ss-settle { transition: translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 60ms); }
+
+  [data-light="play-below"] .ss-seam > i { animation: ss-light-down 0.9s cubic-bezier(0.4, 0.1, 0.5, 1) 0.08s; }
+  [data-light="play-above"] .ss-seam > i { animation: ss-light-down 0.9s cubic-bezier(0.5, 0, 0.6, 0.9) 0.08s reverse; }
+  [data-light="play-below"] .ss-rule > i { animation: ss-light-across 0.9s cubic-bezier(0.4, 0.1, 0.5, 1) 0.14s; }
+  [data-light="play-above"] .ss-rule > i { animation: ss-light-across 0.9s cubic-bezier(0.5, 0, 0.6, 0.9) 0.14s reverse; }
+}
+@keyframes ss-light-down { from { opacity: 1; translate: 0 calc(-50% - 65px); } to { opacity: 1; translate: 0 calc(50% + 65px); } }
+@keyframes ss-light-across { from { opacity: 1; translate: calc(-50% - 65px) 0; } to { opacity: 1; translate: calc(50% + 65px) 0; } }

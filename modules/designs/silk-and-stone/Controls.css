@@ -1,0 +1,27 @@
+/* Silk & Stone's top-right controls: two plates of deep olive with a bronze edge, one for KH/EN and one for the music, in the same shape and height as the page's own buttons. */
+[data-guest-controls="silk-and-stone"] {
+  & > * { height: 44px; border-radius: 5px; background: #38483d; backdrop-filter: none; box-shadow: 0 0 0 1px #b08a62, 0 5px 10px -3px rgb(40 32 25 / 50%); }
+  & > [role="group"] { align-items: center; padding: 4px; }
+  & > [role="group"] button { min-height: 36px; border-radius: 3px; color: #faf8f3; &::after { inset-block: -4px; } }
+  & > [role="group"] button[aria-pressed="true"] { background: #faf8f3; color: #28342c; }
+  & > button { color: #faf8f3; }
+  & button:focus-visible { outline: 2.5px solid #faf8f3; outline-offset: 2px; box-shadow: 0 0 0 7px #28342c; }
+}
+/* An arched globe before KH/EN, where there is room for it. */
+@media (min-width: 420px) {
+  [data-guest-controls="silk-and-stone"] > [role="group"]::before { content: ""; width: 21px; height: 21px; margin: 0 7px 0 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FAF8F3' stroke-width='1.5'%3E%3Ccircle cx='12' cy='12' r='8.6'/%3E%3Cellipse cx='12' cy='12' rx='3.8' ry='8.6'/%3E%3Cpath d='M3.8 9.2h16.4M3.8 14.8h16.4'/%3E%3C/svg%3E") center / contain no-repeat; }
+}
+
+/* The page's own scrollbar on computers: a slim bronze line on pale stone. Its place is kept while the walls are closed, so the page doesn't shift as they open. */
+html:has([data-guest-controls="silk-and-stone"]) {
+  background: #e8dfd0;
+  scrollbar-gutter: stable;
+  /* The scrollbar's empty place: dimmed like the page under a sheet, dark beside the photo viewer. */
+  &:has(dialog[open]) { background: #736b64; }
+  &:has(.ss-viewer[open]) { background: #1d1c19; }
+  &::-webkit-scrollbar { width: 13px; }
+  &::-webkit-scrollbar-track { background: #e8dfd0; }
+  &::-webkit-scrollbar-thumb { border: 4px solid transparent; background: #8c694a content-box; }
+  &::-webkit-scrollbar-thumb:hover { background-color: #6b4e35; }
+  @supports not selector(::-webkit-scrollbar) { scrollbar-width: thin; scrollbar-color: #8c694a #e8dfd0; }
+}

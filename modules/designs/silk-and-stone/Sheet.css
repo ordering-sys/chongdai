@@ -1,0 +1,109 @@
+/*
+ * Silk & Stone's reply and gift sheets: the place card from the page, now open. One fold
+ * under its title, an anthurium pressed blind above the fold, and olive for whatever is
+ * chosen or done. The shared sheets are drawn in the light tone; this restyles them (the
+ * panel carries data-design="silk-and-stone").
+ */
+[data-design="silk-and-stone"] {
+  --sheet-scroll: #8c694a;
+  --side: 20px; /* the panel's own side padding */
+  border-radius: 5px 5px 0 0;
+  color: #282723;
+  background: #faf8f3 url("/templates/silk-and-stone/paper-640.webp") 0 0 / 320px;
+  box-shadow: 0 0 0 1px #d3c7b5, 0 -18px 50px rgb(40 32 25 / 45%);
+  /* As a dialog its box ends at the panel, which would cut a soft shadow into hard bands. */
+  @media (min-width: 640px) { --side: 24px; border-radius: 5px; box-shadow: inset 0 0 0 1px #d3c7b5; }
+
+  & [data-sheet-handle] { background: #b9ab98; }
+
+  /* Above the fold: the title and the close button. */
+  & > div:has(> [data-sheet-close]) { position: relative; min-height: 76px; margin: -8px calc(var(--side) * -1) 20px; padding: 0 var(--side) 12px; border-bottom: 1px solid rgb(110 92 73 / 34%); background: linear-gradient(transparent 55%, rgb(110 92 73 / 9%)); box-shadow: 0 1px 0 #fff, 0 12px 14px -10px rgb(110 92 73 / 26%); }
+  & .ss-sheet-bloom { top: 12px; right: calc(var(--side) + 58px); width: 86px; height: 84px; background-size: 100% auto; opacity: 0.9; mask: linear-gradient(#000 72%, transparent); }
+  @media (min-width: 640px) { & .ss-sheet-bloom { top: 14px; } }
+  @media (max-width: 359px) { & .ss-sheet-bloom { display: none; } }
+
+  & h2 { font-family: var(--ss-serif, var(--font-serif)); font-size: 30px; font-weight: 400; line-height: 1.12; color: #282723; }
+  & h2:lang(km) { font-family: var(--font-moul); font-size: clamp(14px, 4.1vw, 18px); line-height: 1.95; }
+  & .font-serif { font-family: var(--ss-serif, var(--font-serif)); font-style: normal; font-size: 23px; }
+
+  & [data-sheet-close] { border-radius: 4px; background: rgb(255 253 246 / 60%); box-shadow: inset 0 0 0 1.5px #38483d; color: #28342c; }
+  & button:focus-visible, & input:focus-visible, & textarea:focus-visible { outline: 2.5px solid #38483d; outline-offset: 2px; }
+  /* A sheet taller than the screen takes the keyboard's focus itself, so that the arrow keys scroll it. */
+  &:focus-visible { outline: 2.5px solid #38483d; outline-offset: -2.5px; }
+
+  & label, & .text-ink-soft, & .text-charcoal { color: #282723; }
+  & label { font-size: 15px; line-height: 1.8; }
+  & .text-muted { color: #5f5245; }
+  /* The shared marks, in the line of this page's own icons. */
+  & button svg { stroke-width: 1.7; stroke-linecap: butt; stroke-linejoin: miter; }
+
+  /* The number stepper folds away inside a clipped box: keep its bottom edge clear of the cut. */
+  & form .overflow-hidden > div { gap: 14px; padding-bottom: 2px; }
+  & input, & textarea { border: 1.5px solid #8a7b6a; border-radius: 4px; background: #fffefb; color: #282723; font-size: 16px; }
+  & input::placeholder, & textarea::placeholder { color: #6f6456; }
+  & input:focus, & textarea:focus { border-color: #38483d; box-shadow: 0 0 0 3px rgb(56 72 61 / 20%); }
+
+  /* What went wrong, in words and with a mark. */
+  & input[aria-invalid="true"] { border-color: #922f22; }
+  & p[id$="-err"], & [role="alert"] {
+    display: flex; align-items: flex-start; gap: 8px; font-size: 14.5px; font-weight: 600; line-height: 1.75; color: #8a2b1f;
+    &::before { content: ""; width: 20px; height: 20px; flex: none; margin-top: 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A2B1F' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M4 20.2V11a8 8 0 0 1 16 0v9.2zM12 8v5.6M12 15.8v1.8'/%3E%3C/svg%3E") center / contain no-repeat; }
+  }
+  & [role="alert"] { border-radius: 4px; background: #f8e9e3; box-shadow: inset 0 0 0 1px #c98d80; }
+  & .bg-gold-soft { border-radius: 4px; background: #ece4d6; color: #282723; }
+
+  /* Coming or not, and how many. A chosen answer is filled, not only outlined. */
+  & [role="group"] > button { border-color: #a29480; border-radius: 4px; background: #fffefb; color: #282723; }
+  & [role="group"] > button[aria-pressed="true"] { border-color: #38483d; background: #38483d; color: #fff; }
+  & [role="group"] > button[aria-pressed="true"] * { color: inherit; }
+  & .text-maroon { color: #38483d; }
+
+  & .bg-maroon, & button[type="submit"] { border-radius: 4px; background: #38483d; color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%), 0 6px 14px -7px rgb(30 38 32 / 75%); }
+  @media (hover: hover) { & .bg-maroon:hover, & button[type="submit"]:hover { background: #2d3b32; } }
+  & .border-maroon { border-color: #38483d; border-radius: 4px; background: rgb(255 253 246 / 45%); color: #28342c; }
+  & .bg-gold { background: transparent; color: #28342c; text-decoration: underline; text-underline-offset: 5px; }
+
+  /* The gift KHQR's card: plain white, square, unscaled and still, with no tint, grain or shadow near the code. It is
+     positioned so that it always lies over the mount (SsGiftQrFrame), which is drawn first. */
+  & .bg-ivory.p-3 { position: relative; padding: 18px; border-radius: 0; background: #fff; box-shadow: none; }
+  & div:has(> .ss-qr-frame) { margin-block: 26px 34px; }
+  & .ss-qr-frame { position: absolute; inset: -20px; pointer-events: none; }
+  & .ss-qr-mount { position: absolute; inset: 0; border-radius: 3px; box-shadow: inset 1.5px 1.5px 0 #fffdf7, inset -1px -1px 0 rgb(110 92 73 / 45%), inset 0 0 0 13px rgb(255 253 246 / 38%), 0 0 0 0.5px rgb(110 92 73 / 45%), 0 14px 18px -10px rgb(52 42 33 / 55%); }
+  /* The silk comes out from under the fold (26 px above the mount) and hangs behind the mount, past its right edge and never over it. Its box ends inside the sheet, so the sheet never scrolls sideways; a narrow phone has no room for it. */
+  & .ss-strip { top: -26px; left: calc(100% - 13px); width: 48px; height: calc(100% - 8px); background-size: 74px max(100%, 329px); }
+  @media (max-width: 379px) { & .ss-strip { display: none; } }
+  & .bg-ivory:not(.p-3) { border-radius: 4px; background: #ece4d6; color: #282723; }
+
+  /* Save and copy stand side by side; a phone too narrow for both stacks them. */
+  & [data-gift-details] {
+    display: flex; width: 100%; flex-flow: row wrap; justify-content: center; gap: 10px;
+    & > * { flex: 1 0 100%; }
+    & > p { font-size: 14px; line-height: 1.75; }
+    & > button { width: auto; flex: 1 1 140px; padding-inline: 12px; white-space: nowrap; }
+  }
+  /* Wide screens: the QR at a size that scans easily, the words and buttons beside it, and nothing to scroll. */
+  @media (min-width: 760px) {
+    & div:has(> [data-gift-details]) { flex-direction: row; align-items: flex-start; gap: 52px; padding: 0 12px 8px; }
+    & div:has(> [data-gift-details]) > :first-child { flex: none; margin: 26px 12px 30px 22px; }
+    & div:has(> [data-gift-details]) img[class*="max-h"] { width: 264px; max-height: clamp(200px, 85dvh - 220px, 400px); }
+    & [data-gift-details] { width: auto; min-width: 0; flex: 1; flex-flow: column nowrap; align-self: center; gap: 12px; }
+    & [data-gift-details] > *, & [data-gift-details] > button { flex: none; }
+  }
+
+  /* Sent: the anthurium that was pressed in the card stands in an arch, and a check in bronze at its foot (drawn over the shared badge, which keeps its place). */
+  &:has([role="status"] .size-\[84px\]) {
+    & .ss-sheet-bloom { display: none; }
+    & > div:has(> [data-sheet-close]) { min-height: 0; margin-bottom: 0; border: 0; background: none; box-shadow: none; }
+  }
+  & [role="status"] > svg { display: none; }
+  & [role="status"] .size-\[84px\] { position: relative; width: 116px; height: 146px; margin-bottom: 26px; border-radius: 58px 58px 0 0; background: linear-gradient(125deg, #ddd2c1, #f1eadd 62%); box-shadow: inset 2px 3px 6px rgb(92 74 55 / 34%), 0 0 0 1px #cbbda8, 1px 1px 0 2px #fffdf7; }
+  & [role="status"] .size-\[84px\] > svg { position: absolute; bottom: 6px; left: 21px; width: 80px; height: 114px; background: url("/templates/silk-and-stone/bloom-240.webp") 0 0 / 100% 100%; filter: drop-shadow(4px 5px 4px rgb(52 42 33 / 34%)); transform-origin: 62% 100%; animation: ss-rest 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; & > * { display: none; } }
+  & [role="status"] .size-\[84px\]::before { content: ""; position: absolute; z-index: 1; bottom: -20px; left: 50%; width: 40px; height: 40px; translate: -50%; border-radius: 50%; background: linear-gradient(150deg, #a98560, #7a5a3d); box-shadow: inset 0 1px 0 rgb(255 236 210 / 60%), 0 0 0 3px #faf8f3, 0 3px 5px 2px rgb(92 74 55 / 38%); }
+  & [role="status"] .size-\[84px\]::after { content: ""; position: absolute; z-index: 1; bottom: -20px; left: 50%; width: 40px; height: 40px; translate: -50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23fff' stroke-width='2.6'%3E%3Cpath d='m12 20.5 5.6 5.6L28.4 14.3'/%3E%3C/svg%3E") center / contain no-repeat; animation: ss-check 0.45s cubic-bezier(0.4, 0, 0.3, 1) 0.55s both; }
+}
+@keyframes ss-check { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes ss-rest { from { opacity: 0; rotate: 9deg; translate: 0 7px; } to { opacity: 1; rotate: 0deg; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { [data-design="silk-and-stone"] [role="status"] .size-\[84px\] > svg, [data-design="silk-and-stone"] [role="status"] .size-\[84px\]::after { animation: none; } }
+
+/* The gift sheet is wider than the reply sheet where there is room for two columns. */
+@media (min-width: 760px) { dialog:has(> [data-design="silk-and-stone"] [data-gift-details]) { max-width: 740px; } }

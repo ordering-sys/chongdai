@@ -17,6 +17,7 @@ import { moonlitGarden } from "./moonlit-garden";
 import { autumnSerenade } from "./autumn-serenade";
 import { crystalPalace } from "./crystal-palace";
 import { celestialLove } from "./celestial-love";
+import { silkAndStone } from "./silk-and-stone";
 
 /**
  * Every invitation design, by id (`theme.layout` in the templates table).
@@ -41,6 +42,7 @@ export const DESIGNS = {
   "crystal-palace": crystalPalace,
   "autumn-serenade": autumnSerenade,
   "celestial-love": celestialLove,
+  "silk-and-stone": silkAndStone,
 } satisfies Record<TemplateLayout, DesignManifest>;
 
 export function getDesign(id: TemplateLayout): DesignManifest {

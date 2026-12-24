@@ -1,0 +1,118 @@
+/*
+ * "The Sliding Screen" (Gallery.tsx): marble panels hanging from one bronze rail, in an
+ * opening that never changes size. Every panel's place follows from two numbers set on
+ * the opening, `--at` and `--seat`, and its own `--k`:
+ *   away  0 in place, 1 slid all the way to the left, with only its edge and grip showing
+ *   wait  0 in the middle of the opening, 1 standing behind, its right edge showing
+ * No panel is ever scaled, and a photo keeps its crop while it moves.
+ */
+.ss-gallery {
+  /* A panel's width follows the column, and on short screens the height that is left for it. */
+  --peek: clamp(30px, 10.5cqw, 46px);
+  --p: min(100cqw - 32px - var(--peek), max(204px, (100svh - 262px) * 0.8), 420px);
+  --w: calc(var(--p) + var(--peek));
+  --m: clamp(12px, 3.8cqw, 17px); /* the stone left round a photo */
+  position: relative;
+  padding: 64px 0 60px;
+  background: url("/templates/silk-and-stone/plaster-800.webp") 0 0 / 400px;
+  color: #282723;
+  &[data-one] { padding-bottom: 72px; }
+}
+.ss-gallery-title { margin: 0 28px 26px; }
+
+.ss-hanging { position: relative; padding-top: 7px; }
+/* The rail runs past the opening on both sides. */
+.ss-rail { position: absolute; inset: 0 0 auto; z-index: 3; height: 14px; background: url("/templates/silk-and-stone/rail-768.webp") 0 0 / auto 100%; box-shadow: 0 1px 0 rgb(40 30 22 / 45%), 0 7px 9px -2px rgb(58 47 37 / 34%); overflow: hidden; }
+.ss-rail > i { position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(255 236 200 / 85%) 45% 55%, transparent) center / 150px 100% no-repeat; opacity: 0; }
+
+.ss-opening { position: relative; width: var(--w); height: calc((var(--p) - 2 * var(--m)) / 0.8 + 2 * var(--m) + 27px); margin-inline: auto; overflow: hidden; overflow: clip; contain: layout paint; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* The recess behind the panels, and the shade of its edges over them. */
+.ss-opening::before { content: ""; position: absolute; inset: 7px 0 0; background: linear-gradient(100deg, #b7ab99, #d2c8b8 42%, #dcd3c5); }
+.ss-opening::after { content: ""; position: absolute; inset: 7px 0 0; z-index: 99; box-shadow: inset 7px 8px 10px -5px rgb(52 42 33 / 42%), inset -3px 0 5px -3px rgb(52 42 33 / 30%); pointer-events: none; }
+.ss-guide { display: block; width: var(--w); height: 7px; margin-inline: auto; background: url("/templates/silk-and-stone/track-768.webp") 0 0 / auto 100%; box-shadow: 0 3px 5px rgb(58 47 37 / 22%); }
+
+.ss-panel {
+  --away: clamp(0, var(--at) - var(--k), 1);
+  --wait: clamp(0, var(--k) - var(--seat), 1);
+  --open: clamp(0, var(--at) - var(--k) + 1, 1); /* how much of it the panel before has uncovered */
+  position: absolute;
+  inset: 25px auto 2px 0;
+  width: var(--p);
+  translate: calc(var(--away) * (10px - 100%) + var(--wait) * var(--peek)) 0;
+  will-change: translate;
+}
+.ss-panel[hidden] { display: none; }
+/* The soft shadow at its moving edge, on whatever stands behind. The sun comes from the left. */
+.ss-panel::after { content: ""; position: absolute; inset: 0 auto 0 100%; width: 34px; background: linear-gradient(90deg, rgb(46 36 27 / 50%), rgb(46 36 27 / 17%) 38%, transparent); opacity: 0.72; transition: opacity 0.25s ease; pointer-events: none; }
+[data-held] > .ss-panel::after { opacity: 1; }
+/* Two small bronze hangers, up to the rail. */
+.ss-hangers { position: absolute; inset: -14px 0 auto; height: 18px; background: linear-gradient(90deg, #5d4129, #c79c6f 38%, #8c694a 62%, #523822) 16% 0 / 9px 100% no-repeat, linear-gradient(90deg, #5d4129, #c79c6f 38%, #8c694a 62%, #523822) 84% 0 / 9px 100% no-repeat; }
+
+/* The mount: honed marble with a lit upper edge, and an opening cut in it for the photo. */
+.ss-mount { position: relative; display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; padding: var(--m); border-radius: 2px; background: linear-gradient(125deg, rgb(255 252 244 / 62%), rgb(255 252 244 / 0%) 46%, rgb(84 69 54 / 10%)), url("/templates/silk-and-stone/marble-800.webp") calc(var(--k, 0) * -90px) calc(var(--k, 0) * -60px) / 400px; box-shadow: inset 1px 1px 0 #fffdf7, inset -1px -1px 0 rgb(110 92 73 / 45%), 0 0 0 0.5px rgb(110 92 73 / 40%); }
+.ss-print { position: relative; display: block; overflow: hidden; width: 100%; height: 100%; background: #cbc0af; box-shadow: 0 0 0 1px rgb(92 74 55 / 34%), 1px 1px 0 1.5px rgb(255 253 246 / 95%); }
+.ss-print::after { content: ""; position: absolute; inset: 0; box-shadow: inset 2px 3px 5px rgb(46 36 27 / 36%); pointer-events: none; }
+.ss-print[data-shape="wide"] { height: auto; }
+.ss-print[data-shape="tall"] { width: auto; }
+.ss-print > * { opacity: 0; transition: opacity 0.35s ease; }
+.ss-print[data-ready] > * { opacity: 1; }
+
+/* What stands behind is in the front panel's shade, until it is uncovered. */
+.ss-veil { position: absolute; inset: 0; background: rgb(46 36 27); opacity: calc((1 - var(--open)) * 0.2); pointer-events: none; }
+
+/* The grip: the pull of the first walls, on the seam between two photographs. 56 px to touch, wherever it stands. A panel shows its own only once it is seated, so there is never a second one to choose from. */
+.ss-grip { opacity: calc(1 - var(--wait)); position: absolute; top: 50%; right: -34px; z-index: 2; width: 56px; height: 128px; translate: 0 -50%; cursor: grab; touch-action: pan-y pinch-zoom; }
+.ss-grip > * { position: absolute; top: 50%; left: 22px; width: 50px; height: auto; max-width: none; translate: -50% -50%; }
+.ss-grip > i { height: 110px; overflow: hidden; mask: url("/templates/silk-and-stone/pull-260.webp") 0 0 / 100% 100%; }
+.ss-grip > i::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, transparent 38%, rgb(255 238 204 / 92%) 50%, transparent 62%); opacity: 0; }
+.ss-opening[data-held], .ss-opening[data-held] * { cursor: grabbing !important; }
+
+.ss-controls { display: flex; width: min(100%, 460px); flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 14px 8px; margin: 18px auto 0; padding-inline: min(20px, 5cqw); }
+.ss-hint { display: flex; flex: 1 0 100%; align-items: flex-start; justify-content: center; gap: 9px; font-size: 15px; line-height: 1.6; color: #4c4036; }
+/* One row down to a 320 px phone: the button gives up its margins, and last its icon. */
+.ss-controls > .ss-btn { padding-inline: clamp(12px, (100cqw - 285px) * 0.21, 22px); }
+@container (max-width: 340px) { .ss-controls > .ss-btn > svg { display: none; } }
+
+/* One photograph: mounted on its own, with no rail. */
+.ss-single { width: min(100cqw - 56px, max(210px, (100svh - 230px) * 0.86), 420px); margin-inline: auto; box-shadow: 0 22px 34px -16px rgb(52 42 33 / 60%), 0 2px 4px rgb(52 42 33 / 28%); }
+.ss-single .ss-print { height: auto; }
+
+.ss-index { width: min(100vw - 24px, 560px); max-width: none; max-height: min(84dvh, 780px); margin: auto; overflow-y: auto; overscroll-behavior: contain; padding: 0; border: 0; border-radius: 4px; color: #282723; background: #faf8f3; box-shadow: 0 0 0 1px #cbbda8, 0 30px 70px rgb(30 25 20 / 55%); scrollbar-width: thin; scrollbar-color: #918272 transparent; }
+.ss-index::backdrop { background: rgb(29 28 25 / 72%); }
+.ss-thumb { display: block; width: 100%; cursor: pointer; padding: 5px 5px 0; background: #ece6da; box-shadow: inset 1px 1px 0 #fff, 0 0 0 1px #d3c7b5; font-size: 15px; line-height: 1.8; }
+.ss-thumb:hover { background: #e3dbce; }
+/* The one in the opening now: the only terracotta on the page. */
+.ss-thumb[aria-current] { font-weight: 600; color: #914b3b; box-shadow: 0 0 0 2.5px #914b3b; }
+.ss-thumb:focus-visible { outline: 2.5px solid #38483d; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Coming back to it, light runs along the rail and the bronze takes it. The photographs stay as they are. */
+  [data-light="play-below"] .ss-rail > i { animation: ss-light-across 1s cubic-bezier(0.4, 0.1, 0.5, 1) 0.1s; }
+  [data-light="play-above"] .ss-rail > i { animation: ss-light-across 1s cubic-bezier(0.5, 0, 0.6, 0.9) 0.1s reverse; }
+  [data-light="play-below"] .ss-grip > i::before { animation: ss-open-glint 0.8s ease-out 0.5s; }
+  [data-light="play-above"] .ss-grip > i::before { animation: ss-open-glint 0.8s ease-out 0.35s reverse; }
+}
+
+/* Computers, on the page itself (a preview is a phone): a wide wall that reaches past the column, the words and controls beside the screen. */
+@media (min-width: 960px) {
+  body:has([data-guest-controls="silk-and-stone"]) .ss-gallery {
+    --wall: min(100vw - 72px, 1120px);
+    --peek: 168px;
+    --p: clamp(300px, (100svh - 214px) * 0.8, 484px);
+    --m: 20px;
+    display: grid;
+    width: var(--wall);
+    margin-left: calc(50% - var(--wall) / 2);
+    grid-template: "title screen" auto "controls screen" 1fr / minmax(0, 1fr) var(--w);
+    column-gap: 64px;
+    padding: 84px 64px 84px;
+    box-shadow: 0 34px 80px -30px rgb(40 32 25 / 60%), 0 0 0 1px rgb(145 130 114 / 30%);
+    & .ss-gallery-title { grid-area: title; margin: 40px 0 0; }
+    & .ss-screen { display: contents; }
+    & .ss-hanging { grid-area: screen; }
+    & .ss-rail { inset-inline: calc((var(--wall) - var(--w) - 64px) * -1) -64px; }
+    & .ss-controls { grid-area: controls; width: 100%; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 26px; margin: 30px 0 0; padding: 0; }
+    & .ss-hint { flex: none; font-size: 16.5px; }
+  }
+  body:has([data-guest-controls="silk-and-stone"]) .ss-gallery[data-one] { grid-template: "title screen" 1fr / minmax(0, 1fr) minmax(0, 480px); & .ss-single { grid-area: screen; width: 100%; } }
+}

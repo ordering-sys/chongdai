@@ -77,9 +77,10 @@ export type Template = {
  * "crystal-palace": a private glass ballroom at dusk: a crystal pendant that lights a chandelier from the middle outward at a tap, the couple in a diamond-cut eight-sided frame, white gardenias, a porcelain letter with cut corners, and a mirror hall of photographs (Crystal Palace).
  * "autumn-serenade": a private autumn concert at a country house: maple leaves lying on a walnut-framed portrait that a first breeze carries off at a tap, copper dahlias, a folio bound in oxblood cloth, the date pencilled on a score, and the photographs in a music book the guest turns (Autumn Serenade).
  * "celestial-love": a private observatory at dusk: two stars that pass each other on crossing orbits at a tap and settle round the couple's portrait, blush cosmos, a leaf of the star atlas, the day on a brass dial, and the photographs as a chart whose stars the guest chooses (Celestial Love).
+ * "silk-and-stone": a contemporary courtyard of honed marble in morning sun: two marble walls that slide into their pockets at a tap on a bronze pull, the couple's portrait in a stone arch beside one length of silk, white anthurium, cotton paper, the programme engraved like a directory, and the photographs on marble panels the guest slides along a bronze rail (Silk & Stone).
  * "angkor-dusk": a photograph of Angkor Wat at dusk reflected in its moat, real pink lotuses that bloom, a carved Apsara lintel, the gallery as a walk through temple gateways, night and real stars falling as the page scrolls (Angkor Dusk).
  */
-export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace", "autumn-serenade", "celestial-love"] as const;
+export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace", "autumn-serenade", "celestial-love", "silk-and-stone"] as const;
 export type TemplateLayout = (typeof TEMPLATE_LAYOUTS)[number];
 
 const t = (
@@ -120,6 +121,8 @@ export const templates: Template[] = [
   t("autumn-engagement", "បទភ្លេងរដូវស្លឹកឈើជ្រុះ", "Autumn Serenade", "engagement", "premium", "#FAF3E6", "#30221F", "#702F31", "#FFFFFF", "autumn-serenade"),
   t("celestial", "ស្នេហ៍ក្រោមពន្លឺតារា", "Celestial Love", "wedding", "premium", "#10152D", "#FAF6ED", "#D6B77C", "#10152D", "celestial-love"),
   t("celestial-engagement", "ស្នេហ៍ក្រោមពន្លឺតារា", "Celestial Love", "engagement", "premium", "#10152D", "#FAF6ED", "#D6B77C", "#10152D", "celestial-love"),
+  t("silk-stone", "សូត្រ និង សិលា", "Silk & Stone", "wedding", "premium", "#FAF8F3", "#282723", "#38483D", "#FFFFFF", "silk-and-stone"),
+  t("silk-stone-engagement", "សូត្រ និង សិលា", "Silk & Stone", "engagement", "premium", "#FAF8F3", "#282723", "#38483D", "#FFFFFF", "silk-and-stone"),
 ];
 
 export type ScheduleItem = { id?: string; time: string; titleKm: string; titleEn: string };
