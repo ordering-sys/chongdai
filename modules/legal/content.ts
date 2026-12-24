@@ -387,6 +387,12 @@ const silkStonePhotoCredits = (use: string): PhotoCredit[] => [
   { use, title: "Anthurium andraeanum album, Yercaud, Salem, India", href: "https://commons.wikimedia.org/wiki/File:Anthurium_andraeanum_album-yercaud-salem-India.JPG", author: "Yercaud-elango", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
 ];
 
+/** The same for the Lavender Château design's two fields (modules/designs/lavender-chateau/README.md). `uses`: in the same order. */
+const lavenderPhotoCredits = (uses: [string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "Plateau de Valensole", href: "https://commons.wikimedia.org/wiki/File:Plateau_de_Valensole.jpg", author: "Ylliab Photo", licence: "CC BY-SA 2.0", licenceHref: "https://creativecommons.org/licenses/by-sa/2.0/" },
+  { use: uses[1], title: "Lavender field near Valensole", href: "https://commons.wikimedia.org/wiki/File:Lavender_field_near_Valensole.jpg", author: "Einaz80", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
+
 /** Terms quote the live plan prices, so they are built per request from public.plans. */
 export function termsContent(prices: PlanPrices) {
 const basicEn = formatPlanPrice(prices.basic, "en");
@@ -505,6 +511,8 @@ const termsEn: LegalDoc = {
         { credits: celestialPhotoCredits("Blush cosmos stems and the pressed cosmos") },
         "The Silk & Stone design uses this photo from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
         { credits: silkStonePhotoCredits("White anthurium on the gift card") },
+        "The Lavender Château design uses these photos from Wikimedia Commons, retouched, recoloured and joined with our own drawings, and shared in the same way.",
+        { credits: lavenderPhotoCredits(["Lavender fields seen from the window", "The lavender rows, trees and sky around the house, by day and at dusk"]) },
       ],
     },
   ],
@@ -621,6 +629,8 @@ const termsKm: LegalDoc = {
         { credits: celestialPhotoCredits("ទងផ្កាខូស្មូសពណ៌ផ្កាឈូកស្រាល និងផ្កាខូស្មូសសង្កត់ស្ងួត") },
         "គំរូ «សូត្រ និង សិលា» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ និងចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: silkStonePhotoCredits("ផ្កាអាន់ធូរីយ៉ូមពណ៌ស លើប័ណ្ណចំណងដៃ") },
+        "គំរូ «ប្រាសាទផ្កាឡាវេនឌ័រ» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកែសម្រួល កែពណ៌ និងផ្គុំជាមួយគំនូររបស់យើង និងចែករំលែកតាមរបៀបដូចគ្នា។",
+        { credits: lavenderPhotoCredits(["ចម្ការផ្កាឡាវេនឌ័រ មើលពីបង្អួច", "ជួរផ្កាឡាវេនឌ័រ ដើមឈើ និងមេឃជុំវិញផ្ទះ ពេលថ្ងៃ និងពេលព្រលប់"]) },
       ],
     },
   ],
