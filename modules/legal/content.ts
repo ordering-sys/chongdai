@@ -382,6 +382,11 @@ const celestialPhotoCredits = (use: string): PhotoCredit[] => [
   { use, title: "Cosmos bipinnatus 1DS-II 4-6569", href: "https://commons.wikimedia.org/wiki/File:Cosmos_bipinnatus_1DS-II_4-6569.jpg", author: "SAplants", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
 ];
 
+/** The same for the Silk & Stone design's one bloom from a photo that asks for it (modules/designs/silk-and-stone/README.md). */
+const silkStonePhotoCredits = (use: string): PhotoCredit[] => [
+  { use, title: "Anthurium andraeanum album, Yercaud, Salem, India", href: "https://commons.wikimedia.org/wiki/File:Anthurium_andraeanum_album-yercaud-salem-India.JPG", author: "Yercaud-elango", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
+
 /** Terms quote the live plan prices, so they are built per request from public.plans. */
 export function termsContent(prices: PlanPrices) {
 const basicEn = formatPlanPrice(prices.basic, "en");
@@ -498,6 +503,8 @@ const termsEn: LegalDoc = {
         { credits: autumnPhotoCredits(["Copper dahlia", "Golden maple leaf and brass clasp", "Amber maple leaf and maple branch drawing", "Red maple leaf", "Autumn avenue"]) },
         "The Celestial Love design uses this photo from Wikimedia Commons, cut out and recoloured, and shared in the same way.",
         { credits: celestialPhotoCredits("Blush cosmos stems and the pressed cosmos") },
+        "The Silk & Stone design uses this photo from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
+        { credits: silkStonePhotoCredits("White anthurium on the gift card") },
       ],
     },
   ],
@@ -612,6 +619,8 @@ const termsKm: LegalDoc = {
         { credits: autumnPhotoCredits(["ផ្កាដាលីយ៉ាពណ៌ទង់ដែង", "ស្លឹកម៉េផលពណ៌មាស និងក្ដាប់លង្ហិន", "ស្លឹកម៉េផលពណ៌លឿងទុំ និងគំនូរមែកម៉េផល", "ស្លឹកម៉េផលពណ៌ក្រហម", "ផ្លូវដើមឈើរដូវស្លឹកឈើជ្រុះ"]) },
         "គំរូ «ស្នេហ៍ក្រោមពន្លឺតារា» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ និងកែពណ៌ និងចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: celestialPhotoCredits("ទងផ្កាខូស្មូសពណ៌ផ្កាឈូកស្រាល និងផ្កាខូស្មូសសង្កត់ស្ងួត") },
+        "គំរូ «សូត្រ និង សិលា» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ និងចែករំលែកតាមរបៀបដូចគ្នា។",
+        { credits: silkStonePhotoCredits("ផ្កាអាន់ធូរីយ៉ូមពណ៌ស លើប័ណ្ណចំណងដៃ") },
       ],
     },
   ],
