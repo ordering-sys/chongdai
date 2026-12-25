@@ -400,6 +400,14 @@ const pearlPhotoCredits = (uses: [string, string, string]): PhotoCredit[] => [
   { use: uses[2], title: "Camellia 'Bernadette Karsten' leaf top", href: "https://commons.wikimedia.org/wiki/File:Camellia_%27Bernadette_Karsten%27_leaf_top.png", author: "Eric Polk", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
 ];
 
+/** The same for the Emerald Dynasty design's magnolias (modules/designs/emerald-dynasty/README.md). `uses`: the open bloom, the bud, the bloom seen from the front, the courtyard's tree. */
+const emeraldPhotoCredits = (uses: [string, string, string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "Yulan Magnolia Magnolia denudata Flower", href: "https://commons.wikimedia.org/wiki/File:Yulan_Magnolia_Magnolia_denudata_Flower.jpg", author: "Derek Ramsey (Ram-Man)", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[1], title: "Flower, Yulan magnolia - Flickr - nekonomania (1)", href: "https://commons.wikimedia.org/wiki/File:Flower,_Yulan_magnolia_-_Flickr_-_nekonomania_(1).jpg", author: "Yoko Nekonomania", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
+  { use: uses[2], title: "Magnolia denudata in Higashiyoka 2019 04", href: "https://commons.wikimedia.org/wiki/File:Magnolia_denudata_in_Higashiyoka_2019_04.jpg", author: "Peka", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[3], title: "CIMG0857", href: "https://commons.wikimedia.org/wiki/File:CIMG0857.JPG", author: "ARAHEU1623", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
+];
+
 /** Terms quote the live plan prices, so they are built per request from public.plans. */
 export function termsContent(prices: PlanPrices) {
 const basicEn = formatPlanPrice(prices.basic, "en");
@@ -522,6 +530,8 @@ const termsEn: LegalDoc = {
         { credits: lavenderPhotoCredits(["Lavender fields seen from the window", "The lavender rows, trees and sky around the house, by day and at dusk"]) },
         "The Pearl Sonata design uses these photos from Wikimedia Commons, cut out, retouched, recoloured and joined into one sprig, and shared in the same way.",
         { credits: pearlPhotoCredits(["Blush camellia bloom, its loose petals and the flower pressed into the paper", "Camellia bud beside the bloom", "Camellia leaves"]) },
+        "The Emerald Dynasty design uses these magnolia photos from Wikimedia Commons, cut out, retouched, recoloured and joined into one branch, or traced as carving and embroidery, and shared in the same way.",
+        { credits: emeraldPhotoCredits(["Ivory magnolia on the branch", "Magnolia bud on the branch", "Magnolia seen from the front, its falling petals, and the carved, pressed and embroidered magnolias", "Magnolia tree in the courtyard"]) },
       ],
     },
   ],
@@ -642,6 +652,8 @@ const termsKm: LegalDoc = {
         { credits: lavenderPhotoCredits(["ចម្ការផ្កាឡាវេនឌ័រ មើលពីបង្អួច", "ជួរផ្កាឡាវេនឌ័រ ដើមឈើ និងមេឃជុំវិញផ្ទះ ពេលថ្ងៃ និងពេលព្រលប់"]) },
         "គំរូ «បទភ្លេងគុជខ្យង» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល កែពណ៌ និងផ្គុំជាទងតែមួយ និងចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: pearlPhotoCredits(["ផ្កាខាមេលៀពណ៌ផ្កាឈូកស្រាល ត្របកផ្កា និងផ្កាសង្កត់លើក្រដាស", "ក្រពុំផ្កាខាមេលៀនៅក្បែរផ្ការីក", "ស្លឹកផ្កាខាមេលៀ"]) },
+        "គំរូ «រាជវង្សមរកត» ប្រើរូបថតផ្កាម៉ាញ៉ូលីយ៉ាខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល កែពណ៌ និងផ្គុំជាមែកតែមួយ ឬចម្លងជាចម្លាក់ និងប៉ាក់ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
+        { credits: emeraldPhotoCredits(["ផ្កាម៉ាញ៉ូលីយ៉ាពណ៌ភ្លុកលើមែក", "ក្រពុំផ្កាម៉ាញ៉ូលីយ៉ាលើមែក", "ផ្កាម៉ាញ៉ូលីយ៉ាមើលពីមុខ ត្របកដែលធ្លាក់ និងផ្កាដែលឆ្លាក់ សង្កត់ និងប៉ាក់", "ដើមម៉ាញ៉ូលីយ៉ាក្នុងទីធ្លា"]) },
       ],
     },
   ],

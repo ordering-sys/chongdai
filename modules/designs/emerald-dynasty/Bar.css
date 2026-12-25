@@ -1,0 +1,54 @@
+/*
+ * Emerald Dynasty's bar. A tab is one share wide and the reply 1.22, `--shares` in all, so the
+ * pointer finds tab `--at` by arithmetic, not by measuring. Its height is `--step` in
+ * scene.css: change both together.
+ */
+.ed-menu {
+  --pad: clamp(4px, 1.6vw, 10px);
+  position: relative;
+  display: grid;
+  height: calc(64px + max(8px, env(safe-area-inset-bottom)));
+  padding: 8px var(--pad) max(8px, env(safe-area-inset-bottom));
+  background: linear-gradient(#14493d, #104237 34px, #0d382f);
+  box-shadow: inset 0 1.5px 0 #bb975d, 0 -8px 20px -8px rgb(5 24 19 / 60%);
+}
+.ed-tab {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-size: clamp(9px, 3.3vw, 12.5px);
+  font-weight: 500;
+  line-height: 1.65;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #e6ebdc;
+  transition: color 0.2s ease;
+}
+.ed-tab:hover { color: #fff; }
+.ed-tab[aria-current] { font-weight: 600; color: #fbf6e9; }
+.ed-tab[aria-current] > svg { color: #e8cf98; }
+.ed-tab:focus-visible { outline: 2px solid #e8cf98; outline-offset: -3px; border-radius: 6px; }
+/* The reply: ivory silk paper. */
+.ed-tab-reply, .ed-tab-reply:hover { font-weight: 600; color: #104237; }
+.ed-tab-reply::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 8px; background: linear-gradient(#fdfaf1, #efe5cf); box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgb(4 20 16 / 70%); }
+.ed-tab-reply:hover::before { background: #fdfaf1; }
+.ed-tab-reply:active::before { translate: 0 1px; }
+.ed-tab-reply:focus-visible { outline-offset: 2px; }
+
+/* A phone zoomed to twice its size has room for the icons only. Their names stay for screen readers. */
+@media (max-width: 239px) { .ed-tab > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+/* The dial's gold pointer, over the tab. */
+.ed-menu-mark { position: absolute; top: 0; left: var(--pad); z-index: 1; width: calc((100% - var(--pad) * 2) / var(--shares)); pointer-events: none; transform: translateX(calc(var(--at) * 100%)); transition: transform 0.55s cubic-bezier(0.45, 0, 0.2, 1); }
+.ed-menu-mark > i { display: block; width: 14px; height: 8px; margin: 0 auto; background: linear-gradient(100deg, #f3dfae, #d8b473 48%, #a57d3f 52%, #bb975d); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+@media (prefers-reduced-motion: reduce) { .ed-menu-mark, .ed-tab { transition: none; } }
+
+/* On a wide screen it lies at the foot of the page, not across its whole width. */
+@media (min-width: 481px) { .ed-menu { border-radius: 10px 10px 0 0; } }

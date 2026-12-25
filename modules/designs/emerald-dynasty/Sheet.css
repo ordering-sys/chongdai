@@ -1,0 +1,108 @@
+/*
+ * Emerald Dynasty's reply and gift sheets: the silk paper of the page, with a gold inlay
+ * above, a magnolia pressed in its corner, and emerald for whatever is chosen or done. The
+ * shared sheets are drawn in the light tone; this restyles them (the panel carries
+ * data-design="emerald-dynasty").
+ */
+[data-design="emerald-dynasty"] {
+  --sheet-scroll: #6d9a86;
+  --side: 20px; /* the panel's own side padding */
+  border-radius: 14px 14px 0 0;
+  color: #18342d;
+  background: #fbf6e9 url("/templates/emerald-dynasty/silk.webp") 50% 0 / 420px;
+  box-shadow: 0 0 0 1px #d3c08f, 0 -18px 50px rgb(5 24 19 / 50%);
+  /* As a dialog its box ends at the panel, which would cut a soft shadow into hard bands. */
+  @media (min-width: 640px) { --side: 24px; border-radius: 10px; box-shadow: inset 0 0 0 1px #d3c08f; }
+
+  & .ed-sheet-inlay { position: absolute; top: 0; right: 0; left: 0; height: 9px; background: linear-gradient(#17564a, #104237 5px, #f4dfae 5px 6px, #bb975d 6px 8px, #7d5a2c 8px); pointer-events: none; }
+  & [data-sheet-handle] { position: relative; background: #6d9a86; }
+
+  /* The title and the close button. */
+  & > div:has(> [data-sheet-close]) { position: relative; min-height: 80px; margin: -6px 0 18px; padding: 0 0 12px; border-bottom: 1px solid #cdb98a; }
+  & .ed-sheet-pressed { position: absolute; top: 12px; right: calc(var(--side) + 52px); width: 86px; height: 86px; background: url("/templates/emerald-dynasty/pressed.webp") 50% 50% / contain no-repeat; pointer-events: none; }
+  @media (max-width: 389px) { & .ed-sheet-pressed { display: none; } }
+
+  & h2 { font-family: var(--ed-serif, var(--font-serif)); font-size: 32px; font-weight: 400; line-height: 1.1; color: #18342d; }
+  & h2:lang(km) { font-family: var(--font-moul); font-size: clamp(14px, 4.1vw, 18px); line-height: 1.95; }
+  & .font-serif { font-family: var(--ed-serif, var(--font-serif)); font-style: normal; font-size: 25px; }
+
+  & [data-sheet-close] { border-radius: 9px; background: rgb(255 254 249 / 72%); box-shadow: inset 0 0 0 1.5px #104237; color: #104237; }
+  & button:focus-visible, & input:focus-visible, & textarea:focus-visible { outline: 2.5px solid #104237; outline-offset: 2px; }
+  /* A sheet taller than the screen takes the keyboard's focus itself, so that the arrow keys scroll it. */
+  &:focus-visible { outline: 2.5px solid #104237; outline-offset: -2.5px; }
+
+  & label, & .text-ink-soft, & .text-charcoal { color: #18342d; }
+  & label { font-size: 15px; line-height: 1.8; }
+  & .text-muted { color: #45645a; }
+  /* The shared marks, in the line of this page's own icons. */
+  & button svg { stroke-width: 1.7; }
+
+  /* The number stepper folds away inside a clipped box: keep its bottom edge clear of the cut. */
+  & form .overflow-hidden > div { gap: 14px; padding-bottom: 2px; }
+  & input, & textarea { border: 1.5px solid #5f8576; border-radius: 8px; background: #fffef9; color: #18342d; font-size: 16px; }
+  & input::placeholder, & textarea::placeholder { color: #587469; }
+  & input:focus, & textarea:focus { border-color: #104237; box-shadow: 0 0 0 3px rgb(39 113 92 / 24%); }
+
+  /* What went wrong, in words and with a mark. */
+  & input[aria-invalid="true"] { border-color: #9a2b22; }
+  & p[id$="-err"], & [role="alert"] {
+    display: flex; align-items: flex-start; gap: 8px; font-size: 14.5px; font-weight: 600; line-height: 1.75; color: #8e2a1f;
+    &::before { content: ""; width: 20px; height: 20px; flex: none; margin-top: 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E2A1F' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.6'/%3E%3Cpath d='M12 7.4v5.6M12 16.4v.2'/%3E%3C/svg%3E") center / contain no-repeat; }
+  }
+  & [role="alert"] { border-radius: 8px; background: #f8e6dd; box-shadow: inset 0 0 0 1px #d29a88; }
+  & .bg-gold-soft { border-radius: 8px; background: #e4ecdc; color: #18342d; }
+
+  /* Coming or not, and how many. A chosen answer is filled, not only outlined. */
+  & [role="group"] > button { border-color: #86a596; border-radius: 8px; background: #fffef9; color: #18342d; }
+  & [role="group"] > button[aria-pressed="true"] { border-color: #104237; background: #104237; color: #fbf6e9; }
+  & [role="group"] > button[aria-pressed="true"] * { color: inherit; }
+  & .text-maroon { color: #104237; }
+
+  & .bg-maroon, & button[type="submit"] { border-radius: 9px; background: #104237; color: #fbf6e9; box-shadow: inset 0 1px 0 rgb(187 214 197 / 40%), 0 8px 14px -8px rgb(5 24 19 / 85%); }
+  @media (hover: hover) { & .bg-maroon:hover, & button[type="submit"]:hover { background: #17564a; } }
+  /* The way to send it stays in reach above a phone's keyboard, on the card's own paper. */
+  & form > button[type="submit"] { position: sticky; bottom: 0; z-index: 1; }
+  & .border-maroon { border-color: #104237; border-radius: 9px; background: rgb(255 254 249 / 72%); color: #104237; }
+  & .bg-gold { background: transparent; color: #104237; text-decoration: underline; text-underline-offset: 5px; }
+
+  /* The gift KHQR's card: plain white, square, unscaled and still, with no tint, grain or shadow near the code. The jade frame
+     (EdGiftQrFrame, drawn first) is 8.1 units across with an opening of 6.5, which the card fills. */
+  & .bg-ivory.p-3 { position: relative; padding: 16px; border-radius: 0; background: #fff; box-shadow: none; }
+  & div:has(> .ed-qr-frame) { margin-block: 38px 40px; }
+  & .ed-qr-frame { position: absolute; inset: -12.4%; background: url("/templates/emerald-dynasty/gift.webp") 0 0 / 100% 100% no-repeat; pointer-events: none; }
+  & .bg-ivory:not(.p-3) { border-radius: 8px; background: #edebda; color: #18342d; }
+
+  /* Save and copy stand side by side; a phone too narrow for both stacks them. */
+  & [data-gift-details] {
+    display: flex; width: 100%; flex-flow: row wrap; justify-content: center; gap: 10px;
+    & > * { flex: 1 0 100%; }
+    & > p { font-size: 14px; line-height: 1.75; }
+    & > button { width: auto; flex: 1 1 140px; padding-inline: 12px; white-space: nowrap; }
+  }
+  /* Wide screens: the QR at a size that scans easily, the words and buttons beside it, and nothing to scroll. */
+  @media (min-width: 760px) {
+    & div:has(> [data-gift-details]) { flex-direction: row; align-items: flex-start; gap: 74px; padding: 0 12px 8px; }
+    & div:has(> [data-gift-details]) > :first-child { flex: none; margin: 40px 8px 44px 40px; }
+    & div:has(> [data-gift-details]) img[class*="max-h"] { width: 250px; max-height: clamp(200px, 85dvh - 260px, 400px); }
+    & [data-gift-details] { width: auto; min-width: 0; flex: 1; flex-flow: column nowrap; align-self: center; gap: 12px; }
+    & [data-gift-details] > *, & [data-gift-details] > button { flex: none; }
+  }
+
+  /* Sent: the gold ring comes round and settles on a disc of jade that carries the mark (over the shared badge, which keeps its place). */
+  &:has([role="status"] .size-\[84px\]) {
+    & .ed-sheet-pressed { display: none; }
+    & > div:has(> [data-sheet-close]) { min-height: 0; margin-bottom: 0; border: 0; }
+  }
+  & [role="status"] > svg { display: none; }
+  & [role="status"] .size-\[84px\] {
+    position: relative; width: 112px; height: 112px; margin-bottom: 8px; isolation: isolate; color: #fbf6e9; background: none; box-shadow: none;
+    &::before { content: ""; position: absolute; inset: 11%; z-index: -1; border-radius: 50%; background: radial-gradient(circle at 34% 26%, #2f8068, #17594a 45%, #0f3f34 78%); }
+    &::after { content: ""; position: absolute; inset: 0; background: url("/templates/emerald-dynasty/seal-ring.webp") 0 0 / 100% 100%; filter: drop-shadow(2px 4px 4px rgb(8 30 25 / 55%)); animation: ed-ring-settles 1s cubic-bezier(0.3, 0, 0.2, 1) 0.15s both; }
+    & > svg { color: #fbf6e9; }
+  }
+}
+@keyframes ed-ring-settles { 0% { opacity: 0; scale: 1.32; rotate: -46deg; } 24% { opacity: 1; } 78% { scale: 1; rotate: 5deg; } 100% { opacity: 1; scale: 1; rotate: 0deg; } }
+@media (prefers-reduced-motion: reduce) { [data-design="emerald-dynasty"] [role="status"] .size-\[84px\]::after { animation: none; } }
+
+/* The gift sheet is wider than the reply sheet where there is room for two columns. */
+@media (min-width: 760px) { dialog:has(> [data-design="emerald-dynasty"] [data-gift-details]) { max-width: 800px; } }

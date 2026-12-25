@@ -1,0 +1,12 @@
+/*
+ * What `rising.ts` can't do with a transform: a name written from left to right by the light,
+ * and a branch that grows from its foot. `--q` goes from 0 to 1; unset, all of it is there.
+ */
+.ed-drawn[data-drawn="name"] { mask-image: linear-gradient(100deg, #000 calc(var(--q, 1) * 150% - 50%), rgb(0 0 0 / 0%) calc(var(--q, 1) * 150%)); }
+.ed-drawn[data-drawn="branch"] { mask-image: linear-gradient(8deg, #000 calc(var(--q, 1) * 150% - 50%), rgb(0 0 0 / 0%) calc(var(--q, 1) * 150%)); }
+.ed-drawn[data-drawn="press"] { opacity: calc(var(--q, 1) * var(--q, 1)); }
+@media (prefers-reduced-motion: no-preference) {
+  /* A number that changes comes down into its place. */
+  .ed-tick { animation: ed-tick 0.45s cubic-bezier(0.2, 0.8, 0.3, 1); }
+}
+@keyframes ed-tick { from { opacity: 0.15; translate: 0 -0.24em; } }
