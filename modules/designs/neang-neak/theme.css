@@ -1,0 +1,158 @@
+/*
+ * Neang Neak Legend's papers, its buttons, and every section after the first scene. The page
+ * goes from the ivory of the letter through the shallow water into the lake, and comes out on
+ * the quiet bank; the brightest gold is kept for the light and for what is chosen.
+ */
+/* In the components layer, so a utility on the element still wins. */
+@layer components {
+  .nn-page { color: #102f32; background: #f7f1e4; }
+  /* A section's paper reaches as wide as the page's scenes do (`--full` in scene.css). */
+  .nn-paper { position: relative; z-index: 1; isolation: isolate; color: #102f32; }
+  .nn-paper::before { content: ""; position: absolute; inset: 0 calc(50% - var(--full) / 2); z-index: -2; background: var(--ground-is); }
+  /* Papers that slide: what comes up over the held gallery fills the screen and throws its shadow on it, and the last one goes up from over the closing pool (gallery.css, .nn-closing). */
+  .nn-paper { --screen: calc(max(100cqh / var(--sn-zoom, 1), 480px) + var(--tall)); }
+  .nn-gallery[data-film] ~ .nn-paper { display: flex; min-height: var(--screen); flex-direction: column; justify-content: center; }
+  .nn-shallow { --ground-is: linear-gradient(#f7f1e4, #f1ecdf 30%, #dfe8e0 74%, #a9c8c4 92%, #5f9a9a); }
+  .nn-lake { --ground-is: linear-gradient(#5f9a9a, #1d6b6e 9%, #0b5054 26%, #0b5054 78%, #0d565a); color: #f7f1e4; }
+  /* Without the date's page over it, the lake starts from the letter's ivory. */
+  .nn-first + [data-preview-section] + .nn-lake { --ground-is: linear-gradient(#f7f1e4, #a9c8c4 7%, #1d6b6e 17%, #0b5054 30%); }
+  .nn-shore { --ground-is: linear-gradient(#f7f1e4, #f4ecdb); }
+  .nn-shore-low { --ground-is: linear-gradient(#f4ecdb, #efe6d1); }
+  /* The page over the held gallery comes ashore with a thin gold edge. */
+  .nn-gallery[data-film] + * + .nn-paper::after { content: ""; position: absolute; top: 0; left: calc(50% - var(--full) / 2); z-index: -1; width: var(--full); height: 3px; background: linear-gradient(90deg, #cba45f, #ffe8b9 30%, #cba45f 62%, #ffe8b9 84%, #cba45f); box-shadow: 0 -8px 26px rgb(4 24 28 / 42%); pointer-events: none; }
+  @media (min-width: 900px) {
+    /* On a computer every part of the invitation has a screen to itself, over the tab bar. */
+    body:has([data-guest-controls="neang-neak"]) .nn-screen { display: flex; min-height: var(--screen); flex-direction: column; justify-content: center; padding-top: 72px; padding-bottom: calc(var(--bar) + 40px); }
+  }
+
+  .nn-btn { display: flex; min-height: 50px; cursor: pointer; align-items: center; justify-content: center; gap: 10px; padding: 7px 24px 6px; border-radius: 25px; font-size: 16px; font-weight: 600; line-height: 1.6; text-decoration: none; transition: background-color 0.2s ease; }
+  .nn-btn > svg { flex: none; }
+  .nn-btn:active { translate: 0 1px; }
+  .nn-btn:focus-visible { outline: 2.5px solid #102f32; outline-offset: 3px; }
+  .nn-btn-ink { color: #fff; background: #0b5054; box-shadow: 0 0 0 1px #cba45f, 0 8px 14px -8px rgb(6 45 50 / 90%); }
+  .nn-btn-ink:hover { background: #083e42; }
+  /* On the dark: a gold line and ivory words. */
+  .nn-btn-line { color: #f7f1e4; background: rgb(6 45 50 / 52%); box-shadow: inset 0 0 0 1.5px rgb(255 232 185 / 72%); }
+  .nn-btn-line:hover { background: rgb(6 45 50 / 80%); }
+  .nn-btn-line:focus-visible { outline-color: #ffe8b9; }
+
+  /* A round control with one icon in it, on the dark. */
+  .nn-key { display: inline-flex; width: 46px; height: 46px; flex: none; cursor: pointer; align-items: center; justify-content: center; border-radius: 50%; color: #f7f1e4; background: #0b5054; box-shadow: inset 0 0 0 1.5px rgb(203 164 95 / 80%); transition: background-color 0.2s ease; }
+  .nn-key:hover { background: #146066; }
+  .nn-key[aria-disabled="true"] { cursor: default; color: rgb(247 241 228 / 45%); background: none; box-shadow: inset 0 0 0 1.5px rgb(203 164 95 / 32%); }
+  .nn-key:focus-visible { outline: 2.5px solid #ffe8b9; outline-offset: 3px; }
+
+  /* A photograph that never came. */
+  .nn-missing { display: flex; width: 100%; height: 100%; min-height: 160px; align-items: center; justify-content: center; color: #0b5054; background: #eae4d3; }
+}
+/* A photo opens full screen. A light and a dark ring together, so focus shows on any picture. */
+.nn-open-photo { position: relative; }
+.nn-open-photo:focus-visible { outline: none; }
+.nn-open-photo:focus-visible::after { content: ""; position: absolute; inset: 0; z-index: 3; border: 3px solid #ffe8b9; box-shadow: inset 0 0 0 3px #062d32; pointer-events: none; }
+.nn-pane > .nn-open-photo:focus-visible::after { inset: 14% 5% 5%; }
+
+/* --- The letter: ivory, with the gold cloth as its border along the head. --- */
+.nn-first, .nn-letter { --band: clamp(38px, calc(max(100cqh / var(--sn-zoom, 1), 480px) * 0.06), 58px); }
+.nn-letter { position: relative; z-index: 2; width: var(--full); margin-left: calc(50% - var(--full) / 2); overflow: clip; text-align: center; color: #102f32; background: linear-gradient(#fbf7ee, #f7f1e4 30%); }
+/* In the film the cloth lies ready at the foot of the scene before: the letter comes up from just there. */
+.nn-first[data-film] > .nn-letter { margin-top: calc(var(--band) * -1 - var(--bar) - 10px); }
+/* `--tile` 0.67: the breadth of one repeat of the pattern for a band 1 high (cloth.ts). */
+.nn-band { position: relative; display: block; height: var(--band); background: url("/templates/neang-neak/silk.webp") 50% 0 / calc(var(--band) * 0.67) 100% repeat-x; &::after { content: ""; position: absolute; inset: 100% 0 auto; height: 12px; background: linear-gradient(rgb(6 45 50 / 26%), rgb(6 45 50 / 0%)); } }
+/* The margin pressed into the paper: a light edge and a shaded one, no ink. */
+.nn-press { position: absolute; inset: calc(var(--band) + 18px) max(12px, 50% - 330px) 22px; border: 1px solid rgb(203 164 95 / 34%); border-radius: 22px; box-shadow: inset 1.5px 1.5px 0 rgb(16 47 50 / 9%), inset -1.5px -1.5px 0 #fff, 1.5px 1.5px 0 #fff, -1px -1px 0 rgb(16 47 50 / 7%); pointer-events: none; }
+.nn-letter-in { position: relative; width: min(100cqw, 500px); margin: 0 auto; padding: 92px 32px 72px; }
+/* One lily leaning in from the edge of the paper, by the empty head of it, with its shadow. */
+.nn-lily-edge { position: absolute; top: calc(var(--band) + 2px); right: -12px; width: clamp(44px, var(--full) * 0.145, 58px); max-width: none; height: auto; opacity: 0.96; filter: drop-shadow(-5px 9px 5px rgb(16 47 50 / 30%)); pointer-events: none; }
+@container (min-width: 700px) { .nn-lily-edge { width: 200px; } }
+@media (min-width: 900px) { body:has([data-guest-controls="neang-neak"]) { & .nn-lily-edge { top: calc(var(--band) + 70px); width: clamp(190px, 17vw, 320px); } & .nn-letter-in { width: 560px; padding-block: 96px 110px; } & .nn-press { inset-inline: calc(50% - 370px); inset-block: calc(var(--band) + 40px) 48px; } } }
+.nn-amp { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 4px 0; & > b { font-size: 29px; font-weight: 400; line-height: 1.3; color: #0b5054; } & > i { width: 64px; height: 1px; background: linear-gradient(90deg, rgb(203 164 95 / 0%), #b98f46); } & > i:last-child { rotate: 180deg; } }
+
+/* --- The date, under the pearl. --- */
+.nn-meeting { position: relative; height: 128px; & > img { position: absolute; top: 18px; left: calc(50% - 46px); width: 92px; max-width: none; height: auto; filter: drop-shadow(0 12px 12px rgb(16 47 50 / 34%)); } }
+.nn-wakes { position: absolute; top: 8px; left: calc(50% - 200px); width: 400px; height: 120px; overflow: visible; fill: none; stroke: #b98f46; stroke-width: 1.6; stroke-linecap: round; & > path { stroke-dasharray: 1; } & > path:nth-child(even) { stroke: #dcc088; stroke-width: 1; } }
+.nn-numeral { font-size: clamp(72px, 24cqw, 104px); color: #0b5054; }
+.nn-numeral-en { font-size: clamp(92px, 31cqw, 136px); color: #0b5054; }
+.nn-count { display: grid; grid-template-columns: minmax(min-content, 1.15fr) 1fr 1fr 1fr; margin-top: 12px; transition: opacity 0.3s ease; & > span { padding: 0 4px; } & > span + span { background: linear-gradient(rgb(11 80 84 / 0%), rgb(11 80 84 / 48%) 30% 70%, rgb(11 80 84 / 0%)) 0 0 / 1px 100% no-repeat; } }
+@container (max-width: 290px) { .nn-count { grid-template-columns: 1fr 1fr; row-gap: 14px; & > span:nth-child(3) { background: none; } } }
+
+/* --- The programme: pearls on a gold line, on the lake. --- */
+.nn-day { width: 100%; max-width: 440px; margin: 0 auto; }
+.nn-programme { position: relative; margin-top: 38px; padding: 6px 0; }
+.nn-thread { position: absolute; top: 22px; bottom: 22px; left: 17px; width: 2px; border-radius: 1px; background: #cba45f; & > i { position: absolute; top: -26px; left: -7px; width: 16px; height: 52px; border-radius: 50%; background: radial-gradient(closest-side, #fff6dc, rgb(255 232 185 / 60%) 40%, rgb(255 232 185 / 0%)); } }
+.nn-programme li { position: relative; padding-left: 58px; }
+.nn-programme li + li { margin-top: 36px; }
+.nn-part-pearl { position: absolute; top: 1px; left: 5px; width: 26px; height: 26px; & > img { position: relative; display: block; width: 100%; max-width: none; height: 100%; } & > i { position: absolute; inset: -16px; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 236 190 / 74%), rgb(255 232 185 / 0%)); } }
+.nn-programme[data-one] { width: fit-content; margin-inline: auto; }
+.nn-hour { font-size: 16px; font-weight: 500; color: #ffe8b9; }
+.nn-part { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 900px) {
+  body:has([data-guest-controls="neang-neak"]) {
+    & .nn-day { --row: min(100vw - 96px, 1000px); display: grid; width: var(--row); max-width: none; margin-left: calc(50% - var(--row) / 2); grid-template-columns: 1fr 1.25fr; align-items: center; column-gap: clamp(50px, 8vw, 130px); }
+    & .nn-programme { margin-top: 0; padding-block: 20px; }
+    & .nn-programme li { padding-left: 82px; }
+    & .nn-programme li + li { margin-top: clamp(24px, 4.4svh, 46px); }
+    & .nn-part-pearl { top: -3px; left: 1px; width: 34px; height: 34px; }
+    & .nn-hour { font-size: 18px; }
+    & .nn-part > :lang(km) { font-size: 23px; }
+    & .nn-part > :lang(en) { font-size: 30px; }
+  }
+}
+
+/* --- The venue, on the bank. --- */
+.nn-pin { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 50%; color: #ffe8b9; background: #0b5054; box-shadow: 0 0 0 1.5px #cba45f; }
+.nn-map { overflow: hidden; border-radius: 14px; box-shadow: 0 0 0 1px #cba45f, 0 0 0 6px #fffdf8, 0 0 0 7px #dcc79a, 0 20px 28px -16px rgb(6 45 50 / 60%); }
+.nn-wide, .nn-pair { width: 100%; max-width: 440px; margin-inline: auto; }
+@media (min-width: 900px) {
+  body:has([data-guest-controls="neang-neak"]) {
+    & .nn-wide, & .nn-pair { --row: min(100vw - 96px, 1120px); display: grid; width: var(--row); max-width: none; margin-left: calc(50% - var(--row) / 2); grid-template-columns: 1fr 1fr; align-items: center; column-gap: clamp(44px, 5vw, 84px); }
+    & .nn-pair { align-items: stretch; }
+    & .nn-pair > * { display: grid; max-width: 520px; }
+    & .nn-map > * { height: clamp(300px, 52svh, 520px); }
+  }
+}
+
+/* --- The reply, a letter with a small gold seal, and the gift. --- */
+.nn-card { position: relative; padding: 64px 28px 30px; border-radius: 14px; background: linear-gradient(#fffdf8, #fbf6ea); box-shadow: 0 0 0 1px #dcc79a, 0 18px 28px -18px rgb(6 45 50 / 62%); }
+/* The flap: two fine folds that meet under the seal. */
+.nn-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 58px; border-radius: 14px 14px 0 0; background: linear-gradient(to bottom left, rgb(6 45 50 / 0%) calc(50% - 1px), #dcc79a 50%, rgb(6 45 50 / 0%) calc(50% + 1px)) 0 0 / 50% 100% no-repeat, linear-gradient(to bottom right, rgb(6 45 50 / 0%) calc(50% - 1px), #dcc79a 50%, rgb(6 45 50 / 0%) calc(50% + 1px)) 100% 0 / 50% 100% no-repeat; pointer-events: none; }
+.nn-seal { position: absolute; top: 34px; left: calc(50% - 23px); width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #ffe8b9, #cba45f 46%, #8d6a2c); box-shadow: inset 0 0 0 2.5px rgb(120 86 30 / 50%), 0 4px 7px rgb(6 45 50 / 36%); & > i { position: absolute; inset: 12px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fff, #f3e9da 48%, #c9b79a); } }
+.nn-card > h2 { margin-top: 26px; text-align: center; }
+.nn-gift { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 46px 28px 30px; overflow: hidden; border-radius: 14px; color: #f7f1e4; background: linear-gradient(160deg, #0d5b5f, #0b5054 40%, #083e42); box-shadow: 0 18px 28px -18px rgb(6 45 50 / 85%); }
+.nn-gift::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgb(203 164 95 / 66%); border-radius: 9px; pointer-events: none; }
+.nn-gift > * { position: relative; }
+
+/* --- "The Eternal Pearl". --- */
+.nn-closing {
+  --len: 1.3; /* RING in closeFilm.ts */
+  --hz: calc(var(--ph) * 0.17); --rw: min(var(--pw) * 0.62, var(--ph) * 0.34); --rx: 50%; --ry: calc(var(--ph) * 0.635);
+  color: #f7f1e4;
+}
+@media (min-width: 481px) { body:has([data-guest-controls="neang-neak"]) .nn-closing { --hz: calc(var(--ph) * 0.2); --rw: min(30vw, var(--ph) * 0.42); --ry: calc(var(--ph) * 0.66); } }
+/* It lies under the reply's paper, which goes up and shows it: held one screen longer, from one screen earlier. */
+.nn-closing[data-film] { z-index: 0; margin-top: calc(var(--screen) * -1); }
+.nn-closing[data-film] > .nn-run { height: calc(var(--screen) * (var(--len) + 1)); }
+.nn-closing .nn-dawn { background: linear-gradient(rgb(6 45 50 / 34%), rgb(6 45 50 / 10%) 12%, rgb(8 62 66 / 66%) 25%, rgb(6 52 57 / 72%) 60%, rgb(5 36 41 / 90%)); }
+.nn-ring { position: absolute; top: var(--ry); left: var(--rx); width: 0; height: 0; }
+.nn-ring > svg { position: absolute; top: calc(var(--rw) * -0.5); left: calc(var(--rw) * -0.5); width: var(--rw); height: var(--rw); overflow: visible; fill: none; stroke: #ffe8b9; stroke-width: 1.5; stroke-linecap: round; & > path { stroke-dasharray: 1; } & > .nn-round { stroke: #ffe8b9; stroke-width: 1.8; } & > .nn-round-low { stroke: #cba45f; stroke-width: 0.8; } & > .nn-wake { opacity: 0.3; } }
+.nn-ring-glow { position: absolute; top: calc(var(--rw) * -0.42); left: calc(var(--rw) * -0.85); width: calc(var(--rw) * 1.7); height: calc(var(--rw) * 0.84); background: radial-gradient(closest-side, rgb(255 232 185 / 44%), rgb(255 232 185 / 0%)); }
+/* The pearl floats in the ring, with its own reflection under it; the couple's mark lies on it. */
+.nn-last-pearl { --s: calc(var(--rw) * 0.44); position: absolute; top: calc(var(--s) * -0.86); left: calc(var(--s) / -2); width: var(--s); height: var(--s); & > img { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; } & > .nn-last-mirror { top: 88%; opacity: 0.32; scale: 1 -0.6; transform-origin: 50% 0; mask: linear-gradient(transparent 30%, #000); } }
+.nn-last-pearl .nn-mark { position: absolute; inset: 0; display: grid; place-items: center; color: #062d32; text-shadow: 0 1px 0 rgb(255 255 255 / 85%); & > [lang="km"] { font-size: calc(var(--s) * 0.26); line-height: 1.9; } & > [lang="en"] { font-size: calc(var(--s) * 0.38); line-height: 1; } & i { margin: 0 0.05em; font-size: 0.6em; font-style: normal; } }
+.nn-last-lily { position: absolute; bottom: calc(var(--step) + var(--tall, 0px) - 14px); left: calc(50% - var(--pw) / 2 - 62px); width: 136px; transform-origin: 30% 90%; & > img { display: block; width: 100%; max-width: none; height: auto; rotate: 22deg; mask: linear-gradient(#000 72%, transparent 94%); } & > .nn-lily-mirror { position: absolute; top: 74%; opacity: 0.24; rotate: none; transform: scaleY(-0.7) rotate(22deg); mask: linear-gradient(transparent 20%, #000 60%, transparent 90%); } }
+@media (min-width: 900px) { body:has([data-guest-controls="neang-neak"]) .nn-last-lily { left: 7vw; width: clamp(280px, 24vw, 460px); bottom: calc(var(--step) + 80px); } }
+.nn-thanks { position: absolute; inset: 0; z-index: 6; text-align: center; pointer-events: none; & a { pointer-events: auto; } }
+.nn-thanks-words { position: absolute; top: clamp(58px, var(--ph) * 0.205, 230px); right: 0; left: 0; width: min(var(--pw), 100%); margin: 0 auto; padding: 0 24px; text-shadow: 0 1px 8px rgb(4 24 28 / 85%); }
+.nn-thanks-end { position: absolute; right: 16px; bottom: calc(var(--step) + var(--tall, 0px) + 6px); left: 16px; }
+.nn-last-ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; & > a { min-height: 46px; padding-inline: clamp(10px, var(--full) * 0.04, 18px); font-size: clamp(14px, var(--full) * 0.038, 15px); white-space: nowrap; } & > a > svg { margin-right: -2px; } }
+
+/* A phone on its side: the thanks to the left, the ring to the right. */
+@media (max-height: 479px) and (min-width: 560px) {
+  body:has([data-guest-controls="neang-neak"]) .nn-closing { --ph: max(100svh, 300px); --hz: calc(var(--ph) * 0.14); --rx: 74%; --ry: 46%; --rw: 200px; & .nn-thanks-words { top: 34px; right: auto; left: 0; width: 50vw; } & .nn-thanks-end { right: auto; width: 50vw; left: 0; } & .nn-last-ways > a { padding-inline: 12px; font-size: 14px; } & .nn-last-lily { right: -14px; left: auto; width: 110px; bottom: calc(var(--step) + 10px); } }
+}
+/* A large window is looked at from further away: the words grow with it. (Never the map: Leaflet can't be zoomed from outside.) */
+@media (min-width: 900px) and (min-height: 820px) {
+  body:has([data-guest-controls="neang-neak"]) { & :is(.nn-date, .nn-count-place, .nn-pair, .nn-wide > div:first-child, .nn-head) { zoom: 1.15; } & .nn-thanks-words { zoom: 1.25; top: clamp(58px, var(--ph) * 0.18, 230px); } & .nn-first:not([data-long]) { --more: 1.15; } }
+}
+@media (prefers-reduced-motion: reduce) { .nn-btn, .nn-key { transition: none; } }
+/* What lies past the page's sides on a wide screen (Backdrop.tsx). */
+.nn-beyond { background: #062d32; }

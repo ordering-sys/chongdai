@@ -1,0 +1,26 @@
+/*
+ * Neang Neak Legend's bar. A tab is one share wide and the reply 1.22, `--shares` in all, so the
+ * light finds tab `--at` by arithmetic, not by measuring. Its height is `--step` in
+ * scene.css: change both together.
+ */
+.nn-menu { --pad: clamp(4px, 1.6vw, 10px); position: relative; display: grid; height: calc(64px + max(8px, env(safe-area-inset-bottom))); padding: 14px var(--pad) max(5px, env(safe-area-inset-bottom)); overflow: hidden; background: #0B5054; box-shadow: 0 -5px 14px -6px rgb(4 24 28 / 70%); }
+/* The gold line the pearl rolls along. */
+.nn-menu::before { content: ""; position: absolute; inset: 7px 0 auto; height: 1.5px; background: linear-gradient(90deg, rgb(203 164 95 / 40%), #cba45f 20% 80%, rgb(203 164 95 / 40%)); }
+.nn-menu-mark { position: absolute; top: 6px; left: var(--pad); z-index: 1; width: calc((100% - var(--pad) * 2) / var(--shares)); pointer-events: none; transform: translateX(calc(var(--at) * 100%)); transition: transform 0.55s cubic-bezier(0.45, 0, 0.2, 1); }
+.nn-menu-mark > i { display: block; width: 13px; height: 13px; margin: -5px auto 0; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fff, #f7f1e4 46%, #cbb48c); box-shadow: 0 0 9px 3px rgb(255 232 185 / 55%); }
+.nn-tab { position: relative; isolation: isolate; display: flex; min-width: 0; cursor: pointer; touch-action: manipulation; flex-direction: column; align-items: center; justify-content: center; gap: 0; font-size: clamp(9px, 3.3vw, 12.5px); font-weight: 500; line-height: 1.65; text-decoration: none; white-space: nowrap; color: #e6ecdf; transition: color 0.2s ease; }
+.nn-tab:hover { color: #fff; }
+.nn-tab[aria-current] { font-weight: 600; color: #F7F1E4; }
+.nn-tab[aria-current] > svg { color: #ffe8b9; }
+.nn-tab:focus-visible { outline: 2px solid #FFE8B9; outline-offset: -3px; border-radius: 6px; }
+/* The reply: pale gold. */
+.nn-tab-reply, .nn-tab-reply:hover { font-weight: 600; color: #102F32; }
+.nn-tab-reply::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 7px; background: #FFE8B9; }
+.nn-tab-reply:hover::before { background: #fff3d6; }
+.nn-tab-reply:active::before { translate: 0 1px; }
+.nn-tab-reply:focus-visible { outline-offset: -4px; outline-color: #102F32; }
+/* A phone zoomed to twice its size has room for the icons only. Their names stay for screen readers. */
+@media (max-width: 239px) { .nn-tab > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (prefers-reduced-motion: reduce) { .nn-menu-mark, .nn-tab { transition: none; } }
+/* On a wide screen it lies at the foot of the page, not across its whole width. */
+@media (min-width: 481px) { .nn-menu { border-radius: 6px 6px 0 0; } }

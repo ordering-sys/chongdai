@@ -1,0 +1,46 @@
+/*
+ * The gallery's scene (Gallery.tsx, galleryFilm.ts): one pool, held while the photographs come
+ * up out of it. The bank, the water, the reflections and the gold line all stand at the top of
+ * the stage and are moved to the water's height together; the water lies over the photographs,
+ * so it alone hides what is still under it. Without the film (`:not([data-film])`) the
+ * photographs simply stand on the page.
+ */
+/* The next sheet comes up over the last scene: that is held one screen longer, and the sheet begins there. */
+.nn-gallery[data-film] { margin-bottom: calc(var(--screen) * -1); }
+.nn-gallery[data-film] > .nn-run { height: calc(var(--screen) * (var(--len) + 1)); }
+.nn-anchor { position: absolute; top: calc(var(--screen) * var(--at, 0)); left: 0; }
+.nn-gallery:not([data-film]) > .nn-anchor { top: 0; }
+
+.nn-garden { color: #f7f1e4; background: #0b5054; }
+.nn-garden-sky { position: absolute; inset: 0; background: linear-gradient(#0d565a, #2b7776 22%, #86a998 48%, #dcc79a 72%, #f1d3a0); }
+.nn-bank, .nn-pool-water, .nn-water-line, .nn-reflections, .nn-floating { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; }
+.nn-bank { height: 0; & > .nn-picture { position: absolute; bottom: -1px; left: 50%; width: max(100%, 560px); translate: -50%; opacity: 0.82; } & > .nn-picture > img { height: auto; } }
+.nn-pool-water { height: 100%; background: #0b5054; & > .nn-picture { position: absolute; inset: 0; } }
+.nn-depth { position: absolute; inset: 0; background: linear-gradient(rgb(11 80 84 / 42%), rgb(11 80 84 / 74%) 18%, rgb(8 62 66 / 86%) 50%, rgb(6 45 50 / 92%)); }
+/* The surface: a thin gold line, and a second, fainter one just under it. */
+.nn-water-line { left: -8%; width: 116%; height: 0; & > i { position: absolute; top: -7px; left: 0; width: 100%; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M0 7C30 3 60 3 95 6.5s75 3.5 110 0 70-3.5 95 .5' fill='none' stroke='%23FFE8B9' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 300px 100%; filter: drop-shadow(0 0 5px rgb(255 232 185 / 85%)); } & > i + i { top: 3px; left: -40px; opacity: 0.42; filter: none; } }
+
+/* Clear of the controls at the top: under them on a phone, beside them on a wider screen. The photographs go up in front of it. */
+.nn-garden-title { position: absolute; top: 62px; right: 0; left: 0; text-align: center; text-shadow: 0 1px 8px rgb(4 24 28 / 60%); & > [lang="km"] { font-size: clamp(17px, var(--ph) * 0.024, 24px); } & > [lang="en"] { font-size: clamp(26px, var(--ph) * 0.04, 42px); } }
+@media (min-width: 560px) { body:has([data-guest-controls="neang-neak"]) .nn-garden-title { top: clamp(10px, var(--ph) * 0.022, 24px); right: auto; left: 5vw; text-align: left; } }
+.nn-count-photos { position: absolute; right: 0; bottom: calc(var(--step) + var(--tall, 0px) + 4px); left: 0; z-index: 6; text-align: center; font-size: 18px; line-height: 1.7; text-shadow: 0 1px 5px rgb(4 24 28 / 90%); font-variant-numeric: tabular-nums; }
+.nn-leaves { position: absolute; inset: 0; overflow: hidden; pointer-events: none; & > img { position: absolute; top: 0; left: 0; width: clamp(190px, var(--full) * 0.24, 420px); max-width: none; height: auto; filter: drop-shadow(0 14px 9px rgb(4 24 28 / 55%)); } }
+.nn-floating { opacity: 0; height: 0; & > img { position: absolute; left: 50%; width: clamp(46px, var(--ph) * 0.07, 74px); max-width: none; height: auto; filter: drop-shadow(0 8px 8px rgb(4 24 28 / 45%)); } & > i { position: absolute; top: 12px; left: 50%; width: clamp(150px, var(--ph) * 0.25, 260px); aspect-ratio: 3.2; border: 1.5px solid #ffe8b9; border-radius: 50%; } & > i + i { width: clamp(220px, var(--ph) * 0.38, 390px); border-color: #cba45f; } }
+
+/* --- With the film. --- */
+.nn-gallery[data-film] {
+  & .nn-shot { position: absolute; will-change: transform; &[data-shown="false"] { visibility: hidden; } }
+  & .nn-shot > button { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: zoom-in; overflow: hidden; border-radius: 3px; background: #0b5054; box-shadow: 0 0 0 1px rgb(255 232 185 / 70%), 0 14px 34px rgb(4 24 28 / 38%); }
+  /* The keyboard can reach a photograph that is still to come: it is then brought up. */
+  & .nn-shot[data-shown="false"] { visibility: visible; opacity: 0 !important; pointer-events: none; }
+}
+.nn-gallery[data-film] :is(.nn-bank, .nn-pool-water, .nn-water-line, .nn-reflections, .nn-leaves > img) { will-change: transform; }
+
+/* --- Without it: a still page. --- */
+.nn-gallery:not([data-film]) {
+  & > .nn-stage { height: auto; min-height: 0; padding: calc(var(--ph) * 0.05 + 96px) 16px 64px; }
+  & .nn-shots { position: relative; display: flex; flex-flow: row wrap; align-items: center; justify-content: center; gap: 28px; margin: 0 auto; max-width: 1400px; }
+  & :is(.nn-bank, .nn-pool-water, .nn-reflections, .nn-water-line, .nn-leaves, .nn-count-photos, .nn-floating) { display: none; }
+  & .nn-garden-sky { background: linear-gradient(#0d565a, #0b5054); }
+  & .nn-shot { width: 100%; max-width: 440px; min-height: 160px; & > button { display: block; width: 100%; background: #0d565a; box-shadow: 0 0 0 1px rgb(255 232 185 / 70%); } & img { height: auto; } }
+}
