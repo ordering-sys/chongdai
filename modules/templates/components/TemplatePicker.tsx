@@ -13,6 +13,7 @@ import { useCloseOnHide } from "@/components/ui/use-close-on-hide";
 import { TopBar } from "@/components/ui/TopBar";
 import { Lotus } from "@/components/invitation/Lotus";
 import { TemplateThumb } from "@/modules/designs/shared/TemplateThumb";
+import { isSameDesign, oneDesignEach } from "@/modules/templates/lib/one-design-each";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
 import Link from "next/link";
@@ -29,6 +30,9 @@ const content = {
 };
 
 const BACK = "/app";
+
+const designs = oneDesignEach(templates);
+const variantsOf = (design: Template) => templates.filter((tpl) => isSameDesign(tpl, design));
 
 export function TemplatePicker({ session }: { session: Session }) {
   const c = useContent(content);
@@ -71,7 +75,7 @@ export function TemplatePicker({ session }: { session: Session }) {
       </main>
     );
   }
-  const shown = templates.filter((tpl) => filter === "all" || tpl.eventType === filter);
+  const shown = filter === "all" ? designs : templates.filter((tpl) => tpl.eventType === filter);
   const filters: ReadonlyArray<readonly ["all" | EventType, string]> = [
     ["all", c.all],
     ...EVENT_TYPE_IDS.map((id) => [id, lang === "km" ? eventType(id).km : eventType(id).en] as const),
@@ -122,8 +126,8 @@ export function TemplatePicker({ session }: { session: Session }) {
       <ul className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-6">
         {shown.map((tpl) => {
           const name = lang === "km" ? tpl.nameKm : tpl.nameEn;
-          // A design made for both event types has two cards here, so each says which it is for.
-          const event = lang === "km" ? eventType(tpl.eventType).km : eventType(tpl.eventType).en;
+          const variants = filter === "all" ? variantsOf(tpl) : [tpl];
+          const event = variants.map((variant) => eventType(variant.eventType)[lang]).join(" · ");
           return (
             <li key={tpl.id}>
               <motion.button
@@ -153,11 +157,14 @@ export function TemplatePicker({ session }: { session: Session }) {
 
       <TemplatePreview
         template={selected}
+        variants={selected && filter === "all" ? variantsOf(selected) : []}
+        onVariant={setSelected}
         onClose={() => setSelected(null)}
         onStep={(dir) => {
           if (!selected || shown.length < 2) return;
-          const i = shown.findIndex((tpl) => tpl.id === selected.id);
-          setSelected(shown[(i + dir + shown.length) % shown.length]);
+          const i = shown.findIndex((tpl) => isSameDesign(tpl, selected));
+          const next = shown[(i + dir + shown.length) % shown.length];
+          setSelected(variantsOf(next).find((tpl) => tpl.eventType === selected.eventType) ?? next);
         }}
       />
       </main>
@@ -202,7 +209,13 @@ function StatusBar({ device, bg, fg }: { device: Device; bg: string; fg: string 
   );
 }
 
-function TemplatePreview({ template, onClose, onStep }: { template: Template | null; onClose: () => void; onStep: (dir: 1 | -1) => void }) {
+function TemplatePreview({ template, variants, onVariant, onClose, onStep }: {
+  template: Template | null;
+  variants: Template[];
+  onVariant: (variant: Template) => void;
+  onClose: () => void;
+  onStep: (dir: 1 | -1) => void;
+}) {
   const c = useContent(content);
   const { lang, t } = useLanguage();
   const plan = usePlanPrices();
@@ -451,6 +464,22 @@ function TemplatePreview({ template, onClose, onStep }: { template: Template | n
               </span>
               <span className="font-bold whitespace-nowrap">{price.both}</span>
             </div>
+            {variants.length > 1 && (
+              <div role="group" aria-label={c.eventType} className="flex gap-1">
+                {variants.map((variant) => (
+                  <button
+                    key={variant.id}
+                    type="button"
+                    disabled={creating}
+                    aria-pressed={variant.id === template.id}
+                    onClick={() => onVariant(variant)}
+                    className="min-h-11 flex-1 cursor-pointer rounded-card border border-transparent px-3 text-sm whitespace-nowrap aria-pressed:border-current aria-pressed:font-bold"
+                  >
+                    {eventType(variant.eventType)[lang]}
+                  </button>
+                ))}
+              </div>
+            )}
             <motion.button
               type="button"
               onClick={chooseTemplate}
