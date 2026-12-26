@@ -1,0 +1,54 @@
+/*
+ * Scarlet Promise's bar. A tab is one share wide and the reply 1.22, `--shares` in all, so the
+ * bead finds tab `--at` by arithmetic, not by measuring. Its height is `--step` in scene.css:
+ * change both together.
+ */
+.sp-menu {
+  --pad: clamp(4px, 1.6vw, 10px);
+  position: relative;
+  display: grid;
+  height: calc(64px + max(8px, env(safe-area-inset-bottom)));
+  padding: 8px var(--pad) max(8px, env(safe-area-inset-bottom));
+  background: #6c1722;
+  box-shadow: inset 0 2px 0 #a92b32, inset 0 3px 0 #3d0d14, 0 -8px 20px -8px rgb(48 21 24 / 60%);
+}
+.sp-tab {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-size: clamp(9px, 3.3vw, 12.5px);
+  font-weight: 500;
+  line-height: 1.65;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #f4e3d2;
+  transition: color 0.2s ease;
+}
+.sp-tab:hover { color: #fff; }
+.sp-tab[aria-current] { font-weight: 600; color: #fffaf0; }
+.sp-tab[aria-current] > svg { color: #f2c479; }
+.sp-tab:focus-visible { outline: 2px solid #f2c479; outline-offset: -3px; border-radius: 4px; }
+/* The reply: the cream card in its scarlet binding. */
+.sp-tab-reply, .sp-tab-reply:hover { font-weight: 600; color: #6c1722; }
+.sp-tab-reply::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 4px; background: linear-gradient(90deg, #c23a3f 0 5px, #c49a5b 5px 6px, #fbf4e6 6px); box-shadow: 0 1px 3px rgb(32 8 12 / 70%); }
+.sp-tab-reply:hover::before { background: linear-gradient(90deg, #c23a3f 0 5px, #c49a5b 5px 6px, #fff 6px); }
+.sp-tab-reply:active::before { translate: 0 1px; }
+.sp-tab-reply:focus-visible { outline-offset: 2px; }
+
+/* A phone zoomed to twice its size has room for the icons only. Their names stay for screen readers. */
+@media (max-width: 239px) { .sp-tab > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+/* The brass bead on the thread, over the tab. */
+.sp-menu-mark { position: absolute; top: -4px; left: var(--pad); z-index: 1; width: calc((100% - var(--pad) * 2) / var(--shares)); pointer-events: none; transform: translateX(calc(var(--at) * 100%)); transition: transform 0.55s cubic-bezier(0.45, 0, 0.2, 1); }
+.sp-menu-mark > i { display: block; width: 11px; height: 11px; margin: 0 auto; border-radius: 50%; background: url("/templates/scarlet-promise/bead.webp") 50% 50% / 130%; box-shadow: 0 1px 2px rgb(32 8 12 / 70%); }
+@media (prefers-reduced-motion: reduce) { .sp-menu-mark, .sp-tab { transition: none; } }
+
+/* On a wide screen it lies at the foot of the page, not across its whole width. */
+@media (min-width: 481px) { .sp-menu { border-radius: 6px 6px 0 0; } }

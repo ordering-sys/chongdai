@@ -408,6 +408,12 @@ const emeraldPhotoCredits = (uses: [string, string, string, string]): PhotoCredi
   { use: uses[3], title: "CIMG0857", href: "https://commons.wikimedia.org/wiki/File:CIMG0857.JPG", author: "ARAHEU1623", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
 ];
 
+/** The same for the Scarlet Promise design's carnations (modules/designs/scarlet-promise/README.md). `uses`: the open blooms, the buds. */
+const scarletPhotoCredits = (uses: [string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "BBC Gardeners World - 2017-06-15 - Andy Mabbett - 25", href: "https://commons.wikimedia.org/wiki/File:BBC_Gardeners_World_-_2017-06-15_-_Andy_Mabbett_-_25.jpg", author: "Andy Mabbett", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[1], title: "Bouquet of pink carnations", href: "https://commons.wikimedia.org/wiki/File:Bouquet_of_pink_carnations.jpg", author: "Kain Kalju", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
+];
+
 /** The same for the Neang Neak Legend design (modules/designs/neang-neak/README.md). `uses`: the whole lily, the single bloom at the letter's edge. */
 const neangNeakPhotoCredits = (uses: [string, string]): PhotoCredit[] => [
   { use: uses[0], title: "Crinum asiaticum 003", href: "https://commons.wikimedia.org/wiki/File:Crinum_asiaticum_003.jpg", author: "Amada44", licence: "CC BY 3.0", licenceHref: "https://creativecommons.org/licenses/by/3.0/" },
@@ -538,6 +544,8 @@ const termsEn: LegalDoc = {
         { credits: pearlPhotoCredits(["Blush camellia bloom, its loose petals and the flower pressed into the paper", "Camellia bud beside the bloom", "Camellia leaves"]) },
         "The Emerald Dynasty design uses these magnolia photos from Wikimedia Commons, cut out, retouched, recoloured and joined into one branch, or traced as carving and embroidery, and shared in the same way.",
         { credits: emeraldPhotoCredits(["Ivory magnolia on the branch", "Magnolia bud on the branch", "Magnolia seen from the front, its falling petals, and the carved, pressed and embroidered magnolias", "Magnolia tree in the courtyard"]) },
+        "The Scarlet Promise design uses these carnation photos from Wikimedia Commons, cut out, retouched, recoloured and joined into sprays, and shared in the same way.",
+        { credits: scarletPhotoCredits(["Scarlet carnations in full bloom", "Carnation buds beside the blooms"]) },
         "The Neang Neak Legend design uses these lily photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
         { credits: neangNeakPhotoCredits(["White crinum lily by the arch and beside the closing ring", "Crinum bloom and bud at the edge of the letter"]) },
       ],
@@ -662,6 +670,8 @@ const termsKm: LegalDoc = {
         { credits: pearlPhotoCredits(["ផ្កាខាមេលៀពណ៌ផ្កាឈូកស្រាល ត្របកផ្កា និងផ្កាសង្កត់លើក្រដាស", "ក្រពុំផ្កាខាមេលៀនៅក្បែរផ្ការីក", "ស្លឹកផ្កាខាមេលៀ"]) },
         "គំរូ «រាជវង្សមរកត» ប្រើរូបថតផ្កាម៉ាញ៉ូលីយ៉ាខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល កែពណ៌ និងផ្គុំជាមែកតែមួយ ឬចម្លងជាចម្លាក់ និងប៉ាក់ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: emeraldPhotoCredits(["ផ្កាម៉ាញ៉ូលីយ៉ាពណ៌ភ្លុកលើមែក", "ក្រពុំផ្កាម៉ាញ៉ូលីយ៉ាលើមែក", "ផ្កាម៉ាញ៉ូលីយ៉ាមើលពីមុខ ត្របកដែលធ្លាក់ និងផ្កាដែលឆ្លាក់ សង្កត់ និងប៉ាក់", "ដើមម៉ាញ៉ូលីយ៉ាក្នុងទីធ្លា"]) },
+        "គំរូ «ពាក្យសន្យាពណ៌ក្រហម» ប្រើរូបថតផ្កាខារណេសិនខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល កែពណ៌ និងផ្គុំជាបាច់តូចៗ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
+        { credits: scarletPhotoCredits(["ផ្កាខារណេសិនពណ៌ក្រហមដែលរីកពេញ", "ក្រពុំផ្កាខារណេសិននៅក្បែរផ្ការីក"]) },
         "គំរូ «ព្រះថោង នាងនាគ» ប្រើរូបថតផ្កាខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: neangNeakPhotoCredits(["ផ្កាគ្រីនុមពណ៌ស នៅក្បែរក្របនាគ និងនៅឈុតចុងក្រោយ", "ផ្កា និងក្រពុំគ្រីនុម នៅគែមលិខិត"]) },
       ],

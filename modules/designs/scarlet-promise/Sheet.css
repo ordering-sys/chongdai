@@ -1,0 +1,110 @@
+/*
+ * Scarlet Promise's reply and gift sheets: cream card stock in a narrow scarlet binding, and
+ * cinnabar for whatever is chosen or done. The shared sheets are drawn in the light tone; this
+ * restyles them (the panel carries data-design="scarlet-promise").
+ */
+[data-design="scarlet-promise"] {
+  --sheet-scroll: #a5525a;
+  --bind: 14px;
+  border-radius: 6px 6px 0 0;
+  color: #292325;
+  background: #fbf4e6 url("/templates/scarlet-promise/paper.webp") 50% 0 / 420px;
+  box-shadow: 0 0 0 1px #d5bf94, 0 -18px 50px rgb(32 8 12 / 50%);
+  padding-left: calc(20px + var(--bind));
+  /* As a dialog its box ends at the panel, which would cut a soft shadow into hard bands. */
+  @media (min-width: 640px) { border-radius: 4px; padding-left: calc(24px + var(--bind)); box-shadow: inset 0 0 0 1px #d5bf94; }
+
+  /* The binding goes with the card as it is scrolled. */
+  & .sp-sheet-binding { position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--bind) + 10px); pointer-events: none; background: repeating-linear-gradient(#f0b7a5 0 9px, rgb(0 0 0 / 0%) 9px 17px) 6px 14px / 2px 100% no-repeat, linear-gradient(90deg, #a92b32 0 14px, #6f1720 14px 15px, #c49a5b 15px 16px, rgb(41 35 37 / 18%) 16px, rgb(41 35 37 / 0%)); }
+  & [data-sheet-handle] { position: relative; background: #a5525a; }
+
+  /* The title and the close button. */
+  & > div:has(> [data-sheet-close]) { position: relative; min-height: 68px; margin: -6px 0 18px; padding: 0 0 12px; border-bottom: 1px solid #d5bf94; }
+  & h2 { font-family: var(--sp-serif, var(--font-serif)); font-size: 32px; font-weight: 400; line-height: 1.1; color: #6b1821; }
+  & h2:lang(km) { font-family: var(--font-moul); font-size: clamp(14px, 4.1vw, 18px); line-height: 1.95; }
+  & .font-serif { font-family: var(--sp-serif, var(--font-serif)); font-style: normal; font-size: 25px; }
+
+  & [data-sheet-close] { border-radius: 4px; background: #fffdf7; box-shadow: inset 0 0 0 1.5px #781d27; color: #781d27; }
+  & button:focus-visible, & input:focus-visible, & textarea:focus-visible { outline: 2.5px solid #781d27; outline-offset: 2px; }
+  /* A sheet taller than the screen takes the keyboard's focus itself, so that the arrow keys scroll it. */
+  &:focus-visible { outline: 2.5px solid #781d27; outline-offset: -2.5px; }
+
+  & label, & .text-ink-soft, & .text-charcoal { color: #292325; }
+  & label { font-size: 15px; line-height: 1.8; }
+  & .text-muted { color: #665457; }
+  /* The shared marks, in the line of this page's own icons. */
+  & button svg { stroke-width: 1.6; }
+
+  /* The number stepper folds away inside a clipped box: keep its bottom edge clear of the cut. */
+  & form .overflow-hidden > div { gap: 14px; padding-bottom: 2px; }
+  & input, & textarea { border: 1.5px solid #967a72; border-radius: 4px; background: #fffdf7; color: #292325; font-size: 16px; }
+  & input::placeholder, & textarea::placeholder { color: #75625f; }
+  & input:focus, & textarea:focus { border-color: #781d27; box-shadow: 0 0 0 3px rgb(169 43 50 / 20%); }
+
+  /* What went wrong, in words and with a mark: ink on amber, since red is this design's own colour. */
+  & input[aria-invalid="true"] { border-color: #292325; box-shadow: 0 0 0 3px #f2c479; }
+  & p[id$="-err"], & [role="alert"] {
+    display: flex; align-items: flex-start; gap: 8px; font-size: 14.5px; font-weight: 600; line-height: 1.75; color: #292325;
+    &::before { content: ""; width: 20px; height: 20px; flex: none; margin-top: 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23292325' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.6'/%3E%3Cpath d='M12 7.4v5.6M12 16.4v.2'/%3E%3C/svg%3E") center / contain no-repeat; }
+  }
+  & [role="alert"] { border-radius: 4px; background: #fae6bf; box-shadow: inset 0 0 0 1px #c99a4b; }
+  & .bg-gold-soft { border-radius: 4px; background: #f3e5c9; color: #292325; }
+
+  /* Coming or not, and how many. A chosen answer is filled, not only outlined. */
+  & [role="group"] > button { border-color: #b39c93; border-radius: 4px; background: #fffdf7; color: #292325; }
+  & [role="group"] > button[aria-pressed="true"] { border-color: #781d27; background: #781d27; color: #fff; }
+  & [role="group"] > button[aria-pressed="true"] * { color: inherit; }
+  & .text-maroon { color: #781d27; }
+
+  & .bg-maroon, & button[type="submit"] { border-radius: 5px; background: #781d27; color: #fff; box-shadow: inset 0 0 0 1px #5a141c, inset 0 0 0 3px #781d27, inset 0 0 0 4px rgb(217 178 113 / 70%), 0 8px 14px -8px rgb(48 21 24 / 85%); }
+  @media (hover: hover) { & .bg-maroon:hover, & button[type="submit"]:hover { background: #8a2430; } }
+  /* The way to send it stays in reach above a phone's keyboard, on the card's own paper. */
+  & form > button[type="submit"] { position: sticky; bottom: 0; z-index: 1; }
+  & .border-maroon { border-color: #781d27; border-radius: 5px; background: #fffdf7; color: #781d27; }
+  & .bg-gold { background: transparent; color: #781d27; text-decoration: underline; text-underline-offset: 5px; }
+
+  /* The gift KHQR's card: plain white, square, unscaled and still, with nothing near the code. It lies on the sleeve (SpGiftQrFrame, drawn first). */
+  & .bg-ivory.p-3 { position: relative; padding: 18px; border-radius: 0; background: #fff; box-shadow: none; }
+  & div:has(> .sp-qr-sleeve) { margin: 30px 26px 46px; }
+  & .sp-qr-sleeve {
+    position: absolute; inset: -24px -24px -40px;
+    background: linear-gradient(rgb(48 21 24 / 12%), rgb(48 21 24 / 0%) 24px calc(100% - 40px), rgb(48 21 24 / 34%)), #a62a31 url("/templates/scarlet-promise/silk.webp") 50% 0 / 260px;
+    box-shadow: inset 0 0 0 1px #6f1720, inset 0 0 0 5px #a62a31, inset 0 0 0 6px #c49a5b, 0 12px 18px -8px rgb(48 21 24 / 70%); pointer-events: none;
+  }
+  & .bg-ivory:not(.p-3) { border-radius: 4px; background: #f1e5cd; color: #292325; }
+
+  /* Save and copy stand side by side; a phone too narrow for both stacks them. */
+  & [data-gift-details] {
+    display: flex; width: 100%; flex-flow: row wrap; justify-content: center; gap: 10px;
+    & > * { flex: 1 0 100%; }
+    & > p { font-size: 14px; line-height: 1.75; }
+    & > button { width: auto; flex: 1 1 140px; padding-inline: 12px; white-space: nowrap; }
+  }
+  /* Wide screens: the QR at a size that scans easily, the words and buttons beside it, and nothing to scroll. */
+  @media (min-width: 760px) {
+    & div:has(> [data-gift-details]) { flex-direction: row; align-items: flex-start; gap: 44px; padding: 0 8px 8px; }
+    & div:has(> .sp-qr-sleeve) { flex: none; margin: 28px 26px 48px 28px; }
+    & div:has(> [data-gift-details]) img[class*="max-h"] { width: 250px; max-height: clamp(200px, 85dvh - 260px, 400px); }
+    & [data-gift-details] { width: auto; min-width: 0; flex: 1; flex-flow: column nowrap; align-self: center; gap: 12px; }
+    & [data-gift-details] > *, & [data-gift-details] > button { flex: none; }
+  }
+
+  /* "The Knotted Reply": two loose ends come in from either side and meet in one small knot (over the shared badge, which keeps its place). */
+  &:has([role="status"] .size-\[84px\]) > div:has(> [data-sheet-close]) { min-height: 0; margin-bottom: 0; border: 0; }
+  & [role="status"] > svg { display: none; }
+  & [role="status"] .size-\[84px\] {
+    position: relative; width: min(230px, 80%); height: 96px; margin-bottom: 4px; border-radius: 0; background: none; box-shadow: none; overflow: visible;
+    &::before { content: ""; position: absolute; top: calc(50% - 2px); right: 0; left: 0; height: 4px; background: linear-gradient(rgb(60 12 18 / 50%), rgb(255 160 140 / 20%) 40%, rgb(60 12 18 / 55%)), repeating-linear-gradient(128deg, #a5262e 0 2px, #da5a53 2px 3.1px, #6d141b 3.1px 4px); clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%, 0 0, 50% 0, 100% 0, 100% 100%, 50% 100%, 50% 0); animation: sp-ends-meet 0.6s cubic-bezier(0.4, 0, 0.3, 1) 0.1s both; }
+    &::after { content: ""; position: absolute; inset: 0; background: url("/templates/scarlet-promise/knot.webp") 50% 50% / auto 92px no-repeat; filter: drop-shadow(1px 4px 3px rgb(48 21 24 / 40%)); animation: sp-knot-ties 0.5s cubic-bezier(0.3, 0, 0.2, 1) 0.55s both; }
+    & > svg { display: none; }
+  }
+}
+@keyframes sp-ends-meet {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%, 0 0, 100% 0, 100% 0, 100% 100%, 100% 100%, 100% 0); }
+  to { clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%, 0 0, 50% 0, 100% 0, 100% 100%, 50% 100%, 50% 0); }
+}
+@keyframes sp-knot-ties { from { opacity: 0; scale: 1.5 0.7; } 60% { opacity: 1; scale: 0.94 1.05; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { [data-design="scarlet-promise"] [role="status"] .size-\[84px\]::before, [data-design="scarlet-promise"] [role="status"] .size-\[84px\]::after { animation: none; } }
+
+/* The gift sheet is wider than the reply sheet where there is room for two columns. */
+@media (min-width: 760px) { dialog:has(> [data-design="scarlet-promise"] [data-gift-details]) { max-width: 800px; } }

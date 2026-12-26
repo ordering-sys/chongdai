@@ -21,6 +21,7 @@ import { CelestialLoveLayout } from "./celestial-love/Layout";
 import { LavenderChateauLayout } from "./lavender-chateau/Layout";
 import { PearlSonataLayout } from "./pearl-sonata/Layout";
 import { EmeraldDynastyLayout } from "./emerald-dynasty/Layout";
+import { ScarletPromiseLayout } from "./scarlet-promise/Layout";
 import { NeangNeakLayout } from "./neang-neak/Layout";
 import { SilkAndStoneLayout } from "./silk-and-stone/Layout";
 
@@ -51,6 +52,7 @@ const LAYOUTS = {
   "lavender-chateau": LavenderChateauLayout,
   "pearl-sonata": PearlSonataLayout,
   "emerald-dynasty": EmeraldDynastyLayout,
+  "scarlet-promise": ScarletPromiseLayout,
   "neang-neak": NeangNeakLayout,
 } satisfies Record<TemplateLayout, ComponentType<LayoutProps>>;
 

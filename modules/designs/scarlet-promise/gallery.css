@@ -1,0 +1,102 @@
+/*
+ * The painted handscroll (Handscroll.tsx), its index and the full-screen viewer. The paper is
+ * one sheet: landscape, river and prints all move by the same distance. The rollers, the pull
+ * tab and the light belong to the window and stay with it.
+ */
+/* `--over`: room at the top for the page's own controls, which come down there when a guest scrolls up; a short screen has none to spare. */
+.sp-gallery { --over: clamp(14px, (var(--ph) - 620px) * 0.35, 58px); }
+.sp-room { position: sticky; top: 0; display: flex; height: calc(var(--ph) + var(--tall)); flex-direction: column; justify-content: center; padding: var(--over) 0 calc(var(--step) + var(--tall) + 14px); }
+.sp-room-title { flex: none; padding: 0 56px; text-align: center; }
+.sp-mark { position: absolute; top: calc((var(--ph) + var(--tall)) * var(--at, 0)); left: 0; }
+.sp-gallery:not([data-film]) > .sp-mark { top: 0; }
+.sp-window {
+  --gw: min(var(--full) - 10px, 1240px);
+  /* What the title, the buttons and the tab bar leave of the screen. */
+  --gh: clamp(200px, min(120cqw, var(--ph) - var(--step) - var(--over) - 248px), 500px);
+  --post: 24px;
+  --tab: 0px;
+  position: relative; flex: none; width: var(--gw); height: var(--gh); margin: clamp(18px, var(--ph) * 0.03, 26px) 0 0 calc(50% - var(--gw) / 2); user-select: none; -webkit-user-select: none;
+}
+@media (min-width: 700px) { body:has([data-guest-controls="scarlet-promise"]) .sp-window { --gh: clamp(200px, var(--ph) - var(--step) - var(--over) - 200px, 640px); --post: 32px; } }
+.sp-view { position: absolute; inset: 0 calc(var(--post) * 0.7); overflow: hidden; background: #f5ebd7; cursor: grab; touch-action: pan-y pinch-zoom; box-shadow: 0 14px 26px -8px rgb(32 8 12 / 70%); }
+.sp-window[data-pulling] .sp-view { cursor: grabbing; }
+.sp-window[data-one] .sp-view { cursor: default; }
+.sp-sheet { position: absolute; top: 0; left: 0; display: block; width: 1px; height: 100%; overflow: visible; }
+.sp-ink { position: absolute; top: 0; height: 100%; background-size: 100% 100%; }
+.sp-mist { position: absolute; inset: 0; opacity: 0; background: linear-gradient(rgb(247 238 220 / 82%), rgb(247 238 220 / 94%) 60%, rgb(247 238 220 / 70%)); }
+/* Late light from the left goes over the hills. */
+.sp-daylight { position: absolute; inset: 0; opacity: 0; mix-blend-mode: multiply; background: linear-gradient(102deg, rgb(255 226 170 / 0%) 18%, rgb(255 214 146 / 62%) 48%, rgb(255 226 170 / 0%) 78%); }
+.sp-river { position: absolute; inset: 0; }
+/* The painting turns away from the eye as it goes round each roller. */
+.sp-view-edge { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(70 42 22 / 46%), rgb(70 42 22 / 0%) 26px calc(100% - 26px), rgb(70 42 22 / 46%)); box-shadow: inset 0 1px 0 #cbb286, inset 0 -1px 0 #cbb286; }
+
+/* A print: whole, in its own shape, on a narrow mount of plain paper. */
+.sp-print { position: absolute; top: 45%; translate: 0 -50%; background: #ebe0ca; box-shadow: 0 0 0 7px #fdf9ef, 0 0 0 8px #d5c19b, 2px 12px 16px 2px rgb(58 40 26 / 42%); }
+.sp-print button { position: relative; display: block; overflow: hidden; touch-action: pan-y pinch-zoom; }
+.sp-window[data-pulling] .sp-print button { cursor: grabbing; }
+.sp-open-photo:focus-visible { outline: 3px solid #f2c479; outline-offset: 3px; }
+.sp-enlarge { position: absolute; right: 8px; bottom: 8px; display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; color: #fbf4e6; background: rgb(48 21 24 / 66%); opacity: 0; transition: opacity 0.25s ease; }
+.sp-print[data-on] .sp-enlarge { opacity: 1; }
+.sp-missing { display: grid; width: 100%; height: 100%; min-height: 96px; place-items: center; color: #7b6a55; background: #ebe0ca; }
+
+/* --- The rollers. --- */
+.sp-post { position: absolute; top: calc(var(--post) * -0.62); bottom: calc(var(--post) * -0.62); z-index: 1; width: var(--post); pointer-events: none; filter: drop-shadow(0 7px 7px rgb(32 8 12 / 55%)); }
+.sp-post-left { left: 0; }
+.sp-post-right { right: 0; }
+.sp-post-rod { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; }
+.sp-post-rod > i { flex: 1; background: url("/templates/scarlet-promise/post-mid.webp") 0 0 / 100% 100%; }
+.sp-post-rod > i:first-child, .sp-post-rod > i:nth-child(3) { flex: none; aspect-ratio: 120 / 202; background: url("/templates/scarlet-promise/post-top.webp") 0 0 / 100% 100%; }
+.sp-post-rod > i:nth-child(3) { background-image: url("/templates/scarlet-promise/post-foot.webp"); }
+/* Window light on the lacquer, going round as the paper goes by. */
+.sp-post-rod > b { position: absolute; inset: calc(var(--post) * 1.72) 14%; overflow: hidden; }
+.sp-post-rod > b::before { content: ""; position: absolute; inset: 0 0 0 -26px; background: repeating-linear-gradient(90deg, rgb(255 226 190 / 0%) 0 7px, rgb(255 226 190 / 34%) 11px, rgb(255 226 190 / 0%) 16px 26px); transform: translate3d(var(--turn, 0px), 0, 0); }
+/* The paper wound on it: one side takes up what the other gives. */
+.sp-coil { position: absolute; top: calc(var(--post) * 0.62); bottom: calc(var(--post) * 0.62); width: calc(var(--post) * 1.7); overflow: hidden; }
+.sp-post-left .sp-coil { left: 0; transform-origin: 0 50%; transform: scaleX(calc(0.68 + var(--wound, 0) * 0.32)); }
+.sp-post-right .sp-coil { right: 0; transform-origin: 100% 50%; transform: scaleX(calc(1 - var(--wound, 0) * 0.32)); }
+.sp-coil > i { position: absolute; inset: 0; background: linear-gradient(90deg, #bda37a, #f1e4c9 34%, #fbf4e6 52%, #e2d0ab 76%, #a98f66); }
+
+/* --- The silk pull tab. --- */
+.sp-pull { position: absolute; right: calc(var(--post) * 0.62); bottom: 5%; z-index: 2; width: 74px; height: 52px; cursor: grab; touch-action: pan-y pinch-zoom; transform: translate3d(var(--tab), 0, 0); transition: transform 0.35s cubic-bezier(0.3, 0, 0.2, 1), opacity 0.25s ease; filter: drop-shadow(-1px 5px 4px rgb(48 21 24 / 48%)); }
+.sp-window[data-pulling] .sp-pull { cursor: grabbing; transition: none; }
+.sp-pull-silk { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; padding-left: 8px; color: #fbf4e6; background: linear-gradient(90deg, rgb(48 21 24 / 0%) 70%, rgb(48 21 24 / 50%)), linear-gradient(rgb(255 200 180 / 16%), rgb(48 21 24 / 14%)), #a62a31 url("/templates/scarlet-promise/silk.webp") 40% 20% / 300px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px 50%); }
+.sp-pull[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.sp-pull:focus-visible { outline: 3px solid #f2c479; outline-offset: 3px; }
+
+.sp-gallery-foot { position: relative; display: flex; max-width: 440px; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; margin: clamp(22px, var(--ph) * 0.036, 32px) auto 0; padding-inline: 20px; }
+.sp-all { margin-top: 6px; }
+@media (min-width: 700px) { body:has([data-guest-controls="scarlet-promise"]) .sp-gallery-foot { max-width: none; flex-wrap: nowrap; } body:has([data-guest-controls="scarlet-promise"]) .sp-all { margin: 0 0 0 26px; } }
+.sp-gallery-foot > .sp-all { flex-basis: auto; margin-inline: 40px; }
+
+/* A phone held sideways: the whole scene fits on its low screen. */
+@media (max-height: 479px) and (min-width: 560px) {
+  body:has([data-guest-controls="scarlet-promise"]) .sp-gallery {
+    --ph: max(100svh, 320px);
+    & .sp-room { padding-block: 6px calc(var(--step) + var(--tall) + 6px); }
+    & .sp-room-title > span { font-size: 18px; line-height: 1.8; }
+    & .sp-window { --gh: calc(var(--ph) - var(--step) - 122px); --post: 22px; margin-top: 12px; }
+    & .sp-gallery-foot { margin-top: 14px; }
+  }
+}
+
+/* A round lacquer key with a brass edge: every small control of the photographs. */
+.sp-key { position: relative; display: inline-grid; width: 48px; height: 48px; flex: none; cursor: pointer; place-items: center; border-radius: 50%; color: #fbf4e6; background: radial-gradient(circle at 36% 28%, #5a2329, #35151a 62%, #260d11); box-shadow: inset 0 0 0 1.5px #b58b4b, inset 0 0 0 3px #2a0f13, 0 4px 9px -2px rgb(32 8 12 / 60%); transition: scale 0.15s ease; }
+.sp-key:active { scale: 0.94; }
+.sp-key[aria-disabled="true"] { cursor: default; color: #a98d80; box-shadow: inset 0 0 0 1.5px rgb(181 139 75 / 45%); scale: 1; }
+.sp-key[aria-pressed="true"] { color: #f2c479; }
+.sp-key:focus-visible { outline: 3px solid #f2c479; outline-offset: 3px; }
+
+/* --- The index: a sheet of paper from below on a phone, in the middle of a wide screen. --- */
+.sp-index { width: 100%; max-width: 560px; max-height: 88dvh; margin: auto auto 0; padding: 0; overflow: hidden; border-radius: 6px 6px 0 0; color: #292325; background: #fbf4e6 url("/templates/scarlet-promise/paper.webp") 0 0 / 300px; box-shadow: inset 5px 0 0 #a92b32, inset 6px 0 0 #b58b4b, 0 -16px 44px rgb(32 8 12 / 55%); }
+.sp-index::backdrop { background: rgb(38 13 17 / 66%); }
+.sp-index-in { display: flex; max-height: 88dvh; flex-direction: column; padding: 18px 18px 0 24px; }
+.sp-index-list { min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-inline: -6px -8px; padding: 5px 8px max(22px, env(safe-area-inset-bottom)) 6px; scrollbar-width: thin; scrollbar-color: #b58b4b transparent; }
+.sp-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sp-thumb { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; cursor: pointer; overflow: hidden; background: #ebe0ca; box-shadow: 0 0 0 4px #fffdf7, 0 0 0 5px #d5c19b, 0 5px 9px rgb(58 40 26 / 30%); }
+.sp-thumb > span:not(.sp-missing) { position: absolute; right: 0; bottom: 0; min-width: 30px; padding: 0 7px; font-size: 16px; line-height: 1.7; text-align: center; color: #292325; background: #fffdf7; }
+.sp-thumb[aria-current] { box-shadow: 0 0 0 4px #a92b32, 0 5px 9px rgb(58 40 26 / 30%); }
+.sp-thumb[aria-current] > span:not(.sp-missing) { color: #fbf4e6; background: #a92b32; }
+.sp-thumb:focus-visible { outline: 3px solid #781d27; outline-offset: 6px; }
+@media (min-width: 640px) { .sp-index { margin: auto; border-radius: 4px; } .sp-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 339px) { .sp-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .sp-pull, .sp-enlarge, .sp-key { transition: none; } }

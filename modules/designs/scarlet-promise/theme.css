@@ -1,0 +1,74 @@
+/*
+ * Scarlet Promise's grounds (ivory paper, scarlet and cinnabar silk), its buttons, and every
+ * section after the first scene. Brass is only metal: an edge, a marker, a pin's rim.
+ */
+/* In the components layer, so a utility on the element still wins. */
+@layer components {
+  /* A section's ground reaches as wide as the page's scenes do (`--full` in scene.css). */
+  .sp-ground { position: relative; z-index: 1; isolation: isolate; color: #292325; }
+  .sp-ground::before { content: ""; position: absolute; inset: 0 calc(50% - var(--full) / 2); z-index: -2; background: var(--ground-is); }
+  /* The grain fades out towards a section's edges, so two sheets of it meet without a line. */
+  .sp-paper { --ground-is: linear-gradient(#fbf4e6, rgb(251 244 230 / 0%) 70px calc(100% - 70px), #fbf4e6), #fbf4e6 url("/templates/scarlet-promise/paper.webp") 50% 0 / 420px; }
+  .sp-paper-deep { --ground-is: linear-gradient(#fbf4e6, rgb(232 216 189 / 72%) 22% 78%, #e8d8bd), #fbf4e6 url("/templates/scarlet-promise/paper.webp") 50% 0 / 420px; }
+  .sp-cinnabar { --ground-is: linear-gradient(rgb(48 21 24 / 58%), rgb(48 21 24 / 0%) 90px calc(100% - 90px), rgb(48 21 24 / 58%)), #741b25 url("/templates/scarlet-promise/cinnabar.webp") 50% 0 / 340px; color: #fbf4e6; }
+  .sp-scarlet { --ground-is: linear-gradient(rgb(48 21 24 / 46%), rgb(48 21 24 / 0%) 90px), #a62a31 url("/templates/scarlet-promise/silk.webp") 50% 0 / 340px; color: #fbf4e6; }
+  /* Where silk meets paper: one woven brass line. */
+  .sp-cinnabar::after, .sp-scarlet::after { content: ""; position: absolute; top: 0; left: calc(50% - var(--full) / 2); z-index: -1; width: var(--full); height: 3px; pointer-events: none; background: linear-gradient(#7c5a2b 0 1px, #d9b271 1px 2px, #8f6a35 2px); }
+
+  .sp-btn { display: inline-flex; min-height: 50px; cursor: pointer; align-items: center; justify-content: center; gap: 10px; padding: 8px 22px; border-radius: 5px; font-size: 16px; font-weight: 600; line-height: 1.6; text-align: center; text-decoration: none; transition: background-color 0.2s ease, translate 0.15s ease; }
+  .sp-btn:active { translate: 0 1px; }
+  .sp-btn-red { color: #fff; background: #781d27; box-shadow: inset 0 0 0 1px #5a141c, inset 0 0 0 3px #781d27, inset 0 0 0 4px rgb(217 178 113 / 70%), 0 7px 12px -6px rgb(48 21 24 / 70%); }
+  .sp-btn-red:hover { background: #8a2430; }
+  .sp-btn-line { color: #fbf4e6; background: rgb(48 21 24 / 34%); box-shadow: inset 0 0 0 1.5px rgb(251 244 230 / 82%); }
+  .sp-btn-line:hover { background: rgb(48 21 24 / 52%); }
+  .sp-btn:focus-visible { outline: 3px solid #781d27; outline-offset: 3px; }
+  :is(.sp-cinnabar, .sp-scarlet, .sp-closing) .sp-btn:focus-visible { outline-color: #f2c479; }
+  .sp-card .sp-btn:focus-visible { outline-color: #781d27; }
+}
+.sp-page:lang(km) .sp-btn, html:lang(km) .sp-btn { line-height: 1.75; }
+
+/* The serif's old-style 1 reads as a capital I: its upright figures are used instead. */
+.sp-page, .sp-closed, .sp-cue, .sp-viewer, .sp-index, [data-design="scarlet-promise"] { font-variant-numeric: lining-nums; }
+
+/* --- The letter: paper that comes up over the garden. --- */
+.sp-letter { position: relative; z-index: 2; isolation: isolate; width: var(--full); margin-left: calc(50% - var(--full) / 2); color: #292325; background: linear-gradient(rgb(251 244 230 / 0%) calc(100% - 70px), #fbf4e6), #fbf4e6 url("/templates/scarlet-promise/paper.webp") 50% 0 / 420px; box-shadow: 0 -1px 0 #d9c39a, 0 -16px 30px rgb(20 26 24 / 36%); }
+.sp-letter-in { width: 100cqw; margin-inline: auto; padding: 150px 28px 84px; text-align: center; }
+
+/* --- The date. --- */
+.sp-date { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 clamp(18px, 6cqw, 34px); max-width: 420px; margin-inline: auto; padding-left: 8px; }
+.sp-day { width: clamp(136px, 41.5cqw, 188px); aspect-ratio: 1; }
+.sp-day img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sp-day p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 5%; text-align: center; color: #9c2028; }
+@container (max-width: 330px) { .sp-date { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 22px; padding-left: 0; text-align: center; } }
+.sp-count { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 8px; }
+.sp-count > span + span { border-left: 1px solid #d5bf94; }
+
+/* --- The programme, along the thread. --- */
+.sp-programme { max-width: 440px; margin: 30px auto 0; }
+.sp-programme > li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: start; gap: 0 18px; padding-block: 15px; }
+.sp-marker { position: relative; display: block; width: 34px; height: 34px; }
+.sp-marker > img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 2px rgb(58 40 26 / 45%)); }
+/* Amber light in the marker's middle and round it. */
+.sp-marker > i { position: absolute; inset: -62%; border-radius: 50%; background: radial-gradient(#ffe9b8 5%, #f2c479 12%, rgb(242 180 90 / 46%) 24%, rgb(242 180 90 / 0%) 62%); }
+.sp-entry { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 2px 14px; padding-top: 2px; }
+.sp-hour { font-size: 16px; font-weight: 500; color: #781d27; }
+@container (max-width: 369px) { .sp-entry { grid-template-columns: minmax(0, 1fr); } }
+
+/* --- The venue. --- */
+.sp-pin { display: grid; width: 52px; height: 52px; place-items: center; border-radius: 50%; color: #781d27; background: #fffdf7; box-shadow: inset 2px 3px 5px rgb(41 35 37 / 22%), 0 0 0 4px #b9ae99, 0 0 0 5px #8d8371, 0 0 0 7px #fbf4e6; }
+.sp-map { overflow: hidden; background: #e8d8bd; box-shadow: 0 0 0 6px #fffdf7, 0 0 0 7px #d5c19b, 0 12px 20px -6px rgb(58 40 26 / 40%); }
+@media (min-width: 900px) {
+  body:has([data-guest-controls="scarlet-promise"]) .sp-wide { display: grid; width: min(var(--full) - 160px, 980px); grid-template-columns: 1fr 1.1fr; align-items: center; gap: 72px; margin-left: calc(50% - min(var(--full) - 160px, 980px) / 2); }
+  body:has([data-guest-controls="scarlet-promise"]) .sp-wide > :last-child { margin-top: 0; }
+  body:has([data-guest-controls="scarlet-promise"]) .sp-map .h-64 { height: 380px; }
+  body:has([data-guest-controls="scarlet-promise"]) .sp-pair { width: min(var(--full) - 160px, 920px); grid-template-columns: 1fr 1fr; align-items: start; column-gap: 56px; margin-left: calc(50% - min(var(--full) - 160px, 920px) / 2); }
+}
+
+/* --- The reply and the gift. --- */
+/* Cream card stock in a narrow scarlet binding, stitched with the thread. */
+.sp-card { position: relative; padding: 32px 26px 28px 46px; color: #292325; background: linear-gradient(90deg, #6f1720 0 1px, #c23f42 1px 5px, #b5333a 14px, #6f1720 14px 15px, #c49a5b 15px 16px, rgb(41 35 37 / 18%) 16px, rgb(41 35 37 / 0%) 24px), #fdf8ec url("/templates/scarlet-promise/paper.webp") 0 0 / 300px; box-shadow: 0 1px 0 #cbb286, 0 18px 28px -8px rgb(32 8 12 / 62%); }
+.sp-card::before { content: ""; position: absolute; top: 14px; bottom: 14px; left: 6px; width: 2px; background: repeating-linear-gradient(#f0b7a5 0 9px, rgb(0 0 0 / 0%) 9px 17px); }
+/* The silk sleeve, with the white card standing out of it. */
+.sp-gift { position: relative; margin-top: 20px; padding: 34px 26px 28px; color: #fbf4e6; background: linear-gradient(rgb(48 21 24 / 0%), rgb(48 21 24 / 30%)), #741b25 url("/templates/scarlet-promise/cinnabar.webp") 50% 0 / 320px; box-shadow: inset 0 2px 0 #c49a5b, inset 0 0 0 1px rgb(32 8 12 / 60%), 0 18px 28px -8px rgb(32 8 12 / 62%); }
+.sp-gift::before { content: ""; position: absolute; right: 20px; bottom: 100%; left: 20px; height: 17px; background: linear-gradient(#fff, #efe6d6); box-shadow: 0 -1px 0 #d9c39a; }
+.sp-beyond { background: linear-gradient(rgb(48 21 24 / 52%), rgb(48 21 24 / 52%)), #741b25 url("/templates/scarlet-promise/cinnabar.webp") 50% 0 / 340px; }

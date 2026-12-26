@@ -1,0 +1,287 @@
+/*
+ * The page's measures, the hanging scroll of the first screen with its opening, "The Red Silk
+ * Scroll", and the same gate at dusk for the closing.
+ *
+ * The scroll hangs from its upper rod, which is fixed to the wall. As the lower roller falls
+ * the eye goes down with it: wall, rod and silk move up together, the roller moves down the
+ * screen, and the silk between them is uncovered at its own size. One number does all of it:
+ * `--open`, 0 while the scroll is tied and 1 when it is down. The roller's place, the edge up
+ * to which the silk shows, the roll's thickness and its shadow are all worked out from it.
+ * The rules without a state are the open scroll, so taking the opening away changes nothing.
+ *
+ * Time line, 2.65 s (Doors.tsx):
+ * 0-.30 the clasp turns, the cord loosens · .30-.75 its tails fall to either side, the roller sets off ·
+ * .75-1.65 the silk comes down over the gate and the garden · 1.65-2.25 a petal goes by the
+ * rim, the photograph comes up in the gate · 2.25-2.65 the names and the date come to rest.
+ */
+@property --open { syntax: "<number>"; inherits: true; initial-value: 1; }
+
+/*
+ * `--full` is how wide a scene may be: the column, or the whole window on the guest page of a
+ * tablet or a computer. `--tall` is what a phone's screen gains when the browser's own bar
+ * folds away.
+ */
+.sp-page { --full: 100cqw; --tall: 0px; overflow-x: clip; }
+body:has([data-guest-controls="scarlet-promise"]) .sp-page { --tall: calc(100lvh - 100svh); }
+@media (min-width: 481px) { body:has([data-guest-controls="scarlet-promise"]) .sp-page { --full: 100vw; overflow-x: visible; } }
+
+/* A scene: its stage stays on screen while the reel goes by. `--len`: how long its film is, in screens (none without the film). */
+.sp-reel { position: relative; z-index: 1; display: flow-root; }
+.sp-stage { --open: 1; position: sticky; top: 0; width: var(--full); height: calc(var(--ph) + var(--tall)); margin-left: calc(50% - var(--full) / 2); overflow: hidden; overflow: clip; isolation: isolate; background: #e9dcc4; }
+.sp-reel[data-film] > .sp-run { height: calc((var(--ph) + var(--tall)) * var(--len, 1)); }
+.sp-first { --len: 0.95; /* RUN in heroFilm.ts */ }
+
+.sp-geo { --pw: 100cqw; --ph: max(100cqh / var(--sn-zoom, 1), 500px); --ch: 100cqh; --fw: var(--full); } /* a preview frame's size (divided back by the zoom of the editor's side preview); on the guest page, the column and the window's height */
+.sp-geo-doors { --pw: min(100vw, 480px); --ph: max(100svh, 500px); --ch: 100svh; --fw: var(--pw); } /* the doors are a fixed box, not a container */
+.sp-geo-card { --pw: 100cqw; --ph: 100cqh; --ch: 100cqh; --fw: var(--pw); }
+.sp-geo, .sp-geo-doors, .sp-geo-card {
+  /* The tab bar's height (Bar.css), kept clear under the roller. */
+  --step: calc(64px + max(8px, env(safe-area-inset-bottom)));
+  --rod: clamp(20px, var(--ph) * 0.037, 32px);
+  --bolt: clamp(38px, var(--ch) * 0.066, 60px);
+  /* The scroll: nearly a phone's width; on a wide screen an upright picture with the wall on both sides. */
+  --sw: min(var(--fw) - 24px, var(--ph) * 0.86);
+  --side: clamp(9px, var(--sw) * 0.024, 18px);
+  /* What the title, the names and the date need on the foot of the scroll. */
+  --room: clamp(142px, var(--ph) * 0.232, 226px);
+  /* Where the roller's middle is when the scroll is down, and while it is tied; and where the upper rod hangs. */
+  --y1: calc(var(--ph) - var(--step) - var(--rod) * 1.05);
+  --y0: calc(var(--ch) * 0.565);
+  --rod-y: calc(var(--ch) * 0.058);
+  /* The painting, and the round gate in it. */
+  --hp: calc(var(--y1) - var(--room));
+  --gate: min(var(--pw) * 0.8, var(--hp) * 0.62);
+  --gy: calc(var(--hp) * 0.52);
+}
+.sp-geo[data-long] { --room: clamp(172px, var(--ph) * 0.285, 268px); } /* names that take two lines */
+.sp-geo-doors[data-guest], .sp-closed[data-guest] { --y0: calc(var(--ch) * 0.52); }
+/* The host's cards show both languages at once: a longer piece of silk, smaller names, and the tag's two lines one under the other. */
+.sp-geo-card { --ch: 68cqh; --y0: 65cqh; --rod-y: 5cqh; }
+.sp-geo-card .sp-tag { top: calc(var(--y0) + var(--bolt) * 1.32); }
+.sp-geo-card .sp-tag-how { display: grid; grid-template-columns: auto auto; column-gap: 10px; row-gap: 0; text-align: left; }
+.sp-geo-card .sp-tag-how > svg { grid-row: span 2; }
+.sp-geo-card .sp-title-words { inset-inline: 22px; }
+body:has(.sp-cue[data-guest]) .sp-geo { --y0: calc(var(--ch) * 0.52); }
+@media (min-width: 700px) { body:has([data-guest-controls="scarlet-promise"]) .sp-geo { --gate: min(560px, var(--hp) * 0.66); } }
+
+/* --- The wall it hangs on. It moves with the rod, so it reaches as far up as the eye starts. --- */
+.sp-limewash { position: absolute; inset: calc(var(--y0) * -1) 0 0; background: #e9dcc4 url("/templates/scarlet-promise/limewash-phone.webp") 50% 0 / 100% 100%; transform: translate3d(0, calc((1 - var(--open)) * var(--y0)), 0); }
+@media (min-width: 700px) { .sp-stage > .sp-limewash { background: #e9dcc4 url("/templates/scarlet-promise/limewash.webp") 0 50% / cover; } }
+
+/* --- The scroll. `sp-hang` is what the silk may show in: its lower edge is the roller. --- */
+.sp-zoom { position: absolute; inset: 0; }
+.sp-hang { position: absolute; top: 0; right: 0; left: 0; display: block; height: var(--y1); overflow: hidden; transform: translate3d(0, calc((1 - var(--open)) * (var(--y0) - var(--y1))), 0); }
+.sp-cloth { position: absolute; top: 0; left: calc(50% - var(--sw) / 2); display: block; width: var(--sw); height: 100%; background: #a62a31 url("/templates/scarlet-promise/silk.webp") 50% 0 / 300px; transform: translate3d(0, calc((1 - var(--open)) * var(--y1)), 0); }
+/* The silk's own edge: a woven brass line, and the soft turn of the cloth. */
+.sp-cloth::after { content: ""; position: absolute; inset: calc(var(--rod-y) - var(--y0)) 0 0; pointer-events: none; box-shadow: inset 1.5px 0 0 #c49a5b, inset -1.5px 0 0 #a87c3f; background: linear-gradient(90deg, rgb(48 21 24 / 34%), rgb(48 21 24 / 0%) 14px calc(100% - 14px), rgb(48 21 24 / 40%)); }
+/* The silk that shows while it is tied: above the painting. */
+.sp-title-place { position: absolute; right: 0; bottom: 100%; left: 0; }
+.sp-title { position: absolute; right: 0; bottom: 100%; left: 0; display: block; height: calc(var(--y0) - var(--rod-y)); background: #a62a31 url("/templates/scarlet-promise/silk.webp") 50% 100% / 300px; }
+.sp-title-place > .sp-title { bottom: 0; }
+/* Writing needs quiet cloth: the woven flowers stay near the edges. */
+.sp-title::before, .sp-words::before { content: ""; position: absolute; inset: 0; background: radial-gradient(76% 66% at 50% 52%, #a2292f 56%, rgb(162 41 47 / 0%)); }
+.sp-title-words { position: absolute; inset: calc(var(--rod) * 0.8) 34px calc(var(--bolt) * 0.62); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--ch) * 0.013); text-align: center; color: #fbf4e6; }
+
+/* The painting, mounted on the silk with a brass line round it. */
+.sp-painting { position: absolute; top: 0; right: var(--side); left: var(--side); height: var(--hp); overflow: hidden; background: linear-gradient(#cfe0dd, #ece7d8 40%, #b1a894 70%, #a39a87); box-shadow: 0 1.5px 0 #c49a5b, 0 3px 0 #7d1f27, 0 4px 0 #b58b4b; }
+.sp-painting::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgb(120 78 40 / 55%), inset 0 -10px 16px -10px rgb(48 21 24 / 45%); }
+.sp-garden { --gh: calc((var(--ph) + var(--tall, 0px) - var(--gy)) * 1.68); position: absolute; top: var(--gy); left: 50%; width: max(var(--gh) * 0.72, var(--fw) * 0.88); translate: -50% -50%; }
+.sp-garden img, .sp-wall img { display: block; width: 100%; max-width: none; height: auto; }
+@media (min-aspect-ratio: 3/4) { .sp-garden { width: max(var(--gh) * 2, var(--fw) * 0.88); } }
+/* The round opening is one radius from the wall picture's own middle, which is a hair below half its height. */
+.sp-wall { position: absolute; top: var(--gy); left: 50%; width: calc(var(--gate) * 3); translate: -50% -50.5%; transform-origin: 50% 50.5%; }
+@media (max-aspect-ratio: 1/2) { .sp-wall:not(.sp-wall-small) { width: calc(var(--gate) * 1.3); } }
+
+.sp-foot { position: absolute; top: calc(var(--hp) + 4px); right: 0; bottom: 0; left: 0; }
+.sp-words { position: absolute; inset: 0 24px calc(var(--rod) * 0.42); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--ph) * 0.004); text-align: center; color: #fbf4e6; }
+.sp-words::before { inset: 0 -24px; background: radial-gradient(62% 80% at 50% 50%, #a2292f 56%, rgb(162 41 47 / 0%)); }
+.sp-words > *, .sp-title-words > * { position: relative; }
+
+.sp-size-title { font-size: clamp(11.5px, min(var(--pw) * 0.043, var(--ph) * 0.0195), 18px); }
+.sp-size-title-en { font-size: clamp(15px, min(var(--pw) * 0.05, var(--ph) * 0.024), 22px); }
+.sp-size-text { font-size: clamp(13px, min(var(--pw) * 0.04, var(--ph) * 0.0185), 16px); }
+.sp-size-text-en { font-size: clamp(15px, min(var(--pw) * 0.047, var(--ph) * 0.022), 19px); }
+.sp-size-guest { font-size: clamp(13px, min(var(--pw) * 0.043, var(--ch) * 0.02), 17px); }
+.sp-size-guest-en { font-size: clamp(17px, min(var(--pw) * 0.062, var(--ch) * 0.029), 25px); }
+
+/* --- Lacquer and brass. --- */
+.sp-rod { position: absolute; display: flex; height: var(--rod); filter: drop-shadow(0 4px 4px rgb(48 21 24 / 38%)); }
+.sp-rod > i { flex: 1; background: url("/templates/scarlet-promise/roller-mid.webp") 0 0 / 100% 100%; }
+.sp-rod > i:first-child, .sp-rod > i:last-child { flex: none; aspect-ratio: 285 / 180; background: url("/templates/scarlet-promise/roller-left.webp") 0 0 / 100% 100%; }
+.sp-rod > i:last-child { background-image: url("/templates/scarlet-promise/roller-right.webp"); }
+.sp-rod-top { --rod: clamp(17px, var(--ph) * 0.028, 25px); top: calc(var(--rod) / -2); right: -11px; left: -11px; }
+
+/* The lower roller, by its middle. Its caps stand out past the silk. */
+.sp-roller { position: absolute; top: var(--y1); left: calc(50% - var(--sw) / 2 - 11px); display: block; width: calc(var(--sw) + 22px); height: 0; transform: translate3d(0, calc((1 - var(--open)) * (var(--y0) - var(--y1))), 0); }
+.sp-closed .sp-roller { top: var(--y0); transform: none; }
+.sp-closed .sp-hang { height: var(--y0); transform: none; }
+.sp-closed .sp-cloth { height: 0; transform: translate3d(0, var(--y0), 0); }
+.sp-closed .sp-limewash { inset: 0 0 calc(var(--y0) * -1); transform: none; }
+.sp-roller > .sp-rod { top: calc(var(--rod) / -2); right: 0; left: 0; }
+/* The silk still wound on the rod. It goes down to the rod's own thickness, turning as it does. */
+.sp-bolt { --thin: calc(1 - var(--open)); position: absolute; top: calc(var(--bolt) / -2); right: 17px; left: 17px; display: block; height: var(--bolt); overflow: hidden; border-radius: 3px / 7px; opacity: min(1, var(--thin) * 9); clip-path: inset(calc(var(--open) * 24%) 0); }
+.sp-bolt > i { position: absolute; inset: -300px 0 0; background: #a62a31 url("/templates/scarlet-promise/silk.webp") 50% 0 / 300px; transform: translate3d(0, calc(var(--open) * 290px), 0); }
+.sp-bolt > b { position: absolute; inset: 0; background: linear-gradient(rgb(48 21 24 / 58%), rgb(255 190 170 / 20%) 24%, rgb(255 210 190 / 26%) 34%, rgb(48 21 24 / 6%) 54%, rgb(48 21 24 / 74%)); transform: scaleY(calc(1 - var(--open) * 0.48)); }
+.sp-closed .sp-bolt { --thin: 1; opacity: 1; clip-path: none; }
+.sp-closed .sp-bolt > i, .sp-closed .sp-bolt > b { transform: none; }
+/* Its shadow on the wall, closer when the roll is thinner. */
+.sp-roller-shade { position: absolute; top: calc(var(--rod) * 0.1); right: 8px; left: 14px; height: calc(var(--bolt) * 0.9); background: linear-gradient(rgb(48 21 24 / 52%), rgb(48 21 24 / 0%)); filter: blur(5px); opacity: calc(0.55 + (1 - var(--open)) * 0.35); }
+
+/* The clasp stays on the rod; the cord it holds is tied round the whole roll. */
+.sp-clasp { position: absolute; top: calc(var(--rod) * -0.72); left: calc(50% - var(--rod) * 0.72); width: calc(var(--rod) * 1.44); max-width: none; height: auto; filter: drop-shadow(0 3px 3px rgb(48 21 24 / 55%)); }
+.sp-tied { --th: calc(var(--bolt) * 3.1); position: absolute; top: calc(var(--th) * -0.412); left: calc(50% - var(--th) * 0.308); width: calc(var(--th) * 0.6158); opacity: 0; }
+.sp-tie { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 3px rgb(48 21 24 / 45%)); clip-path: inset(calc((var(--th) * 0.412 - var(--bolt) / 2)) -20% -20%); }
+.sp-closed .sp-tied, body:has(.sp-cue) .sp-stage[data-state="closed"] .sp-tied { opacity: 1; }
+.sp-closed .sp-clasp, body:has(.sp-cue) .sp-stage[data-state="closed"] .sp-clasp { scale: 0.94; }
+/* The cord's two loosened ends, one towards each side. */
+.sp-tail { --x: calc(var(--sw) * 0.36); position: absolute; top: calc(var(--rod) * 0.1); left: calc(50% - var(--rod) * 0.42); z-index: -1; width: calc(var(--rod) * 0.84); max-width: none; height: auto; transform-origin: 50% 0; transform: translate3d(calc(var(--x) * var(--to)), 0, 0); }
+.sp-tail[data-side="left"] { --to: -1; }
+.sp-tail[data-side="right"] { --to: 1; }
+/* On a phone the tab bar comes up where they hang: they are only there while the scroll falls. */
+@media (max-width: 699px) { .sp-stage .sp-tail { opacity: 0; } }
+/* The cord laced down the silk's edge. */
+.sp-lace { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+/* --- The couple, in the gate. Not part of what grows: they stay where they are. --- */
+.sp-portrait { position: absolute; top: calc(var(--gy) - var(--gate) / 2); left: calc(50% - var(--gate) / 2); width: var(--gate); height: var(--gate); border-radius: 50%; pointer-events: none; }
+.sp-pane { position: absolute; inset: 0.6%; overflow: hidden; border-radius: 50%; pointer-events: auto; background: #d9cdb6; }
+.sp-pane::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 5px 7px 14px rgb(41 35 37 / 42%), inset 0 0 3px rgb(41 35 37 / 50%); }
+.sp-pane-photo { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 14%; }
+[data-fit="low"] .sp-pane-photo { top: auto; bottom: 0; left: -8%; width: 116%; height: auto; mask-image: linear-gradient(rgb(0 0 0 / 0%), #000 7%); }
+.sp-pane-sky { position: absolute; inset: -9% -20% auto; width: 140%; max-width: none; height: 60%; object-fit: cover; object-position: 50% 0; filter: blur(13px); }
+.sp-ring { position: absolute; inset: -0.4%; border-radius: 50%; opacity: 0; box-shadow: 0 0 0 3px #b58b4b, 0 0 0 4px #7c5a2b, inset 0 0 0 1px #efd29a, 0 12px 26px rgb(20 28 24 / 34%); }
+[data-fit="waiting"] .sp-pane { opacity: 0; }
+[data-late] .sp-pane, [data-late] .sp-hung { animation: sp-appear 0.6s ease both; }
+@keyframes sp-appear { from { opacity: 0; } }
+/* Nobody's photograph: the names, before the garden. */
+.sp-pane-names { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; padding: 0 9%; text-align: center; color: #fbf4e6; background: radial-gradient(rgb(35 53 46 / 74%) 40%, rgb(35 53 46 / 30%)); }
+/* A broad group: a smaller gate, and the photograph whole on the wall below it. */
+.sp-geo:has([data-fit="apart"]) { --gate: min(var(--pw) * 0.56, var(--hp) * 0.42); --gy: calc(var(--hp) * 0.31); }
+[data-fit="apart"] .sp-portrait { display: none; }
+.sp-hung { position: absolute; right: 0; bottom: 4.5%; left: 0; width: fit-content; max-width: 94%; margin-inline: auto; padding: 7px; background: #fdf9ef; box-shadow: 0 0 0 1px #d9c39a, 0 8px 14px -4px rgb(41 35 37 / 55%); }
+.sp-hung img { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(var(--hp) * 0.31); }
+body:has(.sp-cue) .sp-stage[data-state="closed"] :is(.sp-pane, .sp-pane-names, .sp-hung) { opacity: 0; }
+
+/* The cord from the ring to the paper, once the guest is through the gate. */
+.sp-drop { position: absolute; top: calc(var(--gy) + var(--gate) / 2 + 2px); bottom: 0; left: calc(50% - 2px); width: 4px; clip-path: inset(0 0 100%); background: linear-gradient(90deg, rgb(60 12 18 / 55%), rgb(255 160 140 / 18%) 40%, rgb(60 12 18 / 55%)), repeating-linear-gradient(38deg, #a5262e 0 2px, #da5a53 2px 3.1px, #6d141b 3.1px 4px); filter: drop-shadow(1px 2px 1.5px rgb(20 28 24 / 45%)); }
+
+/* --- Carnations. --- */
+.sp-bloom { --bw: calc(var(--gate) * 0.62); position: absolute; top: calc(var(--gy) + var(--gate) * 0.24); left: calc(50% + var(--gate) * 0.17); width: var(--bw); pointer-events: none; }
+.sp-bloom > img { display: block; width: 100%; max-width: none; height: auto; }
+@media (min-width: 700px) { body:has([data-guest-controls="scarlet-promise"]) .sp-bloom { --bw: calc(var(--gate) * 0.72); left: calc(50% + var(--gate) * 0.24); } }
+[data-fit="apart"] .sp-bloom { --bw: calc(var(--gate) * 0.6); }
+.sp-near { position: absolute; top: 0; left: 0; width: max(74vmin, 300px); max-width: none; height: auto; opacity: 0; pointer-events: none; }
+.sp-falling, .sp-settling { position: absolute; max-width: none; height: auto; opacity: 0; pointer-events: none; }
+.sp-falling { top: calc(var(--gy) - var(--gate) * 0.62); left: calc(50% + var(--gate) * 0.36); width: calc(var(--gate) * 0.13); }
+/* The petal of the return: it comes to rest on the stone beside the gate. */
+.sp-settling { top: calc(var(--gy) + var(--gate) * 0.42); left: calc(50% - var(--gate) * 0.52); width: calc(var(--gate) * 0.135); rotate: -14deg; filter: drop-shadow(2px 3px 2px rgb(41 35 37 / 40%)); }
+[data-petal] .sp-settling { opacity: 1; }
+.sp-shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: #1d2a25; }
+
+/* --- The tag under the knot. --- */
+.sp-tag { position: absolute; top: calc(var(--y0) + var(--bolt) * 1.38); right: 0; left: 0; z-index: 2; display: block; width: fit-content; min-width: min(250px, 84%); max-width: calc(var(--pw) - 44px); margin-inline: auto; text-align: center; color: #292325; }
+.sp-tag-paper { display: block; padding: max(var(--ch) * 0.028, 22px) 26px calc(var(--ch) * 0.016); background: radial-gradient(circle 4.5px at 50% 13px, #7d1f27 3px, #b58b4b 3.4px 5px, rgb(0 0 0 / 0%) 5.2px), #fbf4e6 url("/templates/scarlet-promise/paper.webp") 0 0 / 300px; clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 16px, 100% 100%, 0 100%, 0 16px); }
+.sp-tag { filter: drop-shadow(0 1px 0 #cbb286) drop-shadow(0 8px 8px rgb(48 21 24 / 34%)); }
+.sp-tag-spray { position: absolute; bottom: calc(100% - 66px); left: -40px; z-index: 1; width: clamp(74px, var(--ch) * 0.128, 116px); max-width: none; height: auto; rotate: -8deg; }
+.sp-tag-how { display: flex; min-height: 36px; align-items: center; justify-content: center; gap: 9px; font-size: clamp(14px, var(--pw) * 0.041, 16.5px); font-weight: 600; color: #6b1821; }
+
+/* --- The opening. --- */
+/* The shared doors: clear glass as wide as the scene behind them, with no accent line at the seam. */
+button:has(> .sp-cue) { max-width: none; }
+button:has(> .sp-cue) > .w-1\/2 { border-width: 0; }
+body:has(.sp-cue) .sp-stage[data-state="closed"] { --open: 0; }
+body:has(.sp-cue) .sp-stage[data-state="closed"] :is(.sp-line-in, .sp-bloom, .sp-lace, .sp-tail) { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.sp-cue) .sp-stage[data-state="open"] {
+    animation: sp-open-unroll 2.65s linear both;
+    & .sp-tied { animation: sp-open-untie 0.52s ease-in both; }
+    & .sp-tie { animation: sp-open-loosen 0.5s cubic-bezier(0.5, 0, 0.8, 0.5) both; }
+    & .sp-clasp { animation: sp-open-clasp 0.42s cubic-bezier(0.5, 0, 0.3, 1.2) both; }
+    & .sp-tail { animation: sp-open-tail 0.95s cubic-bezier(0.4, 0, 0.35, 1) 0.26s backwards; }
+    @media (max-width: 699px) { & .sp-tail { animation: sp-open-tail 0.95s cubic-bezier(0.4, 0, 0.35, 1) 0.26s both, sp-open-tail-gone 0.3s ease 2.3s forwards; } }
+    & .sp-lace { animation: sp-open-in 0.5s ease 1.6s both; }
+    & .sp-bloom { animation: sp-open-bloom 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) 1.45s both; }
+    & .sp-falling { animation: sp-open-petal 1.05s linear 1.55s both; }
+    & :is(.sp-pane, .sp-pane-names, .sp-hung) { animation: sp-open-photo 0.6s cubic-bezier(0.3, 0, 0.3, 1) 1.65s both; }
+    &[data-fit="waiting"] .sp-pane { animation: none; }
+    & .sp-line-in { animation: sp-open-line 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) calc(2.2s + var(--i, 0) * 0.05s) both; }
+  }
+  .sp-cue[data-opening] .sp-tag { animation: sp-open-tag 0.42s cubic-bezier(0.5, 0, 0.9, 0.6) both; }
+}
+@media (prefers-reduced-motion: reduce) { .sp-cue[data-opening] { opacity: 0; } }
+@keyframes sp-open-unroll {
+  0%, 11.3% { --open: 0; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.7); }
+  28.3% { --open: 0.1; animation-timing-function: cubic-bezier(0.3, 0.2, 0.2, 1); }
+  62.3%, 100% { --open: 1; }
+}
+@keyframes sp-open-untie { 0%, 46% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes sp-open-loosen { from { transform: none; } to { transform: translate3d(0, 9%, 0) scale(1.16, 1.05); } }
+@keyframes sp-open-clasp { from { rotate: -78deg; scale: 0.94; } to { rotate: 0deg; scale: 1; } }
+@keyframes sp-open-tail {
+  0% { opacity: 0; transform: translate3d(calc(var(--to) * 4px), 0, 0) rotate(calc(var(--to) * -6deg)) scaleY(0.7); }
+  22% { opacity: 1; }
+  62% { opacity: 1; transform: translate3d(calc(var(--x) * var(--to) * 1.03), 0, 0) rotate(calc(var(--to) * 11deg)); }
+  100% { opacity: 1; transform: translate3d(calc(var(--x) * var(--to)), 0, 0); }
+}
+@keyframes sp-open-tail-gone { to { opacity: 0; } }
+@keyframes sp-open-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sp-open-photo { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sp-open-bloom { from { opacity: 0; transform: translate3d(18%, 14%, 0) rotate(5deg); } to { opacity: 1; transform: none; } }
+@keyframes sp-open-petal {
+  0% { opacity: 0; transform: translate3d(30%, -120%, 0) rotate(20deg); }
+  14% { opacity: 1; }
+  48% { transform: translate3d(-40%, 190%, 0) rotate(-34deg) rotateY(38deg); }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(70%, 520%, 0) rotate(40deg) rotateY(-24deg); }
+}
+@keyframes sp-open-line { from { opacity: 0; transform: translate3d(0, 9px, 0); } to { opacity: 1; transform: none; } }
+@keyframes sp-open-tag { to { opacity: 0; transform: translate3d(0, 46px, 0) rotate(2deg); } }
+
+/* --- "The Returning Thread", .9 s: light goes down the laced cord to the clasp, and a petal comes to rest by the gate. --- */
+.sp-lace .sp-thread-glint { stroke-dasharray: 9 110; stroke-dashoffset: 10; opacity: 0; }
+[data-return] .sp-lace .sp-thread-glint { animation: sp-back-glint 0.74s cubic-bezier(0.4, 0, 0.5, 1) both; }
+[data-return] .sp-clasp { animation: sp-back-clasp 0.42s ease-out 0.5s both; }
+[data-return] .sp-settling { animation: sp-back-petal 0.86s cubic-bezier(0.3, 0.2, 0.3, 1) both; }
+@keyframes sp-back-glint { 0% { opacity: 0; stroke-dashoffset: 9; } 12% { opacity: 1; } 84% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -96; } }
+@keyframes sp-back-clasp { 0%, 100% { filter: drop-shadow(0 3px 3px rgb(48 21 24 / 55%)); } 40% { filter: drop-shadow(0 0 9px rgb(255 214 140 / 95%)) brightness(1.35); } }
+@keyframes sp-back-petal { 0% { opacity: 0; transform: translate3d(90%, -420%, 0) rotate(60deg); } 20% { opacity: 1; } 62% { transform: translate3d(-34%, -96%, 0) rotate(-24deg) rotateY(30deg); } 100% { opacity: 1; transform: none; } }
+
+/* --- The thread, wherever it goes (Thread.tsx). --- */
+.sp-thread { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sp-thread-shade, .sp-thread-cord, .sp-thread-glint { fill: none; stroke-linecap: round; }
+.sp-thread-shade { stroke: rgb(41 20 18 / 26%); stroke-width: 4; transform: translate(1.6px, 2.4px); }
+.sp-thread-cord { stroke: url("#sp-cord") #b02a32; stroke-width: 3.4; }
+:is([data-route="gallery"], [data-route="reply"]) > .sp-thread-cord { stroke: url("#sp-cord-lit") #e0685c; }
+:is([data-route="gallery"], [data-route="reply"]) > .sp-thread-shade { stroke: rgb(40 6 10 / 55%); }
+.sp-thread-glint { stroke: #f2c479; stroke-width: 2.2; opacity: 0; }
+
+/* --- "The Last Lantern": the same wall and gate, filling the window, as evening comes (duskFilm.ts). --- */
+.sp-geo.sp-closing { --ph: max(100cqh / var(--sn-zoom, 1), 660px); /* a short screen scrolls it: the words and the button need this much */ --len: 0.62; --gate: max(min(var(--pw) * 0.88, var(--ph) * 0.5), var(--full) / 6.1); --gy: calc(var(--ph) * 0.475); background: #26303a; }
+.sp-closing > .sp-stage { background: #c9d8d6; }
+.sp-closing .sp-garden { --gh: calc((var(--ph) + var(--tall, 0px)) * 1.06); }
+.sp-wall.sp-wall-far { width: calc(var(--gate) * 6.2); }
+@media (max-width: 480px) and (max-aspect-ratio: 3/4) { .sp-wall.sp-wall-far { width: calc(var(--gate) * 1.3); } }
+/* The ground before the wall. */
+.sp-paving { position: absolute; top: calc(var(--gy) + var(--gate) * 0.86); right: 0; bottom: 0; left: 0; background: linear-gradient(#a79d8a, #978d7b); }
+.sp-paving[data-time="dusk"] { background: linear-gradient(#2b3a48, #1e2a35); }
+/* The lantern hangs on the wall to the left of the gate, above it, and lights what is near it. */
+.sp-lantern { --lw: clamp(66px, min(var(--gate) * 0.27, var(--ph) * 0.12), 132px); position: absolute; top: calc(var(--gy) - var(--gate) * 0.5 - var(--lw) * 1.05); left: calc(50% - var(--gate) * 0.5 - var(--lw) * 0.1); width: var(--lw); }
+@media (min-width: 700px) { .sp-lantern { left: calc(50% - var(--gate) * 0.72); } }
+.sp-lantern > img { position: relative; display: block; width: 100%; max-width: none; height: auto; filter: drop-shadow(0 6px 6px rgb(20 20 28 / 40%)); }
+.sp-lantern > .sp-lantern-on { position: absolute; inset: 0; filter: none; }
+.sp-lantern-glow { position: absolute; inset: -95%; border-radius: 50%; background: radial-gradient(rgb(255 176 92 / 62%), rgb(255 160 80 / 22%) 38%, rgb(255 160 80 / 0%) 68%); mix-blend-mode: screen; }
+.sp-lantern-tail { position: absolute; top: 90%; left: 50%; display: flex; width: 44%; flex-direction: column; align-items: center; translate: -50%; }
+.sp-lantern-tail > img { display: block; width: 100%; max-width: none; height: auto; }
+.sp-lantern-tail > img + img { width: 52%; margin-top: -24%; }
+.sp-lamplight { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; background: radial-gradient(circle calc(var(--gate) * 1.05) at calc(50% - var(--gate) * 0.42) calc(var(--gy) - var(--gate) * 0.52), rgb(255 190 110 / 95%), rgb(255 180 100 / 0%)); }
+.sp-hanging { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sp-hanging > path { stroke-dasharray: 1 1; }
+.sp-thanks { position: absolute; top: calc(var(--gy) - var(--gate) / 2); left: calc(50% - var(--gate) / 2); display: flex; width: var(--gate); height: var(--gate); flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; padding: 0 calc(var(--gate) * 0.11) calc(var(--gate) * 0.02); text-align: center; color: #fbf4e6; background: radial-gradient(rgb(20 31 34 / 78%) 42%, rgb(20 31 34 / 52%) 72%); }
+.sp-thanks > * { max-width: 100%; }
+.sp-thanks > p:first-child { width: 100%; }
+.sp-last-petal { position: absolute; top: calc(var(--gy) + var(--gate) * 0.665); left: calc(50% + var(--gate) * 0.38); width: calc(var(--gate) * 0.115); max-width: none; height: auto; filter: drop-shadow(1px 3px 2px rgb(12 18 24 / 55%)) brightness(0.82); }
+@media (min-width: 481px) { .sp-last-petal { top: calc(var(--gy) + var(--gate) * 0.603); } } /* the broad wall's ledge */
+.sp-ends { position: absolute; right: 16px; bottom: calc(var(--step) + var(--tall, 0px) * 0 + 8px); left: 16px; text-align: center; color: #fbf4e6; }
+/* The credit under the button, dark enough behind to be read on the lit stone. */
+.sp-ends > div { width: fit-content; margin-inline: auto; background: radial-gradient(closest-side, rgb(18 24 30 / 62%), rgb(18 24 30 / 52%) 60%, rgb(18 24 30 / 0%)); }
+.sp-ends > div > div { color: #f1e8d8; }
