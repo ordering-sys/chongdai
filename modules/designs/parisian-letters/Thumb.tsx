@@ -1,8 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- static art and the sample photo, sized by CSS */
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
-import { eventType } from "@/lib/event-types";
-import { toKhmerNumerals } from "@/lib/khmer";
 import { sampleInvitation as inv, samplePhotos } from "@/lib/mock-data";
 import type { ThumbSpec } from "../types";
 import { WeddingStamp } from "./art";
@@ -14,7 +12,7 @@ import { ART, PL, coupleNames } from "./palette";
  * letter opens. The couple's postcard stands in the lined envelope, a hydrangea
  * beside it. On a small card, only the sealed envelope and its flower.
  */
-function ParisianLettersThumb({ template, size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
+function ParisianLettersThumb({ text, size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
   const names = coupleNames(inv);
   const base = cn("relative overflow-hidden rounded-lg [container-type:size]", className);
   const desk = <img src={ART.desk[720]} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />;
@@ -44,9 +42,9 @@ function ParisianLettersThumb({ template, size, className, style }: ComponentPro
           </span>
           <img src={ART.envelope.pocket} alt="" loading="lazy" />
           <span className="absolute inset-x-[16%] top-[47%] bottom-[5%] flex flex-col items-center justify-center text-center">
-            <span lang="km" className="font-moul text-[clamp(6px,2.7cqh,12px)] leading-[1.8] whitespace-nowrap [@container(max-height:180px)]:hidden" style={{ color: PL.french }}>{eventType(template.eventType).headingKm}</span>
-            <span lang="en" className={cn(script.className, "text-[clamp(12px,min(7.6cqw,5.8cqh),25px)] leading-[1.15] whitespace-nowrap")}>{names.groomEn} &amp; {names.brideEn}</span>
-            <span lang="km" className="text-[clamp(6.5px,2.6cqh,11px)] leading-[1.7] [@container(max-height:180px)]:hidden" style={{ color: PL.french }}>{toKhmerNumerals(inv.eventDate.split("-").reverse().join(" · "))}</span>
+            <span lang={text.lang} className="font-moul text-[clamp(6px,2.7cqh,12px)] leading-[1.8] whitespace-nowrap [@container(max-height:180px)]:hidden" style={{ color: PL.french }}>{text.heading}</span>
+            <span lang={text.lang} className={text.lang === "km" ? "font-moul text-[min(6cqw,4cqh)] leading-[1.8]" : cn(script.className, "text-[clamp(12px,min(7.6cqw,5.8cqh),25px)] leading-[1.15] whitespace-nowrap")}>{text.groom} &amp; {text.bride}</span>
+            <span lang={text.lang} className="text-[clamp(6.5px,2.6cqh,11px)] leading-[1.7] [@container(max-height:180px)]:hidden" style={{ color: PL.french }}>{text.date}</span>
           </span>
         </span>
         <span className="absolute -right-[25%] -bottom-[14%] w-[50%]"><img src={ART.hydrangea} alt="" loading="lazy" className="w-full rotate-12 drop-shadow-[0_4px_5px_rgba(32,54,76,0.34)]" /></span>

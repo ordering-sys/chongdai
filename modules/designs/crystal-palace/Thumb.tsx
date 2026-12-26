@@ -1,12 +1,11 @@
 /* eslint-disable @next/next/no-img-element -- static art and the sample photo, sized by CSS */
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
-import { toKhmerNumerals } from "@/lib/khmer";
-import { sampleInvitation as inv, samplePhotos } from "@/lib/mock-data";
+import { samplePhotos } from "@/lib/mock-data";
 import type { ThumbSpec } from "../types";
 import { Chandelier, Gardenia, PortraitFrame } from "./art";
 import { serif } from "./fonts";
-import { ART, CP, coupleNames } from "./palette";
+import { ART, CP } from "./palette";
 import "./opening.css";
 import "./theme.css";
 
@@ -19,8 +18,7 @@ const DROPS = [{ x: 24, end: 17, s: 0.8 }, { x: 50, end: 21, s: 1 }, { x: 76, en
  * add the lit chandelier, the names and the date. Sized by whichever is short, width
  * or height, so it fits every card. Quite still.
  */
-function CrystalPalaceThumb({ size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
-  const names = coupleNames(inv);
+function CrystalPalaceThumb({ text, size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
   const small = size === "sm";
   const w = small ? "min(74cqw, 58cqh)" : "min(60cqw, 40cqh)";
   return (
@@ -41,9 +39,12 @@ function CrystalPalaceThumb({ size, className, style }: ComponentProps<NonNullab
       </span>
       {!small && (
         <span className="absolute inset-x-[4cqw] bottom-[5cqh] flex flex-col items-center text-center">
-          <span lang="km" className="font-moul text-[clamp(9px,min(6.40cqw,5cqh),17px)] leading-[1.8] whitespace-nowrap">{names.groomKm} &amp; {names.brideKm}</span>
-          <span lang="en" className={cn(serif.className, "text-[clamp(14px,min(10.50cqw,7.40cqh),29px)] leading-[1.15] whitespace-nowrap")}>{names.groomEn} <span className="italic opacity-80">&amp;</span> {names.brideEn}</span>
-          <span lang="km" className="text-[clamp(8px,min(4.20cqw,3.40cqh),12.5px)] leading-[1.8] text-[#DCE8F2] [@container(max-height:190px)]:hidden">{toKhmerNumerals(inv.eventDate.split("-").reverse().join(" · "))}</span>
+          {text.lang === "km" ? (
+            <span lang="km" className="font-moul text-[clamp(9px,min(6.40cqw,5cqh),17px)] leading-[1.8] whitespace-nowrap">{text.groom} &amp; {text.bride}</span>
+          ) : (
+            <span lang="en" className={cn(serif.className, "text-[clamp(14px,min(10.50cqw,7.40cqh),29px)] leading-[1.15] whitespace-nowrap")}>{text.groom} <span className="italic opacity-80">&amp;</span> {text.bride}</span>
+          )}
+          <span lang={text.lang} className="text-[clamp(8px,min(4.20cqw,3.40cqh),12.5px)] leading-[1.8] text-[#DCE8F2] [@container(max-height:190px)]:hidden">{text.date}</span>
         </span>
       )}
     </div>

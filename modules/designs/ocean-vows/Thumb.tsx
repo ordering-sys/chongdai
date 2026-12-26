@@ -1,21 +1,17 @@
 /* eslint-disable @next/next/no-img-element -- static art and the sample photo, sized by CSS */
 import type { ComponentProps } from "react";
-import { eventType } from "@/lib/event-types";
 import { cn } from "@/lib/cn";
-import { toKhmerNumerals } from "@/lib/khmer";
-import { sampleInvitation as inv, samplePhotos } from "@/lib/mock-data";
+import { samplePhotos } from "@/lib/mock-data";
 import type { ThumbSpec } from "../types";
 import { ARCH_CLIP, ARCH_OPENING, PearlArch, PearlSeal } from "./art";
 import { ART, OV, fitWords } from "./palette";
-
-const last = (name: string) => name.split(" ").at(-1);
 
 /**
  * Ocean Vows' card in the picker and on the landing page: a still from its
  * first chapter. The turquoise shore, silk at the edge, the couple in the pearl
  * arch with a hibiscus at its foot (on a card tall enough), the names and date.
  */
-function OceanThumb({ template, size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
+function OceanThumb({ text, size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
   const sm = size === "sm";
   return (
     <div aria-hidden className={cn("relative overflow-hidden rounded-lg [container-type:size]", className)} style={{ background: OV.mist, color: OV.deep, ...style }}>
@@ -28,7 +24,7 @@ function OceanThumb({ template, size, className, style }: ComponentProps<NonNull
       <div className="relative flex h-full flex-col items-center justify-end gap-[1cqh] px-[8cqw] pb-[7cqh] text-center">
         {!sm && (
           // Short cards: the pearl seal from the opening, high in the pale sky.
-          <PearlSeal initials={`${last(inv.groomEn)?.charAt(0)}&${last(inv.brideEn)?.charAt(0)}`} size={44} className="mt-[9cqh] mb-auto [@container(min-height:220px)]:hidden" />
+          <PearlSeal initials={`${text.groom?.charAt(0)}&${text.bride?.charAt(0)}`} size={44} className="mt-[9cqh] mb-auto [@container(min-height:220px)]:hidden" />
         )}
         {!sm && (
           // The couple in the pearl arch: tall cards only.
@@ -42,15 +38,15 @@ function OceanThumb({ template, size, className, style }: ComponentProps<NonNull
             <img src={ART.hibiscusSmall} alt="" className="absolute -bottom-[8%] -left-[24%] w-[54%] -rotate-12" />
           </div>
         )}
-        <div lang="km" className={cn("font-moul leading-[1.9]", sm ? "text-[8px]" : "text-[clamp(8px,4.6cqw,13px)]")} style={{ color: OV.lagoon }}>
-          {sm ? "សិរីមង្គល" : eventType(template.eventType).headingKm}
+        <div lang={text.lang} className={cn("font-moul leading-[1.9]", sm ? "text-[8px]" : "text-[clamp(8px,4.6cqw,13px)]")} style={{ color: OV.lagoon }}>
+          {text.heading}
         </div>
-        <div lang="en" className="font-serif leading-tight wrap-anywhere" style={{ fontSize: fitWords(sm ? "14px" : "clamp(14px, 10cqw, 30px)", `${last(inv.groomEn)} ${last(inv.brideEn)}`, "84cqw", sm ? 11 : 12) }}>
-          {last(inv.groomEn)} <span className="italic" style={{ color: OV.champagneInk }}>&amp;</span> {last(inv.brideEn)}
+        <div lang={text.lang} className={text.lang === "km" ? "font-moul leading-[1.8]" : "font-serif leading-tight wrap-anywhere"} style={{ fontSize: text.lang === "km" ? "clamp(10px, 6cqw, 18px)" : fitWords(sm ? "14px" : "clamp(14px, 10cqw, 30px)", `${text.groom} ${text.bride}`, "84cqw", sm ? 11 : 12) }}>
+          {text.groom} <span className="italic" style={{ color: OV.champagneInk }}>&amp;</span> {text.bride}
         </div>
         {!sm && (
-          <div lang="km" className="text-[clamp(8px,4.2cqw,12px)] leading-[1.7]" style={{ color: OV.lagoon }}>
-            {toKhmerNumerals("13 · 12 · 2026")}
+          <div lang={text.lang} className="text-[clamp(8px,4.2cqw,12px)] leading-[1.7]" style={{ color: OV.lagoon }}>
+            {text.date}
           </div>
         )}
       </div>

@@ -1,12 +1,11 @@
 /* eslint-disable @next/next/no-img-element -- static art and the sample photo, sized by CSS */
 import type { ComponentProps, CSSProperties } from "react";
 import { cn } from "@/lib/cn";
-import { toKhmerNumerals } from "@/lib/khmer";
-import { sampleInvitation as inv, samplePhotos } from "@/lib/mock-data";
+import { samplePhotos } from "@/lib/mock-data";
 import type { ThumbSpec } from "../types";
 import { Dahlia, Leaf } from "./art";
 import { serif } from "./fonts";
-import { ART, AS, coupleNames } from "./palette";
+import { ART, AS } from "./palette";
 import "./opening.css";
 import "./theme.css";
 
@@ -16,8 +15,7 @@ import "./theme.css";
  * Larger cards are bound in oxblood cloth, with a golden bookmark, the names and the
  * date. Sized by whichever is short, width or height, so it fits every card. Quite still.
  */
-function AutumnSerenadeThumb({ size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
-  const names = coupleNames(inv);
+function AutumnSerenadeThumb({ text, size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
   const small = size === "sm";
   const w = small ? "min(72cqw, 62cqh)" : "min(60cqw, 47cqh)";
   return (
@@ -37,9 +35,12 @@ function AutumnSerenadeThumb({ size, className, style }: ComponentProps<NonNulla
           <span className="absolute top-0 right-[7cqw] h-[13cqh] w-[max(5px,3.4cqw)] bg-[#702F31] shadow-[0_2px_3px_rgba(29,14,9,0.5)]" />
           <Leaf kind="gold" className="absolute! top-[10.5cqh] right-[2.4cqw] rotate-180" style={{ "--w": "max(14px, 12.6cqw)", transformOrigin: "50% 50%" } as CSSProperties} />
           <span className="absolute inset-x-[5cqw] bottom-0 flex h-[25cqh] flex-col items-center justify-center pl-[3cqw] text-center">
-            <span lang="km" className="font-moul text-[clamp(8.5px,min(6cqw,4.6cqh),16px)] leading-[1.8] whitespace-nowrap">{names.groomKm} &amp; {names.brideKm}</span>
-            <span lang="en" className={cn(serif.className, "text-[clamp(14px,min(10.4cqw,7.4cqh),29px)] leading-[1.1] whitespace-nowrap")}>{names.groomEn} <span className="italic opacity-80">&amp;</span> {names.brideEn}</span>
-            <span lang="km" className="text-[clamp(8px,min(4.2cqw,3.4cqh),12.5px)] leading-[1.8] text-[#702F31] [@container(max-height:190px)]:hidden">{toKhmerNumerals(inv.eventDate.split("-").reverse().join(" · "))}</span>
+            {text.lang === "km" ? (
+              <span lang="km" className="font-moul text-[clamp(8.5px,min(6cqw,4.6cqh),16px)] leading-[1.8] whitespace-nowrap">{text.groom} &amp; {text.bride}</span>
+            ) : (
+              <span lang="en" className={cn(serif.className, "text-[clamp(14px,min(10.4cqw,7.4cqh),29px)] leading-[1.1] whitespace-nowrap")}>{text.groom} <span className="italic opacity-80">&amp;</span> {text.bride}</span>
+            )}
+            <span lang={text.lang} className="text-[clamp(8px,min(4.2cqw,3.4cqh),12.5px)] leading-[1.8] text-[#702F31] [@container(max-height:190px)]:hidden">{text.date}</span>
           </span>
         </>
       )}

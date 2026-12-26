@@ -1,12 +1,10 @@
 /* eslint-disable @next/next/no-img-element -- static art and the sample photo, sized by CSS */
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
-import { eventType } from "@/lib/event-types";
-import { toKhmerNumerals } from "@/lib/khmer";
 import { sampleInvitation as inv, samplePhotos } from "@/lib/mock-data";
 import type { ThumbSpec } from "../types";
 import { Crest, GABLE_OPENING, GableFrame, Medallion, SILK } from "./art";
-import { ART, KH, fitWords, initials, lastName } from "./palette";
+import { ART, KH, fitWords, initials } from "./palette";
 
 /**
  * Khmer Heritage's card in the picker and on the landing page: a still from its
@@ -14,9 +12,9 @@ import { ART, KH, fitWords, initials, lastName } from "./palette";
  * it, the couple under the gable (on a card tall enough; the gold seal on a
  * short one), then the heading, names and date.
  */
-function KhmerHeritageThumb({ template, size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
+function KhmerHeritageThumb({ text, size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
   const sm = size === "sm";
-  const groom = lastName(inv.groomEn), bride = lastName(inv.brideEn);
+  const { groom, bride } = text;
   return (
     <div aria-hidden className={cn("relative overflow-hidden rounded-lg [container-type:size]", className)} style={{ ...SILK, color: KH.parchment, ...style }}>
       <span className="absolute inset-0" style={{ background: "radial-gradient(80% 50% at 20% 0%, rgba(255,226,170,0.3), transparent 70%)" }} />
@@ -47,15 +45,15 @@ function KhmerHeritageThumb({ template, size, className, style }: ComponentProps
             </div>
           </>
         )}
-        <div lang="km" className={cn("font-moul leading-[1.9]", sm ? "text-[8px]" : "text-[clamp(8px,4.4cqw,13px)]")} style={{ color: KH.champagne }}>
-          {sm ? "មរតកខ្មែរ" : eventType(template.eventType).headingKm}
+        <div lang={text.lang} className={cn("font-moul leading-[1.9]", sm ? "text-[8px]" : "text-[clamp(8px,4.4cqw,13px)]")} style={{ color: KH.champagne }}>
+          {text.heading}
         </div>
-        <div lang="en" className="font-serif leading-tight wrap-anywhere" style={{ fontSize: fitWords(sm ? "14px" : "clamp(14px, 10cqw, 30px)", `${groom} ${bride}`, "84cqw", sm ? 11 : 12) }}>
+        <div lang={text.lang} className={text.lang === "km" ? "font-moul leading-[1.8]" : "font-serif leading-tight wrap-anywhere"} style={{ fontSize: text.lang === "km" ? "clamp(10px, 6cqw, 18px)" : fitWords(sm ? "14px" : "clamp(14px, 10cqw, 30px)", `${groom} ${bride}`, "84cqw", sm ? 11 : 12) }}>
           {groom} <span className="italic" style={{ color: KH.champagne }}>&amp;</span> {bride}
         </div>
         {!sm && (
-          <div lang="km" className="text-[clamp(8px,4.2cqw,12px)] leading-[1.7]" style={{ color: KH.softGold }}>
-            {toKhmerNumerals(inv.eventDate.split("-").reverse().join(" · "))}
+          <div lang={text.lang} className="text-[clamp(8px,4.2cqw,12px)] leading-[1.7]" style={{ color: KH.softGold }}>
+            {text.date}
           </div>
         )}
       </div>

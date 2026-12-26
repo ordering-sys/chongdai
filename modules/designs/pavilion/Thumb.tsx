@@ -5,14 +5,16 @@ import { PavilionCanvaCard } from "./Cover";
 
 /** Blush Pavilion: the Canva cover artwork with the sample couple's names and date. */
 export const pavilionThumb: ThumbSpec = {
-  Custom: ({ size, className, style }) => (
+  Custom: ({ text, size, className, style }) => (
     <PavilionCanvaCard
       groomEn={inv.groomEn}
       brideEn={inv.brideEn}
+      groomKm={inv.groomKm}
+      brideKm={inv.brideKm}
       eventDate={inv.eventDate}
-      variant={size === "lg" ? "full" : "thumb"}
+      variant={size === "lg" || text.lang === "km" ? "full" : "thumb"}
       sizes="(min-width: 1024px) 320px, 200px"
-      className={cn("rounded-lg", className)}
+      className={cn("guest-one-lang rounded-lg", className)}
       style={style}
     />
   ),

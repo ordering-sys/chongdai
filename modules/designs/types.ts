@@ -1,4 +1,5 @@
 import type { ComponentType, CSSProperties } from "react";
+import type { Lang } from "@/lib/dictionary";
 import type { EventType } from "@/lib/event-types";
 import type { Invitation, Photo, Template, TemplateLayout } from "@/lib/mock-data";
 import type { InvitedGuest } from "@/modules/guest/lib/greeting";
@@ -9,6 +10,7 @@ import type { InvitedGuest } from "@/modules/guest/lib/greeting";
  */
 export type LayoutProps = { invitation: Invitation; photos: Photo[]; template: Template; url: string; guest?: InvitedGuest };
 
+export type ThumbText = { lang: Lang; heading: string; groom: string; bride: string; date: string };
 export type ThumbSize = "sm" | "md" | "lg";
 
 /**
@@ -20,11 +22,11 @@ export type ThumbSpec = {
   /** Extra style on the inner card (a paper texture, a pattern). */
   frameStyle?: CSSProperties;
   /** Drawn inside the card, behind the text (rollers, a second border, a fade). */
-  Decoration?: ComponentType<{ accent: string; size: ThumbSize }>;
+  Decoration?: ComponentType<{ accent: string; size: ThumbSize; lang: Lang }>;
   /** Hide the kbach corners the large thumbnail adds by default. */
   noKbachCorners?: boolean;
   /** Replaces the shared thumbnail entirely. */
-  Custom?: ComponentType<{ template: Template; size: ThumbSize; className?: string; style?: CSSProperties }>;
+  Custom?: ComponentType<{ template: Template; text: ThumbText; size: ThumbSize; className?: string; style?: CSSProperties }>;
 };
 
 export type DoorSide = "left" | "right";

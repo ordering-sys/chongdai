@@ -1,12 +1,10 @@
 /* eslint-disable @next/next/no-img-element -- static art and the sample photo, sized by CSS */
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
-import { eventType } from "@/lib/event-types";
-import { toKhmerNumerals } from "@/lib/khmer";
-import { sampleInvitation as inv, samplePhotos } from "@/lib/mock-data";
+import { samplePhotos } from "@/lib/mock-data";
 import type { ThumbSpec } from "../types";
 import { GlassArch } from "./art";
-import { ART, OM, fitWords, lastName } from "./palette";
+import { ART, OM, fitWords } from "./palette";
 
 /**
  * Orchid Mist's card in the picker and on the landing page: a still from the
@@ -14,9 +12,9 @@ import { ART, OM, fitWords, lastName } from "./palette";
  * shoulder (on a card tall enough; the wax seal on a short one), and their names
  * on the mist below.
  */
-function OrchidMistThumb({ template, size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
+function OrchidMistThumb({ text, size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
   const sm = size === "sm";
-  const groom = lastName(inv.groomEn), bride = lastName(inv.brideEn);
+  const { groom, bride } = text;
   return (
     <div aria-hidden className={cn("relative overflow-hidden rounded-lg [container-type:size]", className)} style={{ background: OM.mist, color: OM.ink, ...style }}>
       <img src={ART.conservatory[360]} alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-[50%_40%]" />
@@ -35,11 +33,11 @@ function OrchidMistThumb({ template, size, className, style }: ComponentProps<No
             </div>
           </>
         )}
-        {!sm && <div lang="km" className="font-moul text-[clamp(8px,4.4cqw,13px)] leading-[1.9]" style={{ color: OM.botanical }}>{eventType(template.eventType).headingKm}</div>}
-        <div lang="en" className="font-serif leading-tight wrap-anywhere" style={{ fontSize: fitWords(sm ? "12px" : "clamp(15px, 11cqw, 32px)", `${groom} ${bride}`, "84cqw", sm ? 9 : 12) }}>
+        {!sm && <div lang={text.lang} className="font-moul text-[clamp(8px,4.4cqw,13px)] leading-[1.9]" style={{ color: OM.botanical }}>{text.heading}</div>}
+        <div lang={text.lang} className={text.lang === "km" ? "font-moul leading-[1.8]" : "font-serif leading-tight wrap-anywhere"} style={{ fontSize: text.lang === "km" ? "clamp(10px, 6cqw, 18px)" : fitWords(sm ? "12px" : "clamp(15px, 11cqw, 32px)", `${groom} ${bride}`, "84cqw", sm ? 9 : 12) }}>
           {groom} <span className="italic" style={{ color: OM.champagneInk }}>&amp;</span> {bride}
         </div>
-        {!sm && <div lang="km" className="text-[clamp(8px,4.2cqw,12px)] leading-[1.7]">{toKhmerNumerals(inv.eventDate.split("-").reverse().join(" · "))}</div>}
+        {!sm && <div lang={text.lang} className="text-[clamp(8px,4.2cqw,12px)] leading-[1.7]">{text.date}</div>}
       </div>
     </div>
   );

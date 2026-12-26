@@ -1,16 +1,12 @@
 import type { ComponentProps } from "react";
 import Image from "next/image";
-import { eventType } from "@/lib/event-types";
 import { cn } from "@/lib/cn";
-import { toKhmerNumerals } from "@/lib/khmer";
-import { sampleInvitation as inv, samplePhotos } from "@/lib/mock-data";
+import { samplePhotos } from "@/lib/mock-data";
 import type { ThumbSpec } from "../types";
 import { SAPPHIRE, STAR_DUST, STAR_DUST_SIZE } from "./art";
 import { SnDividerHalf } from "./ornaments";
 
 const IVORY = "#F6EBD0";
-const last = (name: string) => name.split(" ").at(-1);
-
 /**
  * The night sky of the page (SapphireSky in ./art), held still: a card shows
  * the design, it shouldn't move with the page around it.
@@ -23,7 +19,7 @@ const SKY = [
   `linear-gradient(180deg, #16305A 0%, ${SAPPHIRE.navy} 38%, #08122A 100%)`,
 ].join(", ");
 
-function SapphireThumb({ template, size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
+function SapphireThumb({ text, size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
   const sm = size === "sm";
   return (
     <div aria-hidden className={cn("relative overflow-hidden rounded-lg [container-type:size]", className)} style={{ background: SKY, color: IVORY, ...style }}>
@@ -33,11 +29,11 @@ function SapphireThumb({ template, size, className, style }: ComponentProps<NonN
       <span className={cn("absolute rounded border border-gold/35", sm ? "hidden" : "inset-[4.5cqw]")} />
 
       <div className="relative flex h-full flex-col items-center justify-center gap-[1.5cqh] px-[8cqw] text-center">
-        <div lang="km" className={cn("font-moul leading-[1.9] text-gold-light", sm ? "text-[8px]" : "text-[clamp(8px,5.4cqw,14px)]")}>
-          {sm ? "សិរីមង្គល" : eventType(template.eventType).headingKm}
+        <div lang={text.lang} className={cn("font-moul leading-[1.9] text-gold-light", sm ? "text-[8px]" : "text-[clamp(8px,5.4cqw,14px)]")}>
+          {text.heading}
         </div>
-        <div lang="en" className={cn("font-serif leading-tight italic text-[#f4d89c]", sm ? "text-sm" : "text-[clamp(13px,9.5cqw,26px)]")}>
-          {last(inv.groomEn)} <span className="text-gold not-italic">&amp;</span> {last(inv.brideEn)}
+        <div lang={text.lang} className={text.lang === "km" ? "font-moul text-[clamp(10px,6cqw,18px)] leading-[1.8]" : cn("font-serif leading-tight italic text-[#f4d89c]", sm ? "text-sm" : "text-[clamp(13px,9.5cqw,26px)]")}>
+          {text.groom} <span className="text-gold not-italic">&amp;</span> {text.bride}
         </div>
 
         {!sm && (
@@ -54,8 +50,8 @@ function SapphireThumb({ template, size, className, style }: ComponentProps<NonN
               <SnDividerHalf className="min-w-0 grow" />
               <SnDividerHalf flip className="min-w-0 grow" />
             </div>
-            <div lang="km" className="text-[clamp(8px,4.6cqw,12px)] leading-[1.7]" style={{ color: SAPPHIRE.goldLight }}>
-              {toKhmerNumerals("13 · 12 · 2026")}
+            <div lang={text.lang} className="text-[clamp(8px,4.6cqw,12px)] leading-[1.7]" style={{ color: SAPPHIRE.goldLight }}>
+              {text.date}
             </div>
           </>
         )}

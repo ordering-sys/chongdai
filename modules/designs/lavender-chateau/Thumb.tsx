@@ -1,11 +1,10 @@
 /* eslint-disable @next/next/no-img-element -- static art and the sample photo, sized by CSS */
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
-import { toKhmerNumerals } from "@/lib/khmer";
-import { sampleInvitation as inv, samplePhotos } from "@/lib/mock-data";
+import { samplePhotos } from "@/lib/mock-data";
 import type { ThumbSpec } from "../types";
 import { serif } from "./fonts";
-import { ART, LC, coupleNames } from "./palette";
+import { ART, LC } from "./palette";
 
 /**
  * Lavender Château's card in the picker and on the landing page: one window of the house
@@ -13,8 +12,7 @@ import { ART, LC, coupleNames } from "./palette";
  * picture of 3 by 4 with a clear window, laid over the photo; small cards show it closer,
  * and larger ones have the names on linen paper below. Quite still.
  */
-function LavenderChateauThumb({ size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
-  const names = coupleNames(inv);
+function LavenderChateauThumb({ text, size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
   const small = size === "sm";
   return (
     <div aria-hidden className={cn("relative overflow-hidden rounded-lg text-center [container-type:size]", className)} style={{ background: LC.limestone, color: LC.plum, ...style }}>
@@ -25,9 +23,12 @@ function LavenderChateauThumb({ size, className, style }: ComponentProps<NonNull
       </span>
       {!small && (
         <span className="absolute inset-x-0 bottom-0 flex h-[25cqh] flex-col items-center justify-center bg-[#FCF9F2] px-[5cqw] shadow-[0_-1px_0_rgba(96,74,50,0.25),0_-6px_10px_-4px_rgba(62,44,30,0.35)]">
-          <span lang="km" className="font-moul text-[clamp(8.5px,min(6.2cqw,4.7cqh),17px)] leading-[1.8] whitespace-nowrap">{names.groomKm} &amp; {names.brideKm}</span>
-          <span lang="en" className={cn(serif.className, "text-[clamp(13px,min(9cqw,6.6cqh),25px)] leading-[1.2] whitespace-nowrap")}>{names.groomEn} &amp; {names.brideEn}</span>
-          <span lang="km" className="text-[clamp(8px,min(4.2cqw,3.4cqh),12.5px)] leading-[1.8] text-[#6A5580] [@container(max-height:190px)]:hidden">{toKhmerNumerals(inv.eventDate.split("-").reverse().join(" · "))}</span>
+          {text.lang === "km" ? (
+            <span lang="km" className="font-moul text-[clamp(8.5px,min(6.2cqw,4.7cqh),17px)] leading-[1.8] whitespace-nowrap">{text.groom} &amp; {text.bride}</span>
+          ) : (
+            <span lang="en" className={cn(serif.className, "text-[clamp(13px,min(9cqw,6.6cqh),25px)] leading-[1.2] whitespace-nowrap")}>{text.groom} &amp; {text.bride}</span>
+          )}
+          <span lang={text.lang} className="text-[clamp(8px,min(4.2cqw,3.4cqh),12.5px)] leading-[1.8] text-[#6A5580] [@container(max-height:190px)]:hidden">{text.date}</span>
         </span>
       )}
     </div>
