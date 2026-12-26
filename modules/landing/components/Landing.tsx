@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/Icons";
 import { GiftBoxIcon, GiltCheck, GiltSeal, OpeningDoorsIcon, PaperPlaneFlight, ReplyEnvelopeIcon, VenuePinIcon } from "./GiltIcons";
 import { PhoneMock } from "@/modules/landing/components/PhoneMock";
-import { TemplateThumb } from "@/modules/designs/shared/TemplateThumb";
+import { OpeningThumb } from "@/modules/designs/shared/OpeningThumb";
 import { cn } from "@/lib/cn";
 import { COMPANY, isPlaceholder } from "@/lib/company";
 import { useContent, useLanguage } from "@/lib/i18n";
@@ -458,10 +458,10 @@ function Templates() {
                 aria-label={`${c.preview}: ${lang === "km" ? tpl.nameKm : tpl.nameEn} · ${t.tier[tpl.tier]} · ${price.both}`}
                 className="group flex w-full cursor-pointer flex-col text-left gap-1.5 text-charcoal no-underline transition-shadow duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:gap-3 lg:rounded-2xl lg:bg-white lg:p-2.5 lg:shadow-card lg:hover:shadow-lift"
               >
-                <TemplateThumb template={tpl} size="md" className="h-[180px] shadow-card lg:hidden" />
+                <OpeningThumb template={tpl} size="md" className="aspect-[13/24] shadow-card lg:hidden" />
                 <div className="relative hidden overflow-hidden rounded-lg lg:block">
                   {/* Light templates get a faint inner edge so they don't melt into the white card. */}
-                  <TemplateThumb template={tpl} size="lg" className="aspect-[4/5] ring-1 ring-charcoal/5 ring-inset" />
+                  <OpeningThumb template={tpl} size="lg" className="aspect-[13/24] ring-1 ring-charcoal/5 ring-inset" />
                   {/* Hover / focus call to action rising from the bottom of the artwork. */}
                   <span
                     aria-hidden
@@ -475,7 +475,7 @@ function Templates() {
                   <div className="min-w-0">
                     <div lang={lang} className="truncate text-[13px] font-semibold lg:text-base">{lang === "km" ? tpl.nameKm : tpl.nameEn}</div>
                     <div className="text-xs text-muted lg:hidden">{t.tier[tpl.tier]}</div>
-                    <Badge tone={tpl.tier === "premium" ? "gold" : "neutral"} className="mt-1 hidden text-[11px] lg:inline-flex">
+                    <Badge tone={tpl.tier === "premium" ? "gold" : "neutral"} className="mt-1 text-[11px] max-lg:hidden">
                       {t.tier[tpl.tier]}
                     </Badge>
                   </div>
@@ -504,7 +504,7 @@ function Templates() {
                 "flex flex-col gap-5 pb-5 group-hover/field:[animation-play-state:paused] group-focus-within/field:[animation-play-state:paused]",
                 ci % 2 === 0 ? "motion-safe:animate-drift-up" : "motion-safe:animate-drift-down",
               )}
-              style={{ animationDuration: `${24 + ci * 4}s` }}
+              style={{ animationDuration: `${36 + ci * 6}s` }}
             >
               {/* Two copies of the column so the loop is seamless; the second is hidden from AT and Tab. */}
               <AnimatePresence initial={false}>
@@ -528,10 +528,10 @@ function Templates() {
           aria-label={`${c.preview}: ${lang === "km" ? tpl.nameKm : tpl.nameEn} · ${t.tier[tpl.tier]} · ${price.both}`}
           className="group flex w-full cursor-pointer flex-col text-left gap-1.5 text-charcoal no-underline transition-shadow duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:gap-3 lg:rounded-lg"
         >
-          <TemplateThumb template={tpl} size="md" className="h-[180px] shadow-card lg:hidden" />
+          <OpeningThumb template={tpl} size="md" className="aspect-[13/24] shadow-card lg:hidden" />
           <div className="relative hidden overflow-hidden rounded-lg shadow-card transition-shadow duration-300 group-hover:shadow-lift lg:block">
             {/* Light templates get a faint inner edge so they don't melt into the white card. */}
-            <TemplateThumb template={tpl} size="lg" className="aspect-[4/5] rounded-lg ring-1 ring-charcoal/5 ring-inset" />
+            <OpeningThumb template={tpl} size="lg" className="aspect-[13/24] rounded-lg ring-1 ring-charcoal/5 ring-inset" />
             {/* Hover / focus call to action rising from the bottom of the artwork. */}
             <span
               aria-hidden

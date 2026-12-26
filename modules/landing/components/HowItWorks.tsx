@@ -9,7 +9,7 @@ import { ButtonLink, Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { CheckIcon, EyeIcon, PauseIcon, PlayIcon, QrIcon } from "@/components/ui/Icons";
 import { GiltCheck, MessengerGlyph, TelegramGlyph } from "./GiltIcons";
-import { TemplateThumb } from "@/modules/designs/shared/TemplateThumb";
+import { OpeningThumb } from "@/modules/designs/shared/OpeningThumb";
 import { useSmoothScrollIn } from "@/components/motion/useSmoothScrollIn";
 import { MockQr } from "@/components/invitation/MockQr";
 import { SampleBody } from "./SampleBody";
@@ -328,9 +328,9 @@ function PanelTemplates() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.97 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="relative w-full max-w-52.5"
+            className="relative w-full max-w-37"
           >
-            <TemplateThumb template={selected} size="lg" className="aspect-[4/5] rounded-card shadow-lift ring-1 ring-charcoal/5 ring-inset" />
+            <OpeningThumb template={selected} size="md" sizes="160px" className="aspect-[13/24] rounded-card shadow-lift ring-1 ring-charcoal/5 ring-inset" />
           </motion.div>
         </AnimatePresence>
         <div className="relative flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
@@ -395,11 +395,11 @@ function PanelTemplates() {
                     className="group flex w-full cursor-pointer flex-col gap-2 rounded-card text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
                   >
                     <span className="relative block">
-                      <TemplateThumb
+                      <OpeningThumb
                         template={tpl}
                         size="md"
                         className={cn(
-                          "aspect-[4/5] rounded-card transition duration-300 group-hover:-translate-y-1",
+                          "aspect-[13/24] rounded-card transition duration-300 group-hover:-translate-y-1",
                           on ? "shadow-lift ring-2 ring-maroon" : "shadow-card group-hover:shadow-lift",
                         )}
                       />

@@ -12,7 +12,7 @@ import { InvitationBody } from "@/modules/guest/components/InvitationBody";
 import { useCloseOnHide } from "@/components/ui/use-close-on-hide";
 import { TopBar } from "@/components/ui/TopBar";
 import { Lotus } from "@/components/invitation/Lotus";
-import { TemplateThumb } from "@/modules/designs/shared/TemplateThumb";
+import { OpeningThumb } from "@/modules/designs/shared/OpeningThumb";
 import { isSameDesign, oneDesignEach } from "@/modules/templates/lib/one-design-each";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
@@ -123,7 +123,7 @@ export function TemplatePicker({ session }: { session: Session }) {
       )}
 
       {/* Plain list: filtering swaps the cards at once (the chip's sliding pill marks the choice). */}
-      <ul className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-6">
+      <ul className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">
         {shown.map((tpl) => {
           const name = lang === "km" ? tpl.nameKm : tpl.nameEn;
           const variants = filter === "all" ? variantsOf(tpl) : [tpl];
@@ -138,7 +138,7 @@ export function TemplatePicker({ session }: { session: Session }) {
                 className="group flex w-full cursor-pointer flex-col gap-2 rounded-card bg-white p-2 text-left shadow-card transition-[box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
                 <div className="overflow-hidden rounded-[8px]">
-                  <TemplateThumb template={tpl} size="md" className="h-[200px] transition-transform duration-500 group-hover:scale-[1.03] lg:h-[280px]" />
+                  <OpeningThumb template={tpl} size="md" sizes="(min-width: 640px) 260px, 45vw" className="aspect-[13/24] transition-transform duration-500 group-hover:scale-[1.03]" />
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-x-1 px-0.5">
                   <span className="min-w-0 truncate text-sm font-semibold">{name}</span>

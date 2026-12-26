@@ -6,7 +6,7 @@ import { EASE, Stagger, StaggerItem } from "@/components/motion/Motion";
 import { ButtonLink } from "@/components/ui/Button";
 import { ChevronRightIcon, EyeIcon } from "@/components/ui/Icons";
 import { GiltCheck } from "./GiltIcons";
-import { TemplateThumb } from "@/modules/designs/shared/TemplateThumb";
+import { OpeningThumb } from "@/modules/designs/shared/OpeningThumb";
 import { MockQr } from "@/components/invitation/MockQr";
 import { SampleBody } from "./SampleBody";
 import { PreviewDialog } from "@/modules/designs/shared/PreviewDialog";
@@ -124,7 +124,7 @@ function MobileTemplates() {
                 className="flex w-full cursor-pointer flex-col gap-1.5 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold active:scale-[0.97]"
               >
                 <span className="relative block">
-                  <TemplateThumb template={tpl} size="md" className="h-[136px]" />
+                  <OpeningThumb template={tpl} size="md" sizes="104px" className="aspect-[13/24]" />
                   <span aria-hidden className="absolute right-1.5 bottom-1.5 flex size-6 items-center justify-center rounded-full bg-charcoal/70 text-white">
                     <EyeIcon size={13} />
                   </span>
