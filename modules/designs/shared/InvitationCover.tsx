@@ -25,7 +25,7 @@ export function InvitationCover({ invitation: inv, photos = [], compact, classNa
   const groomShort = inv.groomEn.split(" ").at(-1) || inv.groomEn;
   const brideShort = inv.brideEn.split(" ").at(-1) || inv.brideEn;
   const { CoverCard } = getDesign(template.theme.layout);
-  if (CoverCard) return <CoverCard invitation={inv} className={className} />;
+  if (CoverCard) return <CoverCard invitation={inv} photos={photos} className={className} />;
 
   return (
     <div

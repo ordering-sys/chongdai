@@ -127,8 +127,8 @@ export type DesignManifest = {
     Frame?: ComponentType<{ accent: string }>;
     Content?: ComponentType<{ invitation: Invitation; template: Template; guest?: InvitedGuest }>;
   };
-  /** The opening card in previews (pay screen, editor preview); the shared one if unset. */
-  CoverCard?: ComponentType<{ invitation: Invitation; className?: string }>;
+  /** The opening card in previews (pay screen, editor preview); the shared one if unset. `photos`: for a cover that shows the portrait. */
+  CoverCard?: ComponentType<{ invitation: Invitation; photos?: Photo[]; className?: string }>;
 };
 
 /** What the shell passes a design's own bottom bar (`chrome.Bar`). */
