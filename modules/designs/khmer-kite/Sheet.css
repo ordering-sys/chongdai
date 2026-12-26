@@ -1,0 +1,99 @@
+/*
+ * Khmer Kite's reply and gift sheets: thin white paper hung from a strip of split bamboo, with
+ * the sounding bow as its handle, and vermilion for whatever is chosen. The shared sheets are
+ * drawn in the light tone; this restyles them (the panel carries data-design="khmer-kite").
+ */
+[data-design="khmer-kite"] {
+  --sheet-scroll: #C9A66B;
+  --side: 20px; /* the panel's own side padding */
+  border-radius: 6px 6px 0 0;
+  color: #173650;
+  background: #FBFAF6;
+  box-shadow: 0 0 0 1px #E2E8EC, 0 -18px 50px rgb(23 54 80 / 34%);
+  /* As a dialog its box ends at the panel, which would cut a soft shadow into hard bands. */
+  @media (min-width: 640px) { --side: 24px; border-radius: 10px; box-shadow: inset 0 0 0 1px #D5DFE6; }
+
+  & .kk-sheet-rod { position: absolute; top: 0; right: 0; left: 0; height: 11px; background: url("/templates/khmer-kite/rod-h.webp") 0 0 / 100% 100%; box-shadow: 0 1px 2px rgb(60 44 20 / 40%); pointer-events: none; }
+  /* The handle is the bow. */
+  & [data-sheet-handle] { position: relative; width: 116px; height: 15px; margin-top: 7px; border-radius: 0; background: url("/templates/khmer-kite/bow.webp") 50% 50% / 100% auto no-repeat; }
+
+  /* The title and the close button. */
+  & > div:has(> [data-sheet-close]) { position: relative; min-height: 80px; margin: -6px 0 18px; padding: 0 0 12px; border-bottom: 1px solid #D5DFE6; }
+  & h2 { font-family: var(--kk-serif, var(--font-serif)); font-size: 32px; font-weight: 400; line-height: 1.1; color: #173650; }
+  & h2:lang(km) { font-family: var(--font-moul); font-size: clamp(14px, 4.1vw, 18px); line-height: 1.95; }
+  & .font-serif { font-family: var(--kk-serif, var(--font-serif)); font-style: normal; font-size: 25px; }
+
+  & [data-sheet-close] { border-radius: 9px; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #1F4C74; color: #1F4C74; }
+  & button:focus-visible, & input:focus-visible, & textarea:focus-visible { outline: 2.5px solid #1F4C74; outline-offset: 2px; }
+  /* A sheet taller than the screen takes the keyboard's focus itself, so that the arrow keys scroll it. */
+  &:focus-visible { outline: 2.5px solid #1F4C74; outline-offset: -2.5px; }
+
+  & label, & .text-ink-soft, & .text-charcoal { color: #173650; }
+  & label { font-size: 15px; line-height: 1.8; }
+  & .text-muted { color: #4C6A82; }
+  /* The shared marks, in the line of this page's own icons. */
+  & button svg { stroke-width: 1.7; }
+
+  /* The number stepper folds away inside a clipped box: keep its bottom edge clear of the cut. */
+  & form .overflow-hidden > div { gap: 14px; padding-bottom: 2px; }
+  & input, & textarea { border: 1.5px solid #7E98AA; border-radius: 8px; background: #FFFFFF; color: #173650; font-size: 16px; }
+  & input::placeholder, & textarea::placeholder { color: #4C6A82; }
+  & input:focus, & textarea:focus { border-color: #1F4C74; box-shadow: 0 0 0 3px rgb(47 111 174 / 22%); }
+
+  /* What went wrong, in words and with a mark. */
+  & input[aria-invalid="true"] { border-color: #9a2a10; }
+  & p[id$="-err"], & [role="alert"] {
+    display: flex; align-items: flex-start; gap: 8px; font-size: 14.5px; font-weight: 600; line-height: 1.75; color: #97290f;
+    &::before { content: ""; width: 20px; height: 20px; flex: none; margin-top: 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2397290F' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.6'/%3E%3Cpath d='M12 7.4v5.6M12 16.4v.2'/%3E%3C/svg%3E") center / contain no-repeat; }
+  }
+  & [role="alert"] { border-radius: 8px; background: #f8e6dd; box-shadow: inset 0 0 0 1px #d29a88; }
+  & .bg-gold-soft { border-radius: 8px; background: #E3F0F8; color: #173650; }
+
+  /* Coming or not, and how many. A chosen answer is filled, not only outlined. */
+  & [role="group"] > button { border-color: #9DB2C0; border-radius: 8px; background: #FFFFFF; color: #173650; }
+  & [role="group"] > button[aria-pressed="true"] { border-color: #BE3419; background: #BE3419; color: #ffffff; }
+  & [role="group"] > button[aria-pressed="true"] * { color: inherit; }
+  & .text-maroon { color: #BE3419; }
+
+  & .bg-maroon, & button[type="submit"] { border-radius: 9px; background: #BE3419; color: #ffffff; box-shadow: 0 8px 14px -8px rgb(120 30 12 / 80%); }
+  @media (hover: hover) { & .bg-maroon:hover, & button[type="submit"]:hover { background: #A22A12; } }
+  /* The way to send it stays in reach above a phone's keyboard, on the card's own paper. */
+  & form > button[type="submit"] { position: sticky; bottom: 0; z-index: 1; }
+  & .border-maroon { border-color: #1F4C74; border-radius: 9px; background: #FFFFFF; color: #1F4C74; }
+  & .bg-gold { background: transparent; color: #1F4C74; text-decoration: underline; text-underline-offset: 5px; }
+
+  /* The gift KHQR's card: plain white, square, unscaled and still, with no tint, grain or shadow near the code. The woven
+     bamboo frame (KkGiftQrFrame) has its opening, 15% to 85% of its own width, just outside the card's edge. */
+  & .bg-ivory.p-3 { position: relative; padding: 16px; border-radius: 0; background: #fff; box-shadow: none; }
+  & div:has(> .kk-qr-frame) { margin-block: 58px 60px; }
+  & .kk-qr-frame { position: absolute; inset: -22.6%; background: url("/templates/khmer-kite/box.webp") 0 0 / 100% 100% no-repeat; pointer-events: none; }
+  & .bg-ivory:not(.p-3) { border-radius: 8px; background: #EDF3F7; color: #173650; }
+
+  /* Save and copy stand side by side; a phone too narrow for both stacks them. */
+  & [data-gift-details] {
+    display: flex; width: 100%; flex-flow: row wrap; justify-content: center; gap: 10px;
+    & > * { flex: 1 0 100%; }
+    & > p { font-size: 14px; line-height: 1.75; }
+    & > button { width: auto; flex: 1 1 140px; padding-inline: 12px; white-space: nowrap; }
+  }
+  /* Wide screens: the QR at a size that scans easily, the words and buttons beside it, and nothing to scroll. */
+  @media (min-width: 760px) {
+    & div:has(> [data-gift-details]) { flex-direction: row; align-items: flex-start; gap: 84px; padding: 0 12px 8px; }
+    & div:has(> [data-gift-details]) > :first-child { flex: none; margin: 62px 16px 62px 62px; }
+    & div:has(> [data-gift-details]) img[class*="max-h"] { width: 250px; max-height: clamp(200px, 85dvh - 260px, 400px); }
+    & [data-gift-details] { width: auto; min-width: 0; flex: 1; flex-flow: column nowrap; align-self: center; gap: 12px; }
+    & [data-gift-details] > *, & [data-gift-details] > button { flex: none; }
+  }
+
+  /* Sent: a small folded slip goes up a line at the edge of the sheet and out at the top. The thanks don't need it. */
+  &:has([role="status"] .size-\[84px\]) > div:has(> [data-sheet-close]) { min-height: 0; margin-bottom: 0; border: 0; }
+  & [role="status"] > svg { display: none; }
+  & [role="status"] .size-\[84px\] { color: #fff; background: #1F4C74; box-shadow: none; & > svg { color: #fff; } }
+  &:has([role="status"] .size-\[84px\])::before { content: ""; position: absolute; top: 11px; bottom: 0; left: 24px; width: 3px; background: linear-gradient(90deg, rgb(58 72 92 / 45%), #fffaf0 30% 70%, rgb(58 72 92 / 45%)); pointer-events: none; }
+  &:has([role="status"] .size-\[84px\])::after { content: ""; position: absolute; bottom: 30px; left: 8px; width: 35px; height: 25px; border-radius: 2px; background: linear-gradient(to bottom left, transparent 49%, rgb(23 54 80 / 26%) 50%, transparent 51%) 0 0 / 50% 62% no-repeat, linear-gradient(to bottom right, transparent 49%, rgb(23 54 80 / 26%) 50%, transparent 51%) 100% 0 / 50% 62% no-repeat, #fff; box-shadow: 0 0 0 1px rgb(23 54 80 / 24%), 0 5px 9px -3px rgb(23 54 80 / 50%); opacity: 0; pointer-events: none; animation: kk-slip-goes 2.3s cubic-bezier(0.5, 0, 0.6, 1) 0.3s both; }
+}
+@keyframes kk-slip-goes { 0% { opacity: 0; transform: translateY(10px); } 14% { opacity: 1; transform: rotate(-4deg); } 34% { transform: translateY(-60px) rotate(3deg); } 100% { opacity: 1; transform: translateY(-110vh) rotate(-3deg); } }
+@media (prefers-reduced-motion: reduce) { [data-design="khmer-kite"]::after { animation: none !important; } }
+
+/* The gift sheet is wider than the reply sheet where there is room for two columns. */
+@media (min-width: 760px) { dialog:has(> [data-design="khmer-kite"] [data-gift-details]) { max-width: 800px; } }

@@ -1,0 +1,47 @@
+/*
+ * The gallery's scene (Gallery.tsx, galleryFilm.ts): the blue again, two kites far up, and the
+ * photographs on their lines. Every print's own point is the middle of its spar; the film moves
+ * that point. Without the film (`:not([data-film])`) the prints simply stand on the page.
+ */
+.kk-anchor { position: absolute; top: calc(var(--screen) * var(--at, 0)); left: 0; }
+.kk-gallery:not([data-film]) > .kk-anchor { top: 0; }
+.kk-air { background: linear-gradient(#3f80bb, #6fb3e0 42%, #d8ecf6); }
+.kk-air-sky { position: absolute; inset: 0 0 auto; height: 132%; pointer-events: none; & > .kk-picture { height: 100%; } }
+.kk-air-cloud { --cw: max(var(--full) * 0.4, 210px); top: 62%; left: -14%; opacity: 0.85; & + .kk-air-cloud { --cw: max(var(--full) * 0.5, 280px); top: 96%; left: 66%; } }
+.kk-air .kk-kite { top: 0; left: 0; right: auto; transform-origin: 50% 20%; }
+/* White on the deep blue at the top, beside the controls. */
+.kk-air-title { position: absolute; z-index: 1; top: 14px; left: 18px; text-align: left; color: #fff; text-shadow: 0 1px 10px rgb(23 64 110 / 85%), 0 0 3px rgb(23 64 110 / 70%); & > [lang="km"] { font-size: clamp(15px, var(--ph) * 0.0215, 24px); } & > [lang="en"] { font-size: clamp(25px, var(--ph) * 0.036, 42px); } }
+@media (min-width: 760px) { body:has([data-guest-controls="khmer-kite"]) .kk-air-title { top: clamp(12px, var(--ph) * 0.03, 34px); right: 4vw; left: auto; text-align: right; } }
+/* With the sample's own pill at the upper left, a phone's title stands under it. */
+@media (max-width: 759px) { body:has([data-guest-controls="khmer-kite"]) .kk-air-title { top: 60px; } }
+.kk-count-photos { position: absolute; right: 0; bottom: calc(var(--step) + var(--tall, 0px) + 5px); left: 0; z-index: 110; width: fit-content; margin: 0 auto; padding: 1px 14px 0; border-radius: 15px; font-size: 17px; line-height: 1.7; color: #173650; background: rgb(253 252 248 / 88%); font-variant-numeric: tabular-nums; }
+
+.kk-print-paper { display: block; background: #fdfcf8 url("/templates/khmer-kite/paper.webp") 0 0 / 360px; cursor: zoom-in; touch-action: manipulation; & > img { display: block; width: 100%; max-width: none; height: 100%; object-fit: contain; } & > .kk-missing { min-height: 0; } }
+/* A photograph that never came: plain paper with the shade of the bamboo behind it. */
+.kk-missing { display: flex; width: 100%; height: 100%; min-height: 160px; align-items: center; justify-content: center; color: #4c6a82; background: linear-gradient(90deg, rgb(122 90 50 / 0%) 48.6%, rgb(122 90 50 / 16%) 49.3% 50.7%, rgb(122 90 50 / 0%) 51.4%), linear-gradient(rgb(122 90 50 / 0%) 48.8%, rgb(122 90 50 / 13%) 49.4% 50.6%, rgb(122 90 50 / 0%) 51.2%), #fdfcf8; }
+.kk-clip { position: absolute; display: block; width: 12px; height: 30px; border-radius: 3px; background: linear-gradient(90deg, #b98c49, #f0d8a4 38%, #dcb878 62%, #9a7138); box-shadow: 0 1px 2px rgb(60 44 20 / 50%); &::after { content: ""; position: absolute; top: 11px; right: -1px; left: -1px; height: 4px; background: repeating-linear-gradient(#be3419 0 1px, #8d2411 1px 2px); } }
+
+/* --- With the film. --- */
+.kk-gallery[data-film] {
+  & .kk-prints { position: absolute; inset: 0; }
+  & .kk-print { position: absolute; top: 0; left: 0; width: 0; height: 0; will-change: transform; &[data-shown="false"] { visibility: hidden; } }
+  /* The keyboard can reach a photograph that is still to come: it is then brought up. */
+  & .kk-print[data-shown="false"] { visibility: visible; opacity: 0; pointer-events: none; }
+  & .kk-print-paper { position: absolute; top: 12px; left: calc(var(--w, 200px) / -2); width: var(--w, 200px); height: var(--h, 250px); padding: var(--m, 10px); border-radius: 2px; box-shadow: 0 0 0 0.6px rgb(23 54 80 / 22%), 1.5px 2px 0 #e9e4d8, 0 20px 34px -10px rgb(20 50 84 / 48%), 0 3px 7px rgb(20 50 84 / 20%); }
+  & .kk-spar { position: absolute; top: -5px; left: calc(var(--spar, 300px) / -2); width: var(--spar, 300px); height: 10px; background: url("/templates/khmer-kite/rod-h.webp") 0 0 / 100% 100%; filter: drop-shadow(0 1px 1px rgb(60 44 20 / 45%)); &::before, &::after { content: ""; position: absolute; top: -1px; width: 9px; height: 12px; border-radius: 2px; background: repeating-linear-gradient(90deg, #be3419 0 1.5px, #8d2411 1.5px 2.5px); } &::before { left: 4px; } &::after { right: 4px; } }
+  /* On the way there are two clips; in the train they come together over the middle. */
+  & .kk-clip { top: -9px; left: -6px; transform: translateX(calc(var(--w, 200px) * 0.32 * var(--pair, 1) * var(--d))) scale(calc(1 + (var(--thick, 1) - 1) * 0.42)); transform-origin: 50% 40%; pointer-events: none; &[data-side="left"] { --d: -1; } &[data-side="right"] { --d: 1; } }
+}
+
+/* --- Without it: a still page, every photograph large, clipped to the line one under the other. --- */
+.kk-gallery:not([data-film]) {
+  & > .kk-stage { height: auto; min-height: 0; padding: calc(max(var(--full), 760px) * 0.28 + 130px) 16px 80px; }
+  & .kk-prints { position: relative; display: grid; justify-items: center; gap: 56px; margin: 0 auto; }
+  & :is(.kk-lines, .kk-air-cloud, .kk-kite, .kk-count-photos, .kk-spar) { display: none; }
+  & .kk-air-sky { height: 100%; }
+  & .kk-print { position: relative; width: 100%; max-width: 440px; }
+  & .kk-print-paper { width: 100%; min-height: 160px; padding: 10px; border-radius: 2px; box-shadow: 1.5px 2px 0 #e9e4d8, 0 18px 30px -10px rgb(20 50 84 / 45%); & > img { height: auto; } }
+  & .kk-air-title { top: calc(max(var(--full), 760px) * 0.28 + 2px); right: 0; left: 0; text-align: center; }
+  & .kk-print::before { content: ""; position: absolute; bottom: 100%; left: 50%; width: 3px; height: 60px; background: linear-gradient(90deg, rgb(58 72 92 / 35%), #fffaf0 30% 70%, rgb(58 72 92 / 35%)); translate: -50%; }
+  & .kk-clip { top: -14px; left: calc(50% - 6px); &[data-side="left"] { display: none; } }
+}

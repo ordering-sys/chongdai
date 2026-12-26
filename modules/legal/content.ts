@@ -430,6 +430,13 @@ const neangNeakPhotoCredits = (uses: [string, string]): PhotoCredit[] => [
   { use: uses[1], title: "Crinum asiaticum-IMG 4494", href: "https://commons.wikimedia.org/wiki/File:Crinum_asiaticum-IMG_4494.jpg", author: "C T Johansson", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
 ];
 
+/** The same for the Khmer Kite design (modules/designs/khmer-kite/README.md). `uses`: the pressed flower, the bloom seen from the side, the buds. */
+const khmerKitePhotoCredits = (uses: [string, string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "WTMTL t54 20110829 0343", href: "https://commons.wikimedia.org/wiki/File:WTMTL_t54_20110829_0343.JPG", author: "Lorraine Deslauriers, Nicolas Sauvé, Josiane Lévesque", licence: "CC BY 3.0", licenceHref: "https://creativecommons.org/licenses/by/3.0/" },
+  { use: uses[1], title: "JGS Morning Glory", href: "https://commons.wikimedia.org/wiki/File:JGS_Morning_Glory.jpg", author: "Gregography", licence: "CC BY 3.0", licenceHref: "https://creativecommons.org/licenses/by/3.0/" },
+  { use: uses[2], title: "Ipomee tricolor", href: "https://commons.wikimedia.org/wiki/File:Ipomee_tricolor.JPG", author: "Hugues CREPIN", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
+];
+
 /** Terms quote the live plan prices, so they are built per request from public.plans. */
 export function termsContent(prices: PlanPrices) {
 const basicEn = formatPlanPrice(prices.basic, "en");
@@ -560,6 +567,8 @@ const termsEn: LegalDoc = {
         { credits: goldenHarvestPhotoCredits(["Sunflower seen from the front, and its falling petals", "Sunflower with its bud and leaf", "Ear of ripe rice, the fullest one", "Ear of ripe rice, the second one", "Ear of ripe rice, the third one", "Trees and sugar palms on the horizon"]) },
         "The Neang Neak Legend design uses these lily photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
         { credits: neangNeakPhotoCredits(["White crinum lily by the arch and beside the closing ring", "Crinum bloom and bud at the edge of the letter"]) },
+        "The Khmer Kite design uses these morning glory photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
+        { credits: khmerKitePhotoCredits(["Morning glory pressed into the letter", "Morning glory seen from the side, on the bamboo post", "Morning glory buds on the portrait's frame and the bamboo post"]) },
       ],
     },
   ],
@@ -688,6 +697,8 @@ const termsKm: LegalDoc = {
         { credits: goldenHarvestPhotoCredits(["ផ្កាឈូករ័ត្នមើលពីមុខ និងត្របកដែលធ្លាក់", "ផ្កាឈូករ័ត្ន ជាមួយក្រពុំ និងស្លឹក", "កួរស្រូវទុំដែលពេញជាងគេ", "កួរស្រូវទុំទីពីរ", "កួរស្រូវទុំទីបី", "ដើមឈើ និងដើមត្នោតនៅជើងមេឃ"]) },
         "គំរូ «ព្រះថោង នាងនាគ» ប្រើរូបថតផ្កាខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: neangNeakPhotoCredits(["ផ្កាគ្រីនុមពណ៌ស នៅក្បែរក្របនាគ និងនៅឈុតចុងក្រោយ", "ផ្កា និងក្រពុំគ្រីនុម នៅគែមលិខិត"]) },
+        "គំរូ «ខ្លែងខ្មែរ» ប្រើរូបថតផ្កាខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
+        { credits: khmerKitePhotoCredits(["ផ្កាម៉នីងគ្លរីសង្កត់លើលិខិត", "ផ្កាម៉នីងគ្លរីមើលពីចំហៀង លើបង្គោលឫស្សី", "ក្រពុំផ្កាម៉នីងគ្លរី លើស៊ុមរូបថត និងបង្គោលឫស្សី"]) },
       ],
     },
   ],

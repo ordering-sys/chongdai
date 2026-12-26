@@ -84,9 +84,10 @@ export type Template = {
  * "scarlet-promise": a red silk scroll on a pale garden wall: a tied cord that lets go, a lacquer roller that comes down over a round gate with the couple in it, one red thread from the brass clasp through every section to a lantern at dusk, and the photographs mounted on a painted ink landscape that guests unroll sideways (Scarlet Promise).
  * "golden-harvest": one day in the Cambodian rice fields: a sunrise that lights a woven palm-leaf frame strip by strip, a walk through the ripe rice to the letter, a palm's shadow that grows short by noon, woven mats that open over the photographs, and two stalks of rice bound together at sunset (Golden Harvest).
  * "neang-neak": one pool at first light after the Khmer legend of Preah Thong and Neang Neak: a pearl that rises through the water between two Nagas to the couple's portrait under their arch, a golden cloth that sweeps across the view and becomes the letter's border, photographs that come up out of the pool over their own reflections, and two wakes that close into a ring round the pearl (Neang Neak Legend).
+ * "khmer-kite": two Khleng Ek in one wide, bright sky, in daylight from beginning to end: the wind takes both kites up, the couple's portrait hangs in a bamboo and paper frame above the place where their lines cross once, a cloud turns into the paper of the letter, photographs ride up the lines, and both lines end on one bamboo reel in a meadow (Khmer Kite).
  * "angkor-dusk": a photograph of Angkor Wat at dusk reflected in its moat, real pink lotuses that bloom, a carved Apsara lintel, the gallery as a walk through temple gateways, night and real stars falling as the page scrolls (Angkor Dusk).
  */
-export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace", "autumn-serenade", "celestial-love", "silk-and-stone", "lavender-chateau", "pearl-sonata", "emerald-dynasty", "scarlet-promise", "golden-harvest", "neang-neak"] as const;
+export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace", "autumn-serenade", "celestial-love", "silk-and-stone", "lavender-chateau", "pearl-sonata", "emerald-dynasty", "scarlet-promise", "golden-harvest", "neang-neak", "khmer-kite"] as const;
 export type TemplateLayout = (typeof TEMPLATE_LAYOUTS)[number];
 
 const t = (
@@ -141,6 +142,8 @@ export const templates: Template[] = [
   t("harvest-engagement", "រដូវច្រូតកាត់មាស", "Golden Harvest", "engagement", "premium", "#FBF2DC", "#3B2A14", "#875410", "#FFFFFF", "golden-harvest"),
   t("neang-neak", "ព្រះថោង នាងនាគ", "Neang Neak Legend", "wedding", "premium", "#F7F1E4", "#102F32", "#0B5054", "#FFFFFF", "neang-neak"),
   t("neang-neak-engagement", "ព្រះថោង នាងនាគ", "Neang Neak Legend", "engagement", "premium", "#F7F1E4", "#102F32", "#0B5054", "#FFFFFF", "neang-neak"),
+  t("kite", "ខ្លែងខ្មែរ", "Khmer Kite", "wedding", "premium", "#FBFAF6", "#173650", "#BE3419", "#FFFFFF", "khmer-kite"),
+  t("kite-engagement", "ខ្លែងខ្មែរ", "Khmer Kite", "engagement", "premium", "#FBFAF6", "#173650", "#BE3419", "#FFFFFF", "khmer-kite"),
 ];
 
 export type ScheduleItem = { id?: string; time: string; titleKm: string; titleEn: string };

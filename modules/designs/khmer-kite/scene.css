@@ -1,0 +1,173 @@
+/*
+ * The page's measures, and the high sky: both kites, the portrait's frame, the names.
+ *
+ * These rules are the settled page. Before the tap (`.kk-cue` is there, see Cue.tsx) and on the
+ * still covers the kites wait large at the lower edge, and the sky is the paler, lower part of
+ * the same picture. heroFilm.ts flies them from there to here.
+ */
+
+/*
+ * `--full` is how wide a scene may be: the column, or the whole window on the guest page of
+ * a tablet or a computer. `--tall` is what a phone's screen gains when the browser's own bar
+ * folds away.
+ */
+.kk-page { --full: 100cqw; --bar: 0px; --tall: 0px; overflow-x: clip; }
+body:has([data-guest-controls="khmer-kite"]) .kk-page { --bar: calc(64px + max(8px, env(safe-area-inset-bottom))); --tall: calc(100lvh - 100svh); }
+@media (min-width: 481px) { body:has([data-guest-controls="khmer-kite"]) .kk-page { --full: 100vw; overflow-x: visible; } }
+
+/* A scene: its stage stays on screen while the reel goes by. `--len`: how long its film is, in screens (none without the film). */
+.kk-reel { position: relative; z-index: 1; display: flow-root; }
+.kk-stage { position: sticky; top: 0; width: var(--full); height: calc(var(--ph) + var(--tall)); margin-left: calc(50% - var(--full) / 2); overflow: hidden; overflow: clip; isolation: isolate; color: #173650; background: #d8ecf6; }
+.kk-reel[data-film] > .kk-run { height: calc((var(--ph) + var(--tall)) * var(--len, 1)); }
+.kk-reel:not([data-film]) > .kk-stage { position: relative; }
+.kk-first { --len: 1.16; /* the cloud is all white at WHITE in heroFilm.ts; the letter covers the last screen */ }
+
+.kk-geo { --pw: 100cqw; --ph: max(100cqh / var(--sn-zoom, 1), 480px); } /* a preview frame's size (divided back by the zoom of the editor's side preview); on the guest page, the column and the window's height */
+.kk-geo-doors { --pw: min(100vw, 480px); --ph: max(100svh, 480px); } /* the doors are a fixed box, not a container */
+.kk-geo-card { --pw: 100cqw; --ph: 100cqh; --full: 100cqw; }
+.kk-geo, .kk-geo-doors, .kk-geo-card {
+  /* The bar's height (Bar.css), kept clear under the names. */
+  --step: calc(64px + max(8px, env(safe-area-inset-bottom)));
+  --screen: calc(var(--ph) + var(--tall, 0px));
+  /* The kites: how large, how far in from the sides, and how high. */
+  --kw: min(var(--pw) * 0.33, var(--ph) * 0.158); --kx: 14%; --kt: clamp(48px, var(--ph) * 0.068, 64px);
+  /* What the names need, and the room for the crossing over them. */
+  --room: clamp(122px, var(--ph) * 0.182, 176px); --gap: clamp(58px, var(--ph) * 0.098, 100px);
+  --ft: calc(var(--kt) + var(--kw) * 1.1);
+  /* On the cover. */
+  --wt: clamp(34px, var(--ph) * 0.085, 90px); --ws: 1.9; --wy: 0.7;
+}
+.kk-geo > .kk-stage, .kk-geo-card { --shape: 0.72; --most: calc(var(--ph) - var(--step) - var(--room) - var(--gap) - var(--ft)); }
+.kk-stage[data-wide] { --shape: 1.36; }
+.kk-geo > .kk-stage, .kk-geo-card {
+  --fh: min(var(--most), var(--pw) * 0.86 / var(--shape));
+  --fw: calc(var(--fh) * var(--shape));
+  --at-top: calc(var(--ft) + (var(--most) - var(--fh)) * 0.5);
+  --foot: calc(var(--at-top) + var(--fh));
+}
+.kk-geo[data-long], .kk-geo-card[data-long] { --room: clamp(158px, var(--ph) * 0.235, 226px); } /* names that take two lines */
+@media (min-width: 481px) {
+  body:has([data-guest-controls="khmer-kite"]) :is(.kk-geo, .kk-geo-doors) { --kw: min(17vw, var(--ph) * 0.27); --kx: 11%; --ft: clamp(60px, var(--ph) * 0.078, 84px); --ws: 1.5; }
+}
+@media (min-width: 900px) {
+  body:has([data-guest-controls="khmer-kite"]) :is(.kk-geo, .kk-geo-doors) { --kw: min(18vw, var(--ph) * 0.34); --kx: 21%; --kt: calc(var(--ph) * 0.085); --ws: 1.55; --wt: calc(var(--ph) * 0.17); }
+}
+
+/* --- The sky: half as tall again as the screen. Its deep upper part is the settled view. --- */
+.kk-picture, .kk-picture > img { display: block; }
+.kk-picture > img { width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 0; }
+.kk-sky { position: absolute; inset: 0 0 auto; height: 145%; pointer-events: none; & > .kk-picture { height: 100%; } & > .kk-picture > img { object-position: 50% 50%; } }
+.kk-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.kk-cloud { position: absolute; width: var(--cw); max-width: none; height: auto; pointer-events: none; }
+.kk-cloud[data-cloud="far"] { --cw: calc(var(--pw) * 0.34); top: calc(var(--ph) * 0.36); left: calc(50% - var(--full) * 0.52); opacity: 0.78; }
+.kk-cloud[data-cloud="low"] { --cw: calc(var(--pw) * 0.62); top: calc(var(--ph) * 0.44); left: calc(50% + var(--full) * 0.24); opacity: 0.86; }
+.kk-near { --cw: max(var(--pw) * 1.15, var(--full) * 0.5); top: 0; opacity: 0; }
+.kk-near[data-cloud="left"] { left: calc(50% - var(--full) * 0.5 - var(--cw) * 0.62); }
+.kk-near[data-cloud="right"] { left: calc(50% + var(--full) * 0.5 - var(--cw) * 0.38); scale: -1 1; }
+@media (min-width: 900px) { body:has([data-guest-controls="khmer-kite"]) { & .kk-cloud[data-cloud="far"] { --cw: 17vw; top: 46%; left: 2vw; } & .kk-cloud[data-cloud="low"] { --cw: 25vw; top: 50%; left: 73vw; } } }
+/* The last cloud: its own upper edge, and quiet white under it, taller than the screen. */
+.kk-white { position: absolute; top: 0; left: 0; visibility: hidden; width: 100%; height: 112%; background: #fff; pointer-events: none; & > img { position: absolute; bottom: calc(100% - 1px); left: 50%; width: max(100%, var(--ph) * 1.6); max-width: none; height: auto; translate: -50%; } }
+
+/* --- The kites. Both images share one box, 0.79 wide to 1 high. --- */
+.kk-kite { --lean: 6deg; position: absolute; top: var(--kt); width: var(--kw); aspect-ratio: 660 / 836; transform: rotate(var(--lean)); transform-origin: 50% 40%; pointer-events: none; & > img { position: absolute; inset: 0; display: block; width: 100%; max-width: none; height: 100%; } & > .kk-bow { height: auto; transform-origin: 50% 60%; } }
+.kk-kite[data-kite="red"] { left: calc(var(--kx) - var(--kw) / 2); }
+.kk-kite[data-kite="white"] { --lean: 3deg; right: calc(var(--kx) - var(--kw) / 2); }
+
+/* --- The portrait's frame. --- */
+.kk-frame { position: absolute; top: var(--at-top); left: calc(50% - var(--fw) / 2); width: var(--fw); height: var(--fh); transform-origin: 50% 50%; --rod: max(6px, var(--fw) * 0.029); }
+.kk-frame-paper { position: absolute; inset: 0; overflow: hidden; background: #fdfcf8 url("/templates/khmer-kite/paper.webp") 0 0 / 360px; box-shadow: 0 calc(var(--fw) * 0.05) calc(var(--fw) * 0.1) rgb(23 54 80 / 26%), 0 2px 5px rgb(23 54 80 / 18%); & > img { position: absolute; bottom: 4.1%; left: 27%; display: block; width: 46%; max-width: none; height: auto; opacity: 0.92; } }
+/* The bamboo behind the paper, seen by the light that comes through it. */
+.kk-frame-paper::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(122 90 50 / 0%) 48.9%, rgb(122 90 50 / 15%) 49.4% 50.6%, rgb(122 90 50 / 0%) 51.1%), linear-gradient(rgb(122 90 50 / 0%) 50.6%, rgb(122 90 50 / 12%) 50.9% 51.8%, rgb(122 90 50 / 0%) 52.1%); }
+.kk-photo { position: absolute; inset: 5.4% 7.2% 17.4%; background: #eef2f3; box-shadow: 0 0 0 1px rgb(122 90 50 / 34%), inset 0 0 0 1px rgb(23 54 80 / 8%); }
+.kk-stage[data-wide] .kk-photo { inset: 6% 5% 17.6%; }
+.kk-photo > button, .kk-photo > button > img, .kk-photo > img { display: block; width: 100%; max-width: none; height: 100%; }
+.kk-photo img { object-fit: cover; object-position: 50% 28%; }
+[data-photo="none"] .kk-photo { background: none; box-shadow: none; }
+.kk-plate { display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #173650; }
+/* A strip is drawn once and only made longer: it never swells, and the lashings lie over its ends. */
+.kk-rod { position: absolute; background: url("/templates/khmer-kite/rod-h.webp") 0 0 / 100% 100% no-repeat; filter: drop-shadow(0 1px 1px rgb(60 44 20 / 45%)); }
+.kk-rod[data-at="top"], .kk-rod[data-at="bottom"] { right: calc(var(--rod) * -1.1); left: calc(var(--rod) * -1.1); height: var(--rod); }
+.kk-rod[data-at="top"] { top: calc(var(--rod) * -0.5); } .kk-rod[data-at="bottom"] { bottom: calc(var(--rod) * -0.5); rotate: 180deg; }
+.kk-rod[data-at="left"], .kk-rod[data-at="right"] { top: calc(var(--rod) * -1.1); bottom: calc(var(--rod) * -1.1); width: var(--rod); background-image: url("/templates/khmer-kite/rod-v.webp"); }
+.kk-rod[data-at="left"] { left: calc(var(--rod) * -0.5); } .kk-rod[data-at="right"] { right: calc(var(--rod) * -0.5); }
+.kk-lashing { position: absolute; width: calc(var(--rod) * 2.3); height: calc(var(--rod) * 2.3); &[data-at*="left"] { left: calc(var(--rod) * -1.15); } &[data-at*="right"] { right: calc(var(--rod) * -1.15); } &[data-at*="top"] { top: calc(var(--rod) * -1.15); } &[data-at*="bottom"] { bottom: calc(var(--rod) * -1.15); } }
+.kk-curl { position: absolute; bottom: calc(100% - var(--fw) * 0.02); left: calc(var(--fw) * -0.115); width: calc(var(--fw) * 0.125); height: auto; overflow: visible; &[data-side="right"] { right: calc(var(--fw) * -0.115); left: auto; scale: -1 1; } }
+.kk-frame-bow { position: absolute; bottom: calc(100% + var(--rod) * 0.1); left: 6%; width: 88%; max-width: none; height: auto; }
+.kk-stage[data-wide] .kk-frame-bow { left: 20%; width: 60%; }
+.kk-mark { position: absolute; bottom: calc(var(--fw) * -0.085); left: 50%; display: grid; width: calc(var(--fw) * 0.17); aspect-ratio: 1; place-items: center; border-radius: 50%; translate: -50%; color: #be3419; background: #fdfcf8; box-shadow: 0 0 0 1.5px #e9c98a, 0 0 0 2.5px #7a5a32, 0 4px 8px rgb(23 54 80 / 30%); & > span { display: block; white-space: nowrap; } & > [lang="km"] { font-size: calc(var(--fw) * 0.05); line-height: 1.9; } & > [lang="en"] { font-size: calc(var(--fw) * 0.07); line-height: 1; } & i { margin: 0 0.06em; font-size: 0.62em; font-style: normal; } }
+.kk-geo-card .kk-mark > [lang="en"] { display: none; }
+.kk-stage[data-wide] .kk-mark { bottom: calc(var(--fw) * -0.055); width: calc(var(--fw) * 0.11); & > [lang="km"] { font-size: calc(var(--fw) * 0.032); } & > [lang="en"] { font-size: calc(var(--fw) * 0.046); } }
+/* The morning glory at the lower left corner, on the paper margin and never over the picture. */
+.kk-spray { position: absolute; bottom: calc(var(--fw) * -0.075); left: calc(var(--fw) * -0.135); width: calc(var(--fw) * 0.34); max-width: none; height: auto; transform-origin: 40% 70%; filter: drop-shadow(0 3px 3px rgb(23 54 80 / 32%)); pointer-events: none; }
+.kk-stage[data-wide] .kk-spray { left: calc(var(--fw) * -0.09); width: calc(var(--fw) * 0.24); }
+
+/* The names, in ink on the pale sky under the crossing. */
+.kk-words { position: absolute; top: calc(var(--foot) + var(--gap)); left: 50%; display: flex; width: min(var(--pw), var(--full, 100%)); min-height: calc(var(--room) - 6px); flex-direction: column; align-items: center; justify-content: flex-start; gap: calc(var(--ph) * 0.003); translate: -50%; padding: 0 20px; text-align: center; }
+/* Without a photo the paper itself bears the names: under it they are only read aloud. */
+[data-photo="none"] .kk-words > :is(h1, h2, p):nth-child(2) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Light behind the letters, so the sky's own shades never come near their contrast. */
+.kk-words::before { content: ""; position: absolute; inset: -26% -14%; z-index: -1; background: radial-gradient(closest-side, rgb(226 241 249 / 62%), rgb(226 241 249 / 44%) 40%, rgb(226 241 249 / 16%) 72%, rgb(226 241 249 / 0%)); }
+
+/* Type on the first screen follows its height, so everything stays on it. */
+.kk-size-title { font-size: clamp(13.5px, var(--ph) * 0.0195, 20px); }
+.kk-size-title-en { font-size: clamp(17px, var(--ph) * 0.025, 26px); }
+.kk-size-text { font-size: clamp(14.5px, var(--ph) * 0.019, 17px); }
+.kk-size-text-en { font-size: clamp(16px, var(--ph) * 0.0205, 20px); }
+.kk-size-guest { font-size: clamp(16px, var(--ph) * 0.0235, 23px); }
+.kk-size-guest-en { font-size: clamp(20px, var(--ph) * 0.031, 31px); }
+.kk-geo-card { & .kk-size-title { font-size: calc(var(--ph) * 0.0205); } & .kk-size-title-en { font-size: calc(var(--ph) * 0.026); } & .kk-size-text { font-size: calc(var(--ph) * 0.0185); } & .kk-size-text-en { font-size: calc(var(--ph) * 0.0215); } }
+
+/* --- The closed cover. --- */
+.kk-waiting { position: absolute; inset: 0; left: 50%; right: auto; display: block; width: min(var(--pw), 100%); translate: -50%; text-align: center; color: #173650; }
+.kk-waiting-words { isolation: isolate; position: absolute; top: var(--wt); right: 0; left: 0; display: block; padding: 0 24px; }
+.kk-waiting-words::before { content: ""; position: absolute; z-index: -1; inset: -60px -8%; background: radial-gradient(closest-side, rgb(226 241 249 / 60%), rgb(226 241 249 / 42%) 40%, rgb(226 241 249 / 15%) 72%, rgb(226 241 249 / 0%)); }
+/* The guest's name on a small tag of white paper, held by a bamboo peg. */
+.kk-guest { position: relative; display: block; width: fit-content; min-width: 210px; max-width: 100%; margin: calc(var(--ph) * 0.034) auto 0; padding: 14px 22px 10px; border-radius: 3px; background: #fdfcf8 url("/templates/khmer-kite/paper.webp") 0 0 / 360px; box-shadow: 0 1px 2px rgb(23 54 80 / 24%), 0 10px 18px -8px rgb(23 54 80 / 42%); }
+.kk-peg { position: absolute; top: -11px; left: calc(50% - 6px); width: 11px; height: 26px; border-radius: 3px; background: linear-gradient(90deg, #c99f5b, #f0d8a4 38%, #d9b372 62%, #a47a3e); box-shadow: 0 1px 2px rgb(60 44 20 / 45%); &::after { content: ""; position: absolute; top: 9px; right: -1px; left: -1px; height: 4px; background: repeating-linear-gradient(#be3419 0 1px, #8d2411 1px 2px); } }
+.kk-tap { position: absolute; top: min(var(--wt) + var(--wait, 170px) + var(--ph) * 0.042, var(--ph) * var(--wy) - 62px); left: 50%; display: inline-flex; min-height: 50px; align-items: center; gap: 10px; translate: -50%; padding: 5px 25px 4px 20px; border-radius: 25px; font-size: clamp(15.5px, var(--ph) * 0.0195, 17px); font-weight: 600; white-space: nowrap; color: #fff; background: #be3419; box-shadow: 0 8px 18px -6px rgb(120 30 12 / 60%); }
+.kk-geo-card .kk-tap { min-height: calc(var(--ph) * 0.052); padding: 0 1.2em; gap: 0.55em; font-size: min(var(--ph) * 0.0165, var(--pw) * 0.036); & > svg { width: 1.5em; height: 1.5em; } }
+.kk-geo-card { --wait: calc(var(--ph) * 0.2); --step: 0px; --wt: calc(var(--ph) * 0.15); --kt: calc(var(--ph) * 0.068); }
+.kk-skip { position: absolute; bottom: calc(18px + env(safe-area-inset-bottom)); left: 50%; display: flex; min-height: 40px; align-items: center; justify-content: center; gap: 7px; translate: -50%; padding: 2px 14px 0 18px; border-radius: 20px; font-size: 15px; font-weight: 500; white-space: nowrap; color: #173650; background: rgb(253 252 248 / 88%); box-shadow: 0 2px 8px rgb(23 54 80 / 20%); }
+.kk-skip > svg { flex: none; }
+
+/* Before the tap, and on the still covers. */
+:is(.kk-still, body:has(.kk-cue:not([data-opening])) .kk-first) {
+  & .kk-sky { transform: translateY(-31%); }
+  & :is(.kk-frame, .kk-words) { visibility: hidden; }
+  & .kk-kite { --to: calc(var(--full) * var(--wx) - var(--kw) / 2); transform: translate(calc(var(--to) - var(--home)), calc(var(--ph) * var(--wy) - var(--kt) - var(--kw) * 0.507 * (1 - var(--ws)))) rotate(var(--wr)) scale(var(--ws)); }
+  & .kk-kite[data-kite="white"] { --wx: 0.18; --wr: 7deg; --home: calc(var(--full) - var(--full) * var(--kn) - var(--kw) / 2); }
+  & .kk-kite[data-kite="red"] { --wx: 0.86; --wr: -5deg; --wy: 0.77; --home: calc(var(--full) * var(--kn) - var(--kw) / 2); }
+  & .kk-cloud[data-cloud="far"] { transform: translateY(calc(var(--ph) * -0.22)); }
+  & .kk-cloud[data-cloud="low"] { transform: translateY(calc(var(--ph) * -0.4)); }
+}
+/* `--kx` again, as a plain number. */
+.kk-first, .kk-geo-card { --kn: 0.14; }
+@media (min-width: 481px) { body:has([data-guest-controls="khmer-kite"]) .kk-first { --kn: 0.11; } }
+@media (min-width: 900px) { body:has([data-guest-controls="khmer-kite"]) .kk-first { --kn: 0.21; } }
+.kk-still { isolation: isolate; }
+
+/* The shared doors: clear, as wide as the scene behind them, with no accent line down the middle. */
+button:has(.kk-cue) { max-width: none; background: none !important; }
+button:has(.kk-cue) > .w-1\/2 { border-width: 0; }
+.kk-waiting { transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.3, 0, 0.6, 1); }
+[data-opening] > .kk-waiting { opacity: 0; transform: translateY(-14px); }
+.kk-skip { transition: opacity 0.15s; }
+[data-skip] > .kk-skip { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { .kk-skip { animation: kk-on 0.4s ease 0.4s both; } }
+@keyframes kk-on { from { opacity: 0; } }
+
+.kk-reel[data-film] > .kk-stage :is(.kk-sky, .kk-kite, .kk-frame, .kk-near, .kk-white) { will-change: transform; }
+
+/* A phone on its side: a kite on each side of the names; then the portrait to the left, the words to the right of it. */
+@media (max-height: 479px) and (min-width: 560px) {
+  body:has([data-guest-controls="khmer-kite"]) :is(.kk-first, .kk-geo-doors) { --ph: max(100svh, 300px); --pw: 56vw; --kw: 13vw; --kt: 14px; --ft: 34px; --room: 0px; --gap: 26px; --wt: 22px; --ws: 1.9; --wy: 0.4; }
+  body:has([data-guest-controls="khmer-kite"]) .kk-first {
+    & .kk-stage[data-wide] { --pw: 44vw; }
+    & .kk-frame { left: calc(37% - var(--fw) / 2); }
+    & .kk-words { top: 58px; left: 73%; width: 44vw; min-height: calc(var(--ph) - var(--step) - 66px); justify-content: center; }
+  }
+  body:has([data-guest-controls="khmer-kite"]) .kk-first { --kn: 0.09; } body:has([data-guest-controls="khmer-kite"]) :is(.kk-first, .kk-geo-doors) { --kx: 9%; }
+  .kk-geo-doors { & .kk-tap { top: auto; bottom: 20px; } }
+}
+/* A broad frame's foot is lower: the ornament keeps clear of the picture. */
+.kk-stage[data-wide] .kk-frame-paper > img { bottom: 5%; left: 36%; width: 28%; }
