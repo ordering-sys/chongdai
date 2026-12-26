@@ -1,0 +1,245 @@
+/*
+ * The page's measures, the field, and the opening on it, "The Sun Comes Up".
+ *
+ * Everything in the field stands on one drawing, 2600 units wide with the horizon at 0:
+ * `--gu` is the size of a unit, `--hz` where the horizon lies on the screen and `--cx` the
+ * unit in the middle of it. A phone sees units 900 to 1721, in a picture of its own.
+ *
+ * The rules without an opening are the settled page: morning. Before the tap (`.gh-cue` is
+ * there, see Cue.tsx) the `.gh-dawn` layers lie over it, and the opening takes them away.
+ *
+ * Time line, 2.7 s (Doors.tsx):
+ * 0-.35 the gold line brightens, the mist sets off · .35-1.25 the sun comes up from behind the
+ * trees, and the water has it first · 1.00-1.90 light comes over the paddies from the horizon
+ * to the shelter · 1.75-2.30 it goes over the frame, strip by strip, and over the portrait ·
+ * 2.30-2.70 the sunflower settles, one petal falls, the names come down to their place.
+ */
+
+/*
+ * `--full` is how wide a scene may be: the column, or the whole window on the guest page of
+ * a tablet or a computer. `--tall` is what a phone's screen gains when the browser's own bar
+ * folds away.
+ */
+.gh-page { --full: 100cqw; --bar: 0px; --tall: 0px; overflow-x: clip; }
+body:has([data-guest-controls="golden-harvest"]) .gh-page { --bar: calc(64px + max(8px, env(safe-area-inset-bottom))); --tall: calc(100lvh - 100svh); }
+@media (min-width: 481px) { body:has([data-guest-controls="golden-harvest"]) .gh-page { --full: 100vw; overflow-x: visible; } }
+
+/* A scene: its stage stays on screen while the reel goes by. `--len`: how long its film is, in screens (none without the film). */
+.gh-reel { position: relative; z-index: 1; display: flow-root; }
+.gh-stage { position: sticky; top: 0; width: var(--full); height: calc(var(--ph) + var(--tall)); margin-left: calc(50% - var(--full) / 2); overflow: hidden; overflow: clip; isolation: isolate; background: #c9d2d2; }
+.gh-reel[data-film] > .gh-run { height: calc((var(--ph) + var(--tall)) * var(--len, 1)); }
+.gh-reel:not([data-film]) > .gh-stage { position: relative; }
+.gh-first { --len: 1.55; /* a little longer than BY in heroFilm.ts */ }
+
+.gh-geo { --pw: 100cqw; --ph: max(100cqh / var(--sn-zoom, 1), 480px); } /* a preview frame's size (divided back by the zoom of the editor's side preview); on the guest page, the column and the window's height */
+.gh-geo-doors { --pw: min(100vw, 480px); --ph: max(100svh, 480px); } /* the doors are a fixed box, not a container */
+.gh-geo-card { --pw: 100cqw; --ph: 100cqh; }
+.gh-geo, .gh-geo-doors, .gh-geo-card {
+  /* The tab bar's height (Bar.css), kept clear under the names. */
+  --step: calc(64px + max(8px, env(safe-area-inset-bottom)));
+  --screen: calc(var(--ph) + var(--tall, 0px));
+  --hz: calc(var(--ph) * 0.525);
+  --cx: 1310;
+  --sun: 1560; /* the sun's unit */
+  --gu: max((var(--screen) - var(--hz)) / 655, var(--full, 100%) * 0.000424);
+  /* What the title, the names and the date need under the frame. */
+  --room: clamp(140px, var(--ph) * 0.215, 210px);
+  /* The roof's edge, and the frame under it: as large as fits between the page's buttons and the names. */
+  --ew: max(var(--full, 100%), var(--ph) * 1.02);
+  --ft: clamp(66px, var(--ph) * 0.112, 112px);
+  --fh: min(var(--ph) * 0.44, var(--ph) - var(--step) - var(--room) - var(--ft) - 14px, var(--pw) * 0.98);
+  /* The edge is five of the weave's cells deep; the opening is 3 by 4. */
+  --ft-edge: calc(var(--fh) * 0.118);
+  --oh: calc(var(--fh) - var(--ft-edge) * 2);
+  --ow: calc(var(--oh) * 0.76);
+  --fw: calc(var(--ow) + var(--ft-edge) * 2);
+  --lift: max(0px, var(--wait, 52px) - var(--step) + 14px);
+}
+.gh-geo[data-long], .gh-geo-card[data-long] { --room: clamp(164px, var(--ph) * 0.255, 240px); } /* names that take two lines */
+/* A greeting needs room under the names before the sun is up: a short screen has it from the frame. */
+.gh-geo[data-greeted] { --wait: 118px; --room: clamp(140px, var(--ph) * 0.215 + max(0px, 720px - var(--ph)) * 0.34, 210px); }
+@media (min-width: 481px) {
+  /* The whole width of the field, with the sun to the right of the frame. */
+  body:has([data-guest-controls="golden-harvest"]) .gh-geo, body:has([data-guest-controls="golden-harvest"]) .gh-geo-doors { --cx: 1182; --sun: 1960; --hz: calc(var(--ph) * 0.545); }
+  body:has([data-guest-controls="golden-harvest"]) .gh-geo { --fh: min(var(--ph) * 0.5, var(--ph) - var(--step) - var(--room) - var(--ft) - 10px); }
+}
+/* A broad photo: a low frame of the photo's own shape. */
+.gh-stage[data-wide] { --sun: 1475; --ow: min(var(--pw) * 0.8, var(--oh-most) * var(--ratio)); --oh-most: calc(var(--fh) * 0.8); --ft-edge: calc(var(--pw) * 0.068); --oh: calc(var(--ow) / var(--ratio)); --fw: calc(var(--ow) + var(--ft-edge) * 2); & .gh-hang { top: calc(var(--ft) + (var(--fh) - var(--oh) - var(--ft-edge) * 2) * 0.06); } }
+@media (min-width: 481px) { body:has([data-guest-controls="golden-harvest"]) .gh-stage[data-wide] { --sun: 1960; --ow: calc(var(--oh-most) * var(--ratio)); --ft-edge: calc(var(--fh) * 0.09); & .gh-hang { top: calc(var(--ft) + 14px); } } }
+
+/* --- The field, from the sky to the far edge of the shelter's shade. --- */
+.gh-far, .gh-near, .gh-roof, .gh-curtain { position: absolute; inset: 0; pointer-events: none; }
+.gh-sky { position: absolute; inset: 0 0 auto; height: calc(var(--hz) + 4px); background: linear-gradient(#9fbccb, #c4d2d0 38%, #f0dfb6 74%, #ffd792 97%); }
+.gh-sky-dawn { background: linear-gradient(#1c2a40, #26344a 34%, #3c4f6b 72%, #7a7272 91%, #c99a5a 98%, #f0c06c); }
+.gh-at { position: absolute; top: var(--hz); left: 50%; }
+.gh-land { position: absolute; top: 0; left: calc((900 - var(--cx)) * var(--gu)); display: block; width: calc(821.6 * var(--gu)); height: calc(660 * var(--gu)); }
+.gh-land > img { display: block; width: 100%; max-width: none; height: 100%; }
+@media (min-width: 481px) { .gh-land { left: calc((0 - var(--cx)) * var(--gu)); width: calc(2600 * var(--gu)); } }
+.gh-land.gh-trees { top: calc(-226 * var(--gu)); height: calc(260 * var(--gu)); }
+.gh-trees-dawn > img { filter: brightness(0.24) saturate(0.7); }
+.gh-sun { position: absolute; top: calc(-108 * var(--gu)); left: calc((var(--sun) - 39 - var(--cx)) * var(--gu)); width: calc(78 * var(--gu)); height: calc(78 * var(--gu)); border-radius: 50%; background: radial-gradient(circle, #fffdf0 40%, #ffeeb4 62%, #ffdf92 70%); }
+.gh-glow { position: absolute; top: calc(-560 * var(--gu)); left: calc((var(--sun) - 520 - var(--cx)) * var(--gu)); width: calc(1040 * var(--gu)); height: calc(960 * var(--gu)); background: radial-gradient(closest-side, rgb(255 226 150 / 88%), rgb(255 208 122 / 40%) 30%, rgb(255 208 122 / 0%)); }
+/* The thin gold line the whole invitation begins and ends with. */
+.gh-line { position: absolute; top: -2px; z-index: 1; opacity: 0; left: calc(var(--full, 100cqw) * -0.5); width: var(--full, 100cqw); height: 3px; background: linear-gradient(90deg, rgb(255 214 130 / 0%), #ffe2a0 26%, #fff1c4 72%, rgb(255 214 130 / 30%)); }
+/* The lit field lies in a window that comes down over the dark one, while the picture in it stays where it is. */
+.gh-lit { position: absolute; top: calc(-26 * var(--gu)); left: calc((0 - var(--cx)) * var(--gu)); width: calc(2600 * var(--gu)); height: calc(780 * var(--gu)); overflow: hidden; mask: linear-gradient(#000 90%, transparent); & > span { position: absolute; inset: 0; } & .gh-land { top: calc(26 * var(--gu)); left: calc(900 * var(--gu)); } }
+@media (min-width: 481px) { .gh-lit .gh-land { left: 0; } }
+/* The sun in the water. */
+.gh-glint { position: absolute; top: calc(150 * var(--gu)); left: calc((var(--sun) - 190 - var(--cx)) * var(--gu)); width: calc(380 * var(--gu)); height: calc(230 * var(--gu)); opacity: 0.6; background: radial-gradient(closest-side, rgb(255 240 190 / 80%), rgb(255 214 130 / 34%) 46%, rgb(255 214 130 / 0%)); mask: repeating-linear-gradient(rgb(0 0 0 / 90%), rgb(0 0 0 / 50%) 4px, rgb(0 0 0 / 90%) 9px); }
+.gh-mist { position: absolute; top: calc(-46 * var(--gu)); left: calc(var(--full, 100cqw) * -0.5); width: var(--full, 100cqw); height: calc(150 * var(--gu)); & > i { position: absolute; inset: 0 -30%; opacity: 0.42; background: radial-gradient(34% 40% at 24% 52%, rgb(232 236 230 / 90%), transparent), radial-gradient(40% 34% at 66% 40%, rgb(232 236 230 / 84%), transparent), radial-gradient(26% 26% at 92% 58%, rgb(232 236 230 / 80%), transparent); } & > i + i { inset: 34% -40% -30%; opacity: 0.26; scale: -1 1; } }
+/* The wind: a paler band over the heads of the rice. */
+.gh-gust { position: absolute; top: 0; left: calc(var(--full, 100cqw) * -0.5); width: var(--full, 100cqw); height: calc(660 * var(--gu)); overflow: hidden; & > i { position: absolute; inset: 0 0 auto; height: 20%; opacity: 0; background: linear-gradient(rgb(255 244 206 / 0%), rgb(255 244 206 / 52%) 60%, rgb(255 244 206 / 0%)); } }
+
+/* --- The shelter: its roof's edge, and the frame on two cords of palm fibre. --- */
+.gh-eave { position: absolute; top: calc(var(--ew) * -0.082); left: calc(50% - var(--ew) / 2); width: var(--ew); max-width: none; height: calc(var(--ew) * 0.2); }
+.gh-hang { position: absolute; top: var(--ft); left: calc(50% - var(--fw) / 2); width: var(--fw); height: calc(var(--oh) + var(--ft-edge) * 2); transform-origin: 50% 0; }
+.gh-sway { position: absolute; inset: 0; transform-origin: 50% calc(var(--ft) * -0.75); }
+.gh-cords > i { position: absolute; bottom: calc(100% - var(--ft-edge) * 0.2); left: 14%; width: max(4px, var(--ft-edge) * 0.13); height: calc(var(--ft) * 0.9); background: linear-gradient(90deg, rgb(30 18 6 / 10%), rgb(30 18 6 / 55%)), url("/templates/golden-harvest/cord.webp") 50% 100% / 100% auto; & + i { right: 14%; left: auto; } }
+.gh-frame { position: absolute; inset: 0; }
+/* The weave repeats along the sides and never stretches; the corners keep their binding. */
+.gh-weave { position: absolute; inset: 0; border: var(--ft-edge) solid transparent; border-image: url("/templates/golden-harvest/frame.webp") 27.78% / 1 round; }
+.gh-frame::before { content: ""; position: absolute; inset: 1%; box-shadow: 6px 12px 22px 2px rgb(24 18 8 / 52%); }
+.gh-weave-dark { filter: brightness(0.3) saturate(0.6); }
+/* The lit weave, in a window that comes from the right, one strip at a time; its first strip is only half lit. */
+.gh-reveal { position: absolute; inset: 0 0 0 -12%; overflow: hidden; mask: linear-gradient(90deg, transparent, #000 10.7%); & > span { position: absolute; inset: 0 0 0 10.714%; } }
+.gh-pane { position: absolute; inset: calc(var(--ft-edge) * 0.94); overflow: hidden; background: #3c4433; }
+.gh-pane > button, .gh-pane > button > img { display: block; width: 100%; height: 100%; }
+.gh-pane > button > img { max-width: none; object-fit: cover; object-position: 50% 28%; }
+.gh-pane-dawn { position: absolute; inset: 0; background: rgb(27 38 56 / 80%); pointer-events: none; }
+/* Nobody's photograph: the names hang in the frame, over the field. */
+[data-photo="none"] .gh-pane { background: linear-gradient(rgb(251 242 220 / 90%), rgb(251 242 220 / 80%)); }
+.gh-plate { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 6%; text-align: center; color: #3b2a14; }
+/* The photograph is not shown before its shape is known. */
+[data-photo="waiting"] .gh-pane > button { opacity: 0; }
+[data-photo="shown"] .gh-pane > button { animation: gh-appear 0.5s ease both; }
+/* Before the tap, the frame comes with its photograph, in its final shape. */
+body:has(.gh-cue:not([data-opening])) .gh-first { & [data-photo="waiting"] .gh-hang { visibility: hidden; } & .gh-stage:not([data-photo="waiting"]) .gh-hang { animation: gh-appear 0.4s ease backwards; } }
+@keyframes gh-appear { from { opacity: 0; } }
+.gh-flower, .gh-cross { position: absolute; display: block; & > img { display: block; width: 100%; max-width: none; height: auto; filter: drop-shadow(2px 4px 4px rgb(24 18 8 / 50%)); } & > img + img { position: absolute; inset: 0; filter: brightness(0.27) saturate(0.55); } }
+.gh-flower { bottom: calc(var(--ft-edge) * -0.72); left: calc(var(--ft-edge) * -0.95); width: calc(var(--ft-edge) * 2.5); }
+.gh-cross { right: calc(var(--ft-edge) * -1.0); bottom: calc(var(--ft-edge) * -0.9); width: calc(var(--ft-edge) * 3.3); }
+[data-wide] .gh-cross { right: calc(var(--ft-edge) * -0.45); }
+
+/* --- The nearest rice, which stays in the shelter's shade, and the names on it. --- */
+.gh-row { --rw: max(var(--full, 100%) * 1.12, var(--ph) * 1.62); position: absolute; top: calc(var(--ph) * 0.655 + var(--n) * var(--ph) * 0.075); left: calc(50% - var(--rw) / 2 - var(--rw) * (var(--n) - 1) * 0.04); width: var(--rw); height: calc(var(--rw) * 0.225); transform-origin: 50% 100%; }
+.gh-row > img { display: block; width: 100%; max-width: none; height: 100%; transform-origin: 50% 100%; }
+/* The ground under it, as it rises before the camera. */
+.gh-row::after { content: ""; position: absolute; inset: 62% 0 -260%; background: linear-gradient(rgb(29 35 21 / 0%), #1d2315 11.5%); }
+.gh-row:nth-child(1) { --n: 0; }
+.gh-row:nth-child(2) { --n: 1; scale: -1 1; }
+.gh-row:nth-child(3) { --n: 2; }
+.gh-near::after { content: ""; position: absolute; inset: 86% 0 -90%; background: linear-gradient(rgb(20 26 14 / 0%), #141a0e 12%); }
+.gh-under-words { position: absolute; inset: 62% 0 0; background: linear-gradient(rgb(22 28 16 / 0%), rgb(22 28 16 / 44%) 34%, rgb(22 28 16 / 66%)); }
+.gh-near-dawn { position: absolute; inset: 40% 0 0; background: linear-gradient(rgb(28 40 60 / 0%), rgb(28 40 60 / 74%) 46%, rgb(24 34 52 / 86%)); }
+.gh-words { position: absolute; bottom: calc(var(--step) + var(--tall, 0px) + 4px); left: 50%; display: flex; width: min(var(--pw), var(--full, 100%)); min-height: calc(var(--room) - 4px); flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--ph) * 0.004); translate: -50%; padding: 0 20px; text-align: center; color: #fbf2dc; text-shadow: 0 1px 6px rgb(14 20 10 / 88%); }
+
+/* Type on the first screen follows its height, so everything stays on it. */
+.gh-size-title { font-size: clamp(14px, var(--ph) * 0.0205, 19px); }
+.gh-size-title-en { font-size: clamp(16px, var(--ph) * 0.024, 23px); }
+.gh-size-text { font-size: clamp(14.5px, var(--ph) * 0.019, 17px); }
+.gh-size-text-en { font-size: clamp(15px, var(--ph) * 0.02, 18px); }
+.gh-geo-card { & .gh-size-title { font-size: calc(var(--ph) * 0.0205); } & .gh-size-title-en { font-size: calc(var(--ph) * 0.024); } & .gh-size-text { font-size: calc(var(--ph) * 0.0185); } & .gh-size-text-en { font-size: calc(var(--ph) * 0.02); } }
+
+.gh-falling { position: absolute; top: 0; left: calc(50% - var(--fw) * 0.5 - 8px); width: 26px; max-width: none; height: auto; opacity: 0; pointer-events: none; }
+/* Petals between the camera and the scene, the nearer ones larger. */
+.gh-drift { position: absolute; top: 0; left: 0; z-index: 5; width: clamp(22px, var(--ph) * 0.036, 36px); max-width: none; height: auto; opacity: 0; pointer-events: none; }
+.gh-drift + .gh-drift { width: clamp(34px, var(--ph) * 0.058, 58px); }
+
+/* --- The curtain of rice (heroFilm.ts), drawn shut in the middle; out of sight until the film brings it. --- */
+.gh-curtain { visibility: hidden; }
+.gh-half { position: absolute; inset-block: 0; width: calc(50% + 1px); background: #fbf2dc; &[data-side="left"] { left: 0; } &[data-side="right"] { right: 0; } }
+.gh-heads { position: absolute; bottom: -9%; left: 50%; height: 124%; aspect-ratio: 1 / 2; margin-left: calc((var(--ph) + var(--tall, 0px)) * -0.31); transform-origin: 50% 100%; & > img { display: block; width: 100%; max-width: none; height: 100%; } &[data-side="right"] > img { scale: -1 1; } }
+.gh-heads[data-i="1"], .gh-heads[data-i="3"] { bottom: -26%; }
+.gh-reel[data-film] > .gh-stage :is(.gh-hang, .gh-roof, .gh-row, .gh-heads, .gh-half, .gh-far) { will-change: transform; }
+
+/* --- The closed cover: before dawn. --- */
+.gh-dawn { opacity: 0; }
+.gh-still .gh-dawn { opacity: 1; }
+.gh-still :is(.gh-lit, .gh-reveal, .gh-glow, .gh-glint, .gh-sun, .gh-falling) { visibility: hidden; }
+.gh-still .gh-far { isolation: isolate; } /* the line stays behind the frame */
+.gh-still .gh-line { opacity: 0.72; }
+.gh-still[data-long] { --fh: calc(var(--ph) * 0.31); } /* a card shows both languages: long names take four lines */
+.gh-still .gh-words { translate: -50% calc(var(--lift) * -1); }
+.gh-still .gh-waiting { bottom: calc(18px); }
+.gh-waiting { position: absolute; right: 0; bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; width: min(var(--pw), 100%); translate: -50%; padding: 0 22px; text-align: center; color: #fbf2dc; text-shadow: 0 1px 5px rgb(16 24 38 / 90%); }
+.gh-tap { display: inline-flex; min-height: 46px; align-items: center; gap: 9px; padding: 4px 22px 3px 18px; border-radius: 23px; font-size: clamp(15px, var(--ph) * 0.0195, 17px); font-weight: 600; color: #2b3a50; background: #fbf2dc; box-shadow: 0 4px 14px rgb(12 18 30 / 55%); text-shadow: none; }
+.gh-geo-card .gh-tap { min-height: calc(var(--ph) * 0.052); padding: 0 1.2em; gap: 0.55em; border-radius: calc(var(--ph) * 0.03); font-size: min(var(--ph) * 0.0165, var(--pw) * 0.034); white-space: nowrap; & > svg { width: 1.5em; height: 1.5em; } }
+
+/* A phone on its side: the frame to the left, the names and the greeting to the right of it. */
+@media (max-height: 479px) and (min-width: 560px) {
+  body:has([data-guest-controls="golden-harvest"]) .gh-first, .gh-geo-doors { --ph: max(100svh, 300px); --pw: 56vw; }
+  body:has([data-guest-controls="golden-harvest"]) .gh-first {
+    --ft: 44px; --hz: calc(var(--ph) * 0.6); --cx: 1300; --fh: calc(var(--ph) - var(--step) - 62px);
+    & .gh-hang { left: calc(25% - var(--fw) / 2); }
+    & .gh-stage[data-wide] { --ow: min(36vw, var(--oh-most) * var(--ratio)); }
+    & .gh-words { left: 69%; min-height: calc(var(--ph) - var(--step) - 70px); }
+    & .gh-under-words { inset: 0; background: linear-gradient(90deg, rgb(22 28 16 / 0%) 34%, rgb(22 28 16 / 60%) 56%, rgb(22 28 16 / 70%)); }
+    & .gh-row { top: calc(var(--ph) * (0.79 + var(--n) * 0.06)); }
+  }
+  .gh-geo-doors .gh-waiting { left: 69vw; bottom: 12px; & > span:first-child:not(.gh-tap) { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin-bottom: 4px; } }
+}
+
+/* The shared doors: clear, as wide as the scene behind them, with no accent line down the middle. */
+button:has(.gh-cue) { max-width: none; background: none !important; }
+button:has(.gh-cue) > .w-1\/2 { border-width: 0; }
+
+/* Before the tap: the page's own first scene is still blue. */
+body:has(.gh-cue:not([data-opening])) .gh-first {
+  & .gh-dawn { opacity: 1; }
+  & :is(.gh-lit, .gh-reveal, .gh-glow, .gh-glint, .gh-sun) { visibility: hidden; }
+  & .gh-line { opacity: 0.72; }
+  & .gh-words { translate: -50% calc(var(--lift) * -1); }
+}
+
+/* --- The opening. --- */
+.gh-waiting { transition: opacity 0.28s ease; }
+[data-opening] > .gh-waiting { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.gh-cue[data-opening]) .gh-first {
+    & .gh-line { animation: gh-open-line 1.5s ease both; }
+    & .gh-mist > i { animation: gh-open-mist 2.7s cubic-bezier(0.3, 0, 0.4, 1) both; }
+    & .gh-mist > i + i { --to: 7%; }
+    & .gh-sun { animation: gh-open-sun 0.95s cubic-bezier(0.3, 0.2, 0.35, 1) 0.32s both; }
+    & .gh-glow { animation: gh-open-glow 1.25s cubic-bezier(0.3, 0, 0.4, 1) 0.4s both; }
+    & .gh-glint { animation: gh-open-glint 0.9s ease 0.55s both; }
+    & .gh-sky-dawn, & .gh-trees-dawn { animation: gh-open-day 1.35s cubic-bezier(0.35, 0, 0.5, 1) 0.45s both; }
+    /* The window and the picture in it go the same way against each other, paddy by paddy. */
+    & .gh-lit { animation: gh-open-lit 0.92s linear 0.98s both; }
+    & .gh-lit > span { animation: gh-open-lit-in 0.92s linear 0.98s both; }
+    & .gh-near-dawn { animation: gh-open-day 0.7s ease 1.45s both; }
+    & .gh-reveal { animation: gh-open-weave 0.56s steps(9, end) 1.75s both; }
+    & .gh-reveal > span { animation: gh-open-weave-in 0.56s steps(9, end) 1.75s both; }
+    & .gh-pane-dawn { animation: gh-open-day 0.6s ease 1.76s both; }
+    & .gh-cross > .gh-dawn { animation: gh-open-day 0.3s ease 1.72s both; }
+    & .gh-flower > .gh-dawn { animation: gh-open-day 0.3s ease 2.06s both; }
+    & .gh-flower > img { animation: gh-open-turn 0.42s cubic-bezier(0.3, 0, 0.2, 1) 2.26s both; }
+    & .gh-flower > .gh-dawn { animation: gh-open-day 0.3s ease 2.06s both, gh-open-turn 0.42s cubic-bezier(0.3, 0, 0.2, 1) 2.26s both; }
+    & .gh-falling { animation: gh-open-fall 0.95s cubic-bezier(0.4, 0.1, 0.7, 0.9) 1.75s both; }
+    & .gh-words { animation: gh-open-words 0.46s cubic-bezier(0.35, 0, 0.2, 1) 2.22s both; }
+  }
+
+  /* "The Wind Across the Field": 1.1 s, once for each time the guest comes back to the top. */
+  .gh-stage[data-wind] {
+    & .gh-gust > i { animation: gh-wind-gust 0.62s cubic-bezier(0.4, 0.1, 0.8, 0.8) both; }
+    & .gh-row > img { animation: gh-wind-lean 0.62s cubic-bezier(0.4, 0, 0.3, 1) calc(0.2s + var(--n) * 0.1s) both; }
+    & .gh-row:nth-child(2) > img { --lean: -3.4deg; }
+    & .gh-sway { animation: gh-wind-sway 0.72s cubic-bezier(0.35, 0, 0.3, 1) 0.38s both; }
+  }
+}
+
+@keyframes gh-open-line { 0% { opacity: 0.72; transform: none; } 23% { opacity: 1; transform: scaleY(2); } 72% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes gh-open-mist { from { transform: translate3d(calc(var(--to, -9%) * -1), 0, 0); opacity: 0.8; } }
+@keyframes gh-open-sun { from { transform: translate3d(0, calc(var(--gu) * 122), 0); } }
+@keyframes gh-open-glow { from { opacity: 0; transform: translate3d(0, calc(var(--gu) * 90), 0) scale(0.6); } }
+@keyframes gh-open-glint { from { opacity: 0; transform: scale(0.5, 0.35); } }
+@keyframes gh-open-day { from { opacity: 1; } to { opacity: 0; } }
+@keyframes gh-open-lit { 0% { transform: translateY(-100%); animation-timing-function: ease-in-out; } 24% { transform: translateY(-84%); animation-timing-function: ease-in-out; } 46% { transform: translateY(-70%); animation-timing-function: ease-in-out; } 70% { transform: translateY(-46%); animation-timing-function: ease-in-out; } 100% { transform: none; } }
+@keyframes gh-open-lit-in { 0% { transform: translateY(100%); animation-timing-function: ease-in-out; } 24% { transform: translateY(84%); animation-timing-function: ease-in-out; } 46% { transform: translateY(70%); animation-timing-function: ease-in-out; } 70% { transform: translateY(46%); animation-timing-function: ease-in-out; } 100% { transform: none; } }
+@keyframes gh-open-weave { from { transform: translateX(100%); } }
+@keyframes gh-open-weave-in { from { transform: translateX(-112%); } }
+@keyframes gh-open-turn { 0% { rotate: -7deg; } 70% { rotate: 1.4deg; } 100% { rotate: 0deg; } }
+@keyframes gh-open-fall { 0% { opacity: 0; transform: translate(4px, calc(var(--ft) + var(--fh) * 0.86)) rotate(-20deg); } 12% { opacity: 1; } 55% { transform: translate(-22px, calc(var(--ph) * 0.68)) rotate(70deg) rotateX(50deg); } 86% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, calc(var(--ph) * 0.92)) rotate(150deg) rotateX(10deg); } }
+@keyframes gh-open-words { from { translate: -50% calc(var(--lift) * -1); } }
+@keyframes gh-wind-gust { 0% { opacity: 0; transform: translateY(-60%) scaleY(0.3); } 25% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(420%) scaleY(1.6); } }
+@keyframes gh-wind-lean { 0% { transform: none; } 38% { transform: skewX(var(--lean, 3.4deg)); } 74% { transform: skewX(calc(var(--lean, 3.4deg) * -0.24)); } 100% { transform: none; } }
+@keyframes gh-wind-sway { 0% { transform: none; } 32% { transform: rotate(1deg); } 66% { transform: rotate(-0.5deg); } 100% { transform: none; } }

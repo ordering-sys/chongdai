@@ -414,6 +414,16 @@ const scarletPhotoCredits = (uses: [string, string]): PhotoCredit[] => [
   { use: uses[1], title: "Bouquet of pink carnations", href: "https://commons.wikimedia.org/wiki/File:Bouquet_of_pink_carnations.jpg", author: "Kain Kalju", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
 ];
 
+/** The same for the Golden Harvest design (modules/designs/golden-harvest/README.md). `uses`: the open sunflower, the sunflower with its bud, the first, second and third ear of rice, the far trees. */
+const goldenHarvestPhotoCredits = (uses: [string, string, string, string, string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "VallejoSunflower", href: "https://commons.wikimedia.org/wiki/File:VallejoSunflower.jpg", author: "Jeffreyrea", licence: "CC BY 3.0", licenceHref: "https://creativecommons.org/licenses/by/3.0/" },
+  { use: uses[1], title: "Sunflower 10-24 (22429146402)", href: "https://commons.wikimedia.org/wiki/File:Sunflower_10-24_(22429146402).jpg", author: "Don Graham", licence: "CC BY-SA 2.0", licenceHref: "https://creativecommons.org/licenses/by-sa/2.0/" },
+  { use: uses[2], title: "Oryza sativa Ear rice Stugaru roman rice IMG 3971", href: "https://commons.wikimedia.org/wiki/File:Oryza_sativa_Ear_rice_Stugaru_roman_rice_IMG_3971.jpg", author: "あおもりくま (Aomorikuma)", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[3], title: "Oryza sativa Ear rice Stugaru roman rice IMG 3946 01", href: "https://commons.wikimedia.org/wiki/File:Oryza_sativa_Ear_rice_Stugaru_roman_rice_IMG_3946_01.jpg", author: "あおもりくま (Aomorikuma)", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[4], title: "Asian rice (Oryza sativa) നെല്ല്. (32398084044)", href: "https://commons.wikimedia.org/wiki/File:Asian_rice_(Oryza_sativa)_%E0%B4%A8%E0%B5%86%E0%B4%B2%E0%B5%8D%E0%B4%B2%E0%B5%8D._(32398084044).jpg", author: "Rison Thumboor", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
+  { use: uses[5], title: "Cambodia's rice fields", href: "https://commons.wikimedia.org/wiki/File:Cambodia's_rice_fields.jpg", author: "Dmitry A. Mottl", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
+
 /** The same for the Neang Neak Legend design (modules/designs/neang-neak/README.md). `uses`: the whole lily, the single bloom at the letter's edge. */
 const neangNeakPhotoCredits = (uses: [string, string]): PhotoCredit[] => [
   { use: uses[0], title: "Crinum asiaticum 003", href: "https://commons.wikimedia.org/wiki/File:Crinum_asiaticum_003.jpg", author: "Amada44", licence: "CC BY 3.0", licenceHref: "https://creativecommons.org/licenses/by/3.0/" },
@@ -546,6 +556,8 @@ const termsEn: LegalDoc = {
         { credits: emeraldPhotoCredits(["Ivory magnolia on the branch", "Magnolia bud on the branch", "Magnolia seen from the front, its falling petals, and the carved, pressed and embroidered magnolias", "Magnolia tree in the courtyard"]) },
         "The Scarlet Promise design uses these carnation photos from Wikimedia Commons, cut out, retouched, recoloured and joined into sprays, and shared in the same way.",
         { credits: scarletPhotoCredits(["Scarlet carnations in full bloom", "Carnation buds beside the blooms"]) },
+        "The Golden Harvest design uses these photos from Wikimedia Commons, cut out, retouched, recoloured and joined into stalks, rows and trees, and shared in the same way.",
+        { credits: goldenHarvestPhotoCredits(["Sunflower seen from the front, and its falling petals", "Sunflower with its bud and leaf", "Ear of ripe rice, the fullest one", "Ear of ripe rice, the second one", "Ear of ripe rice, the third one", "Trees and sugar palms on the horizon"]) },
         "The Neang Neak Legend design uses these lily photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
         { credits: neangNeakPhotoCredits(["White crinum lily by the arch and beside the closing ring", "Crinum bloom and bud at the edge of the letter"]) },
       ],
@@ -672,6 +684,8 @@ const termsKm: LegalDoc = {
         { credits: emeraldPhotoCredits(["ផ្កាម៉ាញ៉ូលីយ៉ាពណ៌ភ្លុកលើមែក", "ក្រពុំផ្កាម៉ាញ៉ូលីយ៉ាលើមែក", "ផ្កាម៉ាញ៉ូលីយ៉ាមើលពីមុខ ត្របកដែលធ្លាក់ និងផ្កាដែលឆ្លាក់ សង្កត់ និងប៉ាក់", "ដើមម៉ាញ៉ូលីយ៉ាក្នុងទីធ្លា"]) },
         "គំរូ «ពាក្យសន្យាពណ៌ក្រហម» ប្រើរូបថតផ្កាខារណេសិនខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល កែពណ៌ និងផ្គុំជាបាច់តូចៗ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: scarletPhotoCredits(["ផ្កាខារណេសិនពណ៌ក្រហមដែលរីកពេញ", "ក្រពុំផ្កាខារណេសិននៅក្បែរផ្ការីក"]) },
+        "គំរូ «រដូវច្រូតកាត់មាស» ប្រើរូបថតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល កែពណ៌ និងផ្គុំជាដើមស្រូវ ជួរស្រូវ និងជួរដើមឈើ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
+        { credits: goldenHarvestPhotoCredits(["ផ្កាឈូករ័ត្នមើលពីមុខ និងត្របកដែលធ្លាក់", "ផ្កាឈូករ័ត្ន ជាមួយក្រពុំ និងស្លឹក", "កួរស្រូវទុំដែលពេញជាងគេ", "កួរស្រូវទុំទីពីរ", "កួរស្រូវទុំទីបី", "ដើមឈើ និងដើមត្នោតនៅជើងមេឃ"]) },
         "គំរូ «ព្រះថោង នាងនាគ» ប្រើរូបថតផ្កាខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: neangNeakPhotoCredits(["ផ្កាគ្រីនុមពណ៌ស នៅក្បែរក្របនាគ និងនៅឈុតចុងក្រោយ", "ផ្កា និងក្រពុំគ្រីនុម នៅគែមលិខិត"]) },
       ],

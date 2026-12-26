@@ -82,10 +82,11 @@ export type Template = {
  * "pearl-sonata": a bride's jewellery case on a satin dressing table: a lid with the couple's names that tips back at a tap, their portrait inside a pearl necklace, a camera move down into its pendant where the letter lies, a rose-gold locket in which guests put two photographs of their choice, and the same two at dusk in the thank-you (Pearl Sonata).
  * "emerald-dynasty": a carved jade heirloom in a quiet courtyard: two jade panels that part at a round gold seal, the couple in a jade rim beside an ivory magnolia, one light that goes from its bevel to a silk letter, a jade dial that turns the photographs by itself as the page scrolls, and the seal beside one petal at dusk (Emerald Dynasty).
  * "scarlet-promise": a red silk scroll on a pale garden wall: a tied cord that lets go, a lacquer roller that comes down over a round gate with the couple in it, one red thread from the brass clasp through every section to a lantern at dusk, and the photographs mounted on a painted ink landscape that guests unroll sideways (Scarlet Promise).
+ * "golden-harvest": one day in the Cambodian rice fields: a sunrise that lights a woven palm-leaf frame strip by strip, a walk through the ripe rice to the letter, a palm's shadow that grows short by noon, woven mats that open over the photographs, and two stalks of rice bound together at sunset (Golden Harvest).
  * "neang-neak": one pool at first light after the Khmer legend of Preah Thong and Neang Neak: a pearl that rises through the water between two Nagas to the couple's portrait under their arch, a golden cloth that sweeps across the view and becomes the letter's border, photographs that come up out of the pool over their own reflections, and two wakes that close into a ring round the pearl (Neang Neak Legend).
  * "angkor-dusk": a photograph of Angkor Wat at dusk reflected in its moat, real pink lotuses that bloom, a carved Apsara lintel, the gallery as a walk through temple gateways, night and real stars falling as the page scrolls (Angkor Dusk).
  */
-export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace", "autumn-serenade", "celestial-love", "silk-and-stone", "lavender-chateau", "pearl-sonata", "emerald-dynasty", "scarlet-promise", "neang-neak"] as const;
+export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace", "autumn-serenade", "celestial-love", "silk-and-stone", "lavender-chateau", "pearl-sonata", "emerald-dynasty", "scarlet-promise", "golden-harvest", "neang-neak"] as const;
 export type TemplateLayout = (typeof TEMPLATE_LAYOUTS)[number];
 
 const t = (
@@ -136,6 +137,8 @@ export const templates: Template[] = [
   t("emerald-engagement", "រាជវង្សមរកត", "Emerald Dynasty", "engagement", "premium", "#104237", "#FBF6E9", "#E8CF98", "#0C2824", "emerald-dynasty"),
   t("scarlet", "ពាក្យសន្យាពណ៌ក្រហម", "Scarlet Promise", "wedding", "premium", "#FBF4E6", "#292325", "#781D27", "#FFFFFF", "scarlet-promise"),
   t("scarlet-engagement", "ពាក្យសន្យាពណ៌ក្រហម", "Scarlet Promise", "engagement", "premium", "#FBF4E6", "#292325", "#781D27", "#FFFFFF", "scarlet-promise"),
+  t("harvest", "រដូវច្រូតកាត់មាស", "Golden Harvest", "wedding", "premium", "#FBF2DC", "#3B2A14", "#875410", "#FFFFFF", "golden-harvest"),
+  t("harvest-engagement", "រដូវច្រូតកាត់មាស", "Golden Harvest", "engagement", "premium", "#FBF2DC", "#3B2A14", "#875410", "#FFFFFF", "golden-harvest"),
   t("neang-neak", "ព្រះថោង នាងនាគ", "Neang Neak Legend", "wedding", "premium", "#F7F1E4", "#102F32", "#0B5054", "#FFFFFF", "neang-neak"),
   t("neang-neak-engagement", "ព្រះថោង នាងនាគ", "Neang Neak Legend", "engagement", "premium", "#F7F1E4", "#102F32", "#0B5054", "#FFFFFF", "neang-neak"),
 ];

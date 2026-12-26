@@ -1,0 +1,41 @@
+/*
+ * The gallery's scene (Gallery.tsx, galleryFilm.ts): one screen in the shade of the shelter,
+ * held while the mats open. The film hangs the mats itself; without it (`:not([data-film])`)
+ * the photographs simply stand on the page in woven borders.
+ */
+.gh-gallery { --hz: calc(var(--ph) * 0.4); --head: calc(var(--ph) * 0.045 + 74px); }
+/* The next sheet comes up over the last photograph: the scene is held one screen longer, and the sheet begins there. */
+.gh-gallery[data-film] { margin-bottom: calc(var(--screen) * -1); }
+.gh-gallery[data-film] > .gh-run { height: calc(var(--screen) * (var(--len) + 1)); }
+.gh-mark { position: absolute; top: calc(var(--screen) * var(--at, 0)); left: 0; }
+.gh-gallery:not([data-film]) > .gh-mark { top: 0; }
+
+.gh-room { color: #fbf2dc; background: #333a26; }
+.gh-room-field { position: absolute; inset: -24px 0; & .gh-sky { background: linear-gradient(#a9c0c8, #dbd9bd); } }
+/* Under the roof the day outside is only a soft light. */
+.gh-room-shade { position: absolute; inset: 0; background: linear-gradient(rgb(34 36 20 / 90%), rgb(42 45 26 / 80%) 40%, rgb(34 38 22 / 88%)); }
+.gh-room-title { position: absolute; top: calc(var(--ew) * 0.055); right: 0; left: 0; z-index: 2; text-align: center; text-shadow: 0 1px 6px rgb(14 20 10 / 80%); & > [lang="km"] { font-size: clamp(17px, var(--ph) * 0.024, 24px); } & > [lang="en"] { font-size: clamp(24px, var(--ph) * 0.036, 38px); } }
+.gh-room .gh-eave { top: calc(var(--ew) * -0.115); }
+@media (min-width: 760px) { .gh-room-title { top: calc(var(--ew) * 0.04); } .gh-gallery { --head: calc(var(--ew) * 0.04 + 66px); } .gh-room .gh-eave { top: calc(var(--ew) * -0.13); } }
+
+/* --- With the film. --- */
+.gh-gallery[data-film] {
+  & .gh-mats { position: absolute; top: var(--head); bottom: calc(var(--step) + var(--tall, 0px) + 40px); left: 50%; width: min(var(--full) - 24px, 460px); translate: -50%; }
+  & .gh-mat { position: absolute; background: #57431f; box-shadow: 0 16px 30px -10px rgb(10 14 4 / 85%); &[data-shown="false"] { opacity: 0; pointer-events: none; } }
+  & [data-abreast=""] .gh-mats { width: calc(var(--full) - clamp(40px, 7vw, 130px)); }
+  & [data-abreast=""] .gh-mat-all { display: none; }
+  & .gh-mat > button { position: absolute; cursor: zoom-in; overflow: hidden; background: #f3e6c4; }
+  & .gh-mat > canvas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+  /* Until the strips are there to weave it, a mat is a piece of the same weave. */
+  & .gh-stage:not([data-woven]) .gh-mat::after { content: ""; position: absolute; inset: 0; z-index: 2; background: url("/templates/golden-harvest/weave.webp") 0 0 / 148px; pointer-events: none; }
+  & .gh-mat > button:focus-visible { z-index: 3; }
+}
+.gh-count-photos { position: absolute; right: 0; bottom: calc(var(--step) + var(--tall, 0px) + 4px); left: 0; text-align: center; font-size: 18px; line-height: 1.7; text-shadow: 0 1px 5px rgb(14 20 10 / 85%); font-variant-numeric: tabular-nums; }
+
+/* --- Without it: a still page. --- */
+.gh-gallery:not([data-film]) {
+  & > .gh-stage { height: auto; min-height: 0; padding: calc(var(--head) + 14px) 16px 56px; }
+  & .gh-mats { position: relative; display: flex; flex-flow: row wrap; align-items: center; justify-content: center; gap: 26px; margin: 0 auto; max-width: 1500px; }
+  & .gh-mat-all, & canvas, & .gh-count-photos { display: none; }
+  & .gh-mat { width: 100%; max-width: 440px; min-height: 160px; border: 36px solid transparent; border-image: url("/templates/golden-harvest/frame.webp") 27.78% fill / 1 round; & > button { display: block; width: 100%; background: #f3e6c4; } & img { height: auto; } }
+}

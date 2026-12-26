@@ -1,0 +1,29 @@
+/* Golden Harvest's top-right controls: KH/EN on palm green, and the music on a small woven tray, both the height of the page's other buttons. */
+[data-guest-controls="golden-harvest"] {
+  & > * { height: 2.75rem; border-radius: 8px; background: #3e4b2a; backdrop-filter: none; box-shadow: inset 0 0 0 1px rgb(235 214 163 / 52%), 0 4px 10px -3px rgb(16 20 8 / 70%); }
+  & > [role="group"] { align-items: center; padding: 4px; }
+  & > [role="group"] button { min-height: 36px; border-radius: 5px; color: #fbf2dc; &::after { inset-block: -4px; } }
+  & > [role="group"] button[aria-pressed="true"] { background: #fbf2dc; color: #3e4b2a; }
+  & > button { border-radius: 50%; color: #3b2a14; background: radial-gradient(circle, #f6ecd0 34%, rgb(246 236 208 / 0%) 56%), url("/templates/golden-harvest/tray.webp") 50% 50% / 100%; box-shadow: 0 5px 9px -2px rgb(16 20 8 / 75%); }
+  & button:focus-visible { outline: 2.5px solid #fbf2dc; outline-offset: 2px; box-shadow: 0 0 0 7px #3e4b2a; }
+  & > [role="group"] button:focus-visible { outline-offset: 1px; box-shadow: 0 0 0 5px #3e4b2a; }
+}
+/* A globe before KH/EN, where there is room for it. */
+@media (min-width: 420px) {
+  [data-guest-controls="golden-harvest"] > [role="group"]::before { content: ""; width: 21px; height: 21px; margin: 0 7px 0 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF2DC' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.6'/%3E%3Cpath d='M12 3.4c-5 4.6-5 12.6 0 17.2M12 3.4c2 1.8 3.200 4.200 3.600 6.600M15.600 14c-.4 2.400-1.600 4.800-3.600 6.600M3.600 12h2.600M10.600 12h9.800'/%3E%3C/svg%3E") center / contain no-repeat; }
+}
+
+/* The page's own scrollbar on computers. Its place is kept while the panels are closed, so the page doesn't shift as they open. */
+html:has([data-guest-controls="golden-harvest"]) {
+  /* The scenes are as wide as the window, the scrollbar's place included: what is behind it is cut off here, so nothing can scroll sideways. */
+  & > body { overflow-x: clip; }
+  background: #333a26;
+  overflow-x: clip;
+  scrollbar-gutter: stable;
+  &:has(.gh-viewer[open]) { background: #1c2113; }
+  &::-webkit-scrollbar { width: 13px; }
+  &::-webkit-scrollbar-track { background: #333a26; }
+  &::-webkit-scrollbar-thumb { border: 4px solid transparent; background: #b59c5e content-box; }
+  &::-webkit-scrollbar-thumb:hover { background-color: #ebd6a3; }
+  @supports not selector(::-webkit-scrollbar) { scrollbar-width: thin; scrollbar-color: #b59c5e #333a26; }
+}

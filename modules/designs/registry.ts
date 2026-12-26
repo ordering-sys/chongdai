@@ -21,6 +21,7 @@ import { lavenderChateau } from "./lavender-chateau";
 import { pearlSonata } from "./pearl-sonata";
 import { emeraldDynasty } from "./emerald-dynasty";
 import { scarletPromise } from "./scarlet-promise";
+import { goldenHarvest } from "./golden-harvest";
 import { neangNeak } from "./neang-neak";
 import { silkAndStone } from "./silk-and-stone";
 
@@ -52,6 +53,7 @@ export const DESIGNS = {
   "pearl-sonata": pearlSonata,
   "emerald-dynasty": emeraldDynasty,
   "scarlet-promise": scarletPromise,
+  "golden-harvest": goldenHarvest,
   "neang-neak": neangNeak,
 } satisfies Record<TemplateLayout, DesignManifest>;
 

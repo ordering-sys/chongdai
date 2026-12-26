@@ -28,6 +28,7 @@ One folder per design. A **design** is the look of an invitation: its page, orna
 | `pearl-sonata` | ✓ | ✓ | Pearl Sonata (one template per event type: `pearl`, `pearl-engagement`) |
 | `emerald-dynasty` | ✓ | ✓ | Emerald Dynasty (one template per event type: `emerald`, `emerald-engagement`) |
 | `scarlet-promise` | ✓ | ✓ | Scarlet Promise (one template per event type: `scarlet`, `scarlet-engagement`) |
+| `golden-harvest` | ✓ | ✓ | Golden Harvest (one template per event type: `harvest`, `harvest-engagement`) |
 | `neang-neak` | ✓ | ✓ | Neang Neak Legend (one template per event type: `neang-neak`, `neang-neak-engagement`) |
 
 Keep this table in step with each design's `eventTypes`.
