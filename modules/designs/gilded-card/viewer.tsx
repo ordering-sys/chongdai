@@ -16,8 +16,7 @@ import { BLUSH, NIGHT, NIGHT_DEEP } from "./night";
  * the opening arch, or any print in the gallery) zooms it up out of its place
  * onto the night, set like the invitation itself: a gilded card with an ivory
  * mat, the card's double gold rule, and rumdul blooming in two corners. The
- * guest swipes or steps from photo to photo (each pushes in from the side out
- * of a soft focus, catches a glint of light, then drifts in a slow zoom), and
+ * guest swipes or steps from photo to photo, each shown whole and still, and
  * closing shrinks it back into the photo it came from.
  */
 
@@ -87,7 +86,7 @@ export function GcViewer({ photos, children }: { photos: Photo[]; children: Reac
   const photo = photos[index];
 
   // The point the zoom grows from (or shrinks back into): the middle of that photo where it sits on the page, in
-  // the stage's own coordinates (the stage is centred, 480 px at most); the middle of the screen if it is off screen.
+  // the stage's own coordinates (the stage is centred, 480 px at most below 1024 px); the middle of the screen if it is off screen.
   const originOf = (i: number, el: HTMLElement) => {
     const from = opener.current?.index === i ? opener.current.el : prints.get(i);
     const rect = from?.getBoundingClientRect();
@@ -161,19 +160,9 @@ export function GcViewer({ photos, children }: { photos: Photo[]; children: Reac
               the counter under it, so the photo can take the screen's height (night.css, `.gc-view-*`). */}
           <div
             ref={stage}
-            className="gc-view-stage relative mx-auto flex h-full max-w-[480px] flex-col items-center overflow-hidden px-5 pt-[76px] pb-[max(1.75rem,env(safe-area-inset-bottom))]"
+            className="gc-view-stage relative mx-auto flex h-full max-w-[480px] flex-col lg:max-w-none items-center overflow-hidden px-5 pt-[76px] pb-[max(1.75rem,env(safe-area-inset-bottom))]"
             style={{ background: `radial-gradient(ellipse 80% 40% at 50% 0%, rgba(246,223,164,0.16), transparent 70%), radial-gradient(ellipse 90% 30% at 50% 100%, ${BLUSH}30, transparent 70%), linear-gradient(180deg, ${NIGHT_DEEP}, ${NIGHT})` }}
           >
-            <span aria-hidden className="gc-stars pointer-events-none absolute inset-0" />
-            {/* A pool of warm light behind the photo, with slow rays turning in it, as behind the couple in the opening. */}
-            <span aria-hidden className="pointer-events-none absolute inset-x-0 top-[6%] h-[72%]">
-              <span className="absolute inset-0" style={{ background: "radial-gradient(ellipse 60% 50% at 50% 48%, rgba(246,223,164,0.2), transparent 70%)" }} />
-              <span
-                className="gc-rays absolute top-[48%] left-1/2 size-[150%] -translate-x-1/2 -translate-y-1/2 opacity-30 [mask-image:radial-gradient(circle,black_10%,transparent_55%)]"
-                style={{ background: "repeating-conic-gradient(from 0deg, rgba(246,223,164,0.35) 0deg 4deg, transparent 4deg 18deg)" }}
-              />
-            </span>
-
             {/* The photo, set like the invitation: a gilded edge round an ivory mat, the card's double gold rule, and
                 rumdul in the top-left and bottom-right corners. Each new photo pushes in from the side it comes from. */}
             <div className="relative grid min-h-0 w-full flex-1 place-items-center">
@@ -192,21 +181,17 @@ export function GcViewer({ photos, children }: { photos: Photo[]; children: Reac
                   animate="center"
                   exit="exit"
                 >
-                  <div className="relative p-3" style={{ background: `radial-gradient(120% 70% at 50% 0%, #FFFDF7, ${IVORY} 55%, #F2E6CC)` }}>
+                  <div className="relative p-3" style={{ background: `${IVORY} url(/templates/gilded-card/cotton.webp) 0 0 / 256px` }}>
                     <span aria-hidden className="pointer-events-none absolute inset-[5px] border" style={{ borderColor: `${GOLD}b3` }} />
                     <span aria-hidden className="pointer-events-none absolute inset-[8px] border" style={{ borderColor: `${GOLD}66` }} />
                     <div className="relative overflow-hidden" style={{ boxShadow: `0 0 0 1px ${GOLD}80` }}>
-                      <motion.img
+                      {/* eslint-disable-next-line @next/next/no-img-element -- a signed URL from Supabase Storage */}
+                      <img
                         src={photo.src}
                         alt={photo.alt}
                         draggable={false}
-                        className="gc-view-photo block max-h-[calc(100dvh-260px)] w-auto max-w-[calc(100vw-5.5rem)] object-contain sm:max-w-[392px]"
-                        initial={false}
-                        animate={reduce ? undefined : { scale: [1, 1.06] }}
-                        transition={{ duration: 14, ease: "linear" }}
+                        className="gc-view-photo block max-h-[calc(100dvh-260px)] w-auto max-w-[calc(100vw-5.5rem)] object-contain sm:max-w-[392px] lg:max-w-[min(80vw,1200px)]"
                       />
-                      {/* A glint of light crossing the photo as it lands. */}
-                      <span aria-hidden className="gc-view-glint pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-12" />
                     </div>
                     <RumdulCorner size={80} className="gc-view-corner -top-3 -left-3" />
                     <RumdulCorner size={80} className="gc-view-corner -right-3 -bottom-3 rotate-180" />
