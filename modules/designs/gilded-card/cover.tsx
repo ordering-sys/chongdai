@@ -3,7 +3,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
-import { cn } from "@/lib/cn";
 import { eventType } from "@/lib/event-types";
 import { formatEnglishDate, formatKhmerDate } from "@/lib/khmer";
 import type { Invitation, Template } from "@/lib/mock-data";
@@ -57,10 +56,9 @@ function useHangFit() {
  * card with a burnished gilt edge, the card's own fine double gold rule with
  * rumdul in the top-left and bottom-right corners (as on the card inside), the
  * event, the couple's names with a gold "&", the date (Khmer, with the Western
- * date under it), and a navy "tap to open" plate. With `live` (the Premium
- * doors), light glances across it now and then and the plate glows softly.
+ * date under it), and a navy "tap to open" plate.
  */
-function GildedLetter({ invitation: inv, template, guest, live = false }: CardProps & { live?: boolean }) {
+function GildedLetter({ invitation: inv, template, guest }: CardProps) {
   const { bg, fg } = template.theme;
   const type = eventType(template.eventType);
   return (
@@ -70,7 +68,7 @@ function GildedLetter({ invitation: inv, template, guest, live = false }: CardPr
     >
       <span
         className="relative flex flex-col items-center px-7 pt-7 pb-6 text-center"
-        style={{ background: `radial-gradient(130% 70% at 50% 0%, #FFFDF7, ${bg} 55%, #F1E5CC)`, color: fg }}
+        style={{ background: `radial-gradient(130% 70% at 50% 0%, rgba(255,253,247,0.7), transparent 55%, rgba(226,206,160,0.35)), ${bg} url(/templates/gilded-card/cotton.webp) 0 0 / 256px`, color: fg }}
       >
         <span aria-hidden className="pointer-events-none absolute inset-[6px] border" style={{ borderColor: `${GOLD}b3` }} />
         <span aria-hidden className="pointer-events-none absolute inset-[9px] border" style={{ borderColor: `${GOLD}66` }} />
@@ -107,7 +105,7 @@ function GildedLetter({ invitation: inv, template, guest, live = false }: CardPr
         <span lang="km" className="text-[11px] opacity-75">{formatEnglishDate(inv.eventDate)}</span>
 
         <span
-          className={cn("relative mt-4 flex min-h-11 items-center justify-center gap-2 px-6 text-[13.5px] leading-[1.7] font-semibold text-[#F3DFA8]", live && "gc-plate-glow")}
+          className={"relative mt-4 flex min-h-11 items-center justify-center gap-2 px-6 text-[13.5px] leading-[1.7] font-semibold text-[#F3DFA8]"}
           style={{ background: `linear-gradient(160deg, #2C3A5C, ${NIGHT})`, boxShadow: `inset 0 0 0 1px ${GOLD}, inset 0 0 0 3px ${NIGHT}, inset 0 0 0 4px ${GOLD}80` }}
         >
           <span aria-hidden className="size-1.5 rotate-45" style={{ background: BLUSH }} />
@@ -116,12 +114,6 @@ function GildedLetter({ invitation: inv, template, guest, live = false }: CardPr
           <span aria-hidden className="size-1.5 rotate-45" style={{ background: BLUSH }} />
         </span>
       </span>
-      {/* Now and then light glances across the card and its gilt edge. */}
-      {live && (
-        <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-          <span className="gc-card-gleam absolute inset-y-0 left-0 block w-1/2 -translate-x-[130%] -skew-x-12 mix-blend-soft-light" style={{ background: "linear-gradient(90deg, transparent, rgba(255,246,220,0.95), transparent)" }} />
-        </span>
-      )}
     </span>
   );
 }
@@ -143,9 +135,9 @@ export function GildedCoverCard({ invitation, template, guest }: CardProps) {
 
 /**
  * The card on the Premium doors, as a film. As the doors come up out of the dark, the ribbon draws out from the
- * rings, the bow is tied, and the card drops onto it and settles like a pendulum, then sways a little while it waits
- * (CSS, night.css). On the tap the bow pulls loose, the ribbon slips out of the rings, and the card comes towards
- * the guest and dissolves in the light from the seam as the doors start to swing (at 0.6 s).
+ * rings, the bow is tied, and the card drops onto it and settles like a pendulum. Then it waits, still
+ * (CSS, night.css). On the tap the knot comes undone, and the card, let go, slips down and
+ * is gone as the doors start to swing (at 0.9 s).
  */
 export function GildedDoorsContent({ invitation, template, guest, opening }: CardProps & { opening: boolean }) {
   const reduce = useReducedMotion();
@@ -163,16 +155,14 @@ export function GildedDoorsContent({ invitation, template, guest, opening }: Car
         initial={false}
         animate={
           opening
-            ? reduce ? { opacity: 0 } : { opacity: 0, scale: 1.2, y: 26, filter: "blur(10px) brightness(1.6)" }
-            : { opacity: 1, scale: 1, y: 0, filter: "blur(0px) brightness(1)" }
+            ? reduce ? { opacity: 0 } : { opacity: 0, scale: 1.05, y: 40 }
+            : { opacity: 1, scale: 1, y: 0 }
         }
-        transition={reduce ? { duration: 0.3 } : { duration: 0.85, ease: [0.4, 0, 0.2, 1], delay: 0.08 }}
+        transition={reduce ? { duration: 0.3 } : { duration: 0.55, ease: [0.5, 0, 0.6, 1], delay: 0.4 }}
       >
         <span className="block" style={{ scale: String(fit), transformOrigin: HANG_ORIGIN }}>
           <span className="gc-card-hang block">
-            <span className="gc-card-sway block">
-              <GildedLetter invitation={invitation} template={template} guest={guest} live={!opening && !reduce} />
-            </span>
+            <GildedLetter invitation={invitation} template={template} guest={guest} />
           </span>
         </span>
       </motion.span>

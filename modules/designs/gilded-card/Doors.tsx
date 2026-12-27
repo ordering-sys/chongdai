@@ -14,8 +14,8 @@ import { GildedDoorsContent } from "./cover";
  */
 export const gildedCardDoors: DoorsSpec = {
   hinged: true,
-  // A slow, heavy swing: a pause on the latch while light opens at the seam, then the doors drift open over three seconds.
-  opening: { start: 0.6, end: 3.6, total: 3.9 },
+  // "The Silk Knot": the knot is untied by 0.9 s, the leaves swing until 1.9 s, the portrait settles by 2.4 s (./tie, ./DoorsArt, ./hero follow this).
+  opening: { start: 0.9, end: 1.9, total: 2.4 },
   // Navy night doors, moonlight at the top, a blush glow at the foot.
   panelBg: () => "radial-gradient(ellipse 120% 40% at 50% 0%, rgba(246,223,164,0.22), transparent 70%), radial-gradient(ellipse 120% 35% at 50% 100%, rgba(233,183,188,0.3), transparent 70%), linear-gradient(180deg, #121A2E, #1F2A44 50%, #2A3350)",
   Panel: GildedDoorPanel,
