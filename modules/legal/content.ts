@@ -437,6 +437,14 @@ const khmerKitePhotoCredits = (uses: [string, string, string]): PhotoCredit[] =>
   { use: uses[2], title: "Ipomee tricolor", href: "https://commons.wikimedia.org/wiki/File:Ipomee_tricolor.JPG", author: "Hugues CREPIN", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
 ];
 
+/** The same for the Angkor Dusk design's pink lotus (modules/designs/angkor-dusk/README.md). `uses`: in the same order. */
+const angkorPhotoCredits = (uses: [string, string, string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "Nelumbo nucifera, also known as Indian lotus in bud stage (Image 7 of 7)", href: "https://commons.wikimedia.org/wiki/File:Nelumbo_nucifera,_also_known_as_Indian_lotus_in_bud_stage_(Image_7_of_7).jpg", author: "Subhrajyoti07", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[1], title: "Lotus bud at Aquatic Plant Garden; 2009", href: "https://commons.wikimedia.org/wiki/File:Lotus_bud_at_Aquatic_Plant_Garden;_2009.jpg", author: "TANAKA Juuyoh (田中十洋)", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
+  { use: uses[2], title: "Nelumno nucifera open flower - botanic garden adelaide2", href: "https://commons.wikimedia.org/wiki/File:Nelumno_nucifera_open_flower_-_botanic_garden_adelaide2.jpg", author: "Peripitus", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[3], title: "Lotus 20190607 110841", href: "https://commons.wikimedia.org/wiki/File:Lotus_20190607_110841.jpg", author: "Ka23 13", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
+
 /** The same for the Sapphire Night design's blue water lilies (modules/designs/sapphire-night/README.md). `uses`: the wide flower, the flower on the staircase, the open flower, the leaf. */
 const sapphirePhotoCredits = (uses: [string, string, string, string]): PhotoCredit[] => [
   { use: uses[0], title: "Nymphaea nouchali var. caerulea 1DS-II 1-C4131", href: "https://commons.wikimedia.org/wiki/File:Nymphaea_nouchali_var._caerulea_1DS-II_1-C4131.jpg", author: "SAplants", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
@@ -579,6 +587,8 @@ const termsEn: LegalDoc = {
         { credits: khmerKitePhotoCredits(["Morning glory pressed into the letter", "Morning glory seen from the side, on the bamboo post", "Morning glory buds on the portrait's frame and the bamboo post"]) },
         "The Sapphire Night design uses these water lily photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
         { credits: sapphirePhotoCredits(["Blue water lily in the left corners", "Blue water lily on the staircase", "Open blue water lily in the right corners", "Lily leaf under the flowers"]) },
+        "The Angkor Dusk design uses these lotus photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way. Its carved stone frame was made with AI.",
+        { credits: angkorPhotoCredits(["Pink lotus bud", "Pink lotus half open", "Pink lotus in full bloom", "Lotus leaf under the flowers"]) },
       ],
     },
   ],
@@ -711,6 +721,8 @@ const termsKm: LegalDoc = {
         { credits: khmerKitePhotoCredits(["ផ្កាម៉នីងគ្លរីសង្កត់លើលិខិត", "ផ្កាម៉នីងគ្លរីមើលពីចំហៀង លើបង្គោលឫស្សី", "ក្រពុំផ្កាម៉នីងគ្លរី លើស៊ុមរូបថត និងបង្គោលឫស្សី"]) },
         "គំរូ «រាត្រីត្បូងនីល» ប្រើរូបថតផ្កាព្រលឹតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: sapphirePhotoCredits(["ផ្កាព្រលឹតខៀវ នៅជ្រុងខាងឆ្វេង", "ផ្កាព្រលឹតខៀវ នៅលើជណ្តើរ", "ផ្កាព្រលឹតខៀវរីក នៅជ្រុងខាងស្តាំ", "ស្លឹកព្រលឹត នៅក្រោមផ្កា"]) },
+        "គំរូ «អង្គរពេលព្រលប់» ប្រើរូបថតផ្កាឈូកខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ និងកែពណ៌ និងចែករំលែកតាមរបៀបដូចគ្នា។ ស៊ុមថ្មចម្លាក់ក្នុងគំរូនេះ បង្កើតដោយ AI។",
+        { credits: angkorPhotoCredits(["ក្រពុំផ្កាឈូក", "ផ្កាឈូកដែលកំពុងរីក", "ផ្កាឈូករីកពេញ", "ស្លឹកឈូកនៅក្រោមផ្កា"]) },
       ],
     },
   ],
