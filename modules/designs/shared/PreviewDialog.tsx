@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { AnimatePresence, usePresence } from "motion/react";
 import { CloseIcon } from "@/components/ui/Icons";
 import { useCloseOnHide } from "@/components/ui/use-close-on-hide";
 import { cn } from "@/lib/cn";
@@ -9,6 +10,31 @@ import { getTemplate, templates, type Invitation, type Photo } from "@/lib/mock-
 import { DevicePreview, DeviceSwitch, type Device } from "./DevicePreview";
 import { InvitationCover } from "./InvitationCover";
 import type { PreviewTarget } from "./preview-message";
+
+/**
+ * The preview's moving part: up from the bottom on phones, a short rise on desktop, and out the same way. It stays
+ * until its exit has played. CSS rather than `motion`, because drawing an invitation keeps the browser busy, and a
+ * script's animation could be over before its first frame shows.
+ */
+function PreviewPanel({ className, children }: { className: string; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [isPresent, remove] = usePresence();
+  // The browser can close the dialog itself; nothing plays in a closed one.
+  useEffect(() => {
+    if (!isPresent && !ref.current?.getClientRects().length) remove();
+  }, [isPresent, remove]);
+  return (
+    <div
+      ref={ref}
+      onAnimationEnd={(e) => {
+        if (!isPresent && e.target === e.currentTarget) remove();
+      }}
+      className={cn(className, isPresent ? "animate-sheet-up lg:animate-rise-in" : "animate-sheet-down lg:animate-drop-out")}
+    >
+      {children}
+    </div>
+  );
+}
 
 /**
  * Invitation preview for hosts (landing, editor and pay screens).
@@ -29,8 +55,8 @@ export function PreviewDialog({
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
+    // Closing waits for the exit animation (`onExitComplete` below).
     if (open && !d.open) d.showModal();
-    if (!open && d.open) d.close();
   }, [open]);
   useCloseOnHide(ref);
   // The invitation scrolls smoothly, as on the guest page, and the page behind stays still.
@@ -40,15 +66,24 @@ export function PreviewDialog({
   return (
     <dialog
       ref={ref}
-      onClose={onClose}
+      data-leaving={!open || undefined}
+      onCancel={(e) => {
+        // Escape: let the preview leave first.
+        e.preventDefault();
+        onClose();
+      }}
+      onClose={() => open && onClose()}
       // A click on the dimmed area around the preview closes it.
       onClick={(e) => e.target === e.currentTarget && onClose()}
       aria-label={label}
-      className="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-scrim lg:backdrop:backdrop-blur-sm lg:open:flex lg:open:flex-col lg:open:items-center lg:open:justify-center lg:open:gap-4"
+      className="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 max-lg:overflow-hidden backdrop:animate-fade-in backdrop:bg-scrim backdrop:transition-opacity backdrop:duration-200 data-leaving:backdrop:opacity-0 lg:backdrop:backdrop-blur-sm lg:open:flex lg:open:flex-col lg:open:items-center lg:open:justify-center lg:open:gap-4"
     >
-      {open && devices && <DeviceSwitch device={devices.device} onChange={devices.onChange} className="hidden bg-white shadow-lift lg:flex" />}
+      {/* While leaving, it keeps showing what was last open, even once the parent has cleared it. */}
+      <AnimatePresence onExitComplete={() => ref.current?.close()}>
       {open && (
-        <div className="relative mx-auto flex h-full max-w-[480px] flex-col animate-sheet-up lg:mx-0 lg:h-auto lg:max-w-none lg:flex-row lg:items-center lg:gap-10 lg:animate-rise-in">
+        <div key="preview" className="contents">
+        {devices && <DeviceSwitch device={devices.device} onChange={devices.onChange} className="hidden bg-white shadow-lift in-data-leaving:animate-fade-out lg:flex" />}
+        <PreviewPanel className="relative mx-auto flex h-full max-w-[480px] flex-col lg:mx-0 lg:h-auto lg:max-w-none lg:flex-row lg:items-center lg:gap-10">
           {/* Desktop: a phone with a 390 × 844 screen (shorter when the window is). */}
           {devices && devices.device !== "phone" && (
             <DevicePreview
@@ -90,8 +125,10 @@ export function PreviewDialog({
           >
             <CloseIcon />
           </button>
+        </PreviewPanel>
         </div>
       )}
+      </AnimatePresence>
     </dialog>
   );
 }

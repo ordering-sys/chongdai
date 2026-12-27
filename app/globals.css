@@ -171,6 +171,19 @@
     from { opacity: 0; transform: translateY(16px) scale(0.98); }
     to { opacity: 1; transform: none; }
   }
+  /* The invitation preview leaves the way it came, a little faster. */
+  --animate-sheet-down: sheet-down 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-drop-out: drop-out 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-fade-out: fade-out 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  @keyframes sheet-down {
+    to { transform: translateY(100%); }
+  }
+  @keyframes drop-out {
+    to { opacity: 0; transform: translateY(16px) scale(0.98); }
+  }
+  @keyframes fade-out {
+    to { opacity: 0; }
+  }
 
   /* A soft light sweep across primary buttons on the landing page. */
   --animate-shimmer: shimmer 3.6s ease-in-out infinite;
@@ -875,6 +888,32 @@ html[data-theme-switching]::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 
+/*
+ * The landing hero's entrance, one wave of about 0.9s: the title leads, the text and buttons follow, and the door
+ * opens the way for the invitations while the rings link behind it. Each part sets its own start and travel
+ * (`--in-delay`, `--in-rise`). CSS, so it plays with the first paint, before the scripts load.
+ */
+.hero-in {
+  animation: hero-in var(--in-time, 0.5s) cubic-bezier(0.22, 1, 0.36, 1) var(--in-delay, 0s) backwards;
+}
+.hero-ring {
+  animation: hero-ring 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+}
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(var(--in-rise, 0px)); }
+}
+@keyframes hero-ring {
+  from { opacity: 0; transform: translateX(var(--in-from)); }
+}
+/* Reduced motion: everything fades in together, nothing moves. (Beats the global rule that stops animations.) */
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .hero-ring {
+    animation: fade-in 0.3s ease !important;
+    animation-duration: 0.3s !important;
+  }
+}
+
 /* The fine gold line set inside the landing page's arched doors, like the frame printed on an invitation. */
 .door-line {
   position: absolute;
@@ -882,6 +921,68 @@ html[data-theme-switching]::view-transition-new(root) {
   border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
   border-radius: inherit;
   pointer-events: none;
+}
+
+/*
+ * The landing page's glass: `.glass-pane` panels over a band of soft green and gold light (`.glass-light`).
+ * `-page` puts the light on the plain page colour and `-end` is the footer's. The light fades out before
+ * a band's edges, so no seam shows where the closing banner meets the footer.
+ */
+.glass-light {
+  --light-green: rgba(96, 156, 84, 0.42);
+  --light-gold: rgba(242, 184, 72, 0.42);
+  background:
+    radial-gradient(38rem 26rem at 8% 42%, var(--light-green), transparent 72%),
+    radial-gradient(38rem 26rem at 94% 46%, var(--light-gold), transparent 72%),
+    var(--color-hero);
+}
+.glass-light-page {
+  background:
+    radial-gradient(44rem 30rem at 6% 42%, var(--light-green), transparent 72%),
+    radial-gradient(44rem 30rem at 96% 62%, var(--light-gold), transparent 72%),
+    var(--color-page);
+}
+.glass-light-end {
+  background:
+    radial-gradient(44rem 22rem at 4% 100%, var(--light-gold), transparent 72%),
+    radial-gradient(48rem 24rem at 92% 100%, var(--light-green), transparent 72%),
+    var(--color-hero);
+}
+.glass-pane {
+  --pane: rgba(255, 255, 255, 0.42);
+  --pane-rim: rgba(255, 255, 255, 0.85);
+  --pane-shade: rgba(26, 63, 34, 0.35);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), transparent 45%, rgba(255, 255, 255, 0.25)) var(--pane);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px var(--pane-rim), 0 0 0 1px color-mix(in srgb, var(--color-band) 10%, transparent), 0 30px 60px -30px var(--pane-shade);
+}
+html[data-theme="dark"] .glass-light {
+  --light-green: rgba(70, 150, 90, 0.38);
+  --light-gold: rgba(190, 130, 25, 0.28);
+}
+html[data-theme="dark"] .glass-pane {
+  --pane: rgba(10, 28, 17, 0.45);
+  --pane-rim: rgba(255, 255, 255, 0.16);
+  --pane-shade: rgba(0, 0, 0, 0.8);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 45%, rgba(255, 255, 255, 0.05)) var(--pane);
+}
+/* For panes with only the soft light behind them: a blur would not show, and its tint would jump in as a fade ends. */
+.glass-pane.glass-pane-flat {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* The navbar slides over the whole page, so it is less clear. */
+.glass-pane.glass-pane-bar {
+  --pane: rgba(255, 255, 255, 0.66);
+}
+html[data-theme="dark"] .glass-pane.glass-pane-bar {
+  --pane: rgba(13, 32, 21, 0.74);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-pane {
+    --pane: var(--color-raised) !important;
+  }
 }
 
 /* Inside Blush Pavilion, the shared guest pieces it uses (invitation text, date,

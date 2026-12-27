@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { EASE, Stagger, StaggerItem } from "@/components/motion/Motion";
+import { EASE } from "@/components/motion/Motion";
 import { ButtonLink } from "@/components/ui/Button";
-import { Logo } from "@/components/ui/Header";
+import { Logo, LogoImage } from "@/components/ui/Header";
+import { useTheme } from "@/components/ui/useTheme";
 import { DisplayControls } from "@/components/ui/DisplayControls";
 import {
   ArrowUpIcon, CloseIcon, FacebookIcon, GridIcon, MailIcon, MenuIcon, PhoneIcon, PinIcon, PlusIcon, SendIcon, UserIcon,
@@ -31,9 +31,16 @@ import { TemplateShowcase } from "./TemplateShowcase";
 export function Landing() {
   const [preview, setPreview] = useState<Template | null>(null);
   const onClick = useAnchorScroll();
+  const { dark } = useTheme();
+  // The status bar takes the colour at the top of the page, in both modes.
+  useEffect(() => {
+    const color = getComputedStyle(document.body).getPropertyValue("--color-hero").trim();
+    if (color) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", color);
+  }, [dark]);
   return (
     <>
-      <div id="top" onClick={onClick} className="bg-page text-body">
+      {/* Quick taps never zoom the page, and a long press on a button doesn't select its label. */}
+      <div id="top" onClick={onClick} className="bg-page text-body [&_:is(a,button)]:touch-manipulation [&_button]:select-none">
         <LandingHeader />
         <main>
           <Hero />
@@ -87,13 +94,8 @@ function LandingHeader() {
   }, [open]);
 
   return (
-    <motion.header
-      initial={{ opacity: 0, y: -12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: EASE }}
-      className="sticky top-0 z-30 mx-auto max-w-[1240px] px-3 pt-3 lg:px-5"
-    >
-      <div className="relative z-10 border border-line bg-raised/97 shadow-[0_18px_40px_-24px_rgba(15,40,21,0.5)] backdrop-blur-md flex min-h-[72px] items-center justify-between gap-3 rounded-[18px] py-1.5 pr-2.5 pl-3 lg:grid lg:grid-cols-[auto_1fr_auto] lg:gap-4 lg:pl-4 xl:gap-6">
+    <header className="sticky top-0 z-30 mx-auto max-w-[1240px] px-3 pt-3 lg:px-5">
+      <div className="relative z-10 glass-pane glass-pane-bar flex min-h-[72px] items-center justify-between gap-3 rounded-[18px] py-1.5 pr-2.5 pl-3 lg:grid lg:grid-cols-[auto_1fr_auto] lg:gap-4 lg:pl-4 xl:gap-6">
         <Logo />
 
         <nav aria-label={c.nav.label} className="hidden items-center justify-self-center lg:flex xl:gap-1">
@@ -113,7 +115,7 @@ function LandingHeader() {
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute inset-x-2.5 bottom-1.5 h-0.5 xl:inset-x-3.5 origin-center rounded-full bg-gold transition-transform duration-300",
+                    "absolute inset-x-2.5 bottom-1.5 h-0.5 xl:inset-x-3.5 origin-center rounded-full bg-gold transition-transform duration-150",
                     on ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                   )}
                 />
@@ -133,8 +135,8 @@ function LandingHeader() {
             aria-hidden={loading || undefined}
             tabIndex={loading ? -1 : undefined}
             className={cn(
-              "group hidden min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-2.5 text-sm font-semibold whitespace-nowrap text-heading no-underline transition-colors hover:bg-sand-light sm:flex xl:px-3",
-              loading && "invisible",
+              "group hidden min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-2.5 text-sm font-semibold whitespace-nowrap text-heading no-underline transition-[color,background-color,opacity] duration-150 hover:bg-sand-light sm:flex xl:px-3",
+              loading && "invisible opacity-0",
             )}
           >
             <account.Icon size={18} strokeWidth={2} />
@@ -153,20 +155,9 @@ function LandingHeader() {
             aria-controls="landing-menu"
             aria-label={open ? t.common.close : c.nav.menu}
             onClick={() => setOpen((v) => !v)}
-            className="flex size-11 cursor-pointer items-center justify-center rounded-xl text-heading transition-colors hover:bg-sand lg:hidden"
+            className="flex size-11 cursor-pointer items-center justify-center rounded-xl text-heading transition-colors hover:bg-sand active:bg-sand lg:hidden"
           >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={open ? "close" : "menu"}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.15 }}
-                className="flex"
-              >
-                {open ? <CloseIcon size={22} /> : <MenuIcon size={22} />}
-              </motion.span>
-            </AnimatePresence>
+            {open ? <CloseIcon size={22} /> : <MenuIcon size={22} />}
           </button>
         </div>
       </div>
@@ -182,7 +173,8 @@ function LandingHeader() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 h-dvh bg-scrim lg:hidden"
+              transition={{ duration: 0.2, ease: EASE }}
+              className="fixed inset-0 h-dvh touch-none bg-scrim lg:hidden"
             />
             <motion.div
               key="panel"
@@ -191,28 +183,28 @@ function LandingHeader() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: EASE }}
-              className="absolute inset-x-3 top-full z-10 mt-2 rounded-[18px] bg-raised px-4 pt-2 pb-5 shadow-lift lg:hidden"
+              className="absolute inset-x-3 top-full z-10 mt-2 max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain rounded-[18px] bg-raised px-4 pt-2 pb-5 shadow-lift lg:hidden"
             >
-              <Stagger as="ul" onMount stagger={0.05} aria-label={c.nav.label} className="flex flex-col">
+              <ul aria-label={c.nav.label} className="flex flex-col">
                 {nav.map(([href, label]) => {
                   const on = active === href.slice(1);
                   return (
-                    <StaggerItem as="li" key={href}>
+                    <li key={href}>
                       <a
                         href={href}
                         onClick={() => setOpen(false)}
                         aria-current={on ? "location" : undefined}
                         className={cn(
-                          "flex min-h-12 items-center justify-between border-b border-line text-[15px] leading-[1.6] font-medium no-underline",
+                          "flex min-h-12 items-center justify-between border-b border-line text-[15px] leading-[1.6] font-medium no-underline transition-colors active:bg-sand",
                           on ? "text-heading" : "text-body",
                         )}
                       >
                         {label}
                       </a>
-                    </StaggerItem>
+                    </li>
                   );
                 })}
-              </Stagger>
+              </ul>
               <div className="mt-4 flex flex-col gap-2.5">
                 <ButtonLink href={start} fullWidth onClick={() => setOpen(false)}>
                   <PlusIcon size={16} strokeWidth={2.4} />
@@ -229,7 +221,7 @@ function LandingHeader() {
           </>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }
 
@@ -269,28 +261,23 @@ function Footer() {
     { href: "", label: "Telegram", Icon: SendIcon },
     { href: "", label: "Facebook", Icon: FacebookIcon },
   ].filter((s) => s.href);
-  const link = "flex min-h-11 items-center text-footer no-underline transition-colors hover:text-gold-light lg:min-h-9";
-  const heading = "mb-2 text-[13px] font-semibold text-gold-light";
+  const link = "flex min-h-11 items-center text-body no-underline transition-colors hover:text-gold-deep active:text-gold-deep lg:min-h-9";
+  const heading = "mb-2 text-[13px] font-semibold text-gold-deep";
 
   return (
-    <footer className="bg-band text-sm text-footer">
-      <div className="mx-auto max-w-[1240px] px-5 pb-6">
-        <div className="border-t border-gold-light/30 pt-10 lg:pt-14">
+    <footer className="glass-light glass-light-end text-sm text-body">
+      <div className="mx-auto max-w-[1240px] px-3 pb-3 lg:px-5 lg:pb-6">
+        <div className="glass-pane glass-pane-flat rounded-[28px] px-5 pt-8 pb-3 lg:px-12 lg:pt-12 lg:pb-5">
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr] lg:gap-10">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-1">
-            <Image
-              src="/brand/logo-horizontal-green-on-dark.svg"
-              alt="ចងដៃ Chongdai"
-              width={384}
-              height={136}
-              unoptimized
-              className="-ml-1.5 h-auto w-[180px] lg:w-[210px]"
-            />
+            <div role="img" aria-label="ចងដៃ Chongdai">
+              <LogoImage className="-ml-1.5 h-auto w-[180px] lg:w-[210px]" />
+            </div>
             <p className="mt-2 max-w-[300px]">{c.hero.badge}</p>
             {socials.length > 0 && (
             <>
-            <p className="mt-5 mb-2.5 text-xs font-semibold text-gold">{c.footer.follow}</p>
+            <p className="mt-5 mb-2.5 text-xs font-semibold text-gold-deep">{c.footer.follow}</p>
             <div className="flex gap-2.5">
               {socials.map(({ href, label, Icon }) => (
                 <a
@@ -298,7 +285,7 @@ function Footer() {
                   href={href}
                   aria-label={label}
                   title={label}
-                  className="flex size-11 items-center justify-center rounded-full bg-footer/5 text-footer ring-1 ring-white/10 transition-colors hover:bg-gold hover:text-wine"
+                  className="flex size-11 items-center justify-center rounded-full bg-raised text-heading ring-1 ring-line-strong transition-colors hover:bg-gold hover:text-wine"
                 >
                   <Icon size={18} />
                 </a>
@@ -335,7 +322,7 @@ function Footer() {
               {!isPlaceholder(COMPANY.email) && (
                 <li>
                   <a href={`mailto:${COMPANY.email}`} lang="en" className={cn(link, "gap-2.5")}>
-                    <MailIcon size={16} className="shrink-0 text-gold" />
+                    <MailIcon size={16} className="shrink-0 text-gold-ink" />
                     {COMPANY.email}
                   </a>
                 </li>
@@ -343,13 +330,13 @@ function Footer() {
               {!isPlaceholder(COMPANY.phone) && (
                 <li>
                   <a href={`tel:${COMPANY.phone}`} lang="en" className={cn(link, "gap-2.5")}>
-                    <PhoneIcon size={16} className="shrink-0 text-gold" />
+                    <PhoneIcon size={16} className="shrink-0 text-gold-ink" />
                     {COMPANY.phone}
                   </a>
                 </li>
               )}
               <li className="flex min-h-11 items-center gap-2.5 lg:min-h-9">
-                <PinIcon size={16} className="shrink-0 text-gold" />
+                <PinIcon size={16} className="shrink-0 text-gold-ink" />
                 {lang === "km" ? COMPANY.cityKm : COMPANY.cityEn}
               </li>
             </ul>
@@ -357,11 +344,11 @@ function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-8 flex flex-col gap-3 border-t border-white/20 pt-4 text-[13px] text-footer lg:mt-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-heading/15 pt-4 text-[13px] text-ink-soft lg:mt-8 lg:flex-row lg:items-center lg:justify-between">
           <div lang="en">© 2026 Chongdai{isPlaceholder(COMPANY.name) ? "" : ` · ${COMPANY.name}`}</div>
           <div className="flex items-center justify-between gap-5">
             <span>{c.footer.made}</span>
-            <a href="#top" className="flex min-h-11 items-center gap-1.5 font-semibold text-gold-light no-underline transition-colors hover:text-gold">
+            <a href="#top" className="flex min-h-11 items-center gap-1.5 font-semibold text-gold-deep no-underline transition-colors hover:text-heading">
               {c.footer.top}
               <ArrowUpIcon size={14} />
             </a>

@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
-import { Reveal } from "@/components/motion/Motion";
 import { ChevronRightIcon } from "@/components/ui/Icons";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { templates, type Template } from "@/lib/mock-data";
@@ -24,6 +23,12 @@ export function TemplateShowcase({ onPreview }: { onPreview: (template: Template
   const plan = usePlanPrices();
   const reduce = useReducedMotion();
   const track = useRef<HTMLUListElement>(null);
+  const goal = useRef({ left: 0, at: -Infinity });
+
+  // Swiping or wheeling the row takes over from the arrows.
+  const forget = () => {
+    goal.current.at = -Infinity;
+  };
 
   // One card at a time on phones, two on wider screens.
   const slide = (dir: 1 | -1) => {
@@ -31,15 +36,21 @@ export function TemplateShowcase({ onPreview }: { onPreview: (template: Template
     const card = el?.querySelector("li");
     if (!el || !card) return;
     const step = card.offsetWidth + (parseFloat(getComputedStyle(el).columnGap) || 0);
-    el.scrollBy({ left: dir * step * (el.clientWidth > step * 3 ? 2 : 1), behavior: reduce ? "auto" : "smooth" });
+    const by = dir * step * (el.clientWidth > step * 3 ? 2 : 1);
+    // A quick second press continues from where the first one is heading, not from halfway there.
+    const now = performance.now();
+    const from = now - goal.current.at < 1500 ? goal.current.left : el.scrollLeft;
+    const left = Math.max(0, Math.min(from + by, el.scrollWidth - el.clientWidth));
+    goal.current = { left, at: now };
+    el.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
   };
 
   const arrow =
-    "flex size-[52px] cursor-pointer items-center justify-center rounded-card border border-line-strong bg-raised text-heading transition-colors hover:bg-sand-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
+    "flex size-[52px] cursor-pointer items-center justify-center rounded-card border border-line-strong bg-raised text-heading transition-[color,background-color,scale] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-sand-light active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
   return (
     <section id="templates" className="scroll-mt-6 lg:scroll-mt-0 pt-20 lg:pt-[140px]">
-      <Reveal>
+      <div>
         <div className="mx-auto mb-8 flex max-w-[1240px] flex-col gap-6 px-5 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[700px]">
             <LandingHeading className="text-heading">{c.heading}</LandingHeading>
@@ -55,7 +66,7 @@ export function TemplateShowcase({ onPreview }: { onPreview: (template: Template
           </div>
         </div>
 
-        <ul ref={track} className="flex snap-x snap-proximity scroll-px-[max(20px,calc(50vw-600px))] gap-5 overflow-x-auto px-[max(20px,calc(50vw-600px))] py-1 scrollbar-none lg:gap-8">
+        <ul ref={track} onPointerDown={forget} onWheel={forget} className="flex snap-x snap-proximity scroll-px-[max(20px,calc(50vw-600px))] gap-5 overflow-x-auto overscroll-x-contain px-[max(20px,calc(50vw-600px))] py-1 scrollbar-none lg:gap-8">
           {shown.map((tpl) => {
             const price = plan.priceOf(tpl.tier, lang);
             const name = lang === "km" ? tpl.nameKm : tpl.nameEn;
@@ -66,21 +77,21 @@ export function TemplateShowcase({ onPreview }: { onPreview: (template: Template
                   type="button"
                   onClick={() => onPreview(tpl)}
                   aria-label={`${c.preview}: ${name} · ${t.tier[tpl.tier]} · ${price.both}`}
-                  className="group w-full cursor-pointer rounded-card text-left focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                  className="group w-full cursor-pointer rounded-card text-left transition-[scale] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:active:scale-[0.98] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-gold"
                 >
-                  <OpeningThumb template={tpl} size="lg" sizes="264px" className="aspect-[13/24] shadow-card transition-shadow group-hover:shadow-lift" />
+                  <OpeningThumb template={tpl} size="lg" sizes="264px" className="aspect-[13/24] shadow-card" />
                   <span className="mt-5 block truncate text-lg leading-[1.7] font-semibold text-heading">{name}</span>
                   <span className="block text-sm leading-[1.7] text-muted">{t.tier[tpl.tier]} · {price.usd} · {price.riel}</span>
-                  <span className="mt-1.5 flex items-center gap-1 text-[15px] leading-[1.7] font-semibold text-heading group-hover:underline">
+                  <span className="mt-1.5 flex items-center gap-1 text-[15px] leading-[1.7] font-semibold text-heading transition-colors group-hover:text-gold-deep">
                     {c.preview}
-                    <ChevronRightIcon size={15} />
+                    <ChevronRightIcon size={15} className="transition-[translate] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:translate-x-0.5" />
                   </span>
                 </button>
               </li>
             );
           })}
         </ul>
-      </Reveal>
+      </div>
     </section>
   );
 }

@@ -41,7 +41,7 @@ function Label({ km, en }: { km: string; en: string }) {
 }
 
 const button =
-  "flex min-h-14 cursor-pointer items-center justify-center gap-3 rounded-card px-6 py-2 no-underline transition-colors " +
+  "flex min-h-14 cursor-pointer items-center justify-center gap-3 rounded-card px-6 py-2 no-underline transition-[color,background-color,scale] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
 /**
