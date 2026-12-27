@@ -1,25 +1,42 @@
-﻿"use client";
+"use client";
 /* eslint-disable @next/next/no-img-element -- guest photos use signed URLs */
 
-import { createContext, useContext, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronRightIcon, CloseIcon } from "@/components/ui/Icons";
 import { useLanguage } from "@/lib/i18n";
 import { toKhmerNumerals } from "@/lib/khmer";
+import { AdLotus } from "./art";
 
 const OpenPhoto = createContext<(index: number) => void>(() => {});
 type Photo = { src: string; alt: string };
 
-export function PortraitPreview({ index = 0, src, alt, priority, imageClass = "ring-[#eac589]" }: Photo & {
-  index?: number; priority?: boolean; imageClass?: string;
-}) {
+/**
+ * A photograph in its stone window; a tap shows it on the full screen. The window takes the
+ * photograph's own shape, so nothing of it is ever cut away. Without `src` its turn has not come yet.
+ */
+export function Print({ index = 0, src, alt, priority, children }: { index?: number; src?: string; alt: string; priority?: boolean; children?: ReactNode }) {
   const open = useContext(OpenPhoto);
   const { lang } = useLanguage();
+  const [shape, setShape] = useState<number | null>(null);
+  const [failed, setFailed] = useState(false);
+  const measure = (img: HTMLImageElement | null) => {
+    if (!img?.naturalWidth) {
+      if (priority && img?.complete) setFailed(true);
+      return;
+    }
+    const r = Math.min(3.6, Math.max(0.5, img.naturalWidth / img.naturalHeight));
+    setShape((was) => (was === r ? was : r));
+  };
   return (
-    <button type="button" aria-haspopup="dialog" aria-label={lang === "km" ? "មើលរូបភាពធំ" : "View full photo"}
-      className="block max-w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[#ffe4a8]"
-      onClick={() => open(index)}>
-      <img src={src} alt={alt} loading={priority ? "eager" : "lazy"} className={`block h-auto w-auto max-w-full object-contain ring-1 ${imageClass}`} />
-    </button>
+    <figure className="ad-window" style={shape ? ({ "--r": shape.toFixed(4) } as CSSProperties) : undefined}>
+      <span aria-hidden className="ad-recess" />
+      <button type="button" aria-haspopup="dialog" aria-label={lang === "km" ? `មើលរូបភាពទី${toKhmerNumerals(index + 1)} ពេញអេក្រង់` : `View photo ${index + 1} full screen`} className="ad-print" onClick={() => open(index)}>
+        {/* The photograph may have come before React did, and then never says so again. */}
+        {failed && <AdLotus className="ad-print-none" />}
+        {src && !failed && <img ref={measure} src={src} alt={alt} loading={priority ? "eager" : "lazy"} decoding="async" onLoad={(e) => measure(e.currentTarget)} onError={() => setFailed(true)} />}
+      </button>
+      {children}
+    </figure>
   );
 }
 

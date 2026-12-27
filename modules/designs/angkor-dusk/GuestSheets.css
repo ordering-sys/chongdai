@@ -1,24 +1,36 @@
 /* The guest dialogs are siblings of Angkor Dusk's main invitation. */
-main:has(.ad-night) ~ dialog {
+main:has(.ad-page) ~ dialog {
   &::backdrop { background: rgb(17 8 28 / 76%); }
   & > div {
-    background: var(--chrome-bg);
+    background: radial-gradient(120% 50% at 50% 100%, rgb(150 76 92 / 42%), transparent 70%), linear-gradient(#241740, #2b1a45 45%, #34203f);
     border-color: #bd925c;
     box-shadow: inset 0 1px 0 #ffdfaa30;
     --sheet-scroll: #bd925c;
   }
+  /* The letter's own sunset over Angkor Wat, with the doors' bronze lotus beside the title. */
+  & div:has(> h2) {
+    padding: .5rem .5rem .5rem .8rem;
+    border: 1px solid #d9b866;
+    border-radius: 12px;
+    background: linear-gradient(rgb(30 18 54 / 62%), rgb(30 18 54 / 78%)), url("/templates/angkor-dusk/angkor-wat-640.webp") 50% 43% / cover #241740;
+    color: #ffe3a9;
+    text-shadow: 0 1px 6px #180d24;
+  }
+  & div:has(> h2) button { color: #ffe3a9; }
   & h2 {
-    color: #ffe0aa;
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    color: #ffe3a9;
     text-wrap: balance;
   }
   & h2:lang(en) { font-style: italic; }
   & h2::before {
     content: "";
-    display: block;
-    margin: 0 auto .3rem;
-    width: 2.75rem;
-    height: 1.875rem;
-    background: url("/templates/angkor-dusk/pond-flower.webp") center / contain no-repeat;
+    flex: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    background: url("/templates/angkor-dusk/clasp.webp") center / contain no-repeat;
   }
   & input, & textarea {
     background: #1c1126;
@@ -45,7 +57,7 @@ main:has(.ad-night) ~ dialog {
   & button:focus-visible { outline: 2px solid #ffe3b0; outline-offset: 2px; }
 
   @media (max-height: 640px) {
-    & h2::before { display: none; }
+    & h2::before { width: 1.8rem; height: 1.8rem; }
     & form { gap: .5rem; }
     & form textarea { min-height: 3.5rem; height: 3.5rem; }
     & div:has(> div > .ad-gift-frame) { gap: .25rem; }
@@ -53,3 +65,8 @@ main:has(.ad-night) ~ dialog {
     & .ad-gift-frame ~ div { padding-block: .5rem; }
   }
 }
+
+.ad-gift-frame { --s: 21px; position: absolute; inset: -1px; pointer-events: none; }
+/* No shadow on the code's white margin. */
+.ad-gift-frame .ad-stone { filter: none; }
+main:has(.ad-page) ~ dialog div:has(> .ad-gift-frame) { margin-block: 2.1rem 1.8rem; }

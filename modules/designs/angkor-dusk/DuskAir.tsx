@@ -1,44 +1,19 @@
-import "./DuskAir.css";
+import type { CSSProperties } from "react";
+import { cn } from "@/lib/cn";
+import "./scene.css";
 
-// Fixed positions keep the lettering and latch clear on narrow screens.
-const lights = [
-  [16, 24], [79, 19], [87, 34], [12, 42], [82, 53],
-  [18, 60], [91, 71], [12, 78], [34, 84], [72, 81],
+// Across, down, size and way of flying. Fixed, so that the server and the browser agree. Most keep to the water and the sides, clear of words and faces.
+const LIGHTS = [
+  [14, 72, 1, 0], [84, 66, 0.8, 1], [31, 84, 0.7, 2], [70, 80, 1.1, 0], [8, 48, 0.7, 1], [93, 44, 0.9, 2], [47, 73, 0.6, 1], [58, 90, 0.9, 2],
+  [20, 58, 0.6, 2], [78, 54, 0.65, 0], [6, 88, 1.15, 1], [95, 82, 0.75, 0], [38, 64, 0.5, 0], [64, 62, 0.5, 2], [10, 27, 0.55, 0], [90, 24, 0.6, 1],
 ];
 
-// Horizontal position, width, descent time, phase and flutter period.
-const petals = [
-  [8, 17, 21, -5, 5.7],
-  [88, 14, 24, -10, 7.4],
-  [5, 12, 26, -20, 6.3],
-  [92, 19, 23, -16, 8.1],
-] as const;
-
-export function DuskAir({ opening = false }: { opening?: boolean }) {
+/** Fireflies over the moat. Each wanders its own way and glows in its own time (`.ad-air` in ./scene.css). */
+export function DuskAir({ className }: { className?: string }) {
   return (
-    <span aria-hidden className="ad-air pointer-events-none absolute inset-0 overflow-hidden" data-opening={opening}>
-      {lights.map(([x, y], i) => (
-        <span key={x} className="ad-firefly" style={{
-          left: x+"%", top: y+"%", width: 2 + i % 3 * .6,
-          animationDuration: (11 + i * 1.3)+"s, "+(4.5 + i * .38)+"s",
-          animationDelay: (-i * 3.7)+"s",
-          animationDirection: i % 2 ? "alternate-reverse, normal" : "alternate, normal",
-        }} />
-      ))}
-      {petals.map(([x, width, duration, phase, flutter], i) => (
-        <span key={x} className="ad-petal-path" style={{
-          left: x+"%", width, animationDuration: duration+"s", animationDelay: phase+"s",
-          scale: i % 2 ? "-1 1" : "1",
-        }}>
-          <svg viewBox="0 0 24 32" style={{ animationDuration: flutter+"s", animationDelay: phase+"s" }}>
-            <path d="M4 30C7 24-2 18 4 10Q8 4 20 1C17 9 26 17 16 24Q11 28 4 30Z" fill="#df7192"/>
-            <path d="M4 30C8 22 0 17 5 10Q10 4 20 1C14 9 21 17 4 30" fill="#f8aaba"/>
-            <path d="M4 30Q10 16 19 3C15 13 22 19 4 30" fill="#ffdbd4"/>
-            <path d="M4 30C9 26 18 25 20 17Q18 25 4 30" fill="#ad456a"/>
-            <path d="M6 26Q11 16 10 10M6 26Q7 17 6 15M8 26Q16 21 17 15" stroke="#fff0dd" strokeWidth=".65" fill="none" opacity=".65"/>
-            <path d="M4 30C10 23 14 25 19 19Q15 26 4 30" fill="#fff4dc"/>
-          </svg>
-        </span>
+    <span aria-hidden className={cn("ad-air", className)}>
+      {LIGHTS.map(([x, y, size, way], i) => (
+        <i key={i} style={{ left: `${x}%`, top: `${y}%`, "--z": size, animationName: `ad-fly-${way}, ad-blink`, animationDuration: `${(9 + (i % 5) * 1.9).toFixed(1)}s, ${(3.1 + (i % 7) * 0.55).toFixed(2)}s`, animationDelay: `${(-i * 2.3).toFixed(1)}s, ${(-i * 1.13).toFixed(2)}s` } as CSSProperties} />
       ))}
     </span>
   );

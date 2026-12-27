@@ -3,49 +3,32 @@ import Image from "next/image";
 import { cn } from "@/lib/cn";
 import { samplePhotos } from "@/lib/mock-data";
 import type { ThumbSpec } from "../types";
-import { AdLotus, AngkorPhoto, DUSK, DUSK_DUST } from "./art";
-
-/** The cover's sunset, held still: a card shows the design, it shouldn't move. */
-const SKY = "linear-gradient(180deg, #1C1230 0%, #2E2150 35%, #4A3A78 60%, #6E5A9C 100%)";
-const ARCH = "polygon(0 100%, 0 40%, 6% 24%, 20% 10%, 50% 0, 80% 10%, 94% 24%, 100% 40%, 100% 100%)";
+import { AdLotus, DUSK, Stone } from "./art";
 
 /**
- * Angkor Dusk's card: a small copy of its cover. A lotus, the event heading and
- * the names over the sunset, the couple in the temple-window arch (on a card tall
- * enough), the date, and the photograph of Angkor Wat at dusk along the bottom.
+ * Angkor Dusk's card, held still: the temple at sunset, the couple in the stone window (on a card
+ * tall enough) and one pink lotus in the moat.
  */
 function AngkorThumb({ text, size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
   const sm = size === "sm";
   return (
-    <div aria-hidden className={cn("relative overflow-hidden rounded-lg [container-type:size]", className)} style={{ background: SKY, color: DUSK.ivory, ...style }}>
-      <span className="absolute inset-x-0 top-0 h-1/2 opacity-80" style={DUSK_DUST} />
-      <span className={cn("absolute rounded-md border border-gold/70", sm ? "inset-1" : "inset-2")} />
-
-      <div className="relative flex h-full flex-col items-center justify-start gap-[1.2cqh] px-[8cqw] pt-[8cqh] text-center">
-        {!sm && <AdLotus className="w-[22%] max-w-[64px]" />}
-        <div lang={text.lang} className={cn("font-moul leading-[1.9]", sm ? "text-[8px]" : "text-[clamp(8px,5.2cqw,14px)]")} style={{ color: DUSK.goldLight }}>
-          {text.heading}
-        </div>
-        <div lang={text.lang} className={text.lang === "km" ? "font-moul text-[clamp(10px,6cqw,18px)] leading-[1.8]" : cn("font-serif leading-tight", sm ? "text-sm" : "text-[clamp(13px,9cqw,26px)]")}>
+    <div aria-hidden className={cn("relative overflow-hidden rounded-lg [container-type:size]", className)} style={{ background: DUSK.night, color: DUSK.ivory, ...style }}>
+      <Image src="/templates/angkor-dusk/angkor-wat-640.webp" alt="" fill sizes="(max-width: 640px) 50vw, 300px" className={cn("object-cover", sm ? "object-[50%_44%]" : "object-[50%_20%]")} />
+      <span className="absolute inset-0" style={{ background: "linear-gradient(rgba(24,15,46,.82), rgba(30,20,60,.35) 34%, transparent 50%, rgba(24,15,46,.35))" }} />
+      <div className="relative flex h-full flex-col items-center px-[7cqw] pt-[6cqh] text-center">
+        <div lang={text.lang} className={cn("font-moul leading-[1.9]", sm ? "text-[7px]" : "text-[clamp(8px,5.2cqw,14px)]")} style={{ color: DUSK.goldLight }}>{text.heading}</div>
+        <div lang={text.lang} className={text.lang === "km" ? cn("font-moul leading-[1.8]", sm ? "text-[8px]" : "text-[clamp(10px,6cqw,18px)]") : cn("font-serif leading-tight", sm ? "text-[11px]" : "text-[clamp(13px,9cqw,26px)]")}>
           {text.groom} <span className="italic" style={{ color: DUSK.goldLight }}>&amp;</span> {text.bride}
         </div>
+        {!sm && <div lang={text.lang} className="text-[clamp(8px,4.6cqw,12px)] leading-[1.7]" style={{ color: DUSK.goldLight }}>{text.date}</div>}
         {!sm && (
-          <>
-            {/* The couple in the arch: tall cards only. */}
-            <div className="relative mt-[2cqh] hidden w-[32%] [@container(min-height:250px)]:block">
-              <div className="relative aspect-[100/130] bg-gold p-[1.5px]" style={{ clipPath: ARCH }}>
-                <div className="relative size-full" style={{ clipPath: ARCH }}>
-                  <Image src={samplePhotos[0].url} alt="" fill sizes="140px" className="object-cover" />
-                </div>
-              </div>
-            </div>
-            <div lang={text.lang} className="text-[clamp(8px,4.6cqw,12px)] leading-[1.7]" style={{ color: DUSK.goldLight }}>
-              {text.date}
-            </div>
-          </>
+          <div className="relative mt-auto mb-[11cqh] hidden aspect-[1.05] w-[50%] [--s:clamp(8px,5cqw,17px)] [@container(min-height:210px)]:block">
+            <Image src={samplePhotos[0].url} alt="" fill sizes="160px" className="object-cover" />
+            <Stone light={false} />
+          </div>
         )}
       </div>
-      <AngkorPhoto fade="top" sizes="240px" className="absolute inset-x-0 bottom-0 h-[42%] w-full object-[50%_40%]" />
+      <AdLotus className={cn("absolute", sm ? "bottom-[5%] left-1/2 w-[46%] -translate-x-1/2" : "bottom-[4%] left-[8%] w-[31%]")} />
     </div>
   );
 }

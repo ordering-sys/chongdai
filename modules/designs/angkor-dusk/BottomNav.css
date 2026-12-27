@@ -45,8 +45,9 @@
   }
   .ad-nav :is(a, button):hover > svg { transform: translateY(-2px); }
   .ad-nav :is(a, button):active > svg { transform: scale(.9); }
-  .ad-nav-marker img {
-    transform-origin: center bottom;
-    animation: ad-flower-nod 7s ease-in-out infinite;
-  }
+}
+
+/* On a wide window the bar floats over the scene. */
+@media (min-width: 700px) {
+  .ad-nav { margin-bottom: 14px; padding-inline: 14px; border: 1px solid #e6be827a; border-radius: 20px; }
 }

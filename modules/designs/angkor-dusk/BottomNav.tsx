@@ -1,17 +1,17 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
-import { ClockIcon, GiftIcon, HeartIcon, ImageIcon, MailIcon, PinIcon } from "@/components/ui/Icons";
 import type { GuestBarProps } from "../types";
 import { AdLotus } from "./art";
+import { BudIcon, GiftBoxIcon, LampIcon, LetterIcon, PinIcon, WindowIcon } from "./icons";
 import "./BottomNav.css";
 
 const sections = [
-  { id: "invitation", km: "ទំព័រដើម", en: "Home", Icon: HeartIcon },
-  { id: "ad-schedule", km: "កម្មវិធី", en: "Schedule", Icon: ClockIcon },
-  { id: "ad-gallery", km: "រូបភាព", en: "Photos", Icon: ImageIcon },
+  { id: "invitation", km: "ទំព័រដើម", en: "Home", Icon: BudIcon },
+  { id: "ad-schedule", km: "កម្មវិធី", en: "Schedule", Icon: LampIcon },
+  { id: "ad-gallery", km: "រូបភាព", en: "Photos", Icon: WindowIcon },
   { id: "ad-venue", km: "ទីតាំង", en: "Venue", Icon: PinIcon },
 ];
 
@@ -56,15 +56,15 @@ export function DuskBottomNav({ onRsvp, onGift }: GuestBarProps) {
               <AdLotus className="w-8" />
             </motion.span>
           )}
-          <Icon size={19} />
+          <Icon size={20} />
           <span lang="km">{km}</span><span lang="en">{en}</span>
         </a>
       ))}
       {onGift && <button type="button" className={item} onClick={onGift}>
-        <GiftIcon size={19} /><span lang="km">ចំណងដៃ</span><span lang="en">Gift</span>
+        <GiftBoxIcon size={20} /><span lang="km">ចំណងដៃ</span><span lang="en">Gift</span>
       </button>}
       <button type="button" className={`${item} text-[#ffd9a5]`} onClick={onRsvp}>
-        <MailIcon size={19} /><span lang="km">ឆ្លើយតប</span><span lang="en">RSVP</span>
+        <LetterIcon size={20} /><span lang="km">ឆ្លើយតប</span><span lang="en">RSVP</span>
       </button>
     </nav>
   );

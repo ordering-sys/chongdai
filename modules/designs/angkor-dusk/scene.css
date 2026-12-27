@@ -1,0 +1,295 @@
+/*
+ * Angkor Dusk's scenes. One photograph of Angkor Wat stays behind the whole page (`.ad-sky`): the
+ * cover plays in front of it, an evening veil lies over it while the guest reads, and the end
+ * uncovers it again and lets its last light go. So dusk falls once, and scrolling back up brings
+ * the day back the same way.
+ *
+ * Everything that moves with the page is a CSS animation on the scroll itself
+ * (`animation-timeline`): it runs off the main thread, holds wherever the guest stops and retraces
+ * itself on the way back. Without that, with "reduce motion", or on a phone held sideways, every
+ * part stands finished in the normal flow: open lotuses, all photographs one under the other.
+ *
+ * `--ph` is one screen (the phone's, or a preview's scroller, divided back by its zoom), `--full`
+ * how wide a scene may be, `--tall` what a phone's screen gains when the browser's bar folds away.
+ */
+.ad-page, .ad-leaf { --wat: image-set(url("/templates/angkor-dusk/angkor-wat-1200.webp") 1x, url("/templates/angkor-dusk/angkor-wat-1800.webp") 2.5x); --shade: linear-gradient(rgb(22 14 44 / 78%), rgb(30 20 60 / 42%) 24%, transparent 40%); }
+.ad-page { container-type: inline-size; --full: calc(100cqw / var(--sn-zoom, 1)); --ph: calc(100cqh / var(--sn-zoom, 1)); --tall: 0px; --bar: 4.6rem; --passage: url("/templates/angkor-dusk/passage-tall.webp"); --eye: 53.4%; position: relative; isolation: isolate; width: var(--full); margin-left: calc(50% - var(--full) / 2); overflow: clip; text-align: center; background: #1e1430; color: #f6eedd; }
+body:has([data-guest-controls="angkor-dusk"]) .ad-page { --full: 100vw; --tall: calc(100lvh - 100svh); }
+@media (min-width: 700px), (min-width: 481px) and (orientation: landscape) {
+  body:has([data-guest-controls="angkor-dusk"]) :is(.ad-page, .ad-leaf) { --wat: url("/templates/angkor-dusk/angkor-wat-wide-1600.webp"); }
+  body:has([data-guest-controls="angkor-dusk"]) .ad-page { --passage: url("/templates/angkor-dusk/passage-wide.webp"); }
+}
+@media (min-width: 1360px) { body:has([data-guest-controls="angkor-dusk"]) :is(.ad-page, .ad-leaf) { --wat: url("/templates/angkor-dusk/angkor-wat-wide-2560.webp"); } }
+html:has(.ad-page [data-ad-guest]) { overflow-x: clip; }
+html:has(.ad-photo-dialog[open]) { overflow: hidden; }
+
+/* --- Angkor Wat --- */
+.ad-wat, .ad-wat > i { position: absolute; inset: 0; display: block; }
+.ad-wat { overflow: clip; background: #1e1430; }
+.ad-wat > i { background: var(--shade), var(--wat) 50% 50% / cover no-repeat; }
+.ad-sky { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.ad-sky > span { position: sticky; top: 0; display: block; height: calc(var(--ph) + var(--tall)); overflow: clip; }
+
+/* --- Sandstone. `--s`: breadth of its sides. The sill and the lintel keep the doorway's own proportions. --- */
+.ad-stone, .ad-stone-light { position: absolute; inset: calc(var(--s) * -1.21) calc(var(--s) * -1) calc(var(--s) * -0.68); pointer-events: none; border: solid transparent; border-width: calc(var(--s) * 1.21) var(--s) calc(var(--s) * 0.68); }
+.ad-stone { border-image: url("/templates/angkor-dusk/stone-frame.webp") 160 132 90 / 1 round; filter: drop-shadow(0 10px 12px rgb(10 4 16 / 55%)); }
+.ad-stone-light { overflow: hidden; border: 0; padding: calc(var(--s) * 1.21) var(--s) calc(var(--s) * 0.68); mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; mix-blend-mode: soft-light; }
+.ad-stone-light > i { position: absolute; inset: 0; opacity: 0; background: linear-gradient(105deg, transparent 32%, #ffd28a 46%, #fff3cf 50%, #ffd28a 54%, transparent 68%); }
+.ad-window { --r: 0.8; position: relative; width: min(var(--mw), var(--mh) * var(--r)); margin: calc(var(--s) * 1.21) auto calc(var(--s) * 0.68); }
+/* The recess: a warm inner rim, and the stone's shadow just outside the photograph. */
+.ad-window > .ad-recess { position: absolute; inset: -3px; background: #1c100c; box-shadow: 0 0 0 1px #e9bd7a, 0 0 0 3px #3a2416; }
+.ad-print { position: relative; display: block; width: 100%; aspect-ratio: var(--r); cursor: zoom-in; background: #2a1c26; }
+.ad-print:focus-visible { outline: 3px solid #ffe4a8; outline-offset: 3px; z-index: 3; }
+.ad-print > .ad-print-none { position: absolute; inset: 0; width: 34%; height: auto; margin: auto; object-fit: contain; opacity: .8; }
+.ad-print > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ad-no-photo { display: grid; width: 100%; aspect-ratio: 0.95; place-content: center; padding: 14px; background: #3b2a4a; color: #f0d89a; position: relative; overflow-wrap: anywhere; text-wrap: balance; }
+.ad-sill-lotus { position: absolute; bottom: calc(var(--s) * -0.95); left: 50%; width: calc(var(--s) * 2.2); translate: -50% 0; filter: drop-shadow(0 3px 3px rgb(20 6 16 / 60%)); }
+
+/* --- A lotus. The three photographs share one joint, at the middle of the plant. --- */
+.ad-lily { position: relative; display: block; aspect-ratio: 1 / 0.94; }
+.ad-lily-plant { position: absolute; inset: 0; }
+.ad-lily-plant > img { position: absolute; height: auto; }
+.ad-lily-stem, .ad-lily-bud { top: 13.3%; left: 39.8%; width: 30%; }
+.ad-lily-stem { clip-path: inset(62.5% 0 0); filter: brightness(.8); }
+.ad-lily-bud { clip-path: inset(0 0 35%); }
+.ad-lily[data-film] > .ad-lily-plant > .ad-lily-bud { opacity: 0; }
+.ad-lily-half { top: 9.6%; left: 18%; width: 56%; opacity: 0; transform-origin: 57% 86%; }
+.ad-lily-full { top: 3.2%; left: 2.5%; width: 100%; transform-origin: 47.5% 63%; }
+.ad-lily-leaf { position: absolute; bottom: 0; left: -7%; width: 114%; height: 30%; filter: drop-shadow(0 5px 5px rgb(8 3 14 / 55%)); }
+.ad-lily-ring { position: absolute; bottom: -5%; left: -22%; width: 144%; height: 32%; border-radius: 50%; background: radial-gradient(closest-side, transparent 72%, rgb(255 206 160 / 34%) 78%, transparent 84%, transparent 91%, rgb(255 206 160 / 20%) 95%, transparent); }
+.ad-bloom { position: relative; display: block; aspect-ratio: 640 / 475; }
+.ad-bloom > img { position: absolute; }
+.ad-bloom > .ad-bloom-half { bottom: 14%; left: 20%; width: 58%; height: auto; opacity: 0; }
+.ad-bloom > .ad-bloom-full { inset: 0; width: 100%; height: 100%; transform-origin: 48% 70%; }
+
+/* --- The cover: from the moat to the window. --- */
+.ad-hero { position: relative; z-index: 1; }
+.ad-hero-stage { position: relative; display: flex; min-height: calc(var(--ph) + var(--tall)); flex-direction: column; align-items: center; padding-bottom: calc(var(--bar) + var(--tall)); overflow: clip; }
+.ad-hero-window { --s: clamp(20px, 5.6cqw, 40px); --mw: min(66cqw, 640px); --mh: calc(var(--ph) * 0.35); position: relative; width: 100%; margin-top: auto; padding: 18px 0 12px; overflow: clip; }
+.ad-hero-rise { display: flow-root; }
+.ad-hero-cool { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: linear-gradient(rgb(28 18 58 / 62%), rgb(30 18 54 / 40%) 60%, #1e1430f2); }
+.ad-hero .ad-lily { position: absolute; bottom: calc(var(--bar) + var(--tall) + 4px); }
+.ad-hero .ad-near { left: max(-3%, calc(50% - 720px)); width: clamp(92px, 27cqw, 250px); }
+.ad-hero .ad-far { right: max(1%, calc(50% - 600px)); bottom: calc(var(--bar) + var(--tall) + 26px); width: clamp(66px, 18cqw, 168px); filter: brightness(.9); }
+.ad-ripple { position: absolute; bottom: calc(var(--bar) + var(--tall) + 2px); left: 0; width: 46%; height: 12px; opacity: 0; background: radial-gradient(closest-side, rgb(255 214 170 / 65%), transparent); pointer-events: none; }
+.ad-hero-hint { position: absolute; inset-inline: 0; bottom: calc(var(--bar) + var(--tall) + 14px); display: none; font-size: 13px; line-height: 1.8; color: #ffe9b8; text-shadow: 0 1px 5px #130720; }
+.ad-names { margin-block: .3rem; font-size: clamp(28px, calc(var(--ph) * .05), 56px); line-height: 1.25; color: #ffe3a9; text-shadow: 0 2px 8px #180d2c; text-wrap: balance; overflow-wrap: anywhere; }
+.ad-names[lang="km"] { font-size: clamp(18px, min(5.4cqw, var(--ph) * .036), 38px); line-height: 1.85; }
+.ad-names span { color: #efbb78; }
+.ad-when { font-size: 15px; line-height: 1.8; color: #fff4dc; text-shadow: 0 1px 5px #130720, 0 0 12px #130720; overflow-wrap: anywhere; }
+.ad-when .block { font-size: 14px; }
+
+/* --- Evening, while the guest reads. It comes up over the photograph with the letter and is gone again at the end. --- */
+.ad-evening { position: relative; padding-bottom: 12vh; }
+.ad-evening::before { content: ""; position: absolute; inset: calc(var(--ph) * -0.42) 0 calc(var(--ph) * -0.16); z-index: -1; background: linear-gradient(rgb(38 24 56 / 0%), rgb(48 32 66 / 90%) calc(var(--ph) * 0.42), rgb(38 25 58 / 94%) 45%, rgb(22 15 42 / 95%) calc(100% - var(--ph) * 0.5), rgb(18 12 38 / 0%)); pointer-events: none; }
+
+/* Evening in carved sandstone: the letter and the venue. The colour tokens are those the shared words use. */
+.ad-panel { --s: clamp(22px, 6.2cqw, 38px); position: relative; width: min(calc(100% - var(--s) * 2 - 18px), 600px); margin: calc(var(--s) * 1.21 + 2.4rem) auto calc(var(--s) * 0.68); color: #f3e8d6; --color-maroon: #f4d993; --color-maroon-dark: #ffe9b4; --color-ink-soft: #efe3d3; --color-ink: #efe3d3; --color-muted: #d3c4d3; --color-ivory: rgb(255 226 170 / 8%); }
+.ad-panel-in { position: relative; overflow: clip; overflow-wrap: anywhere; background: radial-gradient(120% 60% at 50% 100%, rgb(150 76 92 / 42%), transparent 70%), linear-gradient(#241740, #2b1a45 45%, #34203f); box-shadow: 0 0 0 1px #e9bd7a, 0 0 0 3px #3a2416, inset 0 0 0 5px rgb(24 14 40 / 70%), inset 0 0 0 6px #d9b86666; }
+.ad-letter > .ad-panel-in { padding: clamp(124px, 37cqw, 200px) 1.35rem 5.4rem; }
+.ad-panel-sunset { position: absolute; inset: 6px 6px auto; height: clamp(170px, 52cqw, 270px); background: var(--wat) 50% 41% / 190% no-repeat; mask: linear-gradient(#000 42%, transparent 88%); }
+.ad-panel-clasp { position: absolute; top: calc(var(--s) * -0.6); left: 50%; width: calc(var(--s) * 2.7); height: auto; translate: -50% -50%; filter: drop-shadow(0 5px 5px rgb(12 5 18 / 65%)); }
+.ad-panel-bloom.ad-bloom { position: absolute; bottom: calc(var(--s) * -0.5); left: calc(var(--s) * -0.55); width: clamp(84px, 25cqw, 130px); filter: drop-shadow(0 5px 5px rgb(12 5 18 / 55%)); }
+.ad-panel-bloom + .ad-panel-bloom.ad-bloom { right: calc(var(--s) * -0.45); left: auto; width: clamp(66px, 19cqw, 104px); scale: -1 1; }
+.ad-invite-copy, .ad-partners, .ad-date { position: relative; }
+.ad-invite-copy p { text-wrap: pretty; font-size: 15px; line-height: 1.95; }
+.ad-invite-copy p[lang="en"] { font-size: 1.12rem; line-height: 1.6; color: #f3e3c6; text-wrap: balance; }
+.ad-date > div[lang="en"] { font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.5; color: #f4d993; text-wrap: balance; }
+.ad-date a, .ad-date button { border-color: #e0bd72; border-radius: 999px; background: #3a2550; color: #ffe6b0; transition: background-color .25s; }
+.ad-date a:hover, .ad-date button:hover { background: #50346b; }
+/* The couple, one under the other on a phone: names of any length keep one line as long as they can. */
+.ad-partners { container-type: inline-size; text-wrap: balance; }
+.ad-partners .font-serif[lang="en"] { font-size: 1.7rem; line-height: 1.25; color: #ffe3a9; }
+.ad-partners .font-moul { font-size: 21px; color: #ffe3a9; }
+.ad-partners .text-muted { font-size: 13px; }
+@container (width < 460px) {
+  .ad-partners > div { grid-template-columns: 1fr; gap: .5rem; }
+  .ad-partners > div > [aria-hidden] { flex-direction: row; justify-content: center; gap: .8rem; padding-top: 0; }
+  .ad-partners > div > [aria-hidden] > .grow { display: none; }
+  .ad-partners > div > [aria-hidden]::before, .ad-partners > div > [aria-hidden]::after { content: ""; width: 3.4rem; height: 1px; background: linear-gradient(90deg, transparent, #d9b866); }
+  .ad-partners > div > [aria-hidden]::after { scale: -1 1; }
+}
+
+/* The days still to go, in the doors' bronze lotuses. */
+.ad-count { display: grid; max-width: 400px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; margin: .8rem auto 0; color: #e9d9c4; }
+.ad-count-dial { position: relative; display: grid; width: min(100%, 92px); aspect-ratio: 1; place-items: center; margin: 0 auto .2rem; isolation: isolate; color: #ffeebf; }
+.ad-count-dial::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/templates/angkor-dusk/clasp.webp") center / contain no-repeat; rotate: var(--turn); filter: drop-shadow(0 4px 5px rgb(10 4 18 / 60%)); }
+.ad-count-dial::after { content: ""; position: absolute; inset: 21%; z-index: -1; border: 1px solid #f0cf86; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #452b5c, #1d1230 75%); box-shadow: inset 0 2px 5px #0d0719; }
+.ad-count-dial > b { grid-area: 1 / 1; font-size: clamp(16px, 5.4cqw, 24px); font-weight: 600; line-height: 1.6; font-variant-numeric: lining-nums tabular-nums; }
+.ad-count-dial[data-long] > b { font-size: clamp(13px, 4.2cqw, 19px); }
+.ad-count-over { margin-top: 1.6rem; color: #ffe3a9; text-wrap: balance; }
+.ad-shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.ad-shade { background: #1e1430; }
+
+.ad-timeline { position: relative; width: min(84%, 470px); margin: 2rem auto 0; text-align: left; }
+.ad-timeline > li { position: relative; display: flex; gap: 1rem; padding-bottom: 2rem; }
+.ad-timeline > li:last-child { padding-bottom: 0; }
+.ad-timeline > li:not(:last-child)::before { content: ""; position: absolute; top: 30px; bottom: -6px; left: 20.5px; width: 1px; background: #dab67a88; }
+.ad-setting { position: relative; flex: none; width: 42px; height: 42px; }
+.ad-setting > img { width: 100%; height: 100%; }
+.ad-setting > i { position: absolute; inset: -14px; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, rgb(255 236 180 / 95%) 12%, rgb(255 190 100 / 45%) 38%, transparent); }
+.ad-lamp { position: relative; display: block; color: #f0d5a0; }
+.ad-lamp > span + span { position: absolute; inset: 0; opacity: 0; color: #fff0c2; text-shadow: 0 0 12px rgb(255 190 100 / 70%); }
+
+/* --- "The Sunlit Passage". --- */
+.ad-gates { position: relative; margin-top: 2.5rem; }
+.ad-gates-pin { position: relative; isolation: isolate; padding: 1.2rem 0 2.5rem; overflow: clip; }
+.ad-passage, .ad-passage > i { position: absolute; inset: 0; z-index: -2; display: block; }
+/* Its upper and lower edges melt into the evening, so the scene never comes in as a hard line. */
+.ad-passage { overflow: clip; mask: linear-gradient(transparent, #000 17%, #000 84%, transparent); background: var(--wat) 50% 40% / cover #6d4a5e; }
+.ad-passage > i { background: var(--passage) 50% 50% / cover no-repeat; transform-origin: 50% var(--eye); }
+.ad-passage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(30 18 44 / 80%), rgb(30 18 44 / 12%) 28%, transparent 70%, rgb(26 16 40 / 82%)); }
+.ad-gates-title { position: relative; }
+.ad-gates-stack { --s: clamp(20px, 6cqw, 40px); --mw: calc(100cqw - var(--s) * 2 - 26px); --mh: calc(var(--ph) - 15rem); display: grid; gap: 2.6rem; padding-top: 1rem; }
+.ad-gate { min-width: 0; }
+.ad-way, .ad-gates-foot { display: none; }
+.ad-beam { position: absolute; right: calc(var(--s) * -0.4); bottom: calc(var(--s) * -0.16); left: calc(var(--s) * -0.4); height: 5px; border-radius: 3px; background: linear-gradient(90deg, transparent, #ffd48a 12%, #fff4d2 50%, #ffd48a 88%, transparent); box-shadow: 0 0 14px 2px rgb(255 186 96 / 60%); pointer-events: none; }
+
+.ad-venue-map { margin-block: calc(var(--s) * 1.21 + 1.4rem) calc(var(--s) * 0.68 + 1.4rem); }
+.ad-venue-map > .ad-panel-in { padding: 14px 14px 1.6rem; }
+.ad-venue-map [role="img"] { border: 1px solid #d9b866; }
+.ad-venue-map .ad-panel-in > div > div[lang] { font-size: 1.125rem; line-height: 1.8; text-wrap: balance; }
+.ad-venue-map .ad-panel-in > div > div[lang="en"] { font-family: var(--font-serif); font-weight: 600; }
+.ad-venue-map .ad-panel-in > div > a { margin: 1rem auto 0; border-radius: 999px; border: 1px solid #c59856; color: #ffe1a8; background: #45243f; transition: background-color .25s; }
+.ad-venue-map .ad-panel-in > div > a:hover { background: #64354c; }
+.ad-pin { display: grid; place-items: center; margin: 0 auto 2px; color: #d9a862; }
+
+/* --- "The First Star". --- */
+.ad-close { position: relative; }
+.ad-close-stage { position: relative; display: flex; min-height: calc(var(--ph) + var(--tall)); flex-direction: column; align-items: center; padding: max(9cqh, 74px) 0 calc(var(--bar) + env(safe-area-inset-bottom) + var(--tall)); overflow: clip; }
+.ad-close-night { position: absolute; inset: 0; background: linear-gradient(rgb(12 9 34 / 90%), rgb(16 11 40 / 78%) 45%, rgb(12 8 30 / 84%)); }
+.ad-close-stars { position: absolute; inset: 0 0 58%; background: url("/templates/angkor-dusk/stars.webp") 0 0 / 560px; filter: brightness(.62); mask: linear-gradient(#000 55%, transparent); }
+.ad-first-star { position: absolute; top: 5.5%; left: 76%; width: 70px; height: 70px; margin: -35px; background: radial-gradient(closest-side, #fff 5%, rgb(255 244 214 / 60%) 10%, rgb(255 230 180 / 14%) 34%, transparent), radial-gradient(50% 1.4% at 50% 50%, #fffbe8, transparent), radial-gradient(1.4% 50% at 50% 50%, #fffbe8, transparent); }
+.ad-close-words { position: relative; width: min(100%, 720px); padding-inline: 1.6rem; overflow-wrap: anywhere; text-wrap: balance; text-shadow: 0 1px 8px #0c081e; }
+.ad-close-ponds { position: relative; display: flex; width: min(100%, 1180px); flex: 1; align-items: flex-end; justify-content: space-between; min-height: 150px; padding: 0 4% 8px; filter: brightness(.8) saturate(.9); }
+.ad-close-ponds > .ad-lily { width: clamp(112px, 33cqw, 240px); }
+.ad-close-ponds > .ad-lily + .ad-lily { width: clamp(86px, 25cqw, 180px); scale: -1 1; }
+.ad-close-foot { position: relative; }
+
+/* --- Fireflies --- */
+.ad-air { position: absolute; inset: 0; display: none; overflow: clip; pointer-events: none; }
+.ad-air > i { position: absolute; width: calc(var(--z) * 30px); aspect-ratio: 1; margin: calc(var(--z) * -15px); border-radius: 50%; background: radial-gradient(closest-side, #fffbdc 9%, #ffe98a 15%, rgb(255 214 92 / 42%) 26%, rgb(255 190 70 / 14%) 55%, transparent); }
+.ad-air-hold { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.ad-air-hold > span { position: sticky; top: 0; display: block; height: var(--ph); }
+
+/* --- The photograph on the full screen --- */
+.ad-photo-dialog[open] { display: grid; place-items: center; width: fit-content; min-width: min(92vw, 300px); padding: 54px; touch-action: pinch-zoom; }
+.ad-photo-dialog button { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; border-radius: 50%; border: 1px solid #eac58988; background: #56334a; }
+.ad-photo-dialog button:hover { background: #77485a; }
+.ad-enlarged { width: auto; max-width: calc(96vw - 108px); max-height: calc(94dvh - 108px); border: 1px solid #eac589; }
+@media (max-width: 600px) {
+  .ad-photo-dialog[open] { padding-inline: 0; }
+  .ad-enlarged { max-width: 94vw; }
+  .ad-photo-dialog button:not(:first-child) { bottom: 0; }
+}
+
+/* A wide window (never a preview: that is a phone, however wide the window round it). */
+@media (min-width: 700px) {
+  body:has([data-guest-controls="angkor-dusk"]) .ad-page {
+    --bar: 5.6rem;
+    & .ad-hero-window { --s: clamp(30px, 3cqw, 52px); --mw: min(48cqw, 860px); --mh: calc(var(--ph) * 0.42); }
+    & .ad-gates-stack { --s: clamp(34px, 4.2cqw, 78px); --mw: min(62cqw, 1180px); --mh: calc(var(--ph) - 19.5rem - var(--s) * 1.9); }
+    & .ad-letter > .ad-panel-in { padding-inline: 3rem; }
+    & .ad-venue-map { width: min(calc(100% - var(--s) * 2 - 18px), 720px); }
+    & .ad-venue-map .ad-panel-in > :first-child:not(:nth-last-child(2)) { height: 320px; }
+  }
+}
+
+/* A phone on its side: every photograph as tall as the screen allows. */
+@media (max-height: 520px) {
+  body:has([data-guest-controls="angkor-dusk"]) .ad-page {
+    & .ad-hero-window { --s: 20px; --mh: calc(var(--ph) * 0.72); }
+    & .ad-gates-stack { --s: 26px; --mh: calc(var(--ph) - 5rem - var(--s) * 1.9); }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ad-air { display: block; }
+  .ad-air > i { animation: ad-fly-0 9s ease-in-out infinite alternate, ad-blink 4s ease-in-out infinite; }
+  /* The lotuses move a little with the water. */
+  .ad-lily-plant { transform-origin: 48% 92%; animation: ad-sway 6.5s ease-in-out infinite alternate; }
+  .ad-far .ad-lily-plant, .ad-lily + .ad-lily .ad-lily-plant { animation-duration: 8s; animation-delay: -3s; }
+  .ad-count-dial::before { transition: rotate .5s cubic-bezier(.3, 1.4, .5, 1); }
+  .ad-count-dial > b { animation: ad-in .35s both; }
+  .ad-lily-ring { animation: ad-ring 7s ease-in-out infinite alternate; }
+  :is([data-ad-scrolling], main[inert]) :is(.ad-air > i, .ad-lily-ring, .ad-lily-plant) { animation-play-state: paused; }
+}
+
+/* --- The film --- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 521px) {
+    .ad-hero { height: calc(var(--ph) * 2.15 + var(--tall)); view-timeline: --ad-hero block; }
+    .ad-hero-stage { position: sticky; top: 0; min-height: 0; height: calc(var(--ph) + var(--tall)); }
+    :is(.ad-hero-rise, .ad-hero-cool, .ad-hero-hint, .ad-hero .ad-stone-light > i:not(.ad-ray), .ad-ripple, .ad-lily[data-film], .ad-lily[data-film] img:not(.ad-lily-stem, .ad-lily-leaf)) { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --ad-hero; }
+    /* The window comes up out of the moat, hidden below the water's edge, and then stands. */
+    .ad-hero-rise { animation-name: ad-rise; animation-range: contain 6% contain 50%; animation-timing-function: cubic-bezier(.3, .1, .3, 1); }
+    .ad-hero-cool { animation-name: ad-in; animation-range: contain 52% contain 100%; }
+    .ad-hero-hint { display: block; animation-name: ad-out; animation-range: contain 0% contain 8%; }
+    .ad-hero .ad-stone-light > i:not(.ad-ray) { animation-name: ad-pass; animation-range: contain 50% contain 78%; }
+    .ad-ripple { animation-name: ad-ripple; animation-range: contain 10% contain 52%; }
+    .ad-lily[data-film] { animation-name: ad-lily-rise; animation-range: var(--rise); }
+    .ad-lily[data-film] img:not(.ad-lily-stem, .ad-lily-leaf) { animation-range: var(--bloom); }
+    .ad-lily[data-film] .ad-lily-bud { animation-name: ad-bud; }
+    .ad-lily[data-film] .ad-lily-half { animation-name: ad-half; }
+    .ad-lily[data-film] .ad-lily-full { animation-name: ad-full; }
+
+    .ad-bloom > img { animation: ad-half linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .ad-bloom > .ad-bloom-full { animation-name: ad-full; }
+    .ad-emerge:not(:focus-within) { animation: ad-emerge linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    /* The last sun goes along the stone as the panel comes up. */
+    .ad-panel .ad-stone-light > i { animation: ad-pass linear both; animation-timeline: view(); animation-range: entry 40% cover 62%; }
+    .ad-shade { animation: ad-shade linear both; animation-timeline: view(); animation-range: entry 10% cover 48%; }
+    /* One light goes from time to time with the guest's eye. The times stay legible without it. */
+    .ad-lamp > span + span, .ad-setting > i { animation: ad-near linear both; animation-timeline: view(); animation-range: cover 30% cover 66%; }
+
+    /* The passage. Its length and each part's stretch come from Gateways.tsx. */
+    .ad-gates[data-film] { height: calc(var(--ph) * var(--len)); view-timeline: --ad-gates block; }
+    .ad-gates[data-film] > .ad-gates-pin { position: sticky; top: 0; display: flex; height: calc(var(--ph) + var(--tall)); flex-direction: column; align-items: center; padding: 3.4rem 0 calc(var(--bar) + var(--tall) + 2.7rem); }
+    .ad-gates[data-film] .ad-passage > i { animation: ad-walk linear both; animation-timeline: --ad-gates; }
+    .ad-gates[data-film] .ad-gates-stack { flex: 1; width: 100%; min-height: 0; align-items: center; gap: 0; padding-top: 0; }
+    .ad-gates[data-film] .ad-gate, .ad-way { grid-area: 1 / 1; }
+    .ad-gates[data-film] .ad-gate { transform-origin: 50% var(--eye); animation-name: var(--names); animation-timeline: --ad-gates, --ad-gates; animation-range: var(--ranges); animation-timing-function: cubic-bezier(.4, 0, .3, 1); animation-fill-mode: backwards, forwards; }
+    .ad-gates[data-film] .ad-gate[data-first] { animation-fill-mode: forwards; }
+    .ad-gates[data-film] .ad-way { --s: clamp(26px, 8cqw, 96px); position: relative; display: block; width: min(80cqw, 1100px); height: 78%; margin: auto; transform-origin: 50% var(--eye); pointer-events: none; animation: ad-way linear both; animation-timeline: --ad-gates; animation-range: var(--ranges); }
+    .ad-gates[data-film] .ad-beam { animation: ad-beam linear both; animation-timeline: --ad-gates; animation-range: var(--beam); }
+    .ad-gates[data-film] .ad-gate[data-first] .ad-beam { animation: none; }
+    .ad-gates[data-film] .ad-gates-foot { position: absolute; bottom: calc(var(--bar) + var(--tall) + 1rem); display: block; width: 6.5rem; height: 2px; background: #f6eedd44; }
+    .ad-gates-foot > i { position: absolute; inset: 0; background: #ffdf9c; transform-origin: 0; animation: ad-draw linear both; animation-timeline: --ad-gates; animation-range: contain; }
+
+    .ad-close { height: calc(var(--ph) * 1.95 + var(--tall)); view-timeline: --ad-close block; }
+    .ad-close-stage { position: sticky; top: 0; }
+    .ad-close :is(.ad-close-night, .ad-close-stars, .ad-first-star) { animation: ad-in linear both; animation-timeline: --ad-close; }
+    .ad-close .ad-close-night { animation-range: entry 70% contain 58%; }
+    .ad-close .ad-first-star { animation-name: ad-star; animation-range: contain 34% contain 52%; }
+    .ad-close .ad-close-stars { animation-range: contain 52% contain 88%; }
+  }
+}
+@keyframes ad-in { from { opacity: 0; } }
+@keyframes ad-out { to { opacity: 0; } }
+@keyframes ad-draw { from { transform: scaleX(0); } }
+@keyframes ad-rise { from { transform: translateY(108%); } }
+@keyframes ad-pass { from { opacity: 1; transform: translateX(-62%); } to { opacity: 1; transform: translateX(62%); } }
+@keyframes ad-ripple { from { opacity: 0; transform: translateX(0); } 30%, 60% { opacity: .8; } to { opacity: 0; transform: translateX(120%); } }
+@keyframes ad-lily-rise { from { transform: translateY(34%) scale(.82); } }
+@keyframes ad-bud { 0%, 42% { opacity: 1; transform: none; } 56%, 100% { opacity: 0; transform: scale(1.03); } }
+@keyframes ad-half { 0%, 14% { opacity: 0; transform: scale(.7); } 40%, 66% { opacity: 1; transform: none; } 84%, 100% { opacity: 0; transform: scale(1.05); } }
+@keyframes ad-full { 0%, 40% { opacity: 0; transform: scale(.62, .74); } 68% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes ad-emerge { from { clip-path: inset(100% -12% -12%); transform: translateY(26px); } to { clip-path: inset(-12%); transform: none; } }
+@keyframes ad-shade { from { opacity: .72; } }
+@keyframes ad-near { 40%, 60% { opacity: 1; } }
+@keyframes ad-walk { to { transform: scale(1.32); } }
+/* The next photograph already stands in the doorway beyond, small; it comes up and settles. */
+@keyframes ad-come { from { visibility: hidden; opacity: 0; transform: scale(.3); } 14% { visibility: visible; opacity: 1; } to { transform: none; } }
+/* The near stone goes past the guest's shoulder, and the photograph with it. */
+@keyframes ad-go-left { to { visibility: hidden; transform: translateX(-102cqw) scale(1.3); } }
+@keyframes ad-go-right { to { visibility: hidden; transform: translateX(102cqw) scale(1.3); } }
+/* An empty doorway between the two opens round the guest. */
+@keyframes ad-way { from { visibility: hidden; opacity: 0; transform: scale(.4); } 12% { opacity: 1; } 88% { opacity: 1; } to { visibility: hidden; opacity: 0; transform: scale(2.5); } }
+@keyframes ad-beam { from { opacity: 0; transform: translate(-46%, 900%) rotate(-24deg) scaleX(1.7); } 30% { opacity: .95; } to { opacity: 1; transform: none; } }
+@keyframes ad-star { from { opacity: 0; transform: scale(.15); } }
+@keyframes ad-fly-0 { 0% { transform: translate(-14px, 12px); } 30% { transform: translate(22px, -10px); } 55% { transform: translate(6px, -44px); } 80% { transform: translate(38px, -58px); } 100% { transform: translate(18px, -92px); } }
+@keyframes ad-fly-1 { 0% { transform: translate(12px, 16px); } 25% { transform: translate(-20px, 2px); } 50% { transform: translate(-34px, -34px); } 75% { transform: translate(-4px, -56px); } 100% { transform: translate(-28px, -84px); } }
+@keyframes ad-fly-2 { 0% { transform: translate(-24px, -6px); } 35% { transform: translate(10px, 18px); } 65% { transform: translate(40px, -12px); } 100% { transform: translate(4px, -48px); } }
+@keyframes ad-blink { 0%, 100% { opacity: .08; } 30%, 52% { opacity: 1; } 74% { opacity: .3; } }
+@keyframes ad-sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.6deg) translateY(-1.5%); } }
+@keyframes ad-ring { from { transform: scale(.9); opacity: .45; } to { transform: scale(1.06); opacity: .9; } }
