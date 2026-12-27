@@ -171,12 +171,12 @@ These notes describe the guest page in the repository. Timings are configured va
 
 **Wedding · Premium · [Gilded Card](../modules/designs/gilded-card/Layout.tsx)**
 
-- **Look** — A5-style ivory stationery, navy ink, paired gold rules, corner flourishes and a lotus crest. Moul headings and italic English labels sit above a three-column band for date, time and venue.
-- **Opening** — [hinged panels](../modules/designs/gilded-card/Doors.tsx) wait 0.25 s, swing outward to 96 degrees over 2 s and clear at 2.3 s. The dark seal has a gold border.
-- **Lenis and motion** — 0.085 / 0.9. The [drawing sequence](../modules/designs/gilded-card/motion.tsx) traces the frame over 1.2 s. Crest strokes take 0.9 s each, starting 0.18 s apart. Names sharpen and tighten over 1.3 s as a sheen crosses the lettering.
-- **Portrait and details** — the photo uncovers over 1.2 s and drifts vertically from −6% to +6% as it crosses the viewport. The band rules extend over 0.9 s. Its columns flip into position over 0.7 s each with a 0.18 s stagger.
-- **Reading order** — the printed invitation leads to programme, gallery and venue. Sections straighten as they settle, photos come into focus and an initialled seal lands with a spring.
-- **Check** — test long names, a long venue and a missing portrait. Reduced motion starts frame and crest paths at full length. Inspect the remaining fades, photo mask and lettering effects separately.
+- **Look** — an ivory cotton card with a deckled edge on navy cloth, paired gold rules, blush satin and real rumdul (Cambodia's national flower).
+- **Opening** — [hinged panels](../modules/designs/gilded-card/Doors.tsx) tied with a silk bow. The bow is untied by 0.9 s, the leaves swing until 1.9 s and the portrait settles by 2.4 s.
+- **Lenis and motion** — 0.085 / 0.9. One [scroll clock](../modules/designs/gilded-card/scene.ts) drives every scene, so scrolling up retraces the way down exactly. No springs.
+- **Portrait and details** — the doors and the page share one wreath and arch. The card rises leaning out of the cloth and lies flat before it is read. The gold rule fills down its sides as far as the guest has read.
+- **Reading order** — wording, date and programme on the card, then the [Gilder's Prints](../modules/designs/gilded-card/prints.tsx) (a translucent sheet lifts off each photo as its border turns to gold), then venue, thanks and the pressed seal.
+- **Check** — long names, no portrait, a phone turned sideways, one photo and many, and the same place on the page reached from above and from below.
 
 ### 11. Sapphire Night
 
@@ -192,7 +192,7 @@ These notes describe the guest page in the repository. Timings are configured va
 
 ## Style brief for a new design
 
-Record the couple’s preferences before choosing colours. Here is a worked example based on [Gilded Card artwork](../modules/designs/gilded-card/art.tsx).
+Record the couple’s preferences before choosing colours. Here is a worked example based on [Gilded Card artwork](../modules/designs/gilded-card/README.md).
 
 | Decision | Example preference |
 | --- | --- |
