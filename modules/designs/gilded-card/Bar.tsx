@@ -22,6 +22,16 @@ const links = [
   { id: "gc-venue", km: "ទីតាំង", en: "Venue", Icon: GcPinIcon },
 ];
 
+/**
+ * The page is about to measure where a section stands. A sheet still leaning back would give a wrong place, so the
+ * sheets lie flat (./scene.css) while that happens, and lean again before the next picture is drawn.
+ */
+function layFlat() {
+  const leaning = document.querySelectorAll(".gc-sheet:not([data-flat])");
+  leaning.forEach((sheet) => sheet.setAttribute("data-flat", ""));
+  setTimeout(() => leaning.forEach((sheet) => sheet.removeAttribute("data-flat")));
+}
+
 const tab =
   "relative isolate flex min-h-[54px] min-w-0 flex-1 cursor-pointer touch-manipulation flex-col items-center justify-center gap-0.5 text-[clamp(10.5px,2.9vw,12.5px)] leading-[1.6] whitespace-nowrap no-underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#B08D3C] motion-safe:transition-colors motion-safe:duration-200 motion-safe:active:scale-95";
 
@@ -102,6 +112,7 @@ export function GildedBar({ onRsvp, onGift }: GuestBarProps) {
             key={id}
             href={`#${id}`}
             aria-current={on ? "location" : undefined}
+            onClickCapture={layFlat}
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
               setDestination(id);
@@ -119,7 +130,7 @@ export function GildedBar({ onRsvp, onGift }: GuestBarProps) {
               <motion.span
                 aria-hidden
                 layoutId={reduce ? undefined : "gc-current"}
-                transition={{ type: "spring", stiffness: 380, damping: 36 }}
+                transition={{ duration: 0.35, ease: EASE }}
                 className="absolute inset-0 -z-10"
                 style={{ background: NAVY, boxShadow: `inset 0 0 0 1px ${GOLD}` }}
               >
@@ -158,7 +169,7 @@ export function GildedBar({ onRsvp, onGift }: GuestBarProps) {
 }
 
 /**
- * A chapter card between scenes: the night, a kbach crest, and the section's
+ * A chapter card between scenes: the navy, a rumdul sprig, and the section's
  * name coming into focus in Khmer and English (one shows, by the page's
  * language). Drawn under the tab bar, so the bar's plate is seen sliding over it.
  */
@@ -174,13 +185,12 @@ function ChapterCard({ chapter }: { chapter: (typeof links)[number] | null }) {
         <motion.div
           key="chapter"
           aria-hidden
-          className="guest-one-lang pointer-events-none fixed inset-y-0 left-1/2 z-[15] flex w-full max-w-[480px] -translate-x-1/2 flex-col items-center justify-center"
+          className="guest-one-lang pointer-events-none fixed inset-0 z-[15] flex flex-col items-center justify-center"
           style={{ background: `radial-gradient(ellipse 70% 35% at 50% 45%, rgba(246,223,164,0.14), transparent 70%), linear-gradient(180deg, ${NIGHT_DEEP}, ${NAVY})` }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: { duration: 0.3, ease: "easeOut" } }}
           exit={{ opacity: 0, transition: { duration: 0.8, ease: [0.4, 0, 0.2, 1] } }}
         >
-          <span className="gc-stars absolute inset-0" />
           <motion.span key={`crest-${chapter.id}`} {...focus(0)}>
             <RumdulSprig width={120} />
           </motion.span>
