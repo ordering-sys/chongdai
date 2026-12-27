@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- static brand mark and flower cut-outs */
 
-/** The action under a notice: one maroon button. */
+/** The action under a notice: one green button. */
 export const noticeButton =
   "flex min-h-13 w-full cursor-pointer items-center justify-center rounded-card bg-maroon px-2 text-[15px] leading-[1.7] font-semibold whitespace-nowrap text-white no-underline transition-colors hover:bg-maroon-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon";
 
@@ -31,16 +31,16 @@ function WaxSeal() {
       <svg viewBox="0 0 100 100" className="absolute inset-0 size-full overflow-visible">
         <defs>
           <radialGradient id="wax" cx="36%" cy="28%" r="80%">
-            <stop offset="0" stopColor="#A93A48" />
-            <stop offset="0.5" stopColor="#7F202D" />
-            <stop offset="1" stopColor="#521019" />
+            <stop offset="0" stopColor="#3F7A4B" />
+            <stop offset="0.5" stopColor="#1F4A29" />
+            <stop offset="1" stopColor="#0F2815" />
           </radialGradient>
           <linearGradient id="stamp" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#5E141F" />
-            <stop offset="1" stopColor="#8E2A37" />
+            <stop offset="0" stopColor="#14331B" />
+            <stop offset="1" stopColor="#2E6239" />
           </linearGradient>
           <filter id="wax-shadow" x="-30%" y="-30%" width="160%" height="170%">
-            <feDropShadow dx="0" dy="4" stdDeviation="3.5" floodColor="#2A0A0E" floodOpacity="0.42" />
+            <feDropShadow dx="0" dy="4" stdDeviation="3.5" floodColor="#0A1C0E" floodOpacity="0.42" />
           </filter>
         </defs>
         <path
@@ -48,12 +48,12 @@ function WaxSeal() {
           fill="url(#wax)" filter="url(#wax-shadow)"
         />
         {/* Light on the poured rim. */}
-        <path d="M17 33C22 22 32 14 46 12" fill="none" stroke="#E79AA3" strokeOpacity="0.55" strokeWidth="2.6" strokeLinecap="round" />
+        <path d="M17 33C22 22 32 14 46 12" fill="none" stroke="#A9CFB0" strokeOpacity="0.55" strokeWidth="2.6" strokeLinecap="round" />
         <circle cx="50" cy="50" r="32" fill="url(#stamp)" />
-        <path d="M18 50A32 32 0 0 1 50 18A32 32 0 0 1 76 31" fill="none" stroke="#3E0B13" strokeOpacity="0.7" strokeWidth="1.6" />
-        <path d="M82 50A32 32 0 0 1 50 82A32 32 0 0 1 24 69" fill="none" stroke="#C45A67" strokeOpacity="0.7" strokeWidth="1.4" />
+        <path d="M18 50A32 32 0 0 1 50 18A32 32 0 0 1 76 31" fill="none" stroke="#0A1C0E" strokeOpacity="0.7" strokeWidth="1.6" />
+        <path d="M82 50A32 32 0 0 1 50 82A32 32 0 0 1 24 69" fill="none" stroke="#6FA37A" strokeOpacity="0.7" strokeWidth="1.4" />
       </svg>
-      <img src="/brand/mark-gold.svg" alt="" className="absolute inset-[24%] size-[52%]" style={{ filter: "drop-shadow(0 1px 0 rgba(40,6,12,0.7))" }} />
+      <img src="/brand/mark-gold.svg" alt="" className="absolute inset-[24%] size-[52%]" style={{ filter: "drop-shadow(0 1px 0 rgba(6,24,11,0.7))" }} />
     </span>
   );
 }
@@ -67,7 +67,7 @@ function WaxSeal() {
  */
 export function GuestNotice({ km, en, bodyKm, bodyEn, before, action }: { km: string; en: string; bodyKm: string; bodyEn: string; before?: React.ReactNode; action: React.ReactNode }) {
   return (
-    <main className="relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-[#F4EFE8] px-5 py-6 text-center text-charcoal">
+    <main className="guest-page relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-white px-5 py-6 text-center text-charcoal">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         {FALLING.map((p, i) => (
           <img

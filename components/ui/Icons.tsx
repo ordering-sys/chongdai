@@ -21,6 +21,8 @@ function Icon({ size = 20, strokeWidth = 2, children, ...props }: IconProps) {
   );
 }
 
+export const SunIcon = (p: IconProps) => <Icon {...p}><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></Icon>;
+export const MoonIcon = (p: IconProps) => <Icon {...p}><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z" /></Icon>;
 export const CheckIcon = (p: IconProps) => <Icon strokeWidth={2.4} {...p}><path d="M5 12l5 5 9-10" /></Icon>;
 export const BackIcon = (p: IconProps) => <Icon {...p}><path d="M15 5l-7 7 7 7" /></Icon>;
 export const CloseIcon = (p: IconProps) => <Icon {...p}><path d="M6 6l12 12M18 6L6 18" /></Icon>;
@@ -84,3 +86,21 @@ export const MessengerIcon = ({ size = 20, ...props }: IconProps) => (
     <path fill="#fff" d="M5.7 14.7l3.1-4.9c.5-.8 1.5-1 2.2-.4l2.5 1.8c.2.2.5.2.8 0l3.3-2.5c.4-.3 1 .2.7.6l-3.1 4.9c-.5.8-1.5 1-2.2.4l-2.5-1.8c-.2-.2-.5-.2-.8 0l-3.3 2.5c-.4.3-1-.2-.7-.6z" />
   </svg>
 );
+
+// Host sidebar: rounded outlines with a small gap, all drawn in one weight.
+export const SidebarIcon = (p: IconProps) => <Icon strokeWidth={1.7} {...p}><path d="M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM10 4v16" /></Icon>;
+export const NavListIcon = (p: IconProps) => <Icon strokeWidth={1.7} {...p}><path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6M4 8l6.4 4.6a2.8 2.8 0 0 0 3.2 0L17 10" /></Icon>;
+export const NavNewIcon = (p: IconProps) => <Icon strokeWidth={1.7} {...p}><path d="M20 12v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h5M18 3v6M15 6h6M8 12h5M8 16h8" /></Icon>;
+export const NavOverviewIcon = (p: IconProps) => <Icon strokeWidth={1.7} {...p}><path d="M6 4h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM16 4h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2M6 14h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2M16 14h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z" /></Icon>;
+export const NavRepliesIcon = (p: IconProps) => <Icon strokeWidth={1.7} {...p}><path d="M12 4a8 8 0 1 1-3.6 15.1L4 20l1-4.2A8 8 0 0 1 8 5M8.5 12h.01M12 12h.01M15.5 12h.01" /></Icon>;
+export const NavGuestsIcon = (p: IconProps) => <Icon strokeWidth={1.7} {...p}><path d="M9 5a3.2 3.2 0 1 0 0 6.4A3.2 3.2 0 0 0 9 5zM3 19c0-3 2.5-5 6-5s6 2 6 5M15.5 5.3a3 3 0 0 1 0 5.8M18 14.5c1.9.7 3 2.3 3 4.5" /></Icon>;
+export const NavCalendarIcon = (p: IconProps) => <Icon strokeWidth={1.7} {...p}><rect x="4" y="5.5" width="16" height="14.5" rx="3" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></Icon>;
+export const NavGiftIcon = (p: IconProps) => <Icon strokeWidth={1.7} {...p}><path d="M20 12v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6.5M3 8h18v3.5H3zM12 8v13M12 8C9 8 7 7 7 5.3S10 2.5 12 8c2-5.5 5-4.4 5-2.7S15 8 12 8" /></Icon>;
+export const NavEditIcon = (p: IconProps) => <Icon strokeWidth={1.7} {...p}><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4M14 20h6" /></Icon>;
+export const SignOutIcon = (p: IconProps) => <Icon strokeWidth={1.7} {...p}><path d="M14 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h7a3 3 0 0 0 3-3v-1M17 9V7M10 12h11M18 9l3 3-3 3" /></Icon>;
+
+/** Preview devices. */
+export const SmartphoneIcon = (p: IconProps) => <Icon {...p}><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></Icon>;
+export const TabletIcon = (p: IconProps) => <Icon {...p}><rect x="4" y="2.5" width="16" height="19" rx="2.5" /><path d="M11 18.5h2" /></Icon>;
+export const LaptopIcon = (p: IconProps) => <Icon {...p}><rect x="4.5" y="4.5" width="15" height="11" rx="2" /><path d="M2 19.5h20" /></Icon>;
+export const ExpandIcon = (p: IconProps) => <Icon {...p}><path d="M14.5 4H20v5.5M9.5 20H4v-5.5M20 4l-6.5 6.5M4 20l6.5-6.5" /></Icon>;

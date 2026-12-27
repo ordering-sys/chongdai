@@ -101,10 +101,10 @@ export function RowMenu({ label, items }: { label: string; items: MenuItem[] }) 
               }}
               className={cn(
                 "flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-left text-sm font-semibold outline-none hover:bg-sand-light focus-visible:bg-sand-light",
-                item.danger ? "text-maroon hover:bg-rose-soft focus-visible:bg-rose-soft" : "text-charcoal",
+                item.danger ? "text-alert hover:bg-alert-soft focus-visible:bg-alert-soft" : "text-charcoal",
               )}
             >
-              <span aria-hidden className={item.danger ? "text-maroon" : "text-muted"}>{item.icon}</span>
+              <span aria-hidden className={item.danger ? "text-alert" : "text-muted"}>{item.icon}</span>
               {item.label}
             </button>
           ))}

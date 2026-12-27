@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { useLanguage } from "@/lib/i18n";
-import { LanguageToggle } from "./LanguageToggle";
+import { DisplayControls } from "./DisplayControls";
 
 export function LotusMark({ size = 20, className }: { size?: number; className?: string }) {
   return (
@@ -16,6 +16,17 @@ export function LotusMark({ size = 20, className }: { size?: number; className?:
       <path d="M6 17h12" />
       <path d="M8 20h8" />
     </svg>
+  );
+}
+
+/** The wordmark for the current mode. Both are in the page and CSS picks one, so it is right from first paint. */
+export function LogoImage({ className }: { className: string }) {
+  const img = { width: 384, height: 136, priority: true, unoptimized: true };
+  return (
+    <>
+      <Image {...img} alt="" src="/brand/logo-horizontal-green-on-light.svg" className={cn(className, "night:hidden")} />
+      <Image {...img} alt="" src="/brand/logo-horizontal-green-on-dark.svg" className={cn(className, "hidden night:block")} />
+    </>
   );
 }
 
@@ -31,23 +42,15 @@ export function Logo({ className }: { className?: string }) {
         className,
       )}
     >
-      <Image
-        src="/brand/logo-horizontal-on-light.svg"
-        alt=""
-        width={384}
-        height={136}
-        priority
-        unoptimized
-        className="h-11 w-auto lg:h-12"
-      />
+      <LogoImage className="h-11 w-auto lg:h-12" />
     </Link>
   );
 }
 
 type HeaderProps = {
-  /** Extra controls on the right, before the language toggle. */
+  /** Extra controls on the right, before the display controls. */
   actions?: React.ReactNode;
-  /** Controls after the language toggle (e.g. the account menu). */
+  /** Controls after the display controls (e.g. the account menu). */
   end?: React.ReactNode;
   /** Show the "Sign in" link (landing page). */
   showSignIn?: boolean;
@@ -69,7 +72,7 @@ export function Header({ actions, end, showSignIn = false }: HeaderProps) {
       className={cn(
         // On a white page the bottom line is what separates the bar from the content, so it's always shown.
         "sticky top-0 z-30 border-b border-line transition-[background-color,box-shadow] duration-300",
-        scrolled ? "bg-white/90 shadow-[0_4px_16px_-8px_rgba(43,43,43,0.12)] backdrop-blur-md" : "bg-white",
+        scrolled ? "bg-page/90 shadow-[0_4px_16px_-8px_rgba(43,43,43,0.12)] backdrop-blur-md" : "bg-page",
       )}
     >
       <div
@@ -81,7 +84,7 @@ export function Header({ actions, end, showSignIn = false }: HeaderProps) {
         <Logo />
         <div className="flex items-center gap-1.5 lg:gap-3">
           {actions}
-          <LanguageToggle flags />
+          <DisplayControls />
           {showSignIn && (
             <>
               <span aria-hidden className="hidden h-6 w-px bg-line lg:block" />

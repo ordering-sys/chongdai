@@ -60,8 +60,8 @@ const LAYOUTS = {
   "khmer-kite": KhmerKiteLayout,
 } satisfies Record<TemplateLayout, ComponentType<LayoutProps>>;
 
-/** Renders the template's design. */
+/** Renders the template's design, in the invitation palette rather than the app's. */
 export function InvitationLayout(props: LayoutProps) {
   const Layout = LAYOUTS[props.template.theme.layout] ?? LAYOUTS.classic;
-  return <Layout {...props} />;
+  return <div className="invitation-theme contents"><Layout {...props} /></div>;
 }

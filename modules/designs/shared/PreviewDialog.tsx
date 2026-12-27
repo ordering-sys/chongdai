@@ -3,9 +3,12 @@
 import { useEffect, useRef } from "react";
 import { CloseIcon } from "@/components/ui/Icons";
 import { useCloseOnHide } from "@/components/ui/use-close-on-hide";
+import { cn } from "@/lib/cn";
 import { useSmoothScrollIn } from "@/components/motion/useSmoothScrollIn";
 import { getTemplate, templates, type Invitation, type Photo } from "@/lib/mock-data";
+import { DevicePreview, DeviceSwitch, type Device } from "./DevicePreview";
 import { InvitationCover } from "./InvitationCover";
+import type { PreviewTarget } from "./preview-message";
 
 /**
  * Invitation preview for hosts (landing, editor and pay screens).
@@ -15,10 +18,13 @@ import { InvitationCover } from "./InvitationCover";
  * Passed in because components/ can't import the guest module that renders it.
  * `footer`: pinned under the invitation on phones, a panel beside the phone on desktop
  * (e.g. the template's name, price and a "Use this template" button).
+ * `devices`: adds a phone / tablet / computer switch above the preview on desktop.
  */
 export function PreviewDialog({
-  open, onClose, invitation, photos, label, closeLabel, body, footer,
-}: { open: boolean; onClose: () => void; invitation: Invitation; photos: Photo[]; label: string; closeLabel: string; body?: React.ReactNode; footer?: React.ReactNode }) {
+  open, onClose, invitation, photos, label, closeLabel, body, footer, devices,
+}: {
+  devices?: { device: Device; onChange: (device: Device) => void; url: string; target: PreviewTarget };
+  open: boolean; onClose: () => void; invitation: Invitation; photos: Photo[]; label: string; closeLabel: string; body?: React.ReactNode; footer?: React.ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;
@@ -38,16 +44,29 @@ export function PreviewDialog({
       // A click on the dimmed area around the preview closes it.
       onClick={(e) => e.target === e.currentTarget && onClose()}
       aria-label={label}
-      className="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-scrim lg:backdrop:backdrop-blur-sm lg:open:flex lg:open:items-center lg:open:justify-center"
+      className="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-scrim lg:backdrop:backdrop-blur-sm lg:open:flex lg:open:flex-col lg:open:items-center lg:open:justify-center lg:open:gap-4"
     >
+      {open && devices && <DeviceSwitch device={devices.device} onChange={devices.onChange} className="hidden bg-white shadow-lift lg:flex" />}
       {open && (
         <div className="relative mx-auto flex h-full max-w-[480px] flex-col animate-sheet-up lg:mx-0 lg:h-auto lg:max-w-none lg:flex-row lg:items-center lg:gap-10 lg:animate-rise-in">
           {/* Desktop: a phone with a 390 × 844 screen (shorter when the window is). */}
-          <div className="relative flex min-h-0 grow flex-col lg:h-[min(864px,calc(100dvh-3rem))] lg:w-102.5 lg:grow-0 lg:rounded-[52px] lg:bg-charcoal lg:p-2.5 lg:shadow-[0_32px_80px_-24px_rgba(0,0,0,0.6)] lg:ring-1 lg:ring-white/15">
+          {devices && devices.device !== "phone" && (
+            <DevicePreview
+              key={devices.device}
+              device={devices.device}
+              invitation={invitation}
+              photos={photos}
+              url={devices.url}
+              target={devices.target}
+              label={label}
+              className="hidden h-[calc(100dvh-7.5rem)] w-[min(1500px,calc(100vw-11rem))] items-center lg:flex"
+            />
+          )}
+          <div className={cn("relative flex min-h-0 grow flex-col lg:w-102.5 lg:grow-0 lg:rounded-[52px] lg:bg-charcoal lg:p-2.5 lg:shadow-[0_32px_80px_-24px_rgba(0,0,0,0.6)] lg:ring-1 lg:ring-white/15", devices ? "lg:h-[min(864px,calc(100dvh-7.5rem))]" : "lg:h-[min(864px,calc(100dvh-3rem))]", devices && devices.device !== "phone" && "lg:hidden")}>
             {body ? (
               <div
                 ref={scrollRef}
-                className="min-h-0 grow overflow-y-auto overscroll-contain [container-type:size] [scrollbar-width:thin] lg:scrollbar-none lg:[clip-path:inset(0_round_42px)]"
+                className="light-surface min-h-0 grow overflow-y-auto overscroll-contain [container-type:size] [scrollbar-width:thin] lg:scrollbar-none lg:[clip-path:inset(0_round_42px)]"
                 style={{ backgroundColor: bg, scrollbarColor: `${accent} transparent` }}
               >
                 {body}

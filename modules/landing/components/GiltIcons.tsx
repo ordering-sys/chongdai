@@ -19,10 +19,10 @@ function Glyph({ size = 24, children, ...props }: GlyphProps) {
   );
 }
 
-const ACCENT = "var(--gilt-accent, #C9A24B)";
+const ACCENT = "var(--gilt-accent, #D99201)";
 
 /** Burnished gold, lit from the top left: the hero envelope's seal. */
-const COIN = "radial-gradient(circle at 32% 26%, #FFF4D6 0%, #EFD493 26%, #C9A24B 56%, #8A6A1F 100%)";
+const COIN = "radial-gradient(circle at 32% 26%, #FFF4D6 0%, #EFD493 26%, #D99201 56%, #905A01 100%)";
 
 /**
  * A gold seal, like the one on the hero's envelope: the icon is engraved in it
@@ -159,7 +159,7 @@ export function PaperPlaneFlight({ className }: { className?: string }) {
     <svg aria-hidden viewBox="0 0 360 120" fill="none" className={className}>
       <path
         d="M6 108C70 118 104 70 160 76s104-34 150-52"
-        stroke="#C9A24B"
+        stroke="#D99201"
         strokeOpacity=".7"
         strokeWidth="2.2"
         strokeLinecap="round"

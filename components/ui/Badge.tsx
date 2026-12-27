@@ -10,7 +10,7 @@ const tones: Record<BadgeTone, string> = {
   maroon: "bg-maroon text-white",
   gold: "bg-gold-soft text-gold-ink",
   jade: "bg-jade-soft text-jade-ink",
-  rose: "bg-rose-soft text-maroon",
+  rose: "bg-alert-soft text-alert",
   neutral: "bg-sand text-muted",
   dark: "bg-charcoal text-white",
 };

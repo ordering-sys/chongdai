@@ -2,10 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
-import { useContent } from "@/lib/i18n";
 import { getSession, onSessionChange, type Session } from "@/lib/store";
-import { loadingContent } from "@/modules/auth/content";
-import { LoadingBlock } from "@/components/ui/Spinner";
+import { LogoImage } from "@/components/ui/Header";
+import { cn } from "@/lib/cn";
+import { PageSkeleton, SidebarSkeleton, type SkeletonPage } from "@/modules/dashboard/components/PageSkeleton";
+import { useSidebarCollapsed } from "@/modules/dashboard/hooks/useSidebarCollapsed";
 
 /** Current user, kept up to date on sign-in/out (also in pages kept alive by Activity). */
 export function useSession(): { loading: boolean; session: Session | null } {
@@ -51,8 +52,23 @@ export function RequireSession({
   return <Fragment key={`${router.bfcacheId}:${session.userId}`}>{children(session)}</Fragment>;
 }
 
-/** Loading state while the session and page data load: a spinner where the page will appear. `variant` is kept for callers. */
-export function DashboardSkeleton({ variant = "list" }: { variant?: "list" | "detail" | "form" }) {
-  const label = useContent(loadingContent);
-  return <LoadingBlock label={label} className={variant === "form" ? "min-h-[70dvh]" : "min-h-[60dvh]"} />;
+/**
+ * While the session and page data load: the page's own glass background and a placeholder in the
+ * shape of its content. Every page but "form" (editor, pay) also keeps the sidebar's place.
+ */
+export function DashboardSkeleton({ variant = "list" }: { variant?: SkeletonPage }) {
+  const [collapsed] = useSidebarCollapsed();
+  return (
+    <div className={cn("glass-shell min-h-dvh lg:flex lg:gap-2 lg:pl-4", variant === "profile" && "glass-vivid")}>
+      {variant !== "form" && (
+        <div aria-hidden className={cn("sticky top-4 hidden h-[calc(100dvh-2rem)] shrink-0 rounded-[20px] bg-white shadow-card lg:block", collapsed ? "w-20" : "w-70")}>
+          {!collapsed && <LogoImage className="mt-4 ml-4 h-11 w-auto" />}
+          <SidebarSkeleton collapsed={collapsed} />
+        </div>
+      )}
+      <div className="min-w-0 grow max-lg:pt-14">
+        <PageSkeleton page={variant} />
+      </div>
+    </div>
+  );
 }

@@ -128,19 +128,20 @@ export function SignIn() {
   }
 
   return (
-    // Desktop: the same column, framed as a card on the white page.
-    <div className="flex min-h-dvh flex-col lg:items-center lg:justify-center lg:px-6 lg:py-10">
-    <main className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col lg:min-h-0 lg:rounded-card lg:bg-white lg:pb-2 lg:shadow-card">
-      <div className="px-3 py-3">
-        <TopBar backHref="/" />
-      </div>
+    // The same glass as the editor and the pay page: a bar on top and the form in one panel.
+    <div className="glass-shell glass-vivid flex min-h-dvh flex-col">
+    <header className="glass-bar sticky top-0 z-20 border-b border-line px-3 py-2 lg:top-3 lg:mx-auto lg:mt-3 lg:w-[calc(100%-3rem)] lg:max-w-[1232px] lg:rounded-3xl lg:border-0 lg:px-5">
+      <TopBar backHref="/" />
+    </header>
+    <main className="flex grow flex-col items-center justify-start px-4 py-6 sm:justify-center">
+    <div className="w-full max-w-[440px] rounded-[28px] bg-white px-5 pt-7 pb-6 shadow-card sm:px-8 sm:pt-9">
 
-      <Stagger onMount stagger={0.08} className="flex flex-col items-center px-6 pt-4 text-center">
+      <Stagger onMount stagger={0.08} className="flex flex-col items-center text-center">
         <StaggerItem variant="popIn" className="size-16 overflow-hidden rounded-[18px]">
-          <Image src="/brand/app-icon-maroon.svg" alt="" width={64} height={64} unoptimized className="size-16" />
+          <Image src="/brand/app-icon-green.svg" alt="" width={64} height={64} unoptimized className="size-16" />
         </StaggerItem>
-        <StaggerItem as="h1" className="mt-[18px] mb-1 text-2xl font-bold">{c.title}</StaggerItem>
-        <StaggerItem as="p" className="text-sm text-muted">
+        <StaggerItem as="h1" className="mt-4 mb-1 text-[22px] leading-[1.6] font-bold text-balance sm:text-2xl sm:leading-[1.6]">{c.title}</StaggerItem>
+        <StaggerItem as="p" className="text-sm leading-[1.7] text-muted">
           {step === "otp" ? (
             <>
               {c.subOtp} <span lang="en" className="font-semibold break-all text-charcoal">{address}</span>
@@ -151,7 +152,7 @@ export function SignIn() {
         </StaggerItem>
       </Stagger>
 
-      <div className="flex flex-col gap-3.5 px-6 pt-7">
+      <div className="flex flex-col gap-3.5 pt-6">
         {/* The next step comes in at once (no waiting for the old one to leave), so the code field and keyboard are quick. */}
         <AnimatePresence initial={false}>
         {step === "email" ? (
@@ -182,9 +183,9 @@ export function SignIn() {
               onBlur={() => setTouched(true)}
                 aria-invalid={showEmailError}
               aria-describedby={showEmailError ? "email-error" : undefined}
-              className={cn(inputClass, "min-h-[52px] px-3.5 text-[17px]")}
+              className={cn(inputClass, "glass-field min-h-[52px] px-3.5 text-[17px]")}
             />
-            {showEmailError && <p id="email-error" className="text-[13px] text-maroon">{c.emailError}</p>}
+            {showEmailError && <p id="email-error" className="text-[13px] text-alert">{c.emailError}</p>}
             <Button type="submit" fullWidth disabled={busy} className="min-h-[52px]">{busy && !googleBusy ? c.wait : c.send}</Button>
           </motion.form>
         ) : (
@@ -211,7 +212,7 @@ export function SignIn() {
               autoFocus
               aria-describedby="otp-hint"
               onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 8))}
-              className={cn(inputClass, "min-h-[52px] px-3.5 text-center indent-[0.6em] text-2xl font-bold tracking-[0.6em] placeholder:text-line-strong")}
+              className={cn(inputClass, "glass-field min-h-[52px] px-3.5 text-center indent-[0.6em] text-2xl font-bold tracking-[0.6em] placeholder:text-line-strong")}
             />
             <p id="otp-hint" className="text-center text-[13px] text-muted">{c.codeHint}</p>
             <Button type="submit" fullWidth disabled={!otpOk || busy} className="min-h-[52px]">{busy && !googleBusy ? c.wait : c.cont}</Button>
@@ -249,7 +250,7 @@ export function SignIn() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25 }}
-              className="overflow-hidden rounded-card bg-rose-soft px-3 py-2 text-[13px] text-maroon"
+              className="overflow-hidden rounded-card bg-alert-soft px-3 py-2 text-[13px] text-alert"
             >
               {shownError}
             </motion.p>
@@ -279,13 +280,14 @@ export function SignIn() {
         )}
       </div>
 
-      <p className="mt-auto p-6 text-center text-xs text-muted">
+      <p className="mt-6 text-center text-xs leading-[1.7] text-muted">
         {c.terms.before}
         <Link href="/terms" className="underline hover:text-maroon">{c.terms.terms}</Link>
         {c.terms.and}
         <Link href="/privacy" className="underline hover:text-maroon">{c.terms.privacy}</Link>
         {c.terms.after}
       </p>
+    </div>
     </main>
     </div>
   );

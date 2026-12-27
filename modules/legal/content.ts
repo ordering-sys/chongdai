@@ -9,7 +9,7 @@ import { DRAFT_IDLE_MONTHS, PAYMENT_DETAIL_DAYS, PURGE_GRACE_DAYS } from "@/modu
 
 const uiEn = {
   updated: "Last updated:",
-  langHint: "use the KH/EN button above to switch language",
+  langHint: "use the language menu above to switch language",
   contactTitle: "Contact us",
   contactBody: {
     privacy: "Questions or requests about your privacy or your data:",
@@ -23,7 +23,7 @@ const uiEn = {
 
 const uiKm: typeof uiEn = {
   updated: "កែប្រែចុងក្រោយ៖",
-  langHint: "ចុចប៊ូតុង KH/EN ខាងលើ ដើម្បីប្ដូរភាសា",
+  langHint: "ចុចម៉ឺនុយភាសា ខាងលើ ដើម្បីប្ដូរភាសា",
   contactTitle: "ទាក់ទងយើង",
   contactBody: {
     privacy: "សម្រាប់សំណួរ ឬសំណើអំពីឯកជនភាព ឬទិន្នន័យរបស់អ្នក៖",

@@ -24,16 +24,16 @@ import { getDraft, getPaymentStatus, startPayment as startCharge, type Draft, ty
 import { inviteUrl } from "@/lib/use-client";
 import { saveImage } from "@/lib/save-image";
 import { DETAIL_STEP, draftCheckable, missingDetails } from "@/modules/payments/lib/invitation-checks";
-import { missingLabels } from "@/modules/payments/lib/missing-labels";
+import { MissingDetails } from "./MissingDetails";
 import { LoadingBlock } from "@/components/ui/Spinner";
 import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
 
 const content = {
   en: {
     title: "Preview and pay", fullPreview: "Open full-screen preview", closePreview: "Close preview", choosePlan: "Your plan",
-    basicNote: "3 photos", premNote: "6 photos + own music", planFromTemplate: "The plan comes from your template.",
+    basicNote: "3 photos", premNote: "6 photos + own music",
     otherPlan: "Switch by choosing another template",
-    template: "Template", plan: "Plan", link: "Link", total: "Total", onceNote: "Pay once. Editing after publishing is free.",
+    template: "Template", link: "Link", total: "Total", onceNote: "Pay once. Editing after publishing is free.",
     pay: "Pay with KHQR", scanTitle: "Scan to pay", waiting: "Waiting for payment…", expiresIn: "Code expires in",
     scanHint: "Scan with ABA, ACLEDA, Wing or any KHQR app", demoExpire: "Test mode: see an expired payment",
     saveQr: "Save QR image", samePhone: "Paying on this phone? Save the image, then choose it from your banking app's scan screen.",
@@ -45,8 +45,7 @@ const content = {
     startFailed: "We couldn't create a payment code. Check your connection and try again.",
     providerDown: "Bakong payments aren't available right now. You weren't charged. Please try again later.",
     incompleteFailed: "Some details are still missing. Close this and fill them in first.",
-    incompleteTitle: "Finish your invitation first", incompleteBody: "Add these before you pay:", add: "Add",
-    missing: missingLabels.en,
+    incompleteTitle: "Finish your invitation first", incompleteBody: "Add these before you pay:",
     qrAlt: "KHQR payment code", alreadyLiveSub: "Your edits are published as soon as they save. There's nothing to pay.", close: "Close",
     upgradeTitle: "Upgrade to Premium", upgradeSub: "Your link stays the same. Pay only the difference.",
     upgradeItems: ["Up to 6 photos", "Your own song", "Premium designs", "Opening animation", "Personal invitation for each guest", "Guest list download", "Gift ledger", "Unlimited guest replies", "Online for 6 months after the event"],
@@ -54,9 +53,9 @@ const content = {
   },
   km: {
     title: "មើល និងបង់ប្រាក់", fullPreview: "មើលលិខិតអញ្ជើញពេញអេក្រង់", closePreview: "បិទការមើលជាមុន", choosePlan: "កញ្ចប់របស់អ្នក",
-    basicNote: "រូប ៣", premNote: "រូប ៦ + តន្ត្រីផ្ទាល់", planFromTemplate: "កញ្ចប់កំណត់តាមគំរូដែលអ្នកជ្រើស។",
+    basicNote: "រូប ៣", premNote: "រូប ៦ + តន្ត្រីផ្ទាល់",
     otherPlan: "ប្ដូរដោយជ្រើសគំរូផ្សេង",
-    template: "គំរូ", plan: "កញ្ចប់", link: "តំណ", total: "សរុប", onceNote: "បង់តែម្ដង។ ការកែសម្រួលក្រោយផ្សព្វផ្សាយ ឥតគិតថ្លៃ។",
+    template: "គំរូ", link: "តំណ", total: "សរុប", onceNote: "បង់តែម្ដង។ ការកែសម្រួលក្រោយផ្សព្វផ្សាយ ឥតគិតថ្លៃ។",
     pay: "បង់តាម KHQR", scanTitle: "ស្កេនដើម្បីបង់ប្រាក់", waiting: "កំពុងរង់ចាំការបង់ប្រាក់…", expiresIn: "លេខកូដផុតកំណត់ក្នុង",
     scanHint: "ស្កេនដោយ ABA, ACLEDA, Wing ឬកម្មវិធី KHQR ណាមួយ", demoExpire: "របៀបសាកល្បង៖ មើលការបង់ប្រាក់ផុតកំណត់",
     saveQr: "រក្សាទុករូប QR", samePhone: "បង់នៅលើទូរសព្ទនេះ? រក្សាទុករូបភាព រួចជ្រើសវាពីផ្ទាំងស្កេនក្នុងកម្មវិធីធនាគាររបស់អ្នក។",
@@ -68,8 +67,7 @@ const content = {
     startFailed: "មិនអាចបង្កើតលេខកូដបង់ប្រាក់បានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។",
     providerDown: "ការបង់ប្រាក់តាមបាគងមិនអាចប្រើបានទេពេលនេះ។ មិនមានការកាត់ប្រាក់ទេ។ សូមព្យាយាមម្ដងទៀតនៅពេលក្រោយ។",
     incompleteFailed: "នៅខ្វះព័ត៌មានខ្លះ។ សូមបិទផ្ទាំងនេះ ហើយបំពេញវាជាមុនសិន។",
-    incompleteTitle: "សូមបំពេញលិខិតអញ្ជើញជាមុនសិន", incompleteBody: "សូមបន្ថែមព័ត៌មានទាំងនេះ មុនពេលបង់ប្រាក់៖", add: "បន្ថែម",
-    missing: missingLabels.km,
+    incompleteTitle: "សូមបំពេញលិខិតអញ្ជើញជាមុនសិន", incompleteBody: "សូមបន្ថែមព័ត៌មានទាំងនេះ មុនពេលបង់ប្រាក់៖",
     qrAlt: "កូដបង់ប្រាក់ KHQR", alreadyLiveSub: "ការកែប្រែរបស់អ្នកត្រូវបានផ្សព្វផ្សាយភ្លាមៗពេលរក្សាទុក។ មិនចាំបាច់បង់ប្រាក់ទេ។", close: "បិទ",
     upgradeTitle: "ដំឡើងទៅកញ្ចប់ពិសេស", upgradeSub: "តំណរបស់អ្នកនៅដដែល។ បង់តែប្រាក់លើសប៉ុណ្ណោះ។",
     upgradeItems: ["រូបថតរហូតដល់ ៦ សន្លឹក", "បទចម្រៀងផ្ទាល់ខ្លួន", "គំរូពិសេស", "ចលនាបើកធៀប", "លិខិតអញ្ជើញផ្ទាល់ឈ្មោះភ្ញៀវម្នាក់ៗ", "ទាញយកបញ្ជីភ្ញៀវ", "បញ្ជីចំណងដៃ", "ទទួលការឆ្លើយតបពីភ្ញៀវ គ្មានកំណត់", "នៅលើបណ្ដាញ ៦ ខែក្រោយថ្ងៃកម្មវិធី"],
@@ -207,13 +205,14 @@ export function PayScreen({ initial }: { initial: Draft }) {
   const missing = alreadyLive ? [] : missingDetails(draftCheckable(draft));
 
   return (
-    // Desktop: the invitation on the left, plan, summary and Pay in the right column.
-    <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col pb-28 lg:grid lg:max-w-[1000px] lg:grid-cols-[minmax(0,1fr)_440px] lg:content-start lg:gap-x-12 lg:px-6 lg:pb-12">
-      <div className="px-3 py-2 lg:col-span-2 lg:px-0">
+    <div className="glass-shell glass-vivid flex min-h-dvh flex-col">
+      <header className="glass-bar sticky top-0 z-20 border-b border-line px-3 py-2 lg:top-3 lg:mx-auto lg:mt-3 lg:w-[calc(100%-3rem)] lg:max-w-[1232px] lg:rounded-3xl lg:border-0 lg:px-5">
         <TopBar backHref={`/app/${draft.id}/edit`} title={c.title} />
-      </div>
+      </header>
 
-      <div className="lg:sticky lg:top-6 lg:col-start-1 lg:row-span-2 lg:row-start-2 lg:self-start">
+      {/* Desktop: the invitation on the left; plan, total and Pay in one glass panel on the right. */}
+      <main className="mx-auto flex w-full max-w-[480px] flex-col pt-4 pb-32 lg:grid lg:max-w-[1000px] lg:grid-cols-[minmax(0,1fr)_440px] lg:content-start lg:gap-x-12 lg:px-6 lg:pt-6 lg:pb-8">
+      <div className="lg:sticky lg:top-24 lg:self-start">
         <div className="flex justify-center pt-1.5 pb-2">
           <motion.div
             initial={{ opacity: 0 }}
@@ -226,12 +225,12 @@ export function PayScreen({ initial }: { initial: Draft }) {
                 <InvitationCover invitation={draft} photos={photos} compact className="text-[0.85em]" />
               </div>
             </div>
-            <PhoneFrame className="hidden h-[calc(100dvh-10rem)] lg:block">
+            <PhoneFrame className="hidden h-[calc(100dvh-11.5rem)] lg:block">
               {/* Only the invitation is inert (no buttons or links); an inert scroller would pass the wheel to the page. */}
               <div
                 ref={previewScroll}
                 aria-hidden
-                className="h-full overflow-x-hidden overflow-y-auto overscroll-contain bg-white [container-type:size] [scrollbar-color:color-mix(in_srgb,var(--color-maroon)_35%,transparent)_transparent] [scrollbar-width:thin]"
+                className="light-surface h-full overflow-x-hidden overflow-y-auto overscroll-contain bg-white [container-type:size] [scrollbar-color:color-mix(in_srgb,var(--color-maroon)_35%,transparent)_transparent] [scrollbar-width:thin]"
               >
                 <div inert style={{ zoom: 280 / 390, width: 390, "--sn-zoom": 280 / 390 } as React.CSSProperties}>{invitationBody}</div>
               </div>
@@ -245,8 +244,9 @@ export function PayScreen({ initial }: { initial: Draft }) {
         </div>
       </div>
 
+      <div className="mx-4 mt-2 rounded-3xl bg-white p-4 shadow-card lg:mx-0 lg:mt-1.5 lg:self-start lg:p-6">
       {upgradeMode ? (
-        <Reveal onMount delay={0.15} className="mx-4 mt-2 rounded-card bg-white p-4 shadow-card lg:col-start-2 lg:row-start-2 lg:mx-0 lg:mt-1.5 lg:p-6">
+        <Reveal onMount delay={0.15}>
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-lg font-bold">{c.upgradeTitle}</h2>
             <Badge tone="gold">{t.tier.premium}</Badge>
@@ -267,33 +267,27 @@ export function PayScreen({ initial }: { initial: Draft }) {
           </div>
         </Reveal>
       ) : alreadyLive ? (
-        <Reveal onMount delay={0.15} className="mx-4 mt-2 flex flex-col items-center gap-2 rounded-card bg-white p-5 text-center shadow-card lg:col-start-2 lg:row-start-2 lg:mx-0 lg:mt-1.5">
+        <Reveal onMount delay={0.15} className="flex flex-col items-center gap-2 text-center">
           <motion.span variants={popIn} initial="hidden" animate="show" className="flex size-12 items-center justify-center rounded-full bg-jade text-white"><CheckIcon size={24} /></motion.span>
           <h2 className="text-lg font-bold">{c.alreadyLive}</h2>
           <p className="text-sm text-muted">{c.alreadyLiveSub}</p>
           <ButtonLink href={`/app/${draft.id}/dashboard`} fullWidth className="mt-2">{c.toDash}</ButtonLink>
         </Reveal>
       ) : (
-        <Stagger onMount delay={0.15} stagger={0.08} className="px-4 pt-2 lg:col-start-2 lg:row-start-2 lg:px-0">
+        <Stagger onMount delay={0.15} stagger={0.08}>
           {missing.length > 0 && (
             <StaggerItem>
-              <div ref={missingRef} role="alert" className="mb-3.5 scroll-mt-4 rounded-card border border-maroon/25 bg-rose-soft p-3.5 text-sm">
-                <h2 className="font-bold text-maroon">{c.incompleteTitle}</h2>
-                <p className="mt-0.5 text-[13px] text-ink-soft">{c.incompleteBody}</p>
-                <ul className="mt-1.5 flex flex-col">
-                  {missing.map((m) => (
-                    <li key={m} className="flex items-center justify-between gap-3 border-t border-maroon/10 first:border-t-0">
-                      <span className="leading-[1.7]">{c.missing[m].item}</span>
-                      <Link href={`/app/${draft.id}/edit?step=${DETAIL_STEP[m]}`} className="inline-flex min-h-11 shrink-0 items-center font-semibold text-maroon underline">
-                        {c.add}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+              <div ref={missingRef} role="alert" className="mb-5 scroll-mt-24 border-b border-line pb-5">
+                <MissingDetails
+                  missing={missing}
+                  title={c.incompleteTitle}
+                  body={c.incompleteBody}
+                  hrefFor={(m) => `/app/${draft.id}/edit?step=${DETAIL_STEP[m]}`}
+                />
               </div>
             </StaggerItem>
           )}
-          <StaggerItem as="h2" className="mb-2 text-sm font-bold">{c.choosePlan}</StaggerItem>
+          <StaggerItem as="h2" className="mb-3 text-lg leading-[1.6] font-bold">{c.choosePlan}</StaggerItem>
           {/* The plan comes from the template: the current one is a summary, the other links to the template picker. */}
           <StaggerItem className="flex gap-2.5">
             {(["basic", "premium"] as const).map((p) => {
@@ -310,14 +304,14 @@ export function PayScreen({ initial }: { initial: Draft }) {
                 </>
               );
               return on ? (
-                <div key={p} aria-current="true" className="flex-1 rounded-card border-2 border-maroon bg-rose-soft/40 p-3 text-left">
+                <div key={p} aria-current="true" className="glass-tile min-w-0 flex-1 rounded-2xl border-2 border-maroon p-3 text-left">
                   {body}
                 </div>
               ) : (
                 <Link
                   key={p}
                   href={`/app/new?from=${draft.id}`}
-                  className="flex-1 rounded-card border-2 border-dashed border-line-strong bg-white p-3 text-left text-ink-soft no-underline transition-colors hover:border-maroon/40"
+                  className="min-w-0 flex-1 rounded-2xl border-2 border-dashed border-line-strong p-3 text-left text-ink-soft no-underline transition-colors hover:border-maroon/40 hover:bg-sand-light"
                 >
                   {body}
                   <div className="mt-1 text-xs font-semibold text-maroon">{c.otherPlan}</div>
@@ -325,27 +319,21 @@ export function PayScreen({ initial }: { initial: Draft }) {
               );
             })}
           </StaggerItem>
-          <StaggerItem as="p" className="mt-1.5 text-xs text-muted">
-            {c.planFromTemplate}
-          </StaggerItem>
-
           <StaggerItem>
-          <dl className="mt-1 flex flex-col gap-1.5 rounded-card bg-white p-3.5 text-sm shadow-card">
+          <dl className="mt-5 flex flex-col gap-2.5 text-sm leading-[1.7]">
             <div className="flex justify-between gap-3"><dt className="text-muted">{c.template}</dt><dd className="font-semibold">{lang === "km" ? template.nameKm : template.nameEn}</dd></div>
-            <div className="flex justify-between gap-3"><dt className="text-muted">{c.plan}</dt><dd className="font-semibold">{t.tier[tier]}</dd></div>
             <div className="flex justify-between gap-3"><dt className="text-muted">{c.link}</dt><dd lang="en" className="truncate font-semibold">{link}</dd></div>
             <div aria-hidden className="my-1 h-px bg-line" />
-            <div className="flex justify-between gap-3 text-base"><dt className="font-bold">{c.total}</dt><dd className="font-bold text-maroon">{price.usd} · {price.riel}</dd></div>
+            <div className="flex justify-between gap-3 text-base"><dt className="self-center font-bold">{c.total}</dt><dd className="text-right font-bold text-maroon"><span className="text-2xl leading-[1.5]">{price.usd}</span> <span className="text-sm whitespace-nowrap">· {price.riel}</span></dd></div>
           </dl>
           </StaggerItem>
-          <StaggerItem as="p" className="mt-2.5 text-center text-xs text-muted">{c.onceNote}</StaggerItem>
         </Stagger>
       )}
 
       {(!alreadyLive || upgradeMode) && (
         <div
-          // Phones: a bar pinned to the bottom. Desktop: inline under the summary.
-          className="fixed inset-x-0 bottom-0 z-10 mx-auto max-w-[480px] border-t border-line bg-white px-4 pt-3 pb-[max(1.125rem,env(safe-area-inset-bottom))] lg:static lg:col-start-2 lg:row-start-3 lg:mx-0 lg:mt-4 lg:w-full lg:max-w-none lg:border-0 lg:bg-transparent lg:p-0"
+          // Phones: a bar pinned to the bottom. Desktop: the last row of the panel.
+          className="glass-bar glass-bar-phone fixed inset-x-0 bottom-0 z-10 border-t border-line px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:static lg:mt-5 lg:border-0 lg:p-0"
         >
           {/* Stays focusable when details are missing: a tap shows the list of what to add. */}
           <Button
@@ -361,13 +349,16 @@ export function PayScreen({ initial }: { initial: Draft }) {
             <span className="rounded bg-khqr px-1.5 py-0.5 text-[11px] font-extrabold text-white">KHQR</span>
             {upgradeMode ? c.upgradePay : c.pay} {price.usd}
           </Button>
+          {!upgradeMode && <p className="mt-2 text-center text-xs leading-[1.7] text-muted">{c.onceNote}</p>}
         </div>
       )}
+      </div>
+      </main>
 
       <BottomSheet dialogOnDesktop open={sheet !== "closed"} onClose={closeSheet} title={view === "waiting" || view === "expired" ? c.scanTitle : undefined} label={c.live} closeLabel={c.close}>
         {view === "waiting" && failed && (
           <div role="alert" className="flex flex-col items-center gap-2.5 py-6 text-center">
-            <p className="text-sm text-maroon">
+            <p className="text-sm text-alert">
               {failed === "provider" ? c.providerDown : failed === "incomplete" ? c.incompleteFailed : c.startFailed}
             </p>
             <Button fullWidth onClick={startPayment}>{c.newCode}</Button>
@@ -376,7 +367,7 @@ export function PayScreen({ initial }: { initial: Draft }) {
 
         {view === "waiting" && !failed && (
           <div className="flex flex-col items-center gap-2.5 pt-1.5">
-            <div className="w-[230px] overflow-hidden rounded-[14px] border border-line shadow-[0_4px_16px_rgba(43,43,43,0.08)]">
+            <div className="light-surface w-[230px] overflow-hidden bg-white rounded-[14px] border border-line shadow-[0_4px_16px_rgba(43,43,43,0.08)]">
               <div className="bg-khqr p-2 text-center font-extrabold tracking-[0.08em] text-white">KHQR</div>
               <div lang="en" className="px-3.5 pt-2.5 pb-1 text-xs text-ink-soft">
                 {charge ? charge.merchantName : "00a0"}
@@ -435,7 +426,7 @@ export function PayScreen({ initial }: { initial: Draft }) {
 
         {view === "expired" && (
           <div className="flex flex-col items-center gap-2.5 pt-5 pb-1.5 text-center" role="alert">
-            <span className="flex text-maroon">
+            <span className="flex text-alert">
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 7v5l3 2" />
@@ -462,6 +453,6 @@ export function PayScreen({ initial }: { initial: Draft }) {
       </BottomSheet>
 
       <PreviewDialog open={previewOpen} onClose={() => setPreviewOpen(false)} invitation={draft} photos={photos} label={c.fullPreview} closeLabel={c.closePreview} body={invitationBody} />
-    </main>
+    </div>
   );
 }

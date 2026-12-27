@@ -26,7 +26,7 @@ export async function getSession(): Promise<Session | null> {
   const { data, error } = await supabase.auth.getUser();
   const user = data.user;
   if (error || !user) return null;
-  const name = String(user.user_metadata?.full_name ?? user.user_metadata?.name ?? "").trim();
+  const name = String(user.user_metadata?.display_name ?? user.user_metadata?.full_name ?? user.user_metadata?.name ?? "").trim();
   return {
     userId: user.id,
     ...(user.email ? { email: user.email } : {}),

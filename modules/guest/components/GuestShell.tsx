@@ -14,12 +14,12 @@ import { type InvitedGuest } from "@/modules/guest/lib/greeting";
 import { guestContent } from "@/modules/guest/content";
 import { OPEN_SHEET_EVENT, type GuestSheet } from "@/modules/guest/lib/open-sheet";
 import { SKIP_OPENING_EVENT } from "@/modules/guest/lib/skip-opening";
+import { GuestColumn } from "./GuestColumn";
 import { DoorsOpenContext, GuestPageContext } from "./reveal";
 import { Doors } from "./opening/Doors";
 import { PlainCover } from "./opening/PlainCover";
 import { GiftSheet } from "./sheets/GiftSheet";
 import { RsvpSheet } from "./sheets/RsvpSheet";
-import { sheetScroll } from "./sheets/sheet-theme";
 import { useMusic } from "@/modules/guest/hooks/useMusic";
 import { useSmoothScroll } from "@/modules/guest/hooks/useSmoothScroll";
 import { getDesign } from "@/modules/designs/registry";
@@ -148,26 +148,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
 
   return (
     <DoorsOpenContext.Provider value={opened}>
-    {/* Wide screens: the template's own colour around the column, so the invitation sits on its paper
-        (a soft tint of the accent for white templates). Phones never see it. */}
-    <div
-      className="min-h-dvh"
-      style={{
-        background: template.theme.bg.toUpperCase() === "#FFFFFF" ? `${template.theme.accent}14` : template.theme.bg,
-        // A dark design's own colours for the bar and both sheets (read as --chrome-* by them).
-        ...Object.fromEntries(Object.entries(chrome?.palette ?? {}).map(([k, v]) => [`--chrome-${k}`, v])),
-        ...{ "--sheet-scroll": sheetScroll(template.theme, navy) },
-      }}
-    >
-    {chrome?.Backdrop && (
-      <div aria-hidden className="pointer-events-none fixed inset-0 select-none">
-        <chrome.Backdrop />
-      </div>
-    )}
-    <div
-      className={cn("guest-one-lang relative mx-auto min-h-dvh max-w-[480px] ring-1", !chrome?.outline && "ring-line", navy ? "bg-[var(--chrome-bg,#0E1F3A)]" : "bg-white")}
-      style={chrome?.outline ? ({ "--tw-ring-color": chrome.outline } as React.CSSProperties) : undefined}
-    >
+    <GuestColumn template={template}>
       {/* unslop-anything-ignore focus-removed -- focused by code when the doors open, not by Tab */}
       <main id="invitation" tabIndex={-1} className="outline-none" inert={doors !== "gone"}><GuestPageContext.Provider value={page}>{children}</GuestPageContext.Provider></main>
 
@@ -273,8 +254,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
         ) : (
           <PlainCover invitation={inv} template={template} guest={guest} onOpen={openDoors} />
         ))}
-    </div>
-    </div>
+    </GuestColumn>
     </DoorsOpenContext.Provider>
   );
 }

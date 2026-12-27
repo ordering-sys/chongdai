@@ -46,8 +46,8 @@ const html = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /**
- * Print-ready report. Colours mirror the theme tokens in app/globals.css (maroon,
- * gold, jade, ivory, charcoal); this page is standalone, so they're written out here.
+ * Print-ready report. Colours mirror the theme tokens in app/globals.css (green,
+ * gold, olive, ivory, charcoal); this page is standalone, so they're written out here.
  */
 export function buildRsvpReportHtml(
   info: ReportInfo,
@@ -90,24 +90,24 @@ export function buildRsvpReportHtml(
   @page { size: A4; margin: 16mm 14mm 18mm; @bottom-right { content: counter(page) " / " counter(pages); font: 9pt Inter, sans-serif; color: #8a8a8a; } }
   * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { margin: 0; color: #2B2B2B; font: 10.5pt/1.6 "Kantumruy Pro", Inter, sans-serif; }
-  .top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 2px solid #7A1F2B; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 2px solid #1A3F22; }
   .brand { display: block; height: 40px; width: auto; }
   .exported { font-size: 8.5pt; color: #5C5C5C; text-align: right; }
-  .kicker { margin-top: 18px; font-size: 9pt; font-weight: 600; letter-spacing: .04em; color: #8A6A1F; text-transform: uppercase; }
+  .kicker { margin-top: 18px; font-size: 9pt; font-weight: 600; letter-spacing: .04em; color: #905A01; text-transform: uppercase; }
   h1 { margin: 2px 0 0; font-size: 20pt; line-height: 1.6; }
-  .en { font-family: "Playfair Display", serif; font-style: italic; font-size: 13pt; color: #8A6A1F; margin-top: -2px; }
+  .en { font-family: "Playfair Display", serif; font-style: italic; font-size: 13pt; color: #905A01; margin-top: -2px; }
   .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-size: 9.5pt; color: #5C5C5C; }
   .meta b { color: #2B2B2B; font-weight: 600; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0 18px; }
-  .stat { border: 1px solid #EADFCB; border-radius: 10px; padding: 8px 12px; border-top: 3px solid #C9A24B; }
-  .stat.yes { border-top-color: #5E8C7A; } .stat.no { border-top-color: #7A1F2B; } .stat.all { border-top-color: #2B2B2B; }
+  .stat { border: 1px solid #DFE2CF; border-radius: 10px; padding: 8px 12px; border-top: 3px solid #D99201; }
+  .stat.yes { border-top-color: #58761B; } .stat.no { border-top-color: #C62828; } .stat.all { border-top-color: #2B2B2B; }
   .stat-l { font-size: 8.5pt; color: #5C5C5C; font-weight: 600; }
   .stat-v { font-size: 17pt; font-weight: 700; line-height: 1.4; }
   table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
-  thead th { background: #7A1F2B; color: #fff; font-weight: 600; text-align: left; padding: 7px 8px; }
+  thead th { background: #1A3F22; color: #fff; font-weight: 600; text-align: left; padding: 7px 8px; }
   thead th:first-child { border-radius: 6px 0 0 0; } thead th:last-child { border-radius: 0 6px 0 0; }
-  td { padding: 7px 8px; border-bottom: 1px solid #F1E8D8; vertical-align: top; }
-  tbody tr:nth-child(even) td { background: #FBF6EE; }
+  td { padding: 7px 8px; border-bottom: 1px solid #E9EDDD; vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #F7F5EA; }
   tr { break-inside: avoid; }
   .num { text-align: center; white-space: nowrap; width: 1%; }
   th.num { text-align: center; }
@@ -115,14 +115,14 @@ export function buildRsvpReportHtml(
   .msg { color: #4A4A4A; }
   .date { white-space: nowrap; color: #5C5C5C; width: 1%; }
   .pill { display: inline-block; padding: 0 8px; border-radius: 999px; font-size: 8.5pt; font-weight: 600; white-space: nowrap; }
-  .pill.yes { background: #E4EFEA; color: #2F5A4A; } .pill.no { background: #F6E3E0; color: #7A1F2B; }
+  .pill.yes { background: #E3EBD0; color: #3F5612; } .pill.no { background: #FDECEC; color: #C62828; }
   tfoot td { font-weight: 700; border-top: 2px solid #2B2B2B; border-bottom: 0; background: #fff; }
   .empty { text-align: center; color: #5C5C5C; padding: 24px; }
 </style>
 </head>
 <body>
   <div class="top">
-    <img class="brand" src="${typeof window === "undefined" ? "" : window.location.origin}/brand/logo-horizontal-on-light.svg" alt="ចងដៃ Chongdai">
+    <img class="brand" src="${typeof window === "undefined" ? "" : window.location.origin}/brand/logo-horizontal-green-on-light.svg" alt="ចងដៃ Chongdai">
     <div class="exported">${html(l.exported)}<br><b>${html(info.exportedAt)}</b></div>
   </div>
   <div class="kicker">${html(l.title)}</div>

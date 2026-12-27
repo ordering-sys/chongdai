@@ -2,7 +2,7 @@
  * Editable Excel (.xlsx) export of the RSVP list.
  *
  * Layout (one sheet):
- *   1  Report title (maroon band)
+ *   1  Report title (green band)
  *   2  Couple's names
  *   3+ Event date / venue / filter / exported   (label | value)
  *      Summary: replies, attending, not attending, total guests
@@ -16,18 +16,19 @@ import type { ReportInfo } from "./rsvp-export";
 
 // Theme tokens from app/globals.css, as ARGB for Excel.
 const C = {
-  maroon: "FF7A1F2B",
-  gold: "FFC9A24B",
-  goldSoft: "FFF3E6C8",
-  goldInk: "FF6E5418",
-  ivory: "FFFBF6EE",
-  sandLight: "FFF6EFE2",
-  line: "FFEADFCB",
+  maroon: "FF1A3F22",
+  gold: "FFD99201",
+  goldSoft: "FFF9E7BF",
+  goldInk: "FF905A01",
+  ivory: "FFF7F5EA",
+  sandLight: "FFF1F4E6",
+  line: "FFDFE2CF",
   charcoal: "FF2B2B2B",
   muted: "FF5C5C5C",
-  jadeSoft: "FFE4EFEA",
-  jadeInk: "FF2F5A4A",
-  roseSoft: "FFF6E3E0",
+  jadeSoft: "FFE3EBD0",
+  jadeInk: "FF3F5612",
+  roseSoft: "FFFDECEC",
+  alert: "FFC62828",
   white: "FFFFFFFF",
 };
 // Ships with Windows and covers both Khmer and Latin; other systems fall back cleanly.
@@ -117,7 +118,7 @@ export async function buildRsvpXlsx(info: ReportInfo): Promise<ArrayBuffer> {
   const summary: [string, string, number, string, string][] = [
     [l.replies, `COUNTA(${range("B")})`, rows.length, C.sandLight, C.charcoal],
     [l.attending, `COUNTIF(${range("C")},"${l.attending}")`, yesCount, C.jadeSoft, C.jadeInk],
-    [l.notAttending, `COUNTIF(${range("C")},"${l.notAttending}")`, rows.length - yesCount, C.roseSoft, C.maroon],
+    [l.notAttending, `COUNTIF(${range("C")},"${l.notAttending}")`, rows.length - yesCount, C.roseSoft, C.alert],
     [l.totalGuests, `SUMIF(${range("C")},"${l.attending}",${range("D")})`, guestSum, C.goldSoft, C.goldInk],
   ];
   summary.forEach(([label, formula, result, bg, ink], i) => {
@@ -163,7 +164,7 @@ export async function buildRsvpXlsx(info: ReportInfo): Promise<ArrayBuffer> {
     });
     const status = row.getCell(3);
     status.fill = fill(x.attending ? C.jadeSoft : C.roseSoft);
-    status.font = font({ bold: true, color: { argb: x.attending ? C.jadeInk : C.maroon } });
+    status.font = font({ bold: true, color: { argb: x.attending ? C.jadeInk : C.alert } });
     // Edits stay consistent with the summary formulas.
     status.dataValidation = { type: "list", allowBlank: false, formulae: [`"${l.attending},${l.notAttending}"`] };
     row.getCell(4).numFmt = "0";

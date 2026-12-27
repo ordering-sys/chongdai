@@ -37,6 +37,11 @@ export function onSessionChange(cb: () => void): () => void {
   return auth.onAuthChange(() => cb());
 }
 
+/** Save the host's own name; the session (and the sidebar) follows. */
+export async function updateName(name: string): Promise<boolean> {
+  return real.updateName(name);
+}
+
 export async function signOut() {
   await auth.signOut();
 }
