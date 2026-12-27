@@ -197,8 +197,9 @@ export const musicTracks: MusicTrack[] = [
 
 /** Demo invitation for the landing page, template art and editor placeholders. */
 /**
- * The sample couple's six example photos (public/sample/couple-*.webp, cut from the
- * Sapphire Night Canva design). Shown on /i/dara-sophea and in the template preview.
+ * The sample couple's six example photos (public/sample/couple-*.webp): a
+ * fictional Khmer couple made with Canva AI. The people do not exist.
+ * Shown on /i/dara-sophea and in the template preview.
  */
 export const samplePhotos: Photo[] = [1, 2, 3, 4, 5, 6].map((n) => ({
   id: `photo_s${n}`,
