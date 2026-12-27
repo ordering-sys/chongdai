@@ -1,64 +1,38 @@
-import type { ComponentProps } from "react";
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- static art and the sample photo, sized by CSS */
+import type { ComponentProps, CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { samplePhotos } from "@/lib/mock-data";
 import type { ThumbSpec } from "../types";
-import { SAPPHIRE, STAR_DUST, STAR_DUST_SIZE } from "./art";
-import { SnDividerHalf } from "./ornaments";
+import { ART } from "./palette";
 
-const IVORY = "#F6EBD0";
 /**
- * The night sky of the page (SapphireSky in ./art), held still: a card shows
- * the design, it shouldn't move with the page around it.
+ * Sapphire Night's card in the picker and on the landing page: the portrait settled in the
+ * palace, in its gold and pearl rim under the lotus crest, with one blue lily. Small cards have
+ * no words and a larger sapphire, so that the crown can still be told at 60 px. Quite still.
  */
-const SKY = [
-  "radial-gradient(70% 38% at 50% 0%, rgba(255,240,205,0.2), rgba(232,200,114,0.06) 50%, transparent 80%)",
-  "radial-gradient(60% 34% at 12% 38%, rgba(47,93,168,0.45), transparent 72%)",
-  "radial-gradient(60% 34% at 90% 72%, rgba(75,61,143,0.38), transparent 72%)",
-  "radial-gradient(90% 30% at 50% 100%, rgba(232,200,114,0.12), rgba(31,111,139,0.2) 45%, transparent 80%)",
-  `linear-gradient(180deg, #16305A 0%, ${SAPPHIRE.navy} 38%, #08122A 100%)`,
-].join(", ");
-
 function SapphireThumb({ text, size, className, style }: ComponentProps<NonNullable<ThumbSpec["Custom"]>>) {
-  const sm = size === "sm";
+  const small = size === "sm";
   return (
-    <div aria-hidden className={cn("relative overflow-hidden rounded-lg [container-type:size]", className)} style={{ background: SKY, color: IVORY, ...style }}>
-      <span className="absolute inset-0 opacity-70" style={{ backgroundImage: STAR_DUST, backgroundSize: STAR_DUST_SIZE }} />
-      {/* The doors' gold double rule. */}
-      <span className={cn("absolute rounded-md border border-gold/80", sm ? "inset-1" : "inset-[3cqw]")} />
-      <span className={cn("absolute rounded border border-gold/35", sm ? "hidden" : "inset-[4.5cqw]")} />
-
-      <div className="relative flex h-full flex-col items-center justify-center gap-[1.5cqh] px-[8cqw] text-center">
-        <div lang={text.lang} className={cn("font-moul leading-[1.9] text-gold-light", sm ? "text-[8px]" : "text-[clamp(8px,5.4cqw,14px)]")}>
-          {text.heading}
-        </div>
-        <div lang={text.lang} className={text.lang === "km" ? "font-moul text-[clamp(10px,6cqw,18px)] leading-[1.8]" : cn("font-serif leading-tight italic text-[#f4d89c]", sm ? "text-sm" : "text-[clamp(13px,9.5cqw,26px)]")}>
-          {text.groom} <span className="text-gold not-italic">&amp;</span> {text.bride}
-        </div>
-
-        {!sm && (
-          <>
-            <div className="relative hidden w-[min(61cqw,45cqh)] [@container(min-height:125px)]:block">
-              <span className="relative z-10 -mb-px block aspect-[360/98] bg-[url('/templates/sapphire-night/lotus-plaque.webp')] bg-cover bg-top" />
-              <div className="border border-[#e4bd73] bg-[#12233e] p-[1cqw] shadow-md">
-                <Image src={samplePhotos[0].url} alt="" width={900} height={692} sizes="160px" className="block h-auto w-full ring-1 ring-[#ffe4a0]" />
-              </div>
-              <span className="relative -mt-[0.7cqw] block aspect-[900/166] bg-[url('/templates/sapphire-night/garland.webp')] bg-contain bg-no-repeat" />
-            </div>
-            {/* Short cards: a gold bead line instead. */}
-            <div className="flex w-[70%] max-w-[160px] items-center [@container(min-height:125px)]:hidden">
-              <SnDividerHalf className="min-w-0 grow" />
-              <SnDividerHalf flip className="min-w-0 grow" />
-            </div>
-            <div lang={text.lang} className="text-[clamp(8px,4.6cqw,12px)] leading-[1.7]" style={{ color: SAPPHIRE.goldLight }}>
-              {text.date}
-            </div>
-          </>
-        )}
-      </div>
+    <div aria-hidden className={cn("relative overflow-hidden rounded-lg text-center text-[#F6EBD0] [container-type:size]", className)} style={{ background: "#0A1730", ...style }}>
+      <img src={ART.thumb.palace} alt="" loading="lazy" className="absolute inset-0 size-full max-w-none object-cover object-[50%_60%]" />
+      <span className="absolute inset-0 bg-[radial-gradient(60%_40%_at_50%_34%,rgb(150_190_255/28%),rgb(150_190_255/0%)),linear-gradient(rgb(10_24_51/10%),rgb(10_24_51/20%)_56%,rgb(7_18_39/88%)_86%)]" />
+      <span className="absolute left-1/2 block -translate-x-1/2" style={{ "--w": small ? "min(70cqw, 74cqh)" : "min(76cqw, 62cqh)", "--b": small ? "4px" : "calc(var(--w) * 0.05)", width: "var(--w)", top: small ? "36cqh" : "calc(26cqh - var(--w) * 0.02)" } as CSSProperties}>
+        <span className="absolute bottom-[calc(100%+var(--b)*0.6)] left-1/2 z-10 block -translate-x-1/2" style={{ width: small ? "86%" : "66%" }}>
+          <img src={ART.crest} alt="" loading="lazy" className="block h-auto w-full max-w-none" />
+          <img src={ART.thumb.jewel} alt="" loading="lazy" className="absolute top-[60%] left-1/2 h-auto max-w-none -translate-1/2" style={{ width: small ? "27%" : "17%" }} />
+        </span>
+        <img src={samplePhotos[0].url} alt="" loading="lazy" className="block aspect-[1.3] w-full max-w-none object-cover" />
+        <span className="absolute" style={{ inset: "calc(var(--b) * -1)", border: "calc(var(--b) * 1.82) solid transparent", borderImage: `url(${ART.thumb.rim}) 80 / calc(var(--b) * 1.82) round` }} />
+      </span>
+      {!small && <img src={ART.thumb.lily} alt="" loading="lazy" className="absolute w-[36cqw] max-w-none rotate-[8deg] drop-shadow-[0_3px_4px_rgba(2,8,22,0.6)] [@container(max-height:170px)]:hidden" style={{ left: "-9cqw", bottom: "20cqh" }} />}
+      {!small && (
+        <span className="absolute inset-x-0 bottom-0 flex flex-col items-center px-[5cqw] pb-[4cqh] [text-shadow:0_1px_4px_rgba(4,12,30,0.95)] [@container(max-height:170px)]:pb-[2cqh]">
+          <span lang={text.lang} className={cn("whitespace-nowrap", text.lang === "km" ? "font-moul text-[clamp(8px,min(6cqw,4.2cqh),18px)] leading-[1.9]" : "font-serif text-[clamp(12px,min(9cqw,6cqh),26px)] leading-[1.25] italic")}>{text.groom} <span className="text-[#E8C872] not-italic">&amp;</span> {text.bride}</span>
+          <span lang={text.lang} className="text-[clamp(8px,min(4.2cqw,3.1cqh),12.5px)] leading-[1.8] text-[#F3D795] [@container(max-height:200px)]:hidden">{text.date}</span>
+        </span>
+      )}
     </div>
   );
 }
 
-/** Sapphire Night: a small copy of its cover on the night sky. */
 export const sapphireNightThumb: ThumbSpec = { Custom: SapphireThumb };

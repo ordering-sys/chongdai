@@ -1,7 +1,8 @@
 import type { DesignManifest } from "../types";
-import { SnGiftQrFrame } from "./ornaments";
-import { SnBottomNav } from "./BottomNav";
+import { SnBottomNav, SnMusicIcon } from "./BottomNav";
+import { SapphireNightCoverCard } from "./cover";
 import { sapphireNightDoors } from "./Doors";
+import { SnGiftQrFrame } from "./Gift";
 import { sapphireNightThumb } from "./Thumb";
 
 export const sapphireNight: DesignManifest = {
@@ -10,5 +11,8 @@ export const sapphireNight: DesignManifest = {
   eventTypes: ["engagement", "wedding"],
   thumb: sapphireNightThumb,
   doors: sapphireNightDoors,
-  chrome: { tone: "navy", Bar: SnBottomNav, GiftQrFrame: SnGiftQrFrame },
+  CoverCard: SapphireNightCoverCard,
+  chrome: { tone: "navy", Bar: SnBottomNav, MusicIcon: SnMusicIcon, GiftQrFrame: SnGiftQrFrame },
+  // The app's own Lenis, a slow glide on the wheel; fingers keep their natural scroll.
+  scroll: { lerp: 0.085, wheelMultiplier: 0.9 },
 };

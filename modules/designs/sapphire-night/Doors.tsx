@@ -1,11 +1,16 @@
 import type { DoorsSpec } from "../types";
-import { SapphireDoorsContent, SapphireDoorsGlow } from "./DoorsGlow";
+import { SapphireDoorsFront } from "./DoorsFront";
 import { playSapphireChime } from "./openingSound";
+import { ART } from "./palette";
 
-/** The two leaves share one picture, split exactly at the centre moulding. */
+/**
+ * "The Midnight Jewel": two carved navy doors, held by one sapphire clasp between their pulls
+ * (./DoorsFront). The two leaves share one picture, split exactly at the centre moulding.
+ * `opening` is the time line in Doors.css: change both together.
+ */
 export const sapphireNightDoors: DoorsSpec = {
   hinged: true,
-  opening: { start: 0.55, end: 2.75, total: 3, sound: playSapphireChime },
+  opening: { start: 1.1, end: 2.3, total: 3.2, sound: playSapphireChime },
   Panel: ({ side, opening }) => (
     <span aria-hidden data-opening={opening} data-leaf={side} className="sn-door-leaf @container absolute inset-0 overflow-hidden">
       {/* Each leaf's middle crop is 512 x 384. Only stretch the panels above and below.
@@ -17,15 +22,11 @@ export const sapphireNightDoors: DoorsSpec = {
             <span
               key={start}
               className="relative"
-              style={{
-                backgroundImage: "url(/templates/sapphire-night/kbach-doors.webp)",
-                backgroundSize: `200% ${100 / height}%`,
-                backgroundPosition: `${side} ${100 * start / (1 - height)}%`,
-              }}
+              style={{ backgroundImage: `url(${ART.doors})`, backgroundSize: `200% ${100 / height}%`, backgroundPosition: `${side} ${(100 * start) / (1 - height)}%` }}
             >
               {i === 1 && (
                 <>
-                  {/* Reuse the exact middle crop for the moving brass, leaving the lotus fixed. */}
+                  {/* Reuse the exact middle crop for the moving gold, leaving the lotus fixed. */}
                   <span className="sn-ring-shadow" />
                   <span className="sn-ring" style={{ background: "inherit" }} />
                 </>
@@ -37,6 +38,5 @@ export const sapphireNightDoors: DoorsSpec = {
       <span className="sn-kbach-shine" />
     </span>
   ),
-  Overlay: SapphireDoorsGlow,
-  Content: SapphireDoorsContent,
+  Content: SapphireDoorsFront,
 };

@@ -437,6 +437,14 @@ const khmerKitePhotoCredits = (uses: [string, string, string]): PhotoCredit[] =>
   { use: uses[2], title: "Ipomee tricolor", href: "https://commons.wikimedia.org/wiki/File:Ipomee_tricolor.JPG", author: "Hugues CREPIN", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
 ];
 
+/** The same for the Sapphire Night design's blue water lilies (modules/designs/sapphire-night/README.md). `uses`: the wide flower, the flower on the staircase, the open flower, the leaf. */
+const sapphirePhotoCredits = (uses: [string, string, string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "Nymphaea nouchali var. caerulea 1DS-II 1-C4131", href: "https://commons.wikimedia.org/wiki/File:Nymphaea_nouchali_var._caerulea_1DS-II_1-C4131.jpg", author: "SAplants", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[1], title: "Nymphaea caerulea-20091014-RM-115358", href: "https://commons.wikimedia.org/wiki/File:Nymphaea_caerulea-20091014-RM-115358.jpg", author: "Ermell", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[2], title: "Nymphaea nouchali", href: "https://commons.wikimedia.org/wiki/File:Nymphaea_nouchali.JPG", author: "Benutzer:Callipides", licence: "CC BY-SA 2.0 DE", licenceHref: "https://creativecommons.org/licenses/by-sa/2.0/de/" },
+  { use: uses[3], title: "Egyptian Museum - Lotus petal", href: "https://commons.wikimedia.org/wiki/File:Egyptian_Museum_-_Lotus_petal.JPG", author: "Daniel Mayer", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
+
 /** Terms quote the live plan prices, so they are built per request from public.plans. */
 export function termsContent(prices: PlanPrices) {
 const basicEn = formatPlanPrice(prices.basic, "en");
@@ -569,6 +577,8 @@ const termsEn: LegalDoc = {
         { credits: neangNeakPhotoCredits(["White crinum lily by the arch and beside the closing ring", "Crinum bloom and bud at the edge of the letter"]) },
         "The Khmer Kite design uses these morning glory photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
         { credits: khmerKitePhotoCredits(["Morning glory pressed into the letter", "Morning glory seen from the side, on the bamboo post", "Morning glory buds on the portrait's frame and the bamboo post"]) },
+        "The Sapphire Night design uses these water lily photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
+        { credits: sapphirePhotoCredits(["Blue water lily in the left corners", "Blue water lily on the staircase", "Open blue water lily in the right corners", "Lily leaf under the flowers"]) },
       ],
     },
   ],
@@ -699,6 +709,8 @@ const termsKm: LegalDoc = {
         { credits: neangNeakPhotoCredits(["ផ្កាគ្រីនុមពណ៌ស នៅក្បែរក្របនាគ និងនៅឈុតចុងក្រោយ", "ផ្កា និងក្រពុំគ្រីនុម នៅគែមលិខិត"]) },
         "គំរូ «ខ្លែងខ្មែរ» ប្រើរូបថតផ្កាខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: khmerKitePhotoCredits(["ផ្កាម៉នីងគ្លរីសង្កត់លើលិខិត", "ផ្កាម៉នីងគ្លរីមើលពីចំហៀង លើបង្គោលឫស្សី", "ក្រពុំផ្កាម៉នីងគ្លរី លើស៊ុមរូបថត និងបង្គោលឫស្សី"]) },
+        "គំរូ «រាត្រីត្បូងនីល» ប្រើរូបថតផ្កាព្រលឹតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
+        { credits: sapphirePhotoCredits(["ផ្កាព្រលឹតខៀវ នៅជ្រុងខាងឆ្វេង", "ផ្កាព្រលឹតខៀវ នៅលើជណ្តើរ", "ផ្កាព្រលឹតខៀវរីក នៅជ្រុងខាងស្តាំ", "ស្លឹកព្រលឹត នៅក្រោមផ្កា"]) },
       ],
     },
   ],

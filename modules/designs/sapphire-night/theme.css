@@ -1,0 +1,130 @@
+/* Sapphire Night's papers, buttons and every section that is read. The scenes are in scene.css. */
+/* In the components layer, so a utility on the element still wins. */
+@layer components {
+  .sn-page { color: #f6ebd0; background: #0a1833; overflow: clip; }
+  @media (min-width: 481px) { body:has([data-guest-controls="sapphire-night"]) .sn-page { overflow: visible; } }
+
+  /* A section that is read: as wide as the column, clear of the menu when a link brings it up. */
+  .sn-part { position: relative; z-index: 2; width: min(100%, 100cqw); margin: 0 auto; padding: 52px 24px; }
+  /* From the photographs down the page is velvet, as wide as its scenes. */
+  .sn-velvet { position: relative; z-index: 2; isolation: isolate; &::before { content: ""; position: absolute; inset: 0 calc(50% - var(--full) / 2); z-index: -1; background: linear-gradient(#0a1833, rgb(10 24 51 / 0%) 120px calc(100% - 200px), #0a1833), radial-gradient(56% 340px at 50% 26%, rgb(44 86 160 / 34%), rgb(44 86 160 / 0%)), url("/templates/sapphire-night/velvet.webp") 50% 0 / 210px; } }
+
+  .sn-btn { display: flex; min-height: 50px; cursor: pointer; align-items: center; justify-content: center; gap: 10px; padding: 7px 24px 6px; border-radius: 999px; font-size: 16px; font-weight: 600; line-height: 1.7; text-decoration: none; transition: background-color 0.2s ease, filter 0.2s ease; }
+  .sn-btn:active { translate: 0 1px; }
+  .sn-btn:focus-visible { outline: 2.5px solid #fff0c5; outline-offset: 3px; }
+  .sn-btn-gold { border: 1px solid #ffedbf; color: #10213c; background: linear-gradient(135deg, #ffe7ae, #d3a24e); }
+  .sn-btn-gold:hover { filter: brightness(1.06); }
+  .sn-btn-line { border: 1px solid rgb(237 206 138 / 78%); color: #f6e2b2; background: rgb(8 25 50 / 62%); }
+  .sn-btn-line:hover { background: rgb(29 58 112 / 80%); }
+
+  /* A round control with one icon in it, in the photo viewer. */
+  .sn-key-round, .sn-key { cursor: inherit; }
+  .sn-viewer .sn-knob { position: static; display: inline-flex; width: 46px; height: 46px; margin: 0; flex: none; cursor: pointer; align-items: center; justify-content: center; border: 1px solid rgb(237 206 138 / 72%); border-radius: 50%; color: #f3d795; background: #0e2347; transition: background-color 0.2s ease; }
+  .sn-viewer .sn-knob:hover { background: #1d3a70; }
+  .sn-viewer .sn-knob[aria-disabled="true"] { cursor: default; opacity: 0.42; }
+  .sn-viewer .sn-knob:focus-visible { outline: 2.5px solid #fff0c5; outline-offset: 3px; }
+
+  .sn-missing { display: flex; width: 100%; height: 100%; min-height: 150px; align-items: center; justify-content: center; color: #d9b566; background: #102a57; }
+  /* The blue stone in every icon. */
+  .sn-stone-fill { fill: var(--stone, #3f7bea); }
+}
+
+.sn-setting { position: relative; }
+.sn-setting > img { display: block; width: 100%; max-width: none; height: 100%; }
+.sn-setting > .sn-lit { position: absolute; inset: 0; }
+
+/* The engraved line that joins two sections, with the moon's reflection running down it. */
+.sn-thread { position: relative; z-index: 2; display: block; width: 2px; height: 104px; margin: 0 auto; background: linear-gradient(rgb(201 162 75 / 0%), #c9a24b 16% 84%, rgb(201 162 75 / 0%)); }
+.sn-thread > i { position: absolute; inset: 0; }
+.sn-thread > i::before { content: ""; position: absolute; top: -20px; left: -7px; width: 16px; height: 40px; border-radius: 50%; background: radial-gradient(closest-side, #fff, rgb(178 208 255 / 62%) 36%, rgb(178 208 255 / 0%)); }
+
+/* --- The letter: embossed ivory. --- */
+.sn-letter { position: relative; z-index: 2; width: min(100%, 100cqw); margin: 0 auto; padding: 60px 14px 26px; text-align: center; color: #182f50; }
+.sn-sheet { position: relative; padding: 76px 30px 54px; border-radius: 4px; background: #faf5e9 url("/templates/sapphire-night/paper.webp") 0 0 / 210px; box-shadow: 0 0 0 1px #d9bd80, 0 26px 50px rgb(2 8 22 / 58%), 0 2px 6px rgb(2 8 22 / 40%); }
+.sn-letter-rule { position: absolute; inset: -3px -1px auto; height: 5px; border-radius: 3px; background: linear-gradient(#f3dca0, #c9a24b 50%, #7b5a1f); }
+.sn-letter-rule > i { position: absolute; inset: -9px 4%; opacity: 0; background: radial-gradient(closest-side, rgb(255 255 255 / 95%), rgb(176 208 255 / 60%) 36%, rgb(176 208 255 / 0%)); }
+.sn-letter-crest { position: absolute; bottom: calc(100% + 1px); left: 50%; width: 46%; max-width: 210px; height: auto; translate: -50% 0; filter: drop-shadow(0 4px 4px rgb(2 8 22 / 45%)); }
+/* The margin pressed into the paper: a light edge and a shaded one, no ink. */
+.sn-emboss { position: absolute; inset: 16px 12px 14px; border-radius: 14px; pointer-events: none; box-shadow: inset 1.5px 1.5px 1px rgb(90 66 24 / 20%), inset -1.5px -1.5px 1px #fff, 1.5px 1.5px 1px #fff, -1px -1px 1px rgb(90 66 24 / 13%); &::after { content: ""; position: absolute; inset: 7px; border: 1px solid rgb(201 162 75 / 42%); border-radius: 9px; } }
+.sn-and { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 5px 0; line-height: 1.8; color: #805b20; & > i { width: 56px; height: 1px; background: linear-gradient(90deg, rgb(201 162 75 / 0%), #b58a40); } & > i:last-child { rotate: 180deg; } }
+
+/* --- The date in its dial. --- */
+.sn-dial { position: relative; display: grid; width: min(78cqw, 340px); aspect-ratio: 1; margin: 0 auto; place-items: center; }
+.sn-dial-ring { position: absolute; inset: 0; filter: drop-shadow(0 12px 14px rgb(2 8 22 / 62%)); & > img { display: block; width: 100%; max-width: none; height: 100%; } }
+.sn-dial-stone { position: absolute; top: 1.6%; left: 50%; width: 12%; aspect-ratio: 1; translate: -50% 0; }
+.sn-dial::before { content: ""; position: absolute; inset: 13% 11% 9%; border-radius: 50%; background: radial-gradient(#183870, rgb(12 30 64 / 92%) 74%); }
+.sn-dial-date { position: relative; width: 66%; padding-top: 3%; }
+.sn-count { display: grid; max-width: 390px; margin: 10px auto 0; grid-template-columns: minmax(min-content, 1.15fr) 1fr 1fr 1fr; transition: opacity 0.3s ease; & > span { padding: 0 4px; } & > span + span { background: linear-gradient(rgb(201 162 75 / 0%), rgb(201 162 75 / 70%) 30% 70%, rgb(201 162 75 / 0%)) 0 0 / 1px 100% no-repeat; } }
+@container (max-width: 290px) { .sn-count { grid-template-columns: 1fr 1fr; row-gap: 14px; & > span:nth-child(3) { background: none; } } }
+
+/* --- The programme: sapphires on one gold line. --- */
+.sn-day { position: relative; max-width: 400px; margin: 34px auto 0; }
+.sn-day-line { position: absolute; top: 18px; bottom: 18px; left: 17px; width: 2px; background: #c9a24b; & > i { position: absolute; top: -28px; left: -8px; width: 18px; height: 56px; border-radius: 50%; background: radial-gradient(closest-side, #fff, rgb(178 208 255 / 66%) 38%, rgb(178 208 255 / 0%)); } }
+.sn-day li { position: relative; padding-left: 58px; }
+.sn-day li + li { margin-top: 30px; }
+.sn-stone { position: absolute; top: 0; left: 0; width: 36px; height: 36px; }
+.sn-day[data-one] { width: fit-content; }
+
+/* --- The venue. --- */
+.sn-name-line { display: block; width: 150px; height: 2px; margin: 12px auto 0; background: linear-gradient(90deg, rgb(201 162 75 / 0%), #f3d795 50%, rgb(201 162 75 / 0%)); }
+/* A margin on both sides stays free of the map, so a thumb can always scroll past it. */
+.sn-map { margin: 0 16px; overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px #6f521d, 0 0 0 4px #d9b566, 0 0 0 5px #6f521d, 0 22px 34px rgb(2 8 22 / 60%); }
+
+/* --- "The Midnight Letter". --- */
+.sn-envelope { position: relative; width: min(100%, 420px); margin: 26px auto 0; padding: 0 12px; }
+.sn-flap, .sn-pocket { filter: brightness(1.32) drop-shadow(0 10px 16px rgb(2 8 22 / 45%)); }
+.sn-flap { display: block; margin: 0 -12px; & > img { display: block; width: 100%; height: auto; } }
+.sn-paper-card { --color-maroon: #1d3a70; --color-maroon-dark: #142b56; --color-rose-soft: #e4ebf8; --color-jade: #b58a40; --color-jade-soft: #fbf0d6; --color-jade-ink: #5d4313; position: relative; z-index: 2; margin-top: -31%; padding: 30px 20px 44px; border-radius: 3px; text-align: left; color: #182f50; background: #faf5e9 url("/templates/sapphire-night/paper.webp") 0 0 / 210px; box-shadow: 0 0 0 1px #dcc48e, 0 -10px 26px rgb(2 8 22 / 36%); }
+/* The words of the form are read by lamplight, not on a white app page. */
+.sn-paper-card label, .sn-paper-card [id$="-party"] { font-size: 15px; color: #2b3f60; }
+.sn-paper-card :is(input, textarea) { font-size: 16px; border-color: #b9a473; background: #fffdf7; }
+.sn-paper-card :is(input, textarea)::placeholder { color: #6b7488; }
+.sn-paper-card :is(input, textarea)[aria-invalid="true"] { border-color: #a32626; }
+.sn-paper-card [id$="-name-err"], .sn-paper-card [role="alert"] { font-size: 15px; color: #96201f; }
+.sn-paper-card [role="alert"] { border: 1px solid #c98080; background: #fdeeec; }
+.sn-paper-card button[type="submit"] { border: 1px solid #c9a24b; border-radius: 999px; color: #f9e7bb; background: #14305f; }
+.sn-paper-card button[type="submit"]:hover { background: #1d3f7a; }
+/* The envelope's front, with the foot of the paper in it. */
+.sn-pocket { position: relative; z-index: 3; display: block; margin: -26px -12px 0; overflow: hidden; aspect-ratio: 760 / 330; & > img:first-child { position: absolute; bottom: 0; left: 0; width: 100%; height: auto; } }
+.sn-monogram { position: absolute; right: 0; bottom: 14%; left: 0; text-align: center; color: #e2bf74; text-shadow: 0 1px 0 #061226; & > [lang="km"] { font-size: 21px; line-height: 1.9; } & > [lang="en"] { font-size: 25px; line-height: 1.5; letter-spacing: 0.04em; } & i { font-size: 0.7em; font-style: normal; } }
+.sn-envelope[data-sent] {
+  /* The confirmation stands on its own, over the letter that is now closed. */
+  & > .sn-flap { display: none; }
+  & > .sn-paper-card { margin-top: 0; padding-block: 18px; & > [role="status"] { min-height: 0; padding: 14px 0; } & svg.absolute { display: none; } & [lang="km"].font-moul, & [role="status"] > div:first-child { color: #74501c; } & [role="status"] p { font-size: 16px; line-height: 1.8; color: #2b3f60; } }
+  & > .sn-pocket { margin-top: 22px; overflow: visible; aspect-ratio: 760 / 493; & > .sn-flap-shut { position: absolute; top: 0; left: 0; width: 100%; height: auto; transform-origin: 50% 0; filter: drop-shadow(0 5px 6px rgb(2 8 22 / 55%)); } & > .sn-seal { position: absolute; top: 55%; left: 50%; width: 15%; height: auto; margin: -9% 0 0 -7.5%; filter: drop-shadow(0 4px 5px rgb(2 8 22 / 70%)); } }
+  & .sn-monogram { bottom: 9%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-envelope[data-sent] .sn-flap-shut { animation: sn-shut 0.8s cubic-bezier(0.4, 0, 0.3, 1) both; }
+  .sn-envelope[data-sent] .sn-seal { animation: sn-seal 0.4s 0.74s ease-out both; }
+}
+@keyframes sn-shut { from { transform: perspective(900px) rotateX(178deg); } }
+@keyframes sn-seal { from { opacity: 0; transform: scale(1.6); } }
+
+/* --- "The Royal Jewellery Box". --- */
+.sn-box { --box: min(76cqw, 320px); position: relative; width: var(--box); height: calc(var(--box) * 1.56); margin: 24px auto 0; perspective: calc(var(--box) * 3.4); perspective-origin: 50% 70%; }
+.sn-box > .sn-tray { position: absolute; bottom: 0; left: 0; width: 100%; max-width: none; height: auto; filter: drop-shadow(0 20px 22px rgb(2 8 22 / 70%)); }
+.sn-lid { position: absolute; bottom: calc(var(--box) - 3px); left: 0; z-index: 2; width: 100%; height: var(--box); transform: rotateX(52deg); transform-origin: 50% 100%; transform-style: preserve-3d; pointer-events: none; & > img { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; backface-visibility: hidden; } }
+.sn-lid-back { position: absolute; inset: 0; border-radius: 4%; transform: rotateX(180deg); backface-visibility: hidden; background: url("/templates/sapphire-night/velvet.webp") 0 0 / 210px; box-shadow: inset 0 0 0 1px #6f521d, inset 0 0 0 4px #d9b566, inset 0 0 0 5px #6f521d, inset 0 0 60px rgb(2 8 22 / 72%); & > img { position: absolute; top: 50%; left: 50%; width: 22%; height: auto; translate: -50% -50%; } }
+.sn-hinge { position: absolute; bottom: calc(var(--box) - 7px); z-index: 3; width: 15%; aspect-ratio: 220 / 24; background: url("/templates/sapphire-night/box-hinge.webp") 0 0 / 100% 100%; &[data-side="left"] { left: 17%; } &[data-side="right"] { right: 17%; } }
+/* The code on its own white card, with nothing over it. The white all round is the quiet zone. */
+.sn-code { position: absolute; right: 13%; bottom: calc(var(--box) * 0.13); left: 13%; z-index: 1; display: grid; height: calc(var(--box) * 0.74); place-items: center; padding: 8px; border-radius: 3px; background: #fff; & > img { display: block; width: 100%; height: 100%; object-fit: contain; } }
+.sn-clasp { position: absolute; bottom: calc(var(--box) * -0.055); left: 50%; z-index: 2; width: 12%; height: auto; translate: -50% 0; filter: drop-shadow(0 4px 4px rgb(2 8 22 / 70%)); }
+.sn-qr-frame { position: absolute; inset: -16px; z-index: -1; border-radius: 14px; background: url("/templates/sapphire-night/velvet.webp") 0 0 / 210px; box-shadow: 0 0 0 1px #6f521d, 0 0 0 3px #d9b566, 0 0 0 4px #6f521d, inset 0 0 0 1px rgb(217 181 102 / 50%); }
+
+/* --- Two columns on a wide screen. --- */
+@media (min-width: 900px) {
+  body:has([data-guest-controls="sapphire-night"]) {
+    & .sn-beside, & .sn-pair { --row: min(100vw - 96px, 1080px); display: grid; width: var(--row); margin-left: calc(50% - var(--row) / 2); grid-template-columns: 1fr 1fr; align-items: center; column-gap: clamp(48px, 6vw, 96px); }
+    & .sn-pair { align-items: start; }
+    & .sn-map > * { height: clamp(300px, 50svh, 480px); }
+    & .sn-letter, & .sn-letter > .sn-sheet { width: 600px; }
+    & .sn-letter { width: 628px; }
+    & .sn-sheet { padding-inline: 64px; }
+    & .sn-part { padding-block: 72px; }
+    & .sn-day { max-width: 460px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .sn-btn, .sn-door-words, .sn-door-open { transition: none; } }
+/* The reply and the gift under each other on a phone. */
+.sn-pair { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 84px; }

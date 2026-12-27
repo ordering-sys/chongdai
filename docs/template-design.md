@@ -44,7 +44,7 @@ The 11 templates use nine [registered layouts](../modules/designs/registry.ts). 
 ### An evening setting
 
 - **Angkor Dusk** builds a wedding around Angkor Wat at twilight. Lotus flowers mark schedule entries, gateways frame the photos and the sky darkens toward the closing scene. Choose it when the setting is part of the story.
-- **Sapphire Night** pairs a deep navy sky with pale invitation panels, gold accents and blue water lilies. The arch and photo reel suit an engagement with a formal evening portrait. Check that dark clothing stays distinct from the sky.
+- **Sapphire Night** pairs a deep navy sky with pale invitation panels, gold accents and blue water lilies. The jewelled frame and cut-stone gallery suit an engagement with a formal evening portrait. Check that dark clothing stays distinct from the sky.
 
 ### An engagement centred on words or photographs
 
@@ -182,13 +182,13 @@ These notes describe the guest page in the repository. Timings are configured va
 
 **Engagement · Premium · [Sapphire Night](../modules/designs/sapphire-night/Layout.tsx)**
 
-- **Look** — midnight navy, ivory paper, gold vines, blue water lilies and an arched portrait. Stars, fireflies and highlights surround the card. The guest sheets use navy and the gift QR has a custom frame.
-- **Opening** — [hinged doors](../modules/designs/sapphire-night/Doors.tsx) use a [glow overlay](../modules/designs/sapphire-night/DoorsGlow.tsx) and optional [chime](../modules/designs/sapphire-night/openingSound.ts). The swing runs from 0.55 s to 2.75 s. The cover clears at 3 s.
-- **Lenis and motion** — 0.085 / 0.9. The [motion components](../modules/designs/sapphire-night/motion.tsx) combine one-time reveals with reversible CSS scroll effects. The name shine has a 1.25 s delay. Gold ornaments open from the centre. The ivory panel stays solid while its lines rise in supported browsers.
-- **Programme** — a gold connector grows between events. Markers rotate into place and rows alternate their approach from right and left. The venue combines a side entrance with a shared reveal.
-- **Gallery** — one photo uses a round frame. Two add a single film-style print. With three or more, the first stays round and the rest form a scroll reel. Reduced motion or missing scroll-timeline support leaves the reel images in a column.
-- **Reply and closing** — [inline reply and gift controls](../modules/designs/sapphire-night/InlineReply.tsx) follow the venue. Shooting stars and rising lilies accompany the thank-you section.
-- **Check** — offscreen loops stop and the scrolling flag clears after 220 ms of inactivity. Reduced motion disables the repeating shine and other ambient effects. Check gallery sizes one through three and confirm the QR remains readable without the sweep.
+- **Look** — midnight navy velvet, gold and pearl settings, cut sapphires, blue water lilies and an ivory letter, in a moonlit marble palace. The guest sheets use navy and the gift QR has a custom frame.
+- **Opening** — [hinged doors](../modules/designs/sapphire-night/Doors.tsx) held by one [sapphire](../modules/designs/sapphire-night/DoorsFront.tsx), with an optional [chime](../modules/designs/sapphire-night/openingSound.ts). The doors swing from 1.1 s to 2.3 s while the sapphire rises into the crown over the portrait. The cover clears at 3.2 s. A second tap skips it.
+- **Lenis and motion** — 0.085 / 0.9. Every scene is worked out from the scroll position ([film.ts](../modules/designs/sapphire-night/film.ts)), so it runs the same way down and up. One light leads from the portrait's frame to the closing.
+- **Programme** — small sapphires in gold settings along one line. Each lights as the reader comes to it, both ways.
+- **Gallery** — the bevels of a large cut sapphire [part round each photo](../modules/designs/sapphire-night/Prism.tsx) in turn; no photo is cropped. A tap opens the full-screen viewer. Reduced motion shows a plain column.
+- **Reply and closing** — the reply form lies in an envelope that closes once the reply is saved, the gift QR in a jewellery box. At the end two halves of a sapphire become one heart.
+- **Check** — a full trip down and back gives exactly one glint on the crown. Compare the staircase and the gallery at the same place on the way down and up, and confirm the QR stays still.
 
 ## Style brief for a new design
 

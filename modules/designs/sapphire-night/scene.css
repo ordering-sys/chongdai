@@ -1,0 +1,155 @@
+/*
+ * Sapphire Night's scenes: the palace with the portrait, the staircase, the prism and the
+ * closing. `--full` is how wide a scene may be (the column, or the whole window on the guest
+ * page of a tablet or a computer), `--ph` the height it is shown in, `--bar` what the bottom
+ * menu covers, and `--tall` what a phone's screen gains when the browser's own bar folds away.
+ *
+ * With its film (`data-film`, set by the component) a scene is held while its reel goes by.
+ * Without it everything stands in its settled place, so the page is whole before React, without
+ * a canvas, and for a guest who asked for less motion.
+ */
+/* The palace in its two cuts. Only the guest page may be wide: a preview is a phone, however wide the window round it. */
+.sn-page, .sn-geo-card { --sky: url("/templates/sapphire-night/tall-sky.webp"); --hall: url("/templates/sapphire-night/tall-hall.webp"); --step1: url("/templates/sapphire-night/tall-step1.webp"); --step2: url("/templates/sapphire-night/tall-step2.webp"); --step3: url("/templates/sapphire-night/tall-step3.webp"); }
+@media (min-width: 700px), (min-width: 481px) and (orientation: landscape) { body:has([data-guest-controls="sapphire-night"]) .sn-page { --sky: url("/templates/sapphire-night/wide-sky.webp"); --hall: url("/templates/sapphire-night/wide-hall.webp"); --step1: url("/templates/sapphire-night/wide-step1.webp"); --step2: url("/templates/sapphire-night/wide-step2.webp"); --step3: url("/templates/sapphire-night/wide-step3.webp"); } }
+.sn-page { --full: 100cqw; --bar: 0px; --tall: 0px; }
+.sn-geo { --pw: 100cqw; --ph: max(100cqh / var(--sn-zoom, 1), 440px); --screen: calc(var(--ph) + var(--tall)); }
+.sn-geo-doors { --pw: min(100vw, 480px); --full: var(--pw); --ph: max(100svh, 440px); --screen: var(--ph); --bar: calc(62px + max(12px, env(safe-area-inset-bottom))); --tall: 0px; }
+.sn-geo-card { --pw: 100cqw; --full: 100cqw; --ph: 100cqh; --screen: 100cqh; --bar: 4cqh; --tall: 0px; }
+.sn-geo-card .sn-corner { --size: 27cqw; }
+body:has([data-guest-controls="sapphire-night"]) .sn-page { --bar: calc(62px + max(12px, env(safe-area-inset-bottom))); --tall: calc(100lvh - 100svh); }
+@media (min-width: 481px) { body:has([data-guest-controls="sapphire-night"]) .sn-page { --full: 100vw; } }
+
+/* --- The palace, held behind the first half of the page. --- */
+.sn-hall { position: relative; z-index: 1; display: flow-root; width: var(--full); margin-left: calc(50% - var(--full) / 2); isolation: isolate; }
+.sn-palace { position: sticky; top: 0; z-index: 0; height: var(--screen); margin-bottom: calc(var(--screen) * -1); overflow: clip; background: #0a1730; pointer-events: none; }
+/* The picture's own box: it always fills the scene, and stands on its floor. All parts grow from the same far point (`--vp`). */
+.sn-cam { --shape: 0.5625; --vp: 43%; position: absolute; bottom: 0; left: 50%; width: max(var(--full), var(--screen) * var(--shape)); aspect-ratio: var(--shape); translate: -50% 0; }
+.sn-plate { position: absolute; inset: 0; transform-origin: 50% var(--vp); }
+.sn-plate > i { position: absolute; right: 0; left: 0; background: 0 0 / 100% 100% no-repeat; }
+.sn-plate[data-part="sky"] > i { top: 0; height: 100%; background-image: var(--sky); }
+.sn-plate[data-part="hall"] > i { top: 0; height: 75%; background-image: var(--hall); }
+.sn-plate[data-part="step1"] > i { top: 73.625%; height: 10%; background-image: var(--step1); }
+.sn-plate[data-part="step2"] > i { top: 83%; height: 14.125%; background-image: var(--step2); }
+.sn-plate[data-part="step3"] > i { top: 96.25%; height: 3.75%; background-image: var(--step3); }
+/* The reflection on the first step's gold edge. */
+.sn-inlay { position: absolute; top: 80.1%; right: 0; left: 0; height: 3px; opacity: 0; transform-origin: 50% -1200%; }
+.sn-inlay > i { position: absolute; inset: -9px 0; background: radial-gradient(closest-side, rgb(214 232 255 / 95%), rgb(120 172 255 / 55%) 40%, rgb(120 172 255 / 0%)); }
+.sn-moonlight { position: absolute; inset: 0 -20%; opacity: 0.5; background: linear-gradient(rgb(8 20 46 / 62%), rgb(8 20 46 / 0%) 34%), radial-gradient(46% 34% at 50% 34%, rgb(176 208 255 / 34%), rgb(120 160 230 / 10%) 58%, rgb(120 160 230 / 0%)); }
+.sn-night { position: absolute; inset: 0; opacity: 0; background: linear-gradient(#071227, #0a1833); }
+.sn-hall:not([data-film]) > .sn-palace > .sn-night { opacity: 0.55; }
+@media (min-width: 700px), (min-width: 481px) and (orientation: landscape) {
+  body:has([data-guest-controls="sapphire-night"]) .sn-page {
+    & .sn-cam { --shape: 1.7778; --vp: 38%; }
+    & .sn-plate[data-part="step1"] > i { top: 73.52%; height: 10.19%; }
+    & .sn-plate[data-part="step2"] > i { top: 82.78%; height: 14.45%; }
+    & .sn-plate[data-part="step3"] > i { top: 96.11%; height: 3.89%; }
+    & .sn-inlay { top: 80.3%; }
+  }
+}
+
+/* --- "The Sapphire Crown". The letter comes up over it: `.sn-letter` starts 1.32 screens down (heroFilm.ts). --- */
+.sn-hero { position: relative; z-index: 1; height: calc(var(--screen) * 2.32); margin-bottom: calc(var(--screen) * -1); }
+.sn-hall:not([data-film]) > .sn-hero { height: auto; margin-bottom: 0; }
+.sn-front { position: sticky; top: 0; height: var(--screen); overflow: clip; text-align: center; color: #f6ebd0; }
+.sn-hall:not([data-film]) .sn-front { position: relative; }
+.sn-first-in { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 58px 14px calc(var(--bar) + var(--tall) + clamp(8px, var(--ph) * 0.02, 22px)); text-shadow: 0 1px 10px rgb(4 12 30 / 90%); }
+.sn-first-in > .sn-first-words { width: min(100%, 720px); }
+.sn-first-foot { padding-top: clamp(2px, var(--ph) * 0.008, 12px); overflow-wrap: anywhere; text-wrap: balance; }
+/* The frame takes all the room the words leave, so long names make it smaller and never push anything off the screen. */
+.sn-slot { --rim: clamp(13px, min(5.4cqw, 4.4cqh), 27px); position: relative; flex: 1 1 0; width: 100%; min-height: 0; container-type: size; transform-origin: 50% 60%; }
+.sn-frame { --crown: min(56cqw, 46cqh, 330px); --under: calc(var(--crown) * 0.235); position: absolute; top: 50%; left: 50%; width: min(100cqw - var(--rim) * 2 - 12px, 900px, (100cqh - var(--under) - var(--rim) * 2 - 4px) * var(--r)); aspect-ratio: var(--r); translate: -50% calc(-50% + var(--under) / 2); }
+.sn-pane { position: absolute; inset: 0; overflow: hidden; background: #0c1f42 url("/templates/sapphire-night/velvet.webp") 0 0 / 210px; box-shadow: inset 0 0 0 1px #6f521d; }
+.sn-pane > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sn-pane-names { display: grid; height: 100%; place-content: center; padding: 0 12px; }
+.sn-rim, .sn-letter-frame { position: absolute; inset: calc(var(--rim) * -1); border: calc(var(--rim) * 1.82) solid transparent; border-image: url("/templates/sapphire-night/rim.webp") 161 / calc(var(--rim) * 1.82) round; pointer-events: none; }
+.sn-frame-shadow { position: absolute; inset: calc(var(--rim) * -0.8); box-shadow: 0 20px 34px 4px rgb(2 8 22 / 72%), 0 4px 10px rgb(2 8 22 / 60%); }
+.sn-crown { position: absolute; bottom: calc(100% + var(--rim) * 0.72); left: 50%; z-index: 3; width: var(--crown); translate: -50% 0; filter: drop-shadow(0 5px 6px rgb(2 8 22 / 65%)); }
+.sn-crown > img { display: block; width: 100%; max-width: none; height: auto; }
+.sn-crown-jewel { position: absolute; top: 60.5%; left: 50%; width: 13%; aspect-ratio: 320 / 368; translate: -50% -50%; & > img { display: block; width: 100%; max-width: none; height: 100%; } }
+/* One small cross of light. */
+.sn-spark { position: absolute; top: 34%; left: 60%; width: 92px; height: 92px; opacity: 0; transform: translate(-50%, -50%); pointer-events: none; background: radial-gradient(closest-side, #fff, rgb(214 230 255 / 0%) 16%), radial-gradient(50% 1.6% at 50% 50%, #fff, rgb(200 222 255 / 0%)), radial-gradient(1.6% 50% at 50% 50%, #fff, rgb(200 222 255 / 0%)); }
+.sn-rim-light { position: absolute; inset: calc(var(--rim) * -0.5); pointer-events: none; & > i { position: absolute; top: calc(var(--rim) * -1.6); left: calc(var(--rim) * -1.6); width: calc(var(--rim) * 3.2); height: calc(var(--rim) * 3.2); border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, rgb(255 252 236 / 96%), rgb(255 232 170 / 50%) 32%, rgb(170 204 255 / 0%)); } }
+
+/* The lilies in the lower corners: a dark leaf with the flower lying on it. */
+.sn-corner { --size: clamp(104px, min(33vw, var(--ph) * 0.185), 300px); --in: 34px; position: absolute; bottom: calc(var(--bar) + var(--tall) - var(--size) * 0.34); z-index: 3; width: var(--size); height: calc(var(--size) * 0.8); pointer-events: none; }
+.sn-corner > img { position: absolute; max-width: none; height: auto; }
+.sn-corner > img:first-child { bottom: 0; width: 104%; }
+.sn-corner > img + img { filter: drop-shadow(0 8px 7px rgb(2 8 22 / 62%)); }
+.sn-corner[data-side="left"] { left: calc(var(--size) * -0.36); transform-origin: 0 100%; & > img + img { bottom: 24%; left: 8%; width: 100%; rotate: 8deg; } }
+.sn-corner[data-side="right"] { --in: -34px; right: calc(var(--size) * -0.34); transform-origin: 100% 100%; & > img:first-child { right: 0; scale: -1 1; } & > img + img { right: 22%; bottom: 26%; width: 74%; rotate: -8deg; } }
+@media (min-width: 700px) {
+  body:has([data-guest-controls="sapphire-night"]) .sn-page .sn-corner { --size: clamp(190px, min(24vw, var(--ph) * 0.4), 420px); bottom: calc(var(--size) * -0.12); }
+  body:has([data-guest-controls="sapphire-night"]) .sn-page .sn-corner[data-side="left"] { left: calc(var(--size) * -0.1); }
+  body:has([data-guest-controls="sapphire-night"]) .sn-page .sn-corner[data-side="right"] { right: calc(var(--size) * -0.08); }
+}
+
+/* A long place needs the room: the lilies are the first to give way. */
+@media (max-width: 699px) { .sn-first-in:has([data-long]) ~ .sn-corner, body:has(main .sn-first-in [data-long]) .sn-door-corners > .sn-corner { --size: clamp(68px, min(20vw, var(--ph) * 0.11), 92px); } }
+
+/* --- "The Moonlight Staircase". The gallery's own first edge comes up over its last screen. --- */
+.sn-stairs { position: relative; z-index: 1; height: calc(var(--screen) * 2.05); margin-bottom: calc(var(--screen) * -1); overflow: clip; pointer-events: none; }
+.sn-stairs-in { position: sticky; top: 0; height: var(--screen); overflow: clip; }
+.sn-pass { position: absolute; bottom: 8%; width: clamp(150px, min(42vw, var(--ph) * 0.26), 340px); & > img { position: absolute; bottom: 0; width: 100%; max-width: none; height: auto; filter: drop-shadow(0 12px 10px rgb(2 8 22 / 62%)); } & > img + img { bottom: 26%; } }
+.sn-pass[data-side="left"] { left: calc(clamp(150px, min(42vw, var(--ph) * 0.26), 340px) * -0.42); }
+.sn-pass[data-side="right"] { right: calc(clamp(150px, min(42vw, var(--ph) * 0.26), 340px) * -0.42); & > img { right: 0; } & > img + img { right: 14%; width: 72%; } }
+/* Without the film it is a still picture of the steps between the two parts. */
+.sn-hall:not([data-film]) > .sn-stairs { height: min(var(--screen) * 0.5, 380px); margin-bottom: 0; & > .sn-stairs-in { position: relative; height: 100%; } }
+
+/* --- "The Sapphire Prism". --- */
+.sn-prism { position: relative; z-index: 2; display: flow-root; width: var(--full); margin-left: calc(50% - var(--full) / 2); }
+.sn-prism-stage { position: relative; height: var(--screen); overflow: clip; isolation: isolate; color: #f6ebd0; background: #0a1833; }
+.sn-prism[data-film] > .sn-prism-stage { position: sticky; top: 0; }
+.sn-prism[data-film] > .sn-run { height: calc(var(--screen) * var(--len)); }
+.sn-prism-hall { position: absolute; inset: 0; transform-origin: 50% 46%; background: var(--hall) 50% 0 / cover no-repeat; }
+.sn-prism-dusk { position: absolute; inset: 0; background: radial-gradient(70% 56% at 50% 46%, rgb(34 72 140 / 46%), rgb(9 23 52 / 66%) 62%, rgb(8 21 50 / 88%)), linear-gradient(rgb(10 24 51 / 30%), #0a1833 96%); }
+.sn-prism-title { position: absolute; top: 58px; right: 0; left: 0; z-index: 3; text-align: center; color: #f8dfa5; text-shadow: 0 1px 8px rgb(4 12 30 / 90%); & > [lang="km"] { font-size: clamp(17px, var(--ph) * 0.024, 24px); } & > [lang="en"] { font-size: clamp(22px, var(--ph) * 0.032, 34px); } }
+.sn-prism-count { position: absolute; right: 0; bottom: calc(var(--bar) + var(--tall) + 6px); left: 0; z-index: 3; text-align: center; font-size: 17px; line-height: 1.7; font-variant-numeric: tabular-nums; text-shadow: 0 1px 6px #050e22; }
+.sn-facets { position: absolute; z-index: 2; pointer-events: none; filter: drop-shadow(0 18px 20px rgb(2 8 22 / 62%)); }
+/* The gold edge of the last step, which closes round the window (prismFilm.ts). */
+.sn-prism-edge { position: absolute; top: -2px; right: 0; left: 0; z-index: 4; height: 5px; background: linear-gradient(#fff0c4, #e8c872 34%, #a67c2f 72%, #5d4313); box-shadow: 0 -1px 14px rgb(130 180 255 / 80%), 0 0 5px rgb(255 240 200 / 70%); pointer-events: none; }
+.sn-open-photo { position: relative; display: block; width: 100%; height: 100%; cursor: zoom-in; background: #102a57; }
+.sn-open-photo:focus-visible { outline: none; }
+.sn-open-photo:focus-visible::after { content: ""; position: absolute; inset: 0; border: 3px solid #fff0c4; box-shadow: inset 0 0 0 3px #081532; }
+.sn-prism[data-film] .sn-shot { position: absolute; z-index: 1; will-change: clip-path; &[data-shown="false"] { clip-path: inset(50%) !important; } }
+.sn-prism[data-film] .sn-shot img { object-fit: contain; }
+.sn-prism:not([data-film]) {
+  & > .sn-prism-stage { height: auto; padding: 72px 24px 84px; }
+  & .sn-prism-title { position: relative; top: auto; margin-bottom: 30px; }
+  & .sn-shots { display: flex; flex-flow: row wrap; align-items: center; justify-content: center; gap: 40px; max-width: 1200px; margin: 0 auto; }
+  & .sn-shot { --rim: 17px; position: relative; width: min(100% - 34px, 420px); min-height: 150px; &::after { content: ""; position: absolute; inset: calc(var(--rim) * -1); border: calc(var(--rim) * 1.82) solid transparent; border-image: url("/templates/sapphire-night/rim.webp") 161 / calc(var(--rim) * 1.82) round; pointer-events: none; } & img { height: auto; } }
+  & :is(.sn-facets, .sn-prism-edge, .sn-prism-count) { display: none; }
+}
+
+/* --- "The Eternal Sapphire". --- */
+.sn-closing { --len: 1.15; --heart: min(var(--pw) * 0.66, var(--ph) * 0.38, 460px); position: relative; z-index: 2; display: flow-root; width: var(--full); margin-left: calc(50% - var(--full) / 2); text-align: center; color: #f6ebd0; }
+.sn-closing-stage { position: relative; height: var(--screen); overflow: clip; background: #0a1833; }
+.sn-closing[data-film] > .sn-closing-stage { position: sticky; top: 0; }
+.sn-closing[data-film] > .sn-run { height: calc(var(--screen) * var(--len)); }
+.sn-last-sky { position: absolute; inset: 0; background: var(--sky) 50% 50% / cover no-repeat; }
+.sn-last-dusk { position: absolute; inset: 0; background: linear-gradient(#0a1833, rgb(10 24 51 / 42%) 30%, rgb(10 24 51 / 58%) 66%, #071227), radial-gradient(60% 40% at 50% 58%, rgb(120 168 255 / 34%), rgb(120 168 255 / 0%)); }
+.sn-thanks { position: absolute; top: clamp(58px, var(--ph) * 0.105, 130px); right: 0; left: 0; z-index: 2; padding: 0 18px; overflow-wrap: anywhere; text-shadow: 0 1px 9px rgb(4 12 30 / 90%); }
+.sn-heart { position: absolute; top: calc(var(--ph) * 0.525); left: 50%; width: var(--heart); aspect-ratio: 640 / 610; translate: -50% -50%; & > img { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; } & > .sn-heart-set { filter: drop-shadow(0 18px 18px rgb(2 8 22 / 70%)); } & > .sn-half { will-change: transform; } }
+.sn-heart-shine { position: absolute; inset: -34%; background: radial-gradient(closest-side, rgb(150 190 255 / 46%), rgb(150 190 255 / 0%)); }
+.sn-last-lily { --size: clamp(120px, min(36vw, var(--ph) * 0.21), 380px); position: absolute; bottom: calc(var(--bar) + var(--tall) + 40px); z-index: 1; width: var(--size); height: calc(var(--size) * 0.8); & > img { position: absolute; bottom: 0; width: 104%; max-width: none; height: auto; } & > img + img { bottom: 24%; filter: drop-shadow(0 8px 7px rgb(2 8 22 / 62%)); } }
+.sn-last-lily[data-side="left"] { left: calc(var(--size) * -0.4); transform-origin: 0 100%; & > img + img { left: 8%; rotate: 10deg; } }
+.sn-last-lily[data-side="right"] { right: calc(var(--size) * -0.38); transform-origin: 100% 100%; & > img:first-child { right: 0; scale: -1 1; } & > img + img { right: 20%; width: 72%; rotate: -8deg; } }
+@media (min-width: 700px) { body:has([data-guest-controls="sapphire-night"]) .sn-last-lily { --size: clamp(200px, 23vw, 400px); bottom: 0; } }
+.sn-last-ways { position: absolute; right: 0; bottom: calc(var(--bar) + var(--tall)); left: 0; z-index: 3; & > a { width: fit-content; margin: 0 auto; } }
+
+@media (max-height: 700px) { .sn-closing { --heart: min(var(--pw) * 0.6, var(--ph) * 0.31, 460px); & .sn-heart { top: calc(var(--ph) * 0.49); } } }
+
+/* A phone on its side: every scene is as low as the screen is held, and the words stand beside the picture. */
+@media (max-height: 479px) and (min-width: 560px) {
+  body:has([data-guest-controls="sapphire-night"]) {
+    & .sn-geo { --ph: max(100cqh / var(--sn-zoom, 1), 320px); }
+    & .sn-first-in { display: grid; grid-template: "slot head" 1fr "slot foot" 1fr / 1.1fr 1fr; column-gap: 12px; padding: 58px 18px calc(var(--bar) + 2px); & > .sn-first-words { width: auto; } & > p { grid-area: head; align-self: end; } & > .sn-slot { grid-area: slot; height: 100%; } & > .sn-first-foot { grid-area: foot; } }
+    & .sn-page .sn-corner { display: none; }
+    & .sn-prism-title { top: 12px; right: auto; left: 16px; text-align: left; }
+    & .sn-prism-count { right: 18px; left: auto; }
+    & .sn-closing { --heart: min(30vw, var(--ph) * 0.5); }
+    & .sn-heart { left: 76%; top: 44%; }
+    & .sn-thanks { top: 60px; right: 48%; }
+    & .sn-last-ways { right: 48%; }
+    & .sn-last-lily { display: none; }
+  }
+}

@@ -2,15 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { ClockIcon, GiftIcon, HeartIcon, ImageIcon, MailIcon, PinIcon } from "@/components/ui/Icons";
 import type { GuestBarProps } from "../types";
-import { useReducedMotion } from "./useMedia";
+import { useReducedMotion } from "@/components/motion/useReducedMotion";
+import { CrownIcon, FacetIcon, GiftIcon, HourIcon, PendantIcon, PinIcon, ReplyIcon } from "./icons";
 import "./Controls.css";
 
 const links = [
-  { id: "invitation", km: "ទំព័រដើម", en: "Home", Icon: HeartIcon },
-  { id: "sn-schedule", km: "កម្មវិធី", en: "Schedule", Icon: ClockIcon },
-  { id: "sn-gallery", km: "រូបភាព", en: "Photos", Icon: ImageIcon },
+  { id: "invitation", km: "ទំព័រដើម", en: "Home", Icon: CrownIcon },
+  { id: "sn-schedule", km: "កម្មវិធី", en: "Schedule", Icon: HourIcon },
+  { id: "sn-gallery", km: "រូបភាព", en: "Photos", Icon: FacetIcon },
   { id: "sn-venue", km: "ទីតាំង", en: "Venue", Icon: PinIcon },
 ];
 
@@ -81,18 +81,23 @@ export function SnBottomNav({ onRsvp, onGift }: GuestBarProps) {
               <span className="absolute inset-x-[32%] -top-px h-0.5 rounded-full bg-[#ffda88]" />
             </motion.span>
           )}
-          <Icon size={20} />
+          <Icon size={22} />
           <span lang="km">{km}</span><span lang="en">{en}</span>
         </a>
       ))}
       {onGift && <button type="button" onClick={onGift} className={`${tab} ${hover}`}>
-        <GiftIcon size={20} />
+        <GiftIcon size={22} />
         <span lang="km">ចំណងដៃ</span><span lang="en">Gift</span>
       </button>}
       <button type="button" onClick={onRsvp} className={`${tab} border border-[#ffedbf] bg-linear-to-br from-[#ffe7ae] to-[#d3a24e] text-[#10213c] hover:brightness-105 [&>svg]:text-[#10213c]`}>
-        <MailIcon size={20} />
+        <ReplyIcon size={22} />
         <span lang="km">ឆ្លើយតប</span><span lang="en">RSVP</span>
       </button>
     </nav>
   );
+}
+
+/** What a tap will do: the stone in the pendant is lit while the song is heard, and crossed out while it is not. */
+export function SnMusicIcon({ playing }: { playing: boolean }) {
+  return <PendantIcon playing={playing} size={23} />;
 }
