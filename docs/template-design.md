@@ -43,7 +43,7 @@ The 11 templates use nine [registered layouts](../modules/designs/registry.ts). 
 
 ### An evening setting
 
-- **Angkor Dusk** builds a wedding around Angkor Wat at twilight. Lotus flowers mark schedule entries, gateways frame the photos and the sky darkens toward the closing scene. Choose it when the setting is part of the story.
+- **Angkor Dusk** builds a wedding around Angkor Wat at twilight. Bronze lotuses mark schedule entries, carved doorways frame the photos and the first star comes out at the closing scene. Choose it when the setting is part of the story.
 - **Sapphire Night** pairs a deep navy sky with pale invitation panels, gold accents and blue water lilies. The jewelled frame and cut-stone gallery suit an engagement with a formal evening portrait. Check that dark clothing stays distinct from the sky.
 
 ### An engagement centred on words or photographs
@@ -110,10 +110,10 @@ These notes describe the guest page in the repository. Timings are configured va
 
 **Wedding · Premium · [Angkor Dusk](../modules/designs/angkor-dusk/Layout.tsx)**
 
-- **Look** — a purple dusk sky, temple reflection, pink sacred lotuses, carved Apsara details and gold highlights. The landscape changes from twilight to night as the guest moves down the page.
-- **Opening** — [gradient doors](../modules/designs/angkor-dusk/Doors.tsx) slide apart over 1 s. The cover heading group starts after 0.55 s with 0.12 s between items.
-- **Lenis and motion** — 0.085 / 0.9. [CSS scroll scenes](../modules/designs/angkor-dusk/scenes.tsx) hold the cover while the couple rises from the moat, buds open and the view approaches the temple. Scroll position sets the pace.
-- **Reading order** — the invitation emerges, a lotus blooms beside each programme entry and its time lights up near the centre. The photo sequence passes through temple gateways. The venue leads to a closing night sky. RSVP and gift sheets use plum surfaces.
+- **Look** — a purple dusk sky, temple reflection, pink sacred lotuses, carved sandstone frames, bronze lotuses and fireflies. One photograph of Angkor Wat stays behind the whole page, and night falls once, at the end.
+- **Opening** — [temple doors](../modules/designs/angkor-dusk/Doors.tsx) held by a bronze lotus swing open in 2.4 s, with light through the seam. While they wait, the water glints, the lotuses sway and fireflies fly. A second tap or any key skips. The cover heading group starts after 0.9 s with 0.12 s between items.
+- **Lenis and motion** — 0.085 / 0.9. [CSS scroll scenes](../modules/designs/angkor-dusk/scenes.tsx) hold the cover while the couple's stone window rises from the moat and buds open. Scroll position sets the pace, and scrolling up plays everything backwards.
+- **Reading order** — the letter stands in a carved stone frame with a countdown in bronze lotuses. Each programme time lights up near the centre. The photographs stand in the doorways of a sunlit stone passage. The venue leads to a closing night sky with one bright star. RSVP and gift sheets use the same dusk style.
 - **Performance and fallback** — [ambient motion](../modules/designs/angkor-dusk/motion.tsx) pauses during scrolling and resumes after 220 ms of inactivity. Scroll-driven scenes continue. Check the static sequence with reduced motion or without CSS scroll timelines, especially the transition from photos to the venue.
 
 ### 5. Classic Ivory
