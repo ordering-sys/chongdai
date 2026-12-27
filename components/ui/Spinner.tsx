@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 import { useLanguage } from "@/lib/i18n";
 
 /**
- * Loading indicator: a gold ring with a turning maroon arc. Used instead of skeleton blocks.
+ * Loading indicator: a gold ring with a turning green arc. Whole host pages use `PageSkeleton` instead.
  * `label` replaces the default "Loading…" for screen readers. With reduced motion the ring turns slower.
  */
 export function Spinner({ size = 28, label, className }: { size?: number; label?: string; className?: string }) {

@@ -77,6 +77,16 @@ export function formatNumericDate(date: string, lang: Lang): string {
   return lang === "km" ? toKhmerNumerals(s) : s;
 }
 
+/** Month name for a calendar (0 = January): km "ធ្នូ" / en "December". */
+export function monthName(month: number, lang: Lang): string {
+  return lang === "km" ? KHMER_MONTHS[month] : new Date(Date.UTC(2000, month, 1)).toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" });
+}
+
+/** Short weekday names for a calendar's header, from Sunday. */
+export function weekdayShort(lang: Lang): string[] {
+  return lang === "km" ? ["អា", "ច", "អ", "ពុ", "ព្រ", "សុ", "ស"] : ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+}
+
 /** Shift a YYYY-MM-DD date by whole days. */
 export function addDays(date: string, days: number): string {
   if (!date) return "";
@@ -93,8 +103,9 @@ function khmerPeriod(h: number): string {
   return "យប់";
 }
 
-/** "17:00" → km "ម៉ោង ៥:០០ ល្ងាច" / en "5:00 PM" (12-hour clock in both). */
+/** "17:00" → km "ម៉ោង ៥:០០ ល្ងាច" / en "5:00 PM" (12-hour clock in both). Empty when no time is chosen yet. */
 export function formatTime(time: string, lang: Lang): string {
+  if (!time) return "";
   const [h, min] = time.split(":").map(Number);
   const hm = `${h % 12 || 12}:${String(min).padStart(2, "0")}`;
   if (lang === "en") return `${hm} ${h < 12 ? "AM" : "PM"}`;

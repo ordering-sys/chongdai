@@ -224,13 +224,26 @@ export async function getSession(): Promise<Session | null> {
   const { data } = await db().auth.getSession();
   const user = data.session?.user;
   if (!user) return null;
-  const name = String(user.user_metadata?.full_name ?? user.user_metadata?.name ?? "").trim();
+  const name = String(user.user_metadata?.display_name ?? user.user_metadata?.full_name ?? user.user_metadata?.name ?? "").trim();
   return {
     userId: user.id,
     ...(user.email ? { email: user.email } : {}),
     ...(name ? { name } : {}),
     provider: user.app_metadata?.provider === "google" ? "google" : "email",
+    ...(user.created_at ? { createdAt: user.created_at } : {}),
   };
+}
+
+/**
+ * Save the host's own name. Kept in the account as `display_name`, because signing in with Google
+ * again rewrites `full_name`, and copied to `profiles` for the admin console.
+ */
+export async function updateName(name: string): Promise<boolean> {
+  const { data, error } = await db().auth.updateUser({ data: { display_name: name } });
+  if (error || !data.user) return false;
+  const { error: copyError } = await db().from("profiles").update({ name }).eq("id", data.user.id);
+  if (copyError) console.error("updateName: profile not updated:", copyError.message);
+  return true;
 }
 
 // ---------------------------------------------------------------------------

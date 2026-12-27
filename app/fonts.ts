@@ -1,4 +1,4 @@
-import { Inter, Kantumruy_Pro, Moul, Playfair_Display } from "next/font/google";
+import { Inter, Kantumruy_Pro, Moul, Noto_Serif_Khmer, Playfair_Display } from "next/font/google";
 
 export const inter = Inter({
   subsets: ["latin"],
@@ -21,6 +21,15 @@ export const moul = Moul({
   display: "swap",
 });
 
+// Khmer section headings on the landing page. Not preloaded: no other page uses it.
+export const notoSerifKhmer = Noto_Serif_Khmer({
+  subsets: ["khmer"],
+  weight: "700",
+  variable: "--font-noto-serif-khmer-face",
+  display: "swap",
+  preload: false,
+});
+
 // English invitation titles.
 export const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -30,6 +39,6 @@ export const playfair = Playfair_Display({
   display: "swap",
 });
 
-export const fontVariables = [inter, kantumruy, moul, playfair]
+export const fontVariables = [inter, kantumruy, moul, notoSerifKhmer, playfair]
   .map((f) => f.variable)
   .join(" ");

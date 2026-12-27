@@ -2,7 +2,7 @@
  * Excel (.xlsx) download of the gift ledger (Premium).
  *
  * Layout (one sheet):
- *   1  Title (maroon band)
+ *   1  Title (green band)
  *   2  Couple's names
  *   3+ Event date / exported
  *      Summary: total riel, total dollars (live SUM formulas), givers
@@ -41,17 +41,17 @@ export type GiftSheetInfo = {
 
 // Theme tokens from app/globals.css, as ARGB for Excel (same as rsvp-xlsx.ts).
 const C = {
-  maroon: "FF7A1F2B",
-  gold: "FFC9A24B",
-  goldSoft: "FFF3E6C8",
-  goldInk: "FF6E5418",
-  ivory: "FFFBF6EE",
-  sandLight: "FFF6EFE2",
-  line: "FFEADFCB",
+  maroon: "FF1A3F22",
+  gold: "FFD99201",
+  goldSoft: "FFF9E7BF",
+  goldInk: "FF905A01",
+  ivory: "FFF7F5EA",
+  sandLight: "FFF1F4E6",
+  line: "FFDFE2CF",
   charcoal: "FF2B2B2B",
   muted: "FF5C5C5C",
-  jadeSoft: "FFE4EFEA",
-  jadeInk: "FF2F5A4A",
+  jadeSoft: "FFE3EBD0",
+  jadeInk: "FF3F5612",
   white: "FFFFFFFF",
 };
 const FONT = "Khmer UI";

@@ -1,6 +1,9 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { fontVariables } from "./fonts";
 import { LanguageProvider } from "@/lib/i18n";
+import { RouteProgress } from "@/components/ui/RouteProgress";
+import { SiteGuard } from "@/components/ui/SiteGuard";
 import { ToastProvider } from "@/components/ui/Toast";
 import { MotionProvider } from "@/components/motion/Motion";
 import { PlanPricesProvider } from "@/modules/plans/PlanPricesProvider";
@@ -19,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#7A1F2B",
+  themeColor: "#1A3F22",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,9 +33,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {/* Guest text is selected by html[lang]. Set it before the body can paint. */}
         <script>{`try {
           if (localStorage.getItem("chongdai.lang") === "en") document.documentElement.lang = "en";
+          if (localStorage.getItem("chongdai.theme") === "dark") document.documentElement.dataset.theme = "dark";
         } catch {}`}</script>
       </head>
-      <body className="flex min-h-full flex-col bg-white text-charcoal">
+      <body className="flex min-h-full flex-col bg-page text-body">
+        {/* Off in development, where we need the inspector ourselves. */}
+        <SiteGuard enabled={process.env.NODE_ENV === "production"} />
+        <Suspense><RouteProgress /></Suspense>
         <LanguageProvider>
           <MotionProvider>
             <ToastProvider>

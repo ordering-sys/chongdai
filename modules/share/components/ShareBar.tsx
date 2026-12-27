@@ -196,7 +196,7 @@ function QrSheet({ open, onClose, url, slug }: { open: boolean; onClose: () => v
   return (
     <BottomSheet open={open} onClose={onClose} title={c.qrTitle} closeLabel={c.close}>
       <div className="flex flex-col items-center gap-3">
-        <div className="flex size-[240px] items-center justify-center rounded-card border border-line bg-white p-2">
+        <div className="light-surface flex size-[240px] items-center justify-center rounded-card border border-line bg-white p-2">
           {dataUrl ? <img src={dataUrl} alt={c.qrAlt} className="size-full" /> : <LoadingBlock className="size-full" />}
         </div>
         <p className="text-center text-[13px] text-muted">{c.qrHint}</p>

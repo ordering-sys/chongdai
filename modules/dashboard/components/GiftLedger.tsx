@@ -163,7 +163,7 @@ export function GiftLedger({ invitation: inv, access, card = false }: { invitati
   return (
     <div className={card ? "overflow-hidden rounded-card bg-white shadow-card" : "border-t border-line"}>
       {access.readOnly && access.purgeOn && (
-        <p role="status" className="flex items-start gap-2 border-b border-line bg-rose-soft/60 px-3.5 py-2.5 text-[13px] leading-[1.7] text-maroon lg:px-5">
+        <p role="status" className="flex items-start gap-2 border-b border-line bg-alert-soft/60 px-3.5 py-2.5 text-[13px] leading-[1.7] text-alert lg:px-5">
           <LockIcon size={15} className="mt-1 shrink-0" />
           {c.readOnly(fmtDate(access.purgeOn))}
         </p>
@@ -234,7 +234,7 @@ export function GiftLedger({ invitation: inv, access, card = false }: { invitati
 /** A small closed gift book: maroon cover, gold frame, title in Moul. */
 function BookCover({ locked = false, small = false }: { locked?: boolean; small?: boolean }) {
   return (
-    <span aria-hidden className={cn("relative flex shrink-0 flex-col items-center justify-center gap-1 rounded-r-lg rounded-l-sm bg-maroon px-2 text-center shadow-lift", small ? "h-24 w-[72px]" : "h-32 w-24")}>
+    <span aria-hidden className={cn("relative flex shrink-0 flex-col items-center justify-center gap-1 rounded-r-lg rounded-l-sm bg-maroon night:bg-band px-2 text-center shadow-lift", small ? "h-24 w-[72px]" : "h-32 w-24")}>
       {/* Spine */}
       <span className="absolute inset-y-0 left-0 w-2 rounded-l-sm bg-linear-to-r from-charcoal/30 to-transparent" />
       <span className="absolute inset-1.5 left-3 rounded-[5px] border border-gold/70" />

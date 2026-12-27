@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Motion";
 import { Badge, StatusBadge } from "@/components/ui/Badge";
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { Header } from "@/components/ui/Header";
+import { DisplayControls } from "@/components/ui/DisplayControls";
 import { ChevronRightIcon, ClockIcon, EditIcon, MailIcon, PlusIcon, TrashIcon, UserIcon } from "@/components/ui/Icons";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { formatNumber, formatNumericDate } from "@/lib/khmer";
@@ -15,9 +15,9 @@ import { BottomSheet } from "@/components/ui/BottomSheet";
 import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
 import { SOFT_BUTTON } from "./RowMenu";
-import { DashboardSkeleton } from "@/modules/auth/components/RequireSession";
 import { dashboardContent, type DashboardContent } from "@/modules/dashboard/content";
-import { AccountMenu } from "./AccountMenu";
+import { HostShell } from "./HostShell";
+import { ListCards } from "./PageSkeleton";
 
 /** Same limit as the invitations_draft_limit trigger (supabase/migrations/20261205090000_draft_limit.sql). */
 const MAX_DRAFTS = 5;
@@ -78,26 +78,27 @@ export function InvitationList({ session }: { session: Session }) {
   const atDraftLimit = (list?.filter((inv) => inv.status === "draft").length ?? 0) >= MAX_DRAFTS;
 
   return (
-    <div className="min-h-dvh">
-      <Header end={<AccountMenu session={session} />} />
-
-      <main className="mx-auto max-w-[1200px] px-4 pt-3 pb-10 lg:px-6 lg:pt-8">
+    <HostShell session={session} active="list" title={c.myInv} invitations={list ?? undefined}>
+      <main className="mx-auto max-w-[1200px] px-4 pt-3 pb-10 lg:px-6 lg:pt-6">
         <Reveal onMount className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-[24px] leading-[1.6] font-bold lg:text-[30px]">{c.myInv}</h1>
             <p className="text-[13px] text-muted lg:text-[15px]">{firstName ? c.hello(firstName) : c.helloNew}</p>
           </div>
-          {list && list.length > 0 && (atDraftLimit ? (
-            <Button disabled aria-describedby="draft-limit" className="hidden lg:inline-flex">
-              <PlusIcon size={18} />
-              {c.newInv}
-            </Button>
-          ) : (
-            <ButtonLink href="/app/new" className="hidden lg:inline-flex">
-              <PlusIcon size={18} />
-              {c.newInv}
-            </ButtonLink>
-          ))}
+          <div className="hidden items-center gap-3 lg:flex">
+            <DisplayControls />
+            {list && list.length > 0 && (atDraftLimit ? (
+              <Button disabled aria-describedby="draft-limit">
+                <PlusIcon size={18} />
+                {c.newInv}
+              </Button>
+            ) : (
+              <ButtonLink href="/app/new">
+                <PlusIcon size={18} />
+                {c.newInv}
+              </ButtonLink>
+            ))}
+          </div>
         </Reveal>
         {atDraftLimit && (
           <p id="draft-limit" role="status" className="mt-4 rounded-card bg-ivory px-3.5 py-2.5 text-[13px] leading-[1.6] text-charcoal lg:text-sm">
@@ -107,11 +108,11 @@ export function InvitationList({ session }: { session: Session }) {
 
         <div className="mt-5 lg:mt-8">
           {list === null ? (
-            <DashboardSkeleton />
+            <div aria-busy><ListCards /></div>
           ) : list.length === 0 ? (
             <EmptyState />
           ) : (
-            <Stagger as="ul" onMount stagger={0.07} className="grid gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            <Stagger as="ul" onMount stagger={0.07} className="grid gap-3 md:grid-cols-2 lg:gap-5 xl:grid-cols-3">
               {list.map((inv) => (
                 <StaggerItem as="li" key={inv.id}>
                   <InvitationCard inv={inv} c={c} onDelete={() => setDeleting(inv)} />
@@ -167,7 +168,7 @@ export function InvitationList({ session }: { session: Session }) {
           </div>
         )}
       </BottomSheet>
-    </div>
+    </HostShell>
   );
 }
 

@@ -378,7 +378,7 @@ function GiftForm({
       </label>
 
       {error && (
-        <p role="alert" className="rounded-card bg-rose-soft px-3 py-2 text-sm leading-[1.7] text-maroon">{error}</p>
+        <p role="alert" className="rounded-card bg-alert-soft px-3 py-2 text-sm leading-[1.7] text-alert">{error}</p>
       )}
 
       {editing ? (

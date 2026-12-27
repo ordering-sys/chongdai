@@ -5,7 +5,7 @@ import { motion, type HTMLMotionProps } from "motion/react";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost" | "gold";
+type Variant = "primary" | "secondary" | "ghost" | "gold" | "outline";
 type Size = "md" | "sm";
 
 const base =
@@ -16,6 +16,8 @@ const variants: Record<Variant, string> = {
   primary: "bg-maroon text-white hover:bg-maroon-dark",
   secondary: "bg-white text-maroon border-[1.5px] border-maroon hover:bg-sand-light",
   ghost: "bg-transparent text-maroon hover:bg-sand",
+  // For the landing page: follows its dark mode.
+  outline: "bg-transparent text-heading border-[1.5px] border-heading hover:bg-heading/10",
   gold: "bg-gold text-charcoal hover:bg-gold-light",
 };
 

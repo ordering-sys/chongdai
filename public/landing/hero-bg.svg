@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice">
   <rect width="1600" height="800" fill="#FFFFFF"/>
 
-  <!-- Soft ivory panel behind the envelope -->
-  <path d="M900 0 H1600 V800 H1010 C940 640 1020 520 960 380 C910 260 980 120 900 0 Z" fill="#FBF6EE"/>
 
 
   <!-- Concentric gold arcs framing the envelope -->

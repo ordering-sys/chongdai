@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Pick a template" };
 // Reads ?from= (change template for an existing draft), so it needs a Suspense boundary.
 export default function NewInvitationPage() {
   return (
-    <Suspense fallback={<DashboardSkeleton variant="form" />}>
+    <Suspense fallback={<DashboardSkeleton variant="templates" />}>
       <TemplatePickerPage />
     </Suspense>
   );

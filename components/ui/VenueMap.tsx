@@ -5,8 +5,8 @@ import "leaflet/dist/leaflet.css";
 import type { Map as LeafletMap, Marker } from "leaflet";
 import { cn } from "@/lib/cn";
 
-/** The pin (matches PinIcon), anchored at its tip: maroon and white unless a design gives its own `fill` and `ink` (edge and dot). */
-const pinSvg = (fill = "#7A1F2B", ink = "white") =>
+/** The pin (matches PinIcon), anchored at its tip: the main colour (green in the app, maroon on invitations) and white, unless a design gives its own `fill` and `ink` (edge and dot). */
+const pinSvg = (fill = "var(--color-maroon)", ink = "white") =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="${fill}" stroke="${ink}" stroke-width="1.2" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6" fill="${ink}" stroke="none"/></svg>`;
 
 const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
@@ -25,7 +25,7 @@ type Props = {
    * true it flies in to `zoom`. Unset: the map simply shows `zoom`.
    */
   arrive?: boolean;
-  /** The pin's colours: `fill`, and `ink` for its edge and dot. Unset: maroon and white. Read once, when the map loads. */
+  /** The pin's colours: `fill`, and `ink` for its edge and dot. Unset: the main colour and white. Read once, when the map loads. */
   pin?: { fill: string; ink: string };
 };
 

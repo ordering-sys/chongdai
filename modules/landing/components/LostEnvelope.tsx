@@ -10,7 +10,7 @@ import { GRAIN } from "@/modules/guest/components/GuestNotice";
  * Opening sequence, in seconds from page load. The envelope drops in, the seal
  * pulses, the flap folds open and the card rises; champei petals spill out of
  * the envelope, a champei flower opens as the "0" of 404, and two more land on
- * the envelope. Same build as the landing hero's envelope (EnvelopeMock),
+ * the envelope. Same build as the error screen's envelope (SealedEnvelope),
  * smaller and scalable. The loops (sway, float, petals) are CSS `nf-*` classes
  * in app/globals.css, so "reduce motion" sees the finished picture.
  */
@@ -115,7 +115,7 @@ export function LostEnvelope({ tiltX, tiltY }: { tiltX: MotionValue<number>; til
                   initial={{ y: RISE + 12 }}
                   animate={{ y: 0 }}
                   transition={{ duration: 1.1, ease: EASE, delay: T.card }}
-                  className="absolute top-[15px] left-[40px] h-[420px] w-[380px] overflow-hidden rounded-[3px] bg-[#FFFDF8] text-center shadow-[0_1px_2px_rgba(70,45,25,0.18),0_10px_30px_rgba(43,43,43,0.16)]"
+                  className="light-surface absolute top-[15px] left-[40px] h-[420px] w-[380px] overflow-hidden rounded-[3px] bg-[#FFFDF8] text-center shadow-[0_1px_2px_rgba(70,45,25,0.18),0_10px_30px_rgba(43,43,43,0.16)]"
                 >
                   <span className="pointer-events-none absolute inset-0 opacity-25" style={{ backgroundImage: GRAIN }} />
                   <div className="absolute inset-2.5 rounded-[2px] border border-gold" />
@@ -184,7 +184,7 @@ export function LostEnvelope({ tiltX, tiltY }: { tiltX: MotionValue<number>; til
                 className="absolute top-[100px] left-[194px] flex size-[72px] items-center justify-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_35%_30%,#F0D58E_0%,var(--color-gold)_45%,var(--color-gold-deep)_100%)] shadow-[0_6px_14px_rgba(43,43,43,0.3),inset_0_0_0_3px_rgba(255,255,255,0.18)]"
               >
                 <div className="relative size-[54px] overflow-hidden rounded-full shadow-[inset_0_0_0_1px_rgba(90,20,30,0.45),0_1px_2px_rgba(255,255,255,0.35)]">
-                  <img src="/brand/app-icon-maroon.svg" alt="" width={54} height={54} className="size-full" />
+                  <img src="/brand/app-icon-green.svg" alt="" width={54} height={54} className="size-full" />
                 </div>
               </motion.div>
 

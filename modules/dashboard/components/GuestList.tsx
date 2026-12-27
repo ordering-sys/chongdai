@@ -257,7 +257,7 @@ export function GuestList({ invitation: inv, rsvps, enabled, canUpgrade, embedde
     if (reply) {
       return reply.attending
         ? { label: c.status.coming(fmt(reply.partySize)), dot: "bg-jade", text: "text-jade-ink" }
-        : { label: c.status.notComing, dot: "bg-maroon", text: "text-maroon" };
+        : { label: c.status.notComing, dot: "bg-alert", text: "text-alert" };
     }
     if (g.openedAt) return { label: c.status.opened, dot: "bg-gold", text: "text-gold-ink" };
     if (g.sentAt) return { label: c.status.sent, dot: "bg-ink-soft/50", text: "text-ink-soft" };
@@ -496,7 +496,7 @@ export function GuestList({ invitation: inv, rsvps, enabled, canUpgrade, embedde
       >
         {removing && (
           <div className="flex flex-col items-center gap-2 text-center">
-            <TrashIcon size={28} className="text-maroon" />
+            <TrashIcon size={28} className="text-alert" />
             <h2 className="mt-1 text-lg leading-[1.6] font-bold">{c.removeTitle}</h2>
             <div className="w-full rounded-card bg-ivory px-3 py-2.5">
               <p lang="km" className="text-[15px] leading-[1.7] font-semibold text-charcoal">{guestNameKm(removing)}</p>

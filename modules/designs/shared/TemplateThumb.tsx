@@ -39,9 +39,9 @@ export function TemplateThumb({
   const s = thumbSizes[size];
   const { bg, fg, accent } = template.theme;
   const { Custom, Decoration, frameStyle, noKbachCorners } = getDesign(template.theme.layout).thumb;
-  if (Custom) return <Custom text={text} template={template} size={size} className={className} style={style} />;
+  if (Custom) return <Custom text={text} template={template} size={size} className={cn("invitation-theme", className)} style={style} />;
   return (
-    <div className={cn("rounded-lg", s.pad, className)} style={{ background: bg, ...style }} aria-hidden>
+    <div className={cn("invitation-theme rounded-lg", s.pad, className)} style={{ background: bg, ...style }} aria-hidden>
       <div
         className="relative flex h-full flex-col items-center justify-center gap-0.5 rounded-md border p-1.5 text-center"
         style={{ borderColor: accent, color: fg, ...frameStyle }}

@@ -50,7 +50,7 @@ My strongest recommendation: make Orchid Mist your first flagship template. Esta
 18	Khmer Kite	ខ្លែងខ្មែរ	khmer-kite	Two paper kites flying in an open sky — [Full prompt](docs/khmer-kite-prompt.md). Start high and follow the two kite lines down, played by scrolling down and up. The photos ride up the lines by themselves both ways. Needs a new migration.	Sky blue, paper white, vermilion^()
 19	Areca Blessing	ផ្កាស្លា	phka-sla	Ceremonial areca blossom — [Full prompt](docs/areca-blessing-prompt.md). Walk through a pavilion of fresh leaves to the three areca flowers, played by scrolling down and up. White strands part over the photos by themselves both ways. Needs a new migration.	White, fresh green, gold
 20	Neang Neak Legend	ព្រះថោង នាងនាគ	neang-neak	Royal naga love story — [Full prompt](docs/neang-neak-prompt.md). Water parts under a twin Naga arch. Photos rise from their reflections on scroll down and sink back on scroll up. Needs a new migration.	Deep teal, pearl, gold
-21	Sacred Thread	ចងដៃ	sacred-thread	Intimate wrist-tying blessing with many white and red threads	Red, warm ivory, saffron
+21	Sacred Thread	ចងដៃ	sacred-thread	Intimate wrist-tying blessing with many white and red threads — [Full prompt](docs/sacred-thread-prompt.md). Threads tie, open into a circle and uncover each photo by themselves, played by scrolling down and up. Needs a new migration.	Red, warm ivory, saffron
 22	Royal Phamuong	ផាមួងរាជវាំង	royal-phamuong	Khmer silk woven on the loom	Plum, magenta, gold
 23	Water Moon	បណ្ដែតប្រទីប	water-moon	Wide river filled with floating lanterns	Indigo, amber, silver
 24	Shadow Theatre	ល្ខោនស្បែក	shadow-theatre	Leather shadow puppets in firelight	Black, amber, ember orange

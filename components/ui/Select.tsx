@@ -114,7 +114,7 @@ export function Select<T extends string>({ value, onChange, options, labelledBy,
           aria-labelledby={labelledBy}
           aria-activedescendant={`${id}-opt-${active}`}
           onKeyDown={onListKey}
-          className="absolute inset-x-0 top-full z-30 mt-1.5 max-h-64 overflow-y-auto rounded-card bg-white p-1.5 shadow-lift ring-1 ring-line outline-none"
+          className="absolute inset-x-0 top-full z-30 mt-1.5 max-h-64 overflow-y-auto rounded-2xl bg-white p-1.5 shadow-lift outline-none motion-safe:animate-fade-in"
         >
           {options.map((o, i) => {
             const isSelected = o.value === value;
@@ -129,14 +129,13 @@ export function Select<T extends string>({ value, onChange, options, labelledBy,
                 onPointerEnter={() => setActive(i)}
                 onClick={() => choose(i)}
                 className={cn(
-                  "flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2.5",
-                  i === active && "bg-sand-light",
-                  isSelected && "text-maroon",
+                  "flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-3",
+                  isSelected ? "bg-maroon text-white" : i === active && "bg-sand",
                 )}
               >
                 <span lang={o.lang} className={cn("leading-[1.6]", isSelected ? "font-bold" : "font-semibold text-charcoal")}>{o.label}</span>
-                {o.hint && <span lang="en" className="text-[13px] text-muted">{o.hint}</span>}
-                {isSelected && <CheckIcon size={16} className="ml-auto shrink-0 text-maroon" />}
+                {o.hint && <span lang="en" className={cn("text-[13px]", isSelected ? "opacity-80" : "text-muted")}>{o.hint}</span>}
+                {isSelected && <CheckIcon size={16} className="ml-auto shrink-0 text-gold-light" />}
               </li>
             );
           })}

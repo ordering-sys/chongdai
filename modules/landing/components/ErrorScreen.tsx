@@ -69,7 +69,7 @@ export function ErrorScreen({ error, retry }: { error: unknown; retry: () => voi
   const mail = `mailto:${COMPANY.email}?subject=${encodeURIComponent(code ? `Chongdai error ${code}` : "Chongdai error")}`;
 
   return (
-    <div className="relative isolate flex min-h-dvh grow flex-col overflow-hidden bg-white text-charcoal">
+    <div className="relative isolate flex min-h-dvh grow flex-col overflow-hidden bg-page text-charcoal">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-70">
         {FALLING.map((p, i) => (
           <img
@@ -80,7 +80,7 @@ export function ErrorScreen({ error, retry }: { error: unknown; retry: () => voi
       </div>
 
       {/* The site header's bar and logo, without its controls (they need the app's providers). */}
-      <header className="border-b border-line bg-white">
+      <header className="border-b border-line bg-page">
         <div className="mx-auto flex max-w-300 items-center px-4 py-3 lg:px-6">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full page load, so a broken page state can't follow */}
           <a
@@ -88,7 +88,8 @@ export function ErrorScreen({ error, retry }: { error: unknown; retry: () => voi
             aria-label="ចងដៃ Chongdai"
             className="flex min-h-11 items-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
-            <img src="/brand/logo-horizontal-on-light.svg" alt="" width={384} height={136} className="h-11 w-auto lg:h-12" />
+            <img src="/brand/logo-horizontal-green-on-light.svg" alt="" width={384} height={136} className="h-11 w-auto night:hidden lg:h-12" />
+            <img src="/brand/logo-horizontal-green-on-dark.svg" alt="" width={384} height={136} className="hidden h-11 w-auto night:block lg:h-12" />
           </a>
         </div>
       </header>

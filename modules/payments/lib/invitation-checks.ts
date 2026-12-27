@@ -1,8 +1,9 @@
 /**
  * What an invitation must have before it can be paid for and published: every
  * field in the editor except the parents' names, which are optional (a parent
- * may have passed away, or the couple may leave them out). Guests always see
- * both languages, so text is needed in Khmer and English.
+ * may have passed away, or the couple may leave them out) and the gift step
+ * (without a KHQR image, guests see no gift section). Guests always see both
+ * languages, so text is needed in Khmer and English.
  *
  * Shared by the editor (stepper warnings, Publish lock), the pay screen (to
  * explain what's missing) and the payment API (so an incomplete invitation
@@ -17,7 +18,6 @@ export type MissingDetail =
   | "schedule"
   | "photos"
   | "music"
-  | "gift"
   | "giftNote";
 
 /** Editor step (0-based, see SECTIONS in modules/editor/components/Editor.tsx) where each detail is filled in. */
@@ -30,7 +30,6 @@ export const DETAIL_STEP: Record<MissingDetail, number> = {
   schedule: 3,
   photos: 4,
   music: 5,
-  gift: 6,
   giftNote: 6,
 };
 
@@ -67,8 +66,8 @@ export function missingDetails(inv: Checkable): MissingDetail[] {
   if (!inv.schedule.length || !inv.schedule.every((ev) => allFilled(ev.time, ev.titleKm, ev.titleEn))) missing.push("schedule");
   if (inv.photoCount < 1) missing.push("photos");
   if (!filled(inv.musicUrl)) missing.push("music");
-  if (!filled(inv.giftQrUrl)) missing.push("gift");
-  if (!allFilled(inv.giftNoteKm, inv.giftNoteEn)) missing.push("giftNote");
+  // The note is optional too, but guests who read the other language would see an empty one.
+  if (filled(inv.giftQrUrl) && filled(inv.giftNoteKm) !== filled(inv.giftNoteEn)) missing.push("giftNote");
   return missing;
 }
 

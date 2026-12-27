@@ -5,7 +5,7 @@ import { inputClass } from "@/components/ui/field";
 // Light placeholders so sample text ("Sok Dara") never looks like a filled-in value.
 export const fieldClass = cn(
   inputClass,
-  "min-h-12 border-line bg-ivory/50 px-3.5 text-[15px] placeholder:text-muted/45 hover:border-line-strong focus:bg-white",
+  "glass-field min-h-12 border-line bg-ivory/50 px-3.5 text-[15px] placeholder:text-muted/45 hover:border-line-strong focus:bg-white",
 );
 
 const labelClass = "mb-1.5 block text-[13px] font-semibold text-ink-soft";
@@ -28,6 +28,19 @@ export function TextField({
   );
 }
 
+/** A label above a field that isn't an input (the date and time pickers): `children` gets the label's id. */
+export function LabelledField({ id, label, requiredLabel, children }: { id: string; label: string; requiredLabel?: string; children: (labelId: string) => React.ReactNode }) {
+  return (
+    <div>
+      <label id={`${id}-label`} htmlFor={id} className={labelClass}>
+        {label}
+        <RequiredMark label={requiredLabel} />
+      </label>
+      {children(`${id}-label`)}
+    </div>
+  );
+}
+
 export function TextArea({
   id, label, className, requiredLabel, ...props
 }: ComponentProps<"textarea"> & { id: string; label: string; requiredLabel?: string }) {
@@ -46,7 +59,7 @@ export function TextArea({
 function RequiredMark({ label }: { label?: string }) {
   if (label === undefined) return null;
   return (
-    <span className="ml-0.5 text-maroon" title={label}>
+    <span className="ml-0.5 text-alert" title={label}>
       <span aria-hidden>*</span>
       <span className="sr-only"> ({label})</span>
     </span>
@@ -54,7 +67,7 @@ function RequiredMark({ label }: { label?: string }) {
 }
 
 export function EditorCard({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("flex flex-col gap-3 rounded-card bg-white p-4 shadow-card lg:p-6", className)} {...props} />;
+  return <div className={cn("flex flex-col gap-3 rounded-3xl bg-white p-4 shadow-card lg:p-6", className)} {...props} />;
 }
 
 /** Card heading: tinted icon tile + title, with a hairline under it. */
@@ -91,7 +104,7 @@ export function Alert({
   title, children, onDismiss, dismissLabel,
 }: { title?: string; children: React.ReactNode; onDismiss?: () => void; dismissLabel?: string }) {
   return (
-    <div role="alert" className="flex items-start gap-2.5 rounded-card border border-maroon/25 bg-rose-soft p-3 text-[13px] text-maroon">
+    <div role="alert" className="flex items-start gap-2.5 rounded-card border border-alert/25 bg-alert-soft p-3 text-[13px] text-alert">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden className="mt-0.5 shrink-0">
         <circle cx="12" cy="12" r="9" />
         <path d="M12 8v5M12 16h.01" />

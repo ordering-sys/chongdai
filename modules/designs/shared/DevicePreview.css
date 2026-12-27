@@ -1,0 +1,60 @@
+/* The tablet and laptop around a preview, drawn at their real size and scaled as one piece. */
+.device {
+  position: relative;
+  transform-origin: 0 0;
+}
+.device-screen {
+  position: absolute;
+  overflow: hidden;
+  background: #fff;
+}
+.device-screen iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.device-tablet {
+  border-radius: 62px;
+  background:
+    radial-gradient(circle at 50% 15px, #46526b 0 3px, #141929 4px 6px, transparent 7px),
+    #0b0b0c;
+  box-shadow:
+    inset 0 0 0 3px #b9afa2,
+    inset 0 0 0 5px #38332e,
+    0 40px 70px -30px #241b1880;
+}
+.device-tablet .device-screen {
+  top: 30px;
+  left: 30px;
+  border-radius: 34px;
+}
+
+/* Laptop: the lid (screen and bezel), then the edge of the keyboard part below it. */
+.device-computer::before {
+  content: "";
+  position: absolute;
+  inset: 0 120px 40px;
+  border-radius: 34px 34px 6px 6px;
+  background:
+    radial-gradient(circle at 50% 14px, #46526b 0 3px, #141929 4px 6px, transparent 7px),
+    #0b0b0c;
+  box-shadow: inset 0 0 0 3px #b9afa2;
+}
+.device-computer::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 42px;
+  border-radius: 6px 6px 40px 40px;
+  background:
+    linear-gradient(#0003, transparent) 50% 0 / 240px 14px no-repeat,
+    linear-gradient(#f2ece4, #b9afa2 45%, #80796e);
+  box-shadow: 0 34px 50px -24px #241b1899;
+}
+.device-computer .device-screen {
+  top: 28px;
+  left: 140px;
+  border-radius: 10px 10px 0 0;
+}

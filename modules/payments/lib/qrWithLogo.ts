@@ -1,6 +1,6 @@
 import QRCode from "qrcode";
 
-const LOGO_SRC = "/brand/app-icon-maroon.svg";
+const LOGO_SRC = "/brand/app-icon-green.svg";
 const SIZE = 600;
 /** Logo width as a share of the code. Error correction "H" survives ~30% loss; 22% leaves a safe margin. */
 const LOGO_RATIO = 0.22;

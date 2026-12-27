@@ -4,8 +4,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { DatePicker } from "@/components/ui/DatePicker";
+import { TimePicker } from "@/components/ui/TimePicker";
 import {
-  ClockIcon, CloseIcon, EditIcon, GiftIcon, GlobeIcon, ImageIcon, MusicIcon, PinIcon, PlayIcon, ListIcon, PlusIcon, UserIcon,
+  CloseIcon, EditIcon, GiftIcon, GlobeIcon, MusicIcon, PinIcon, PlayIcon, PlusIcon, UserIcon,
 } from "@/components/ui/Icons";
 import { MockQr } from "@/components/invitation/MockQr";
 import { VenueMap } from "@/components/ui/VenueMap";
@@ -18,7 +20,7 @@ import { formatEnglishDate, formatKhmerDate, formatNumber, formatTime } from "@/
 import { PLANS, sampleInvitation, type Tier } from "@/lib/mock-data";
 import type { Draft } from "@/lib/store";
 import { editorContent } from "@/modules/editor/content";
-import { Alert, CardHeader, EditorCard, SubHeading, TextArea, TextField, fieldClass } from "./fields";
+import { Alert, CardHeader, EditorCard, SubHeading, LabelledField, TextArea, TextField, fieldClass } from "./fields";
 import { newId } from "@/modules/editor/hooks/useDraft";
 import { LoadingBlock } from "@/components/ui/Spinner";
 
@@ -69,7 +71,7 @@ export function CoupleSection({ draft, update }: SectionProps) {
         {names("groom")}
         {names("bride")}
       </div>
-      <div className="overflow-hidden rounded-card bg-white shadow-card">
+      <div className="overflow-hidden rounded-3xl bg-white shadow-card">
         <button
           type="button"
           onClick={() => setParentsOpen((o) => !o)}
@@ -99,29 +101,29 @@ export function CoupleSection({ draft, update }: SectionProps) {
 /* b. Date and time */
 export function DateSection({ draft, update }: SectionProps) {
   const c = useContent(editorContent).date;
-  const cards = useContent(editorContent).cards;
   const req = useContent(editorContent).required;
   return (
     <EditorCard>
-      <CardHeader icon={<ClockIcon size={20} />} title={cards.date} />
       <div className="grid gap-3 sm:grid-cols-2">
-        <TextField id="date" requiredLabel={req} type="date" label={c.date} value={draft.eventDate} onChange={(e) => update({ eventDate: e.target.value })} />
-        <TextField requiredLabel={req} id="time" type="time" label={c.time} value={draft.startTime} onChange={(e) => update({ startTime: e.target.value })} />
+        <LabelledField id="date" label={c.date} requiredLabel={req}>
+          {(labelId) => <DatePicker id="date" labelledBy={labelId} value={draft.eventDate} onChange={(eventDate) => update({ eventDate })} className={fieldClass} />}
+        </LabelledField>
+        <LabelledField id="time" label={c.time} requiredLabel={req}>
+          {(labelId) => <TimePicker id="time" labelledBy={labelId} value={draft.startTime} onChange={(startTime) => update({ startTime })} className={fieldClass} />}
+        </LabelledField>
       </div>
       {/* How it reads on the invitation: Khmer first, Western date smaller underneath. */}
-      <div className="rounded-card bg-rose-soft/60 px-4 py-3.5 text-center" aria-live="polite">
-        <div className="text-xs text-muted">{c.showsAs}</div>
-        {draft.eventDate ? (
-          <>
+      <div aria-live="polite">
+        {draft.eventDate && (
+          <div className="rounded-2xl bg-jade-soft/60 px-4 py-3.5 text-center">
+            <div className="text-xs text-muted">{c.showsAs}</div>
             <div lang="km" className="text-[17px] leading-[1.8] font-semibold text-maroon lg:text-lg">{formatKhmerDate(draft.eventDate)}</div>
             <div lang="en" className="text-xs text-muted lg:text-[13px]">{formatEnglishDate(draft.eventDate)}</div>
-          </>
-        ) : (
-          <div className="text-lg text-maroon">—</div>
-        )}
-        {draft.startTime && (
-          <div className="mt-1 text-[13px] text-ink-soft">
-            <span lang="km">{formatTime(draft.startTime, "km")}</span> · <span lang="en">{formatTime(draft.startTime, "en")}</span>
+            {draft.startTime && (
+              <div className="mt-1 text-[13px] text-ink-soft">
+                <span lang="km">{formatTime(draft.startTime, "km")}</span> · <span lang="en">{formatTime(draft.startTime, "en")}</span>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -203,7 +205,7 @@ export function VenueSection({ draft, update }: SectionProps) {
               {linkState === "finding" ? c.linkFinding : c.linkApply}
             </Button>
           </div>
-          <p id="maps-link-help" aria-live="polite" className={cn("text-xs leading-[1.7]", linkState === "error" ? "text-maroon" : linkState === "found" ? "text-jade" : "text-muted")}>
+          <p id="maps-link-help" aria-live="polite" className={cn("text-xs leading-[1.7]", linkState === "error" ? "text-alert" : linkState === "found" ? "text-jade" : "text-muted")}>
             {linkState === "error" ? c.linkError : linkState === "found" ? c.linkFound : c.linkHelp}
           </p>
         </div>
@@ -215,7 +217,7 @@ export function VenueSection({ draft, update }: SectionProps) {
             label={c.mapLabel}
             className="h-55 rounded-card ring-1 ring-line lg:h-70"
           />
-          <span className="pointer-events-none absolute top-2 right-2 z-500 rounded-lg bg-white/95 px-2 py-1 text-[11px] text-ink-soft shadow-card">{c.tapPin}</span>
+          <span className="light-surface pointer-events-none absolute top-2 right-2 z-500 rounded-lg bg-white/95 px-2 py-1 text-[11px] text-ink-soft shadow-card">{c.tapPin}</span>
         </div>
         <div className="-mb-1 flex items-center justify-between gap-2">
           <span id="map-coords" lang="en" aria-live="polite" className="text-[13px] text-muted">
@@ -233,14 +235,13 @@ export function VenueSection({ draft, update }: SectionProps) {
 /* d. Schedule */
 export function ScheduleSection({ draft, update }: SectionProps) {
   const c = useContent(editorContent).schedule;
-  const cards = useContent(editorContent).cards;
   const { lang } = useLanguage();
   const listRef = useRef<HTMLDivElement>(null);
   const prevCount = useRef(draft.schedule.length);
   useEffect(() => {
     if (draft.schedule.length > prevCount.current) {
       const rows = listRef.current?.querySelectorAll<HTMLElement>("[data-row]");
-      rows?.[rows.length - 1]?.querySelector("input")?.focus();
+      rows?.[rows.length - 1]?.querySelector<HTMLElement>("button, input")?.focus();
     }
     prevCount.current = draft.schedule.length;
   }, [draft.schedule.length]);
@@ -249,34 +250,27 @@ export function ScheduleSection({ draft, update }: SectionProps) {
 
   return (
     <EditorCard>
-      <CardHeader
-        icon={<ListIcon size={20} />}
-        title={cards.schedule}
-        aside={draft.schedule.length > 0 && <Badge tone="gold">{formatNumber(draft.schedule.length, lang)}</Badge>}
-      />
     <div ref={listRef} className="flex flex-col gap-2.5">
       {draft.schedule.length === 0 && <p className="rounded-card border-[1.5px] border-dashed border-line px-4 py-6 text-center text-sm text-muted">{c.empty}</p>}
       {draft.schedule.map((ev, i) => {
         const n = formatNumber(i + 1, lang);
         return (
-          <div key={ev.id ?? i} data-row className="flex items-start gap-2.5 rounded-card border border-line bg-sand-light/40 p-2.5">
-            <span aria-hidden className="mt-3 flex size-6 shrink-0 items-center justify-center rounded-full bg-maroon text-[11px] font-bold text-white">{n}</span>
-            <input
-              type="time"
-              value={ev.time}
-              onChange={(e) => setItem(i, "time", e.target.value)}
-              aria-label={`${c.time} ${n}`}
-              className={cn(fieldClass, "w-28 shrink-0 px-2 lg:w-32")}
-            />
-            <div className="flex min-w-0 grow flex-col gap-1.5 lg:flex-row">
-              <input lang="km" value={ev.titleKm} onChange={(e) => setItem(i, "titleKm", e.target.value)} aria-label={`${c.titleKm} ${n}`} className={cn(fieldClass, "lg:flex-1")} />
-              <input lang="en" value={ev.titleEn} onChange={(e) => setItem(i, "titleEn", e.target.value)} aria-label={`${c.titleEn} ${n}`} className={cn(fieldClass, "text-[13px] lg:flex-1 lg:text-[15px]")} />
+          <div key={ev.id ?? i} data-row role="group" aria-label={`${c.event} ${n}`} className="flex flex-wrap items-start lg:flex-nowrap gap-2.5 glass-tile-phone max-lg:rounded-2xl max-lg:p-2.5 lg:[&:not(:first-child)_label]:sr-only">
+            <span aria-hidden className={cn("mt-10 flex size-6 shrink-0 items-center justify-center rounded-full bg-maroon text-[11px] font-bold text-white", i > 0 && "lg:mt-3")}>{n}</span>
+            <div className="w-40 shrink-0 lg:w-36">
+              <LabelledField id={`time-${i}`} label={c.time}>
+                {(labelId) => <TimePicker id={`time-${i}`} labelledBy={labelId} value={ev.time} onChange={(time) => setItem(i, "time", time)} className={fieldClass} />}
+              </LabelledField>
+            </div>
+            <div className="flex min-w-0 grow flex-col gap-2.5 max-lg:order-last max-lg:basis-full lg:flex-row">
+              <TextField id={`title-km-${i}`} label={c.titleKm} lang="km" placeholder={c.titleKmExample} value={ev.titleKm} onChange={(e) => setItem(i, "titleKm", e.target.value)} className="min-w-0 lg:flex-1" />
+              <TextField id={`title-en-${i}`} label={c.titleEn} lang="en" placeholder={c.titleEnExample} value={ev.titleEn} onChange={(e) => setItem(i, "titleEn", e.target.value)} className="min-w-0 lg:flex-1" />
             </div>
             <button
               type="button"
               onClick={() => update((d) => ({ schedule: d.schedule.filter((_, j) => j !== i) }))}
               aria-label={`${c.remove} ${n}`}
-              className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-card text-muted transition-colors hover:bg-rose-soft hover:text-maroon"
+              className={cn("mt-7 ml-auto flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-card text-muted transition-colors hover:bg-alert-soft hover:text-alert", i > 0 && "lg:mt-0")}
             >
               <CloseIcon size={16} />
             </button>
@@ -299,7 +293,6 @@ export function ScheduleSection({ draft, update }: SectionProps) {
 /* e. Photos */
 export function PhotosSection({ draft, update, tier }: SectionProps) {
   const c = useContent(editorContent).photos;
-  const cards = useContent(editorContent).cards;
   const { lang } = useLanguage();
   const input = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<UploadError | null>(null);
@@ -358,15 +351,9 @@ export function PhotosSection({ draft, update, tier }: SectionProps) {
 
   return (
     <EditorCard>
-      <CardHeader
-        icon={<ImageIcon size={20} />}
-        title={cards.photos}
-        aside={
-          <Badge tone={full ? "gold" : "neutral"} aria-live="polite">
-            {c.count(formatNumber(photos.length, lang), formatNumber(max, lang))}
-          </Badge>
-        }
-      />
+      <Badge tone={full ? "gold" : "neutral"} aria-live="polite" className="self-start">
+        {c.count(formatNumber(photos.length, lang), formatNumber(max, lang))}
+      </Badge>
       {photos.length > 1 && <p className="-mt-1 text-[13px] text-muted">{c.tapCover}</p>}
 
       <ul className="grid grid-cols-3 gap-2 lg:grid-cols-[repeat(auto-fill,minmax(140px,1fr))] lg:gap-3">
@@ -409,10 +396,10 @@ export function PhotosSection({ draft, update, tier }: SectionProps) {
               {/* Keyboard/touch alternative to drag-and-drop */}
               <div className="absolute right-1 bottom-1 flex gap-1">
                 {i > 0 && (
-                  <button type="button" onClick={() => move(i, i - 1)} aria-label={`${c.moveLeft} ${n}`} className="relative flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/85 text-charcoal after:absolute after:-inset-1.5">‹</button>
+                  <button type="button" onClick={() => move(i, i - 1)} aria-label={`${c.moveLeft} ${n}`} className="light-surface relative flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/85 text-charcoal after:absolute after:-inset-1.5">‹</button>
                 )}
                 {i < photos.length - 1 && (
-                  <button type="button" onClick={() => move(i, i + 1)} aria-label={`${c.moveRight} ${n}`} className="relative flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/85 text-charcoal after:absolute after:-inset-1.5">›</button>
+                  <button type="button" onClick={() => move(i, i + 1)} aria-label={`${c.moveRight} ${n}`} className="light-surface relative flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/85 text-charcoal after:absolute after:-inset-1.5">›</button>
                 )}
               </div>
             </li>
@@ -510,7 +497,7 @@ export function MusicSection({ draft, update, tier }: SectionProps) {
           const on = draft.musicUrl === tr.url;
           const isPlaying = playing === tr.id;
           return (
-            <li key={tr.id} className={cn("flex min-h-14 items-center gap-3 rounded-card border-[1.5px] py-2 pr-3 pl-2", on ? "border-maroon bg-rose-soft/40" : "border-line-strong bg-white")}>
+            <li key={tr.id} className={cn("flex min-h-14 items-center gap-3 rounded-card border-[1.5px] py-2 pr-3 pl-2", on ? "border-maroon bg-jade-soft/40" : "border-line-strong bg-white")}>
               <button
                 type="button"
                 onClick={() => togglePreview(tr)}
@@ -542,7 +529,7 @@ export function MusicSection({ draft, update, tier }: SectionProps) {
             type="button"
             aria-pressed={customSelected}
             onClick={() => update({ musicUrl: `custom:${draft.customMusicName}` })}
-            className={cn("flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-card border-[1.5px] px-3 py-2 text-left", customSelected ? "border-maroon bg-rose-soft/40" : "border-line-strong bg-white")}
+            className={cn("flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-card border-[1.5px] px-3 py-2 text-left", customSelected ? "border-maroon bg-jade-soft/40" : "border-line-strong bg-white")}
           >
             <span className="grow">
               <span className="block text-sm font-semibold">{c.uploaded}</span>
@@ -588,7 +575,7 @@ export function MusicSection({ draft, update, tier }: SectionProps) {
           onClick={() => update((d) => ({ musicMutedDefault: !d.musicMutedDefault }))}
           className={cn("relative h-8 w-[52px] shrink-0 cursor-pointer rounded-full transition-colors after:absolute after:-inset-1.5", draft.musicMutedDefault ? "bg-jade" : "bg-line-strong")}
         >
-          <span aria-hidden className={cn("absolute top-1 size-6 rounded-full bg-white transition-[left]", draft.musicMutedDefault ? "left-6" : "left-1")} />
+          <span aria-hidden className={cn("light-surface absolute top-1 size-6 rounded-full bg-white transition-[left]", draft.musicMutedDefault ? "left-6" : "left-1")} />
         </button>
         </div>
       </EditorCard>
@@ -600,7 +587,6 @@ export function MusicSection({ draft, update, tier }: SectionProps) {
 export function GiftSection({ draft, update }: SectionProps) {
   const c = useContent(editorContent).gift;
   const cards = useContent(editorContent).cards;
-  const req = useContent(editorContent).required;
   const errs = useContent(editorContent).photos;
   const input = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<UploadError | null>(null);
@@ -623,7 +609,7 @@ export function GiftSection({ draft, update }: SectionProps) {
         <CardHeader icon={<GiftIcon size={20} />} title={cards.gift} />
         <div className="flex flex-col items-center gap-3 lg:flex-row lg:items-center lg:gap-5">
         <p className="text-center text-[13px] text-muted lg:order-2 lg:text-left lg:text-sm">{c.hint}</p>
-        <div className="w-[180px] shrink-0 rounded-card border border-line bg-white p-3">
+        <div className="light-surface w-[180px] shrink-0 rounded-card border border-line bg-white p-3">
           {draft.giftQrUrl ? (
             <img src={draft.giftQrUrl} alt={c.qrAlt} className="w-full rounded-md" />
           ) : (
@@ -653,8 +639,8 @@ export function GiftSection({ draft, update }: SectionProps) {
       <EditorCard>
         <CardHeader icon={<EditIcon size={18} />} title={cards.note} tone="gold" />
         <div className="grid gap-3 lg:grid-cols-2">
-          <TextArea requiredLabel={req} id="gift-km" lang="km" label={c.noteKm} value={draft.giftNoteKm ?? ""} onChange={(e) => update({ giftNoteKm: e.target.value || null })} />
-          <TextArea requiredLabel={req} id="gift-en" lang="en" label={c.noteEn} value={draft.giftNoteEn ?? ""} onChange={(e) => update({ giftNoteEn: e.target.value || null })} />
+          <TextArea id="gift-km" lang="km" label={c.noteKm} value={draft.giftNoteKm ?? ""} onChange={(e) => update({ giftNoteKm: e.target.value || null })} />
+          <TextArea id="gift-en" lang="en" label={c.noteEn} value={draft.giftNoteEn ?? ""} onChange={(e) => update({ giftNoteEn: e.target.value || null })} />
         </div>
       </EditorCard>
     </div>

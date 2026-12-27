@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
 import { CountUp, EASE, Reveal, Stagger, StaggerItem } from "@/components/motion/Motion";
 import { ShareBar } from "@/modules/share/components/ShareBar";
@@ -8,7 +9,7 @@ import { Badge, StatusBadge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { ChevronRightIcon, ClockIcon, DownloadIcon, EditIcon, LockIcon, MailIcon, PinIcon, HeartIcon } from "@/components/ui/Icons";
 import { Lotus } from "@/components/invitation/Lotus";
-import { TopBar } from "@/components/ui/TopBar";
+import { DisplayControls } from "@/components/ui/DisplayControls";
 import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
@@ -17,9 +18,10 @@ import { buildRsvpReportHtml, type ReportInfo } from "@/modules/dashboard/lib/rs
 import { buildRsvpXlsx } from "@/modules/dashboard/lib/rsvp-xlsx";
 import { PLANS, getRsvpStats, getTemplate, templates, type Rsvp } from "@/lib/mock-data";
 import { getRsvps, getViewCount, type Draft, type Session } from "@/lib/store";
-import { AccountMenu } from "./AccountMenu";
 import { GiftLedger } from "./GiftLedger";
 import { GuestList } from "./GuestList";
+import { HostShell } from "./HostShell";
+import type { DashboardView } from "./HostSidebar";
 import { LoadFailed } from "./LoadFailed";
 import { dashboardContent } from "@/modules/dashboard/content";
 import { retentionState } from "@/modules/retention/lib/policy";
@@ -31,6 +33,9 @@ import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
 type Filter = "all" | "yes" | "no";
 type SortKey = "name" | "status" | "people" | "date";
 type Tab = "replies" | "guests";
+
+/** Replies shown on the overview; the Guest replies view shows them all. */
+const OVERVIEW_REPLIES = 5;
 
 export function InvitationDashboard({ invitation: inv, session }: { invitation: Draft; session: Session }) {
   const c = useContent(dashboardContent).detail;
@@ -124,15 +129,32 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
   const guestsEnabled = !!inv.paidTier && PLANS[inv.paidTier].personalLinks && retention.kind === "online";
   const guestsCanUpgrade = inv.paidTier === "basic" && retention.kind === "online";
   const showGuestTab = live && (guestsEnabled || guestsCanUpgrade);
-  // Gift book (/app/[id]/gifts): a summary card beside the numbers, not a tab. Premium reads it until
+  // Gift book (/app/[id]/gifts): a summary card on the overview, not a tab. Premium reads it until
   // the content is purged and edits it while online.
   const gifts = giftLedgerAccess(inv);
-  // On Basic the reply limit takes the second row on desktop, so the gift card goes to the third.
-  const giftCardRow3 = rsvpMax !== null && retention.kind === "online";
   const tabs: Tab[] = ["replies"];
   if (showGuestTab) tabs.push("guests");
-  const [tabState, setTab] = useState<Tab>("replies");
+  // Sidebar sections. The overview holds everything; "replies" and "guests" show one list on its own.
+  const asked = useSearchParams().get("view");
+  const [viewState, setView] = useState<DashboardView>(asked === "replies" || asked === "guests" ? asked : "overview");
+  const view: DashboardView = (viewState === "guests" && !showGuestTab) || (viewState === "replies" && !live) ? "overview" : viewState;
+  const overview = view === "overview";
+  // Phones also get tabs on the list card; from `lg` the sidebar does that job.
+  const [tabState, setTab] = useState<Tab>(asked === "guests" ? "guests" : "replies");
   const tab: Tab = tabs.includes(tabState) ? tabState : "replies";
+  function showView(next: DashboardView) {
+    setView(next);
+    setTab(next === "guests" ? "guests" : "replies");
+    window.history.replaceState(null, "", `/app/${inv.id}/dashboard${next === "overview" ? "" : `?view=${next}`}`);
+    window.scrollTo({ top: 0 });
+  }
+  /** Tabs keep the overview in place; inside a single-list view they switch the view. */
+  function pickTab(next: Tab) {
+    if (overview) setTab(next);
+    else showView(next);
+  }
+  const shownRows = overview ? sortedRows.slice(0, OVERVIEW_REPLIES) : sortedRows;
+  const shownCards = overview ? rows.slice(0, OVERVIEW_REPLIES) : rows;
   const fmtDate = (d: string) => (lang === "km" ? formatKhmerDate(d) : formatEnglishDate(d));
   const chip = "flex items-center gap-1.5 rounded-full bg-sand-light px-3 py-1 leading-[1.6]";
 
@@ -222,9 +244,9 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
   const noPct = pct(stats.notAttending, replies);
   // pct: null means the tile has no bar (a total has nothing to be a share of).
   const tiles: { label: string; value: number; cls: string; bar: string; pct: number | null; sub: string }[] = [
-    { label: c.stats.opened, value: stats.opened, cls: "text-charcoal", bar: "bg-charcoal", pct: replyRate, sub: c.sub.replyRate(fmt(replyRate)) },
+    { label: c.stats.opened, value: stats.opened, cls: "text-charcoal", bar: "bg-body", pct: replyRate, sub: c.sub.replyRate(fmt(replyRate)) },
     { label: c.stats.attending, value: stats.attending, cls: "text-jade-ink", bar: "bg-jade", pct: yesPct, sub: c.sub.ofReplies(fmt(yesPct)) },
-    { label: c.stats.notAttending, value: stats.notAttending, cls: "text-maroon", bar: "bg-maroon", pct: noPct, sub: c.sub.ofReplies(fmt(noPct)) },
+    { label: c.stats.notAttending, value: stats.notAttending, cls: "text-alert", bar: "bg-alert", pct: noPct, sub: c.sub.ofReplies(fmt(noPct)) },
     { label: c.stats.total, value: stats.totalGuests, cls: "text-gold-ink", bar: "bg-gold", pct: null, sub: c.sub.companions },
   ];
 
@@ -239,7 +261,7 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
       : -1;
     if (next < 0) return;
     e.preventDefault();
-    setTab(tabs[next]);
+    pickTab(tabs[next]);
     document.getElementById(`tab-${tabs[next]}`)?.focus();
   }
   const filters: [Filter, string, number][] = [
@@ -249,14 +271,16 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
   ];
 
   return (
-    <div className="min-h-dvh">
-      <header className="sticky top-0 z-10 border-b border-line bg-white px-3 py-2 lg:px-6">
-        <div className="mx-auto max-w-[1200px]">
-          <TopBar backHref="/app" title={lang === "km" ? <span lang="km">{namesKm}</span> : <span lang="en">{names}</span>} flags end={<AccountMenu session={session} />} />
-        </div>
-      </header>
-
-      <main className="mx-auto flex max-w-[1200px] flex-col gap-3.5 px-4 pt-3.5 pb-10 lg:gap-5 lg:px-6 lg:pt-6">
+    <HostShell
+      session={session}
+      active={view}
+      invitation={inv}
+      replyCount={all?.length}
+      onView={showView}
+      title={lang === "km" ? <span lang="km">{namesKm}</span> : <span lang="en">{names}</span>}
+    >
+      <main className="mx-auto flex max-w-[1200px] flex-col gap-3.5 px-4 pt-3.5 pb-10 lg:gap-5 lg:px-6 lg:pt-4">
+        <DisplayControls className="hidden self-end lg:flex" />
         <Reveal onMount className="overflow-hidden rounded-card bg-white shadow-card">
           {/* Thin band in the template's colours ties the card to the invitation's look. */}
           <div aria-hidden className="h-1.5" style={{ background: `linear-gradient(90deg, ${tpl.theme.accent}, ${tpl.theme.bg === "#FFFFFF" ? tpl.theme.fg : tpl.theme.bg})` }} />
@@ -310,23 +334,27 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
               </ul>
             </div>
             {/* Phones: an icon button in the card (label for screen readers); desktop shows the label. */}
-            <ButtonLink href={`/app/${inv.id}/edit`} variant="secondary" size="sm" aria-label={c.edit} title={c.edit} className="min-h-11 min-w-11 shrink-0 self-start px-2.5 lg:self-center lg:px-3">
+            <div className="flex shrink-0 flex-col items-end gap-3 self-start">
+            <ButtonLink href={`/app/${inv.id}/edit`} variant="secondary" size="sm" aria-label={c.edit} title={c.edit} className="min-h-11 min-w-11 px-2.5 lg:px-3">
               <EditIcon size={16} />
-              <span aria-hidden className="hidden lg:inline">{c.edit}</span>
+              <span aria-hidden className="hidden xl:inline">{c.edit}</span>
             </ButtonLink>
+            </div>
           </div>
         </Reveal>
 
-        {/* Desktop: share and the reply limit on the left, the four numbers in a 2×2 block on the right,
-            so the replies table starts on the first screen. Phones keep the single column in this order. */}
-        <div className={cn("flex flex-col gap-3.5", !failed && "lg:grid lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-5")}>
-        <Reveal onMount delay={0.08} className="lg:col-start-1 lg:row-start-1">
+        {/* Desktop: the four numbers in one row, then sharing beside the gift book (and the reply limit on Basic).
+            Phones keep a single column with sharing first. */}
+        {overview && (
+        <div className="grid gap-3.5 lg:gap-5 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <Reveal onMount delay={0.08} className={cn("relative z-10 min-w-0", !failed && "lg:row-start-2", (failed || !(gifts.enabled || gifts.canUpgrade)) && "xl:col-span-2")}>
           {retention.kind === "online" ? (
             <>
               <ShareBar
                 slug={inv.slug}
                 title={names}
                 layout="wide"
+                className="h-full"
                 note={
                   <>
                     <ClockIcon size={14} className="shrink-0 text-gold-deep" />
@@ -354,9 +382,9 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
 
         {/* Numbers only when they are real: hidden while the replies failed to load. */}
         {!failed && (
-        <Stagger as="ul" onMount delay={0.15} stagger={0.07} className={cn("grid grid-cols-2 gap-2.5 lg:col-start-2 lg:row-start-1 lg:gap-4 lg:self-start", giftCardRow3 ? "lg:row-span-3" : "lg:row-span-2")}>
+        <Stagger as="ul" onMount delay={0.15} stagger={0.07} className="grid grid-cols-2 gap-2.5 lg:row-start-1 lg:grid-cols-4 lg:gap-4 xl:col-span-2">
           {tiles.map((s) => (
-            <StaggerItem as="li" key={s.label} className="flex flex-col rounded-card bg-white p-3.5 shadow-card lg:p-5">
+            <StaggerItem as="li" key={s.label} className="flex flex-col rounded-card bg-white p-3.5 shadow-card lg:px-5 lg:py-4">
               <span className="line-clamp-2 text-xs font-semibold text-muted lg:text-[13px]">{s.label}</span>
               <CountUp
                 value={s.value}
@@ -382,7 +410,7 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
         )}
 
         {rsvpMax !== null && retention.kind === "online" && !failed && (
-          <Reveal onMount delay={0.2} className="rounded-card bg-white p-4 shadow-card lg:col-start-1 lg:row-start-2 lg:self-start lg:px-5">
+          <Reveal onMount delay={0.2} className="rounded-card bg-white p-4 shadow-card lg:px-5 xl:col-span-2">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <p className="text-sm font-semibold text-charcoal">{c.rsvpLimit.used(fmt(rsvpUsed), fmt(rsvpMax))}</p>
               <p className="text-xs text-muted">{c.rsvpLimit.coming(fmt(stats.totalGuests))}</p>
@@ -396,11 +424,11 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
               className="mt-2 h-2 overflow-hidden rounded-full bg-sand-light"
             >
               <div
-                className={cn("h-full rounded-full", rsvpFull ? "bg-maroon" : rsvpNear ? "bg-gold" : "bg-jade")}
+                className={cn("h-full rounded-full", rsvpFull ? "bg-alert" : rsvpNear ? "bg-gold" : "bg-jade")}
                 style={{ width: `${Math.min(100, (rsvpUsed / rsvpMax) * 100)}%` }}
               />
             </div>
-            <p className={cn("mt-2 text-xs leading-[1.7]", rsvpFull ? "font-semibold text-maroon" : "text-muted")}>
+            <p className={cn("mt-2 text-xs leading-[1.7]", rsvpFull ? "font-semibold text-alert" : "text-muted")}>
               {rsvpFull ? c.rsvpLimit.full : rsvpNear ? c.rsvpLimit.near : c.rsvpLimit.hint}
             </p>
             <ButtonLink href={`/app/${inv.id}/pay`} variant={rsvpNear || rsvpFull ? "primary" : "secondary"} size="sm" className="mt-3">
@@ -411,14 +439,15 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
 
         {/* Gift book card. Premium: fills the slot the reply limit takes on Basic. Basic: locked, under the limit. */}
         {(gifts.enabled || gifts.canUpgrade) && !failed && (
-          <Reveal onMount delay={0.2} className={cn("lg:col-start-1 lg:self-start", giftCardRow3 ? "lg:row-start-3" : "lg:row-start-2")}>
+          <Reveal onMount delay={0.2} className="min-w-0 lg:row-start-3 xl:col-start-2 xl:row-start-2">
             <GiftLedger invitation={inv} access={gifts} card />
           </Reveal>
         )}
 
         </div>
+        )}
 
-        {/* The guest and gift tabs don't clip, so their row menus (⋯) can open past the card's bottom edge. */}
+        {/* The guest list doesn't clip, so its row menus (⋯) can open past the card's bottom edge. */}
         <Reveal
           as="section"
           onMount
@@ -427,9 +456,9 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
           className={cn("rounded-card bg-white shadow-card", tab === "replies" && "overflow-hidden")}
         >
           <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-3 lg:px-5 lg:py-4">
-            {tabs.length > 1 ? (
-              // Lists that share one card: replies, guests invited by name and the gift ledger (Premium).
-              <div role="tablist" aria-label={c.rsvps} onKeyDown={onTabKey} className="flex max-w-full min-w-0 gap-1 overflow-x-auto rounded-card bg-sand-light p-1">
+            {tabs.length > 1 && (
+              // Phones: the two lists share one card. From `lg` the sidebar switches between them.
+              <div role="tablist" aria-label={c.rsvps} onKeyDown={onTabKey} className="flex max-w-full lg:hidden min-w-0 gap-1 overflow-x-auto rounded-card bg-sand-light p-1">
                 {tabs.map((key) => {
                   const on = tab === key;
                   const locked = (key === "guests" && !guestsEnabled);
@@ -442,13 +471,13 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
                       aria-selected={on}
                       aria-controls={`panel-${key}`}
                       tabIndex={on ? 0 : -1}
-                      onClick={() => setTab(key)}
+                      onClick={() => pickTab(key)}
                       className={cn(
                         "flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-[9px] px-2.5 text-sm leading-[1.6] font-semibold whitespace-nowrap transition-colors sm:px-3",
                         on ? "bg-white text-charcoal shadow-card" : "text-muted hover:text-charcoal",
                       )}
                     >
-                      <span id={on ? "rsvp-title" : undefined}>{key === "replies" ? c.rsvps : c.guests.tab}</span>
+                      <span>{key === "replies" ? c.rsvps : c.guests.tab}</span>
                       {key === "replies" && (
                         <span className="rounded-full bg-maroon px-1.5 text-[11px] leading-[1.7] text-white">{fmt(all?.length ?? 0)}</span>
                       )}
@@ -457,17 +486,16 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
                   );
                 })}
               </div>
-            ) : (
-              <div className="flex items-center gap-3">
-                <div>
-                  <h2 id="rsvp-title" className="flex items-center gap-2 text-base leading-[1.6] font-bold lg:text-lg">
-                    {c.rsvps}
-                    <span className="rounded-full bg-maroon px-2 text-xs leading-[1.7] font-semibold text-white">{fmt(all?.length ?? 0)}</span>
-                  </h2>
-                  <p className="hidden text-xs text-muted sm:block">{c.rsvpsHint}</p>
-                </div>
-              </div>
             )}
+            <div className={cn(tabs.length > 1 && "max-lg:hidden")}>
+              <h2 id="rsvp-title" className="flex items-center gap-2 text-base leading-[1.6] font-bold lg:text-lg">
+                {tab === "guests" ? c.guests.title : c.rsvps}
+                {tab === "replies" && (
+                  <span className="rounded-full bg-maroon px-2 text-xs leading-[1.7] font-semibold text-white">{fmt(all?.length ?? 0)}</span>
+                )}
+              </h2>
+              {tab === "replies" && <p className="hidden text-xs text-muted sm:block">{c.rsvpsHint}</p>}
+            </div>
             {tab !== "replies" ? null : !canDownload ? (
               <span
                 aria-disabled
@@ -577,7 +605,7 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
             <>
               {/* Mobile: cards */}
               <ul className="flex flex-col lg:hidden">
-                {rows.map((r) => (
+                {shownCards.map((r) => (
                   <li
                     key={r.id}
                     className="flex gap-3 border-t border-sand px-3.5 py-3 first:border-t-0"
@@ -617,7 +645,7 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
                     </tr>
                   </thead>
                   <tbody>
-                    {sortedRows.map((r) => (
+                    {shownRows.map((r) => (
                       <tr key={r.id} className="border-t border-sand">
                         <td className="px-5 py-3 font-semibold">{r.guestName}</td>
                         <td className="px-3 py-3">
@@ -631,13 +659,23 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
                   </tbody>
                 </table>
               </div>
+              {overview && rows.length > OVERVIEW_REPLIES && (
+                <button
+                  type="button"
+                  onClick={() => showView("replies")}
+                  className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-2 border-t border-line px-4 text-sm leading-[1.6] font-semibold text-maroon transition-colors hover:bg-ivory lg:px-5"
+                >
+                  {c.seeAll(fmt(rows.length))}
+                  <ChevronRightIcon size={16} />
+                </button>
+              )}
             </>
           )}
           </div>
           )}
         </Reveal>
       </main>
-    </div>
+    </HostShell>
   );
 }
 

@@ -6,7 +6,7 @@ import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { BackIcon, ChevronRightIcon, DownloadIcon, GiftIcon, LockIcon, PlusIcon, TrashIcon } from "@/components/ui/Icons";
 import { JasmineDivider, KbachCorners } from "@/components/invitation/Kbach";
-import { TopBar } from "@/components/ui/TopBar";
+import { DisplayControls } from "@/components/ui/DisplayControls";
 import { Select } from "@/components/ui/Select";
 import { useToast } from "@/components/ui/Toast";
 import { inputClass } from "@/components/ui/field";
@@ -28,7 +28,7 @@ import {
   type GiftSide,
 } from "@/modules/dashboard/lib/gift-ledger";
 import { buildGiftXlsx } from "@/modules/dashboard/lib/gift-xlsx";
-import { AccountMenu } from "./AccountMenu";
+import { HostShell } from "./HostShell";
 import { GiftEntrySheet } from "./GiftEntrySheet";
 import { SOFT_BUTTON } from "./RowMenu";
 import { MaskedAmount, TotalsToggle } from "./GiftTotals";
@@ -271,7 +271,7 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
   return (
     <Shell inv={inv} session={session}>
       {/* ── Cover ─────────────────────────────────────────────── */}
-      <section aria-labelledby="book-title" className="relative overflow-hidden rounded-card bg-maroon px-5 pt-7 pb-5 text-center text-white shadow-lift lg:px-10 lg:pt-9">
+      <section aria-labelledby="book-title" className="relative overflow-hidden rounded-card bg-maroon night:bg-band px-5 pt-7 pb-5 text-center text-white shadow-lift lg:px-10 lg:pt-9">
         {/* Gold frame and kbach corners, as printed on the cover of a gift book. */}
         <span aria-hidden className="pointer-events-none absolute inset-2.5 rounded-[9px] border border-gold/70" />
         <span aria-hidden className="pointer-events-none absolute inset-4 rounded-[6px] border border-gold/30" />
@@ -314,7 +314,7 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
       </section>
 
       {readOnly && access.purgeOn && (
-        <p role="status" className="flex items-start gap-2 rounded-card bg-rose-soft px-3.5 py-2.5 text-[13px] leading-[1.7] text-maroon">
+        <p role="status" className="flex items-start gap-2 rounded-card bg-alert-soft px-3.5 py-2.5 text-[13px] leading-[1.7] text-alert">
           <LockIcon size={15} className="mt-1 shrink-0" />
           {g.readOnly(fmtDate(access.purgeOn))}
         </p>
@@ -493,7 +493,7 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
       <BottomSheet open={confirmOpen} onClose={cancelDelete} label={g.removeTitle} closeLabel={g.cancel} dialogOnDesktop>
         {removing && (
           <div className="flex flex-col items-center gap-2 text-center">
-            <TrashIcon size={28} className="text-maroon" />
+            <TrashIcon size={28} className="text-alert" />
             <h2 className="mt-1 text-lg leading-[1.6] font-bold">{g.removeTitle}</h2>
             <div className="w-full rounded-card bg-ivory px-3 py-2.5">
               <p lang="km" className="text-[15px] leading-[1.7] font-semibold text-charcoal">{giftNameKm(removing)}</p>
@@ -516,18 +516,16 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
   );
 }
 
-/** Plain host-app chrome around the book: white top bar back to the dashboard. */
+/** Plain host-app chrome around the book: the host sidebar, and the display controls above the cover. */
 function Shell({ inv, session, children }: { inv: Draft; session: Session; children: React.ReactNode }) {
   const b = useContent(dashboardContent).detail.gifts.book;
   return (
-    <div className="min-h-dvh">
-      <header className="sticky top-0 z-10 border-b border-line bg-white px-3 py-2 lg:px-6">
-        <div className="mx-auto max-w-[1200px] xl:max-w-[1360px]">
-          <TopBar backHref={`/app/${inv.id}/dashboard`} title={b.title} flags end={<AccountMenu session={session} />} />
-        </div>
-      </header>
-      <main className="mx-auto flex max-w-[1200px] flex-col gap-3.5 xl:max-w-[1360px] px-4 pt-3.5 pb-12 lg:gap-5 lg:px-6 lg:pt-6">{children}</main>
-    </div>
+    <HostShell session={session} active="gifts" invitation={inv} title={b.title}>
+      <main className="mx-auto flex max-w-[1200px] flex-col gap-3.5 px-4 pt-3.5 pb-12 lg:gap-5 lg:px-6 lg:pt-4 xl:max-w-[1360px]">
+        <DisplayControls className="hidden self-end lg:flex" />
+        {children}
+      </main>
+    </HostShell>
   );
 }
 

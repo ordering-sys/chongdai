@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+/* `night:` styles apply in dark mode (see "Dark mode" below). Guest pages never go dark. */
+@custom-variant night (html[data-theme="dark"] body:not(:has(.guest-page)) &);
+
+/*
+ * Colours that serve as both a fill and a text colour change separately in dark mode: `bg-maroon` stays
+ * a green fill while `text-maroon` turns pale. The --ink-* and --surface-* values are set in dark mode only.
+ */
+@theme inline {
+  --text-color-maroon: var(--ink-maroon, var(--color-maroon));
+  --border-color-maroon: var(--ink-maroon, var(--color-maroon));
+  --text-color-charcoal: var(--ink-charcoal, var(--color-charcoal));
+  --text-color-alert: var(--ink-alert, var(--color-alert));
+  --background-color-white: var(--surface-white, var(--color-white));
+  --background-color-ivory: var(--surface-ivory, var(--color-ivory));
+}
+
 @theme {
   /* Blush Pavilion's own palette (modules/designs/pavilion), taken from its painting. */
   --color-pv-rose: #9b3b52;
@@ -11,18 +27,22 @@
   --color-pv-blush: #f6dad6;
   --color-pv-ink: #4e3036;
   --color-pv-ink-soft: #80606a;
-  /* Brand */
-  --color-maroon: #7a1f2b;
-  --color-maroon-dark: #5a1520;
-  --color-gold: #c9a24b;
-  --color-gold-light: #e3c277;
-  --color-gold-soft: #f3e6c8;
-  --color-gold-ink: #6e5418;
-  --color-ivory: #fbf6ee;
+  /*
+   * Brand: dark green, olive, gold and brown. The names are from the first (maroon) palette and are
+   * kept so class names stay stable: "maroon" is the dark green, "jade" the olive, "gold-ink" the brown.
+   * Invitations keep the first palette through `.invitation-theme` below.
+   */
+  --color-maroon: #1a3f22;
+  --color-maroon-dark: #0f2815;
+  --color-gold: #d99201;
+  --color-gold-light: #edb548;
+  --color-gold-soft: #f9e7bf;
+  --color-gold-ink: #905a01;
+  --color-ivory: #f7f5ea;
   --color-charcoal: #2b2b2b;
-  --color-jade: #5e8c7a;
-  --color-jade-soft: #e4efea;
-  --color-jade-ink: #2f5a4a;
+  --color-jade: #58761b;
+  --color-jade-soft: #e3ebd0;
+  --color-jade-ink: #3f5612;
   --color-rose-soft: #f6e3e0;
   /* Alerts: something the host still has to fill in. */
   --color-alert: #c62828;
@@ -30,26 +50,27 @@
 
   /* Neutrals from the prototypes */
   --color-muted: #5c5c5c;
-  --color-sand: #f1e8d8;
-  --color-sand-light: #f6efe2;
-  --color-line: #eadfcb;
-  --color-line-strong: #d9cfc0;
+  --color-sand: #e9eddd;
+  --color-sand-light: #f1f4e6;
+  --color-line: #dfe2cf;
+  --color-line-strong: #cdd2ba;
 
   --radius-card: 12px;
   /*
-   * Cards sit on a white page, so their edge does the separating: a warm 1px outline in
+   * Cards sit on a white page, so their edge does the separating: a soft 1px outline in
    * the line colour, plus a short contact shadow and a soft wide one (layered, so it reads
    * as depth rather than a grey smudge).
    */
-  --shadow-card: 0 0 0 1px var(--color-line), 0 1px 2px rgba(43, 43, 43, 0.04), 0 6px 18px -6px rgba(122, 31, 43, 0.08);
+  --shadow-card: 0 0 0 1px var(--color-line), 0 1px 2px rgba(43, 43, 43, 0.04), 0 6px 18px -6px rgba(26, 63, 34, 0.08);
   --shadow-sheet: 0 -8px 30px rgba(43, 43, 43, 0.12);
   /* Hover: the edge darkens a step and the card lifts. */
-  --shadow-lift: 0 0 0 1px var(--color-line-strong), 0 2px 4px rgba(43, 43, 43, 0.04), 0 16px 32px -10px rgba(122, 31, 43, 0.16);
+  --shadow-lift: 0 0 0 1px var(--color-line-strong), 0 2px 4px rgba(43, 43, 43, 0.04), 0 16px 32px -10px rgba(26, 63, 34, 0.2);
 
   --font-sans: var(--font-inter-face), var(--font-kantumruy-face), sans-serif;
   --font-khmer: var(--font-kantumruy-face), sans-serif;
   --font-moul: var(--font-moul-face), serif;
   --font-serif: var(--font-playfair-face), serif;
+  --font-khmer-serif: var(--font-noto-serif-khmer-face), serif;
 
   /* Third-party brand colours (share buttons, payment). */
   --color-telegram: #229ed9;
@@ -58,12 +79,21 @@
 
   /* Extra palette used only in the prototypes' small details. */
   --color-ink-soft: #4a4a4a;
-  --color-gold-deep: #8a6a1f;
-  /* The landing footer: deep wine (the maroon at night) with warm ivory text. */
-  --color-wine: #2a0c12;
-  --color-footer: #efe5dc;
-  --color-footer-muted: #bfa8a1;
-  --color-jade-light: #8fc1ac;
+  /* Surfaces and text that change in dark mode. */
+  --color-page: #ffffff;
+  --color-raised: #ffffff;
+  --color-door: #f7f5ea;
+  --color-band: #1a3f22;
+  --color-hero: #eef2e1;
+  --color-hero-door: #1a3f22;
+  --color-heading: #1a3f22;
+  --color-body: #2b2b2b;
+  --color-gold-deep: #6e4400;
+  /* The landing footer: the green at night, with pale text. */
+  --color-wine: #0f2815;
+  --color-footer: #eef1e4;
+  --color-footer-muted: #b9c7b4;
+  --color-jade-light: #b3cc7a;
   --color-scrim: rgba(20, 12, 12, 0.55);
   /* Placeholder map on the guest invitation. */
   --color-map-land: #e8e4d8;
@@ -72,6 +102,18 @@
   --animate-toast: toast 2.2s ease forwards;
   --animate-sheet-up: sheet-up 0.25s ease-out;
   --animate-fade-in: fade-in 0.2s ease-out;
+  /* The bar while a new page loads: quick at first, then slower and slower. */
+  --animate-route-progress: route-progress 10s cubic-bezier(0.05, 0.8, 0.2, 1) forwards;
+  @keyframes route-progress {
+    from { transform: scaleX(0.04); }
+    to { transform: scaleX(0.94); }
+  }
+  /* The host menu on phones slides in from the left. */
+  --animate-drawer-in: drawer-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  @keyframes drawer-in {
+    from { transform: translateX(-105%); }
+    to { transform: none; }
+  }
   /* Landing template columns: each holds two copies of its cards, so moving by half loops seamlessly. */
   --animate-drift-up: drift-up 40s ease-in-out infinite alternate;
   --animate-drift-down: drift-down 40s ease-in-out infinite alternate;
@@ -178,7 +220,7 @@
   clip-path: polygon(0 0, 100% 0, 54% 94%, 52% 98%, 50% 99%, 48% 98%, 46% 94%);
   transform-origin: top;
   transform: perspective(900px) rotateX(180deg);
-  background: linear-gradient(#7a1f2b, #5a1520);
+  background: linear-gradient(var(--color-maroon), var(--color-maroon-dark));
   z-index: 0;
 }
 .notice-falling { opacity: 0; }
@@ -199,7 +241,7 @@
 @keyframes notice-open {
   0% { transform: perspective(900px) rotateX(0deg); background: #f1e5cf; z-index: 30; }
   49.9% { background: #f1e5cf; z-index: 30; }
-  50% { transform: perspective(900px) rotateX(90deg); background: #7a1f2b; z-index: 0; }
+  50% { transform: perspective(900px) rotateX(90deg); background: #1a3f22; z-index: 0; }
   100% { transform: perspective(900px) rotateX(180deg); z-index: 0; }
 }
 @keyframes notice-land { from { opacity: 0; transform: translateY(-46px) rotate(-22deg); } }
@@ -508,6 +550,338 @@ html[lang="en"] .guest-one-lang [lang="km"]:not(.lang-both, [data-lang-both]) {
 /* Blush Pavilion: with the Western date hidden, the Khmer date takes its place on the cover. */
 html[lang="km"] .guest-one-lang .pv-km-date {
   top: 50.1%;
+}
+
+/* Invitation designs keep their own warm palette: these are the colours the designs were drawn with,
+   so a change to the app's brand never repaints a couple's invitation. Set around every design
+   (InvitationLayout), its thumbnails (OpeningThumb) and the guest page (GuestShell). */
+.invitation-theme,
+.light-surface {
+  color-scheme: light;
+  --surface-white: initial;
+  --surface-ivory: initial;
+  --ink-maroon: initial;
+  --ink-charcoal: initial;
+  --ink-alert: initial;
+  --color-page: #ffffff;
+  --color-raised: #ffffff;
+  --color-body: #2b2b2b;
+  --color-ink-soft: #4a4a4a;
+  --color-muted: #5c5c5c;
+  --color-alert-soft: #fdecec;
+}
+@layer base {
+  html[data-theme="dark"] :is(.invitation-theme, .light-surface) {
+    color: var(--color-charcoal);
+  }
+}
+/* The app's own light palette again, inside dark mode. */
+.light-surface {
+  --color-maroon: #1a3f22;
+  --color-maroon-dark: #0f2815;
+  --color-heading: #1a3f22;
+  --color-gold-soft: #f9e7bf;
+  --color-gold-ink: #905a01;
+  --color-gold-deep: #6e4400;
+  --color-jade-soft: #e3ebd0;
+  --color-jade-ink: #3f5612;
+  --color-sand: #e9eddd;
+  --color-sand-light: #f1f4e6;
+  --color-line: #dfe2cf;
+  --color-line-strong: #cdd2ba;
+  --shadow-card: 0 0 0 1px var(--color-line), 0 1px 2px rgba(43, 43, 43, 0.04), 0 6px 18px -6px rgba(26, 63, 34, 0.08);
+}
+.invitation-theme {
+  --color-maroon: #7a1f2b;
+  --color-maroon-dark: #5a1520;
+  --color-gold: #c9a24b;
+  --color-gold-light: #e3c277;
+  --color-gold-soft: #f3e6c8;
+  --color-gold-ink: #6e5418;
+  --color-gold-deep: #8a6a1f;
+  --color-ivory: #fbf6ee;
+  --color-jade: #5e8c7a;
+  --color-jade-soft: #e4efea;
+  --color-jade-ink: #2f5a4a;
+  --color-jade-light: #8fc1ac;
+  --color-sand: #f1e8d8;
+  --color-sand-light: #f6efe2;
+  --color-line: #eadfcb;
+  --color-line-strong: #d9cfc0;
+  /* Declared again because the originals were already worked out with the app palette. */
+  --shadow-card: 0 0 0 1px var(--color-line), 0 1px 2px rgba(43, 43, 43, 0.04), 0 6px 18px -6px rgba(122, 31, 43, 0.08);
+  --shadow-lift: 0 0 0 1px var(--color-line-strong), 0 2px 4px rgba(43, 43, 43, 0.04), 0 16px 32px -10px rgba(122, 31, 43, 0.16);
+}
+
+/*
+ * Dark mode: every page except the guests' (.guest-page). Saved per device and set on <html> before paint.
+ * Invitations inside the app keep their colours through .invitation-theme, and `.light-surface` keeps
+ * anything else light (a KHQR card, printed paper, controls on a photo).
+ */
+html[data-theme="dark"] body:not(:has(.guest-page)) {
+  color-scheme: dark;
+  --surface-white: #12261a;
+  --surface-ivory: #1a3223;
+  --ink-maroon: #f3e9c9;
+  --ink-charcoal: #e8ecdf;
+  --ink-alert: #ff9d94;
+  --color-page: #0b1710;
+  --color-raised: #12261a;
+  --color-door: #0f2815;
+  --color-band: #163722;
+  --color-hero: #10291a;
+  --color-hero-door: #1f4a2b;
+  --color-heading: #f3e9c9;
+  --color-body: #e8ecdf;
+  --color-maroon: #2f6b3d;
+  --color-maroon-dark: #26582f;
+  --color-gold-soft: #3b3014;
+  --color-gold-ink: #edb548;
+  --color-gold-deep: #edb548;
+  --color-jade-soft: #22391d;
+  --color-jade-ink: #b3cc7a;
+  --color-alert-soft: #3b1a18;
+  --color-ink-soft: #c5d0c0;
+  --color-muted: #a9b8a6;
+  --color-sand: #1b3223;
+  --color-sand-light: #182e20;
+  --color-line: #2a4231;
+  --color-line-strong: #3a5642;
+  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+  --shadow-lift: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 18px 36px -10px rgba(0, 0, 0, 0.7);
+}
+/* Gold stays gold, so its text stays dark. */
+.bg-gold {
+  --ink-charcoal: initial;
+}
+/*
+ * Glass look of the host pages (HostShell, the editor and the pay screen): see-through panels over soft green and gold light.
+ * The light behind them is already smooth, so only surfaces that content slides under (top and
+ * bottom bars, menus) use a real blur; that also keeps menus from being trapped inside their card.
+ * Dialogs, and the gift book's paper, stay solid.
+ */
+.glass-shell {
+  --glass: rgba(255, 255, 255, 0.58);
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  --glass-line: rgba(26, 63, 34, 0.1);
+  --glass-shade: rgba(26, 63, 34, 0.22);
+  --glass-solid: rgba(255, 255, 255, 0.94);
+  --surface-white: var(--glass);
+  --color-line: rgba(26, 63, 34, 0.13);
+  --color-line-strong: rgba(26, 63, 34, 0.24);
+  --color-sand-light: rgba(26, 63, 34, 0.06);
+  --color-sand: rgba(26, 63, 34, 0.09);
+  --color-muted: #4d554c;
+}
+html[data-theme="dark"] .glass-shell {
+  --glass: rgba(150, 200, 160, 0.1);
+  --glass-edge: rgba(255, 255, 255, 0.16);
+  --glass-line: rgba(255, 255, 255, 0.09);
+  --glass-shade: rgba(0, 0, 0, 0.6);
+  --glass-solid: rgba(20, 42, 29, 0.96);
+  --color-line: rgba(255, 255, 255, 0.11);
+  --color-line-strong: rgba(255, 255, 255, 0.22);
+  --color-sand-light: rgba(255, 255, 255, 0.06);
+  --color-sand: rgba(255, 255, 255, 0.1);
+  --color-muted: #b4c2b1;
+}
+/* Placeholder block of a loading page: a soft light passes over it (still with reduced motion). */
+.skeleton {
+  background: linear-gradient(100deg, transparent 35%, var(--glass-edge, #fff) 50%, transparent 65%) 0 0 / 250% 100% no-repeat var(--color-sand);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    animation: skeleton-light 1.6s ease-in-out infinite;
+  }
+}
+@keyframes skeleton-light {
+  from { background-position: 125% 0; }
+  to { background-position: -25% 0; }
+}
+/* The light sits behind the body, so the body itself must not paint over it. */
+/* Pages the router keeps alive stay in the document with "display: none": they must not set the background. */
+body:has(.glass-shell:not([style*="display: none"], [style*="display: none"] *)) {
+  background: transparent;
+}
+body:has(.glass-shell:not([style*="display: none"], [style*="display: none"] *))::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(min(50rem, 95vw) min(38rem, 50vh) at 8% 0%, rgba(120, 165, 95, 0.5), transparent 70%),
+    radial-gradient(min(44rem, 95vw) min(36rem, 50vh) at 100% 12%, rgba(240, 190, 90, 0.42), transparent 70%),
+    radial-gradient(min(52rem, 95vw) min(42rem, 50vh) at 78% 105%, rgba(70, 135, 90, 0.42), transparent 70%),
+    radial-gradient(min(36rem, 95vw) min(30rem, 50vh) at 22% 100%, rgba(245, 215, 145, 0.45), transparent 70%),
+    #edf2e3;
+}
+html[data-theme="dark"] body:has(.glass-shell:not([style*="display: none"], [style*="display: none"] *))::before {
+  background:
+    radial-gradient(min(50rem, 95vw) min(38rem, 50vh) at 8% 0%, rgba(58, 125, 74, 0.55), transparent 70%),
+    radial-gradient(min(44rem, 95vw) min(36rem, 50vh) at 100% 12%, rgba(170, 115, 20, 0.32), transparent 70%),
+    radial-gradient(min(52rem, 95vw) min(42rem, 50vh) at 78% 105%, rgba(40, 105, 62, 0.5), transparent 70%),
+    radial-gradient(min(36rem, 95vw) min(30rem, 50vh) at 22% 100%, rgba(120, 90, 20, 0.25), transparent 70%),
+    #0b1710;
+}
+.glass-shell .bg-white.shadow-card:not(.light-surface *, .invitation-theme *) {
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 0 0 1px var(--glass-line),
+    0 14px 34px -18px var(--glass-shade);
+}
+.glass-shell .glass-bar {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+/* The pay bar is pinned over the page on phones only. */
+@media (width >= 64rem) {
+  .glass-shell .glass-bar-phone {
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+/* Menus sit on top of text, so they are nearly solid. */
+.glass-shell .bg-white.shadow-lift:not(.light-surface *, .invitation-theme *) {
+  --surface-white: var(--glass-solid);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.glass-shell dialog {
+  --surface-white: #ffffff;
+  --color-line: #dfe2cf;
+  --color-line-strong: #cdd2ba;
+  --color-sand-light: #f1f4e6;
+  --color-sand: #e9eddd;
+}
+html[data-theme="dark"] .glass-shell dialog {
+  --surface-white: #12261a;
+  --color-line: #2a4231;
+  --color-line-strong: #3a5642;
+  --color-sand-light: #182e20;
+  --color-sand: #1b3223;
+}
+/*
+ * The stronger glass of the editor, the pay page, the sign-in page and the profile page: clearer panels with a sheen and a bright rim, over richer light
+ * with a few round shapes in it, so there is something to see through the glass.
+ */
+.glass-vivid {
+  --glass: rgba(255, 255, 255, 0.36);
+  --glass-edge: rgba(255, 255, 255, 0.95);
+  --glass-rim: rgba(255, 255, 255, 0.75);
+  --glass-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.12) 42%, rgba(255, 255, 255, 0.32));
+  --glass-field: rgba(255, 255, 255, 0.66);
+  --glass-shade: rgba(26, 63, 34, 0.38);
+  --color-muted: #434b42;
+}
+html[data-theme="dark"] .glass-vivid {
+  --glass: rgba(150, 200, 160, 0.08);
+  --glass-edge: rgba(255, 255, 255, 0.28);
+  --glass-rim: rgba(255, 255, 255, 0.14);
+  --glass-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.02) 42%, rgba(255, 255, 255, 0.06));
+  --glass-field: rgba(4, 16, 9, 0.42);
+  --glass-shade: rgba(0, 0, 0, 0.75);
+  --color-muted: #bccab9;
+}
+body:has(.glass-vivid:not([style*="display: none"], [style*="display: none"] *))::before {
+  background:
+    radial-gradient(circle at 6% 74%, rgba(126, 172, 96, 0.5) 0 min(11rem, 26vw), transparent calc(min(11rem, 26vw) + 1px)),
+    radial-gradient(circle at 97% 30%, rgba(236, 178, 66, 0.5) 0 min(13rem, 30vw), transparent calc(min(13rem, 30vw) + 1px)),
+    radial-gradient(min(56rem, 110vw) min(40rem, 60vh) at 10% 0%, rgba(96, 156, 84, 0.72), transparent 72%),
+    radial-gradient(min(48rem, 110vw) min(38rem, 60vh) at 100% 8%, rgba(242, 184, 72, 0.6), transparent 72%),
+    radial-gradient(min(60rem, 110vw) min(44rem, 60vh) at 80% 105%, rgba(52, 126, 78, 0.62), transparent 72%),
+    radial-gradient(min(44rem, 110vw) min(34rem, 60vh) at 25% 102%, rgba(246, 205, 112, 0.62), transparent 72%),
+    #e2ecd4;
+}
+html[data-theme="dark"] body:has(.glass-vivid:not([style*="display: none"], [style*="display: none"] *))::before {
+  background:
+    radial-gradient(circle at 6% 74%, rgba(88, 150, 90, 0.24) 0 min(11rem, 26vw), transparent calc(min(11rem, 26vw) + 1px)),
+    radial-gradient(circle at 97% 30%, rgba(190, 130, 25, 0.24) 0 min(13rem, 30vw), transparent calc(min(13rem, 30vw) + 1px)),
+    radial-gradient(min(56rem, 110vw) min(40rem, 60vh) at 10% 0%, rgba(58, 135, 78, 0.65), transparent 72%),
+    radial-gradient(min(48rem, 110vw) min(38rem, 60vh) at 100% 8%, rgba(170, 115, 20, 0.4), transparent 72%),
+    radial-gradient(min(60rem, 110vw) min(44rem, 60vh) at 80% 105%, rgba(40, 115, 66, 0.6), transparent 72%),
+    #0a160f;
+}
+.glass-vivid .glass-tile,
+.glass-vivid .glass-tile-phone,
+.glass-vivid .glass-bar,
+.glass-vivid .bg-white.shadow-card:not(.light-surface, .light-surface *, .invitation-theme *, dialog *) {
+  background-color: var(--glass);
+  background-image: var(--glass-sheen);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 0 0 1px var(--glass-rim),
+    0 0 0 1px var(--glass-line),
+    0 20px 44px -22px var(--glass-shade);
+}
+/* Bars slide over the form, so they stay a little less clear and blur more. */
+.glass-vivid .glass-bar {
+  background-color: color-mix(in srgb, var(--glass-solid) 42%, transparent);
+  -webkit-backdrop-filter: blur(26px) saturate(1.7);
+  backdrop-filter: blur(26px) saturate(1.7);
+}
+/* The pay bar is part of its panel on wide screens. */
+@media (width >= 64rem) {
+  .glass-vivid .glass-bar-phone {
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+/* Schedule rows: a glass piece each on phones, a plain table row on wide screens. */
+@media (width >= 64rem) {
+  .glass-vivid .glass-tile-phone {
+    background: none;
+    box-shadow: none;
+  }
+}
+/* A glass piece lying on another one. */
+.glass-vivid .glass-tile {
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 0 0 1px var(--glass-rim),
+    0 0 0 1px var(--glass-line),
+    0 8px 20px -14px var(--glass-shade);
+}
+.glass-vivid .glass-field {
+  background-color: var(--glass-field);
+  box-shadow: inset 0 2px 5px -2px rgba(26, 63, 34, 0.18);
+}
+.glass-vivid .glass-field:focus {
+  background-color: var(--glass-solid);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 40%, transparent);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-vivid {
+    --glass-field: var(--glass-solid) !important;
+    --glass-sheen: none !important;
+  }
+  .glass-shell {
+    --glass: var(--glass-solid) !important;
+  }
+}
+
+/* The picture shown during the switch would otherwise swallow clicks. */
+::view-transition {
+  pointer-events: none;
+}
+/* Switching mode: the new look opens as a circle from the button (useTheme.ts draws it). */
+html[data-theme-switching]::view-transition-old(root),
+html[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* The fine gold line set inside the landing page's arched doors, like the frame printed on an invitation. */
+.door-line {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 /* Inside Blush Pavilion, the shared guest pieces it uses (invitation text, date,

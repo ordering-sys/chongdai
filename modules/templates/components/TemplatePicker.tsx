@@ -10,7 +10,7 @@ import { TierBadge } from "@/components/ui/Badge";
 import { BackIcon, ChevronRightIcon, CloseIcon } from "@/components/ui/Icons";
 import { InvitationBody } from "@/modules/guest/components/InvitationBody";
 import { useCloseOnHide } from "@/components/ui/use-close-on-hide";
-import { TopBar } from "@/components/ui/TopBar";
+import { DisplayControls } from "@/components/ui/DisplayControls";
 import { Lotus } from "@/components/invitation/Lotus";
 import { OpeningThumb } from "@/modules/designs/shared/OpeningThumb";
 import { isSameDesign, oneDesignEach } from "@/modules/templates/lib/one-design-each";
@@ -19,7 +19,7 @@ import { useContent, useLanguage } from "@/lib/i18n";
 import Link from "next/link";
 import { sampleInvitation as sample, samplePhotos, templates, type EventType, type Template } from "@/lib/mock-data";
 import { changeTemplate, createDraft, getDraft, type Session } from "@/lib/store";
-import { AccountMenu } from "@/modules/dashboard/components/AccountMenu";
+import { HostShell } from "@/modules/dashboard/components/HostShell";
 import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
 
 type Draft = NonNullable<Awaited<ReturnType<typeof getDraft>>>;
@@ -28,8 +28,6 @@ const content = {
   en: { device: "Preview on", phone: "Phone", tablet: "Tablet", desktop: "Computer", title: "Pick a template", subtitle: "Tap a design to preview it with sample details. You can change it before you publish.", count: (n: number) => `${n} templates`, all: "All", eventType: "Event type", prevTemplate: "Previous template", nextTemplate: "Next template", preview: "Preview", sample: "Sample details", yours: "Your details", use: "Use this template", closePreview: "Close preview", creating: "Creating…", failed: "Couldn't create the invitation. Check your connection and try again.", slow: "This is taking longer than usual. Check your connection and try again.", cantChange: "This invitation can't change template any more. Your details are unchanged.", backToIt: "Back to the invitation", draftLimit: "You can keep up to 5 drafts. Delete or publish one to start a new invitation." },
   km: { device: "មើលលើ", phone: "ទូរសព្ទ", tablet: "ថេប្លេត", desktop: "កុំព្យូទ័រ", title: "ជ្រើសរើសគំរូ", subtitle: "ចុចលើគំរូ ដើម្បីមើលជាមុនជាមួយព័ត៌មានគំរូ។ អ្នកអាចប្ដូរបានមុនពេលបោះពុម្ព។", count: (n: number) => `គំរូ ${n}`, all: "ទាំងអស់", eventType: "ប្រភេទកម្មវិធី", prevTemplate: "គំរូមុន", nextTemplate: "គំរូបន្ទាប់", preview: "មើលជាមុន", sample: "ព័ត៌មានគំរូ", yours: "ព័ត៌មានរបស់អ្នក", use: "ប្រើគំរូនេះ", closePreview: "បិទការមើលជាមុន", creating: "កំពុងបង្កើត…", failed: "មិនអាចបង្កើតលិខិតអញ្ជើញបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។", slow: "ចំណាយពេលយូរជាងធម្មតា។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។", cantChange: "លិខិតអញ្ជើញនេះមិនអាចប្ដូរគំរូបានទៀតទេ។ ព័ត៌មានរបស់អ្នកនៅដដែល។", backToIt: "ត្រឡប់ទៅលិខិតអញ្ជើញវិញ", draftLimit: "អ្នកអាចរក្សាទុកសេចក្ដីព្រាងបានត្រឹម ៥ ប៉ុណ្ណោះ។ សូមលុប ឬបោះពុម្ពមួយ ដើម្បីបង្កើតលិខិតអញ្ជើញថ្មី។" },
 };
-
-const BACK = "/app";
 
 const designs = oneDesignEach(templates);
 const variantsOf = (design: Template) => templates.filter((tpl) => isSameDesign(tpl, design));
@@ -82,14 +80,9 @@ export function TemplatePicker({ session }: { session: Session }) {
   ];
 
   return (
-    <div className="min-h-dvh">
-      <header className="sticky top-0 z-10 border-b border-line bg-white px-3 py-2 lg:px-6">
-        <div className="mx-auto max-w-[1200px]">
-          <TopBar backHref={BACK} title={<span className="lg:hidden">{c.title}</span>} flags end={<AccountMenu session={session} />} />
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-[1200px] px-4 pt-4 pb-10 lg:px-6 lg:pt-8">
+    <HostShell session={session} active={params.get("from") ? undefined : "new"} title={c.title}>
+      <main className="mx-auto max-w-[1200px] px-4 pt-4 pb-10 lg:px-6 lg:pt-4">
+        <DisplayControls className="hidden lg:ml-auto lg:flex lg:w-fit" />
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div className="max-lg:hidden">
             <h2 className="text-[30px] leading-[1.6] font-bold">{c.title}</h2>
@@ -105,11 +98,11 @@ export function TemplatePicker({ session }: { session: Session }) {
                 onClick={() => setFilter(value)}
                 className={cn(
                   "relative min-h-11 cursor-pointer rounded-full border-[1.5px] px-4 text-sm leading-[1.6] font-semibold whitespace-nowrap transition-colors",
-                  filter === value ? "border-charcoal text-white" : "border-line-strong bg-white text-charcoal hover:bg-sand-light",
+                  filter === value ? "border-charcoal text-white night:border-maroon" : "border-line-strong bg-white text-charcoal hover:bg-sand-light",
                 )}
               >
                 {filter === value && (
-                  <motion.span layoutId="picker-filter" transition={SPRING} aria-hidden className="absolute -inset-[1.5px] rounded-full bg-charcoal" />
+                  <motion.span layoutId="picker-filter" transition={SPRING} aria-hidden className="absolute -inset-[1.5px] rounded-full bg-charcoal night:bg-maroon" />
                 )}
                 <span className="relative">{label}</span>
               </button>
@@ -119,7 +112,7 @@ export function TemplatePicker({ session }: { session: Session }) {
         <p className="mt-4 text-[13px] text-muted lg:mt-6">{c.count(shown.length)}</p>
 
       {autoFailed && (
-        <p role="alert" className="mt-3 rounded-card bg-rose-soft px-3.5 py-2.5 text-sm text-maroon">{autoFailed === "slow" ? c.slow : autoFailed === "draftLimit" ? c.draftLimit : c.failed}</p>
+        <p role="alert" className="mt-3 rounded-card bg-alert-soft px-3.5 py-2.5 text-sm text-alert">{autoFailed === "slow" ? c.slow : autoFailed === "draftLimit" ? c.draftLimit : c.failed}</p>
       )}
 
       {/* Plain list: filtering swaps the cards at once (the chip's sliding pill marks the choice). */}
@@ -168,7 +161,7 @@ export function TemplatePicker({ session }: { session: Session }) {
         }}
       />
       </main>
-    </div>
+    </HostShell>
   );
 }
 
@@ -327,7 +320,7 @@ function TemplatePreview({ template, variants, onVariant, onClose, onStep }: {
           animate={{ y: "0%" }}
           transition={{ type: "spring", stiffness: 320, damping: 34 }}
           className={cn(
-            "mx-auto flex h-full max-w-[480px] flex-col transition-[max-width] duration-300 lg:my-3 lg:h-[calc(100dvh-1.5rem)] lg:overflow-hidden lg:rounded-2xl",
+            "light-surface mx-auto flex h-full max-w-[480px] flex-col transition-[max-width] duration-300 lg:my-3 lg:h-[calc(100dvh-1.5rem)] lg:overflow-hidden lg:rounded-2xl",
             device === "phone" && "lg:max-w-[600px]",
             device === "tablet" && "lg:max-w-[980px]",
             device === "desktop" && "lg:max-w-[1240px]",

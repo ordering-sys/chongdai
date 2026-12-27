@@ -12,6 +12,7 @@ import { dashboardContent } from "@/modules/dashboard/content";
 import { GiftBook } from "./GiftBook";
 import { InvitationDashboard } from "./InvitationDashboard";
 import { InvitationList } from "./InvitationList";
+import { Profile } from "./Profile";
 import { TemplatePicker } from "@/modules/templates/components/TemplatePicker";
 import { DashboardSkeleton, RequireSession } from "@/modules/auth/components/RequireSession";
 
@@ -21,6 +22,12 @@ export function DashboardPage() {
   const isClient = useIsClient();
   if (!isClient) return <DashboardSkeleton />;
   return <RequireSession fallback={<DashboardSkeleton />}>{(s) => <InvitationList session={s} />}</RequireSession>;
+}
+
+export function ProfilePage() {
+  const isClient = useIsClient();
+  if (!isClient) return <DashboardSkeleton variant="profile" />;
+  return <RequireSession fallback={<DashboardSkeleton variant="profile" />}>{(s) => <Profile session={s} />}</RequireSession>;
 }
 
 type Render = (inv: Draft, session: Session) => React.ReactNode;
@@ -88,6 +95,6 @@ export function EditorPage() {
 /** /app/new needs a session too, so new drafts belong to the signed-in host. */
 export function TemplatePickerPage() {
   const isClient = useIsClient();
-  if (!isClient) return <DashboardSkeleton variant="form" />;
-  return <RequireSession fallback={<DashboardSkeleton variant="form" />}>{(session) => <TemplatePicker session={session} />}</RequireSession>;
+  if (!isClient) return <DashboardSkeleton variant="templates" />;
+  return <RequireSession fallback={<DashboardSkeleton variant="templates" />}>{(session) => <TemplatePicker session={session} />}</RequireSession>;
 }
