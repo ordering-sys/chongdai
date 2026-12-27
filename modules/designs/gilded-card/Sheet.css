@@ -22,7 +22,7 @@
   color: #1f2a44;
   background:
     radial-gradient(120% 50% at 50% 0%, rgb(233 183 188 / 20%), transparent 65%),
-    linear-gradient(#fbf7ee, #f5eddc);
+    #fbf7ee url("/templates/gilded-card/cotton.webp") 0 0 / 256px;
   box-shadow: inset 0 0 0 5px #fbf7ee, inset 0 0 0 6px rgb(176 141 60 / 45%), 0 -18px 50px rgb(5 10 25 / 45%);
 
   & [data-sheet-handle] { display: none; }
@@ -37,6 +37,7 @@
 
   & [data-sheet-close] {
     position: static;
+    margin-left: auto;
     border: 1px solid rgb(176 141 60 / 60%);
     border-radius: 0;
     background: #fbf7ee;
@@ -120,21 +121,19 @@
     box-shadow: 0 0 0 1px #b08d3c, 0 0 0 4px #fbf7ee, 0 0 0 5px rgb(176 141 60 / 50%), 0 10px 24px rgb(31 42 68 / 16%);
   }
 
-  /* The thank-you: gold kbach leaves fall instead of coloured petals, and the lotus badge glows in a ring of light. */
-  & [role="status"] > svg { opacity: 0.8; }
-  & [role="status"] > svg path { fill: #b08d3c; }
+  /* The reply is in: a check pressed into the paper inside a gold ring, and nothing else (no petals, no glow). */
+  & [role="status"] > svg { display: none; }
   & .size-\[84px\] {
     position: relative;
     background: transparent;
-    & > svg { position: relative; z-index: 1; }
-    /* The disc, with the double rule (on ::after, so rays can turn behind it on ::before). */
+    box-shadow: 0 0 0 1px #b08d3c, 0 0 0 5px #fbf7ee, 0 0 0 6px rgb(176 141 60 / 45%), inset 0 2px 5px rgb(74 52 14 / 28%), inset 0 -1px 1px #fff;
+    & > * { visibility: hidden; }
     &::after {
       content: "";
       position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 0 0 1px #b08d3c, 0 0 0 5px #fbf7ee, 0 0 0 6px rgb(176 141 60 / 45%);
+      inset: 24px;
+      background: #8a6a26;
+      mask: center / contain no-repeat url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 12.5l5 5 10-11'/></svg>");
     }
   }
 
@@ -150,17 +149,11 @@
   }
 }
 
-/* The sheet as a short film, each time it opens (the panel goes from hidden to shown, which restarts these):
-   a band of light crosses the paper, the rumdul sprig opens out from its middle and its rules draw out from it,
-   the title comes into focus, then each field settles in turn. Choosing a reply catches a glint on its plate;
-   the send button shines now and then, and runs a light while it sends. The thank-you opens on a soft flash,
-   slow gold rays turn behind the lotus badge, light runs through the gilt Khmer thanks, and the English
-   line comes into focus. Nothing of this with reduced motion. */
-.gc-sheet-sweep { opacity: 0; background: linear-gradient(90deg, transparent, rgb(255 244 214 / 60%) 50%, transparent); }
+/* Each time a sheet opens (the panel goes from hidden to shown, which restarts these): the rumdul sprig opens out
+   from its middle, its rules draw out from it, then the title and the fields settle in turn. Then it is still. */
 .gc-sheet-sprig { display: block; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .gc-sheet-sweep { animation: gc-sheet-sweep 1.9s cubic-bezier(0.45, 0, 0.2, 1) 0.35s both; }
   .gc-sheet-sprig { animation: gc-sprig-open 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
   .gc-sheet-rule { animation: gc-rule-draw 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both; }
 
@@ -181,100 +174,29 @@
     /* Everything else (the closed notice, the thank-you) settles as one. */
     & > :is([role="status"], div:last-child):not(form, :has([data-sheet-action])) { animation: gc-sheet-settle 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
 
-    /* The gift sheet, as a letter opened: the KHQR card swings open on its left edge like the cover of a card
-       turned towards the guest, out of a warm light; the code develops into focus; the rumdul grow out from
-       behind its corners; one band of gold light runs down the code (once, so a screenshot is never spoiled);
-       then the words, the note and the save button arrive in turn. */
+    /* The gift sheet: the KHQR card is laid down whole and sharp, ready to scan at once; the rumdul grow out from behind
+       its corners; then the words, the note and the save button. */
     & > div:last-child:has([data-sheet-action]) {
       & .rounded-\[14px\] {
-        transform-origin: 0 50%;
-        animation: gc-qr-open 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both, gc-qr-bloom 2.2s ease-out 1.6s both;
-        & img { animation: gc-qr-develop 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.85s both; }
-        &::after {
-          content: "";
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          background: linear-gradient(180deg, transparent, rgb(255 236 190 / 0%) 35%, rgb(255 236 190 / 70%) 50%, rgb(255 236 190 / 0%) 65%, transparent) 0 0 / 100% 300% no-repeat;
-          mix-blend-mode: screen;
-          animation: gc-qr-scan 1.2s cubic-bezier(0.45, 0, 0.55, 1) 1.9s both;
-        }
+        animation: gc-qr-lay 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
       }
-      & .gc-qr-spray { animation: gc-qr-spray 1.8s cubic-bezier(0.16, 1, 0.3, 1) 1.1s both; }
-      & .gc-qr-spray + .gc-qr-spray { animation-delay: 1.35s; }
-      & > p:first-of-type { animation: gc-title-focus 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.5s both; }
-      & > div:not(.relative) { animation: gc-title-focus 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.7s both; }
-      & > [data-sheet-action] { animation: gc-sheet-settle 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.9s both; }
-      & > p:last-of-type { animation: gc-fade 1s ease 2.2s both; }
+      & .gc-qr-spray { animation: gc-qr-spray 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
+      & .gc-qr-spray + .gc-qr-spray { animation-delay: 0.65s; }
+      & > p:first-of-type { animation: gc-title-focus 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
+      & > div:not(.relative) { animation: gc-title-focus 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both; }
+      & > [data-sheet-action] { animation: gc-sheet-settle 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both; }
+      & > p:last-of-type { animation: gc-fade 1s ease 0.8s both; }
     }
     & [data-sheet-action]:active { scale: 0.97; }
 
-    /* A glint across the chosen reply, and a warm light inside its plate. */
-    & [role="group"] > button[aria-pressed] { position: relative; overflow: hidden; }
-    & [role="group"] > button[aria-pressed="true"] { animation: gc-plate-warm 1.4s ease-out both; }
-    & [role="group"] > button[aria-pressed="true"]::after {
-      content: "";
-      position: absolute;
-      inset: -20% auto -20% -60%;
-      width: 50%;
-      transform: skewX(-14deg);
-      background: linear-gradient(90deg, transparent, rgb(243 223 168 / 55%), transparent);
-      pointer-events: none;
-      animation: gc-plate-glint 1.1s cubic-bezier(0.45, 0, 0.2, 1) 0.15s both;
-    }
-
-    /* The strong buttons: a glint now and then; while sending, a light that keeps running. */
-    & :is(button[type="submit"], [data-sheet-action], [role="status"] > button:nth-of-type(2)) { position: relative; overflow: hidden; }
-    & :is(button[type="submit"], [data-sheet-action], [role="status"] > button:nth-of-type(2))::after {
-      content: "";
-      position: absolute;
-      inset: -20% auto -20% -60%;
-      width: 40%;
-      transform: skewX(-14deg);
-      background: linear-gradient(90deg, transparent, rgb(243 223 168 / 40%), transparent);
-      pointer-events: none;
-      animation: gc-plate-shine 8s cubic-bezier(0.45, 0, 0.2, 1) 1.6s infinite both;
-    }
-    & button[type="submit"]:disabled::after { animation: gc-plate-glint 1.2s linear infinite; }
-
-    /* The thank-you. */
-    & [role="status"]:has(> .size-\[84px\])::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(60% 45% at 50% 30%, rgb(255 246 222 / 95%), rgb(251 247 238 / 50%) 55%, transparent 80%);
-      animation: gc-thanks-flash 1.8s cubic-bezier(0.4, 0, 0.2, 1) both;
-    }
-    & .size-\[84px\]::after { animation: gc-badge-glow 2.8s ease-in-out 0.9s infinite alternate; }
-    & .size-\[84px\]::before {
-      content: "";
-      position: absolute;
-      inset: -70px;
-      border-radius: 50%;
-      background: repeating-conic-gradient(from 0deg, rgb(233 207 142 / 60%) 0deg 3deg, transparent 3deg 15deg);
-      mask: radial-gradient(circle, #000 28%, transparent 68%);
-      animation: gc-rays-in 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both, gc-rays-turn 60s linear infinite;
-    }
-    & [role="status"] > div[lang="km"] {
-      color: transparent;
-      background: linear-gradient(100deg, #8a6a26 42%, #f3dfa8 50%, #8a6a26 58%) 100% 0 / 260% 100%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      animation: gc-gilt-run 2.4s cubic-bezier(0.45, 0, 0.2, 1) 0.6s both;
-    }
-    & [role="status"] > div[lang="en"] { animation: gc-title-focus 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both; }
+    /* The thank-you: the check is pressed in, once. */
+    & .size-\[84px\] { animation: gc-press 0.6s cubic-bezier(0.3, 0, 0.2, 1) 0.25s both; }
   }
 }
 
-@keyframes gc-sheet-sweep {
-  0% { opacity: 1; transform: translateX(0); }
-  100% { opacity: 1; transform: translateX(320%); }
-}
-
 @keyframes gc-sprig-open {
-  from { opacity: 0; clip-path: inset(0 50% 0 50%); filter: blur(3px) brightness(1.5); }
-  to { opacity: 1; clip-path: inset(0 0 0 0); filter: none; }
+  from { opacity: 0; clip-path: inset(0 50% 0 50%); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
 }
 
 @keyframes gc-rule-draw {
@@ -283,8 +205,8 @@
 }
 
 @keyframes gc-title-focus {
-  from { opacity: 0; transform: translateY(8px); filter: blur(6px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes gc-fade {
@@ -292,73 +214,19 @@
 }
 
 @keyframes gc-sheet-settle {
-  from { opacity: 0; transform: translateY(16px); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
 }
 
-@keyframes gc-qr-open {
-  from { opacity: 0; transform: perspective(760px) rotateY(-78deg) translateY(10px); filter: brightness(1.6); }
-  35% { opacity: 1; }
-  to { opacity: 1; transform: none; filter: none; }
-}
-
-@keyframes gc-qr-develop {
-  from { filter: blur(7px) sepia(0.7) brightness(1.3); }
-  to { filter: none; }
-}
-
-@keyframes gc-qr-scan {
-  from { background-position: 0 100%; }
-  to { background-position: 0 0; }
-}
-
-@keyframes gc-qr-bloom {
-  0% { box-shadow: 0 0 0 1px #b08d3c, 0 0 0 4px #fbf7ee, 0 0 0 5px rgb(176 141 60 / 50%), 0 10px 24px rgb(31 42 68 / 16%), 0 0 0 0 rgb(233 207 142 / 0%); }
-  35% { box-shadow: 0 0 0 1px #b08d3c, 0 0 0 4px #fbf7ee, 0 0 0 5px rgb(176 141 60 / 50%), 0 10px 24px rgb(31 42 68 / 16%), 0 0 42px 12px rgb(233 207 142 / 55%); }
-  100% { box-shadow: 0 0 0 1px #b08d3c, 0 0 0 4px #fbf7ee, 0 0 0 5px rgb(176 141 60 / 50%), 0 10px 24px rgb(31 42 68 / 16%), 0 0 0 0 rgb(233 207 142 / 0%); }
+@keyframes gc-qr-lay {
+  from { opacity: 0; transform: translateY(14px); }
 }
 
 @keyframes gc-qr-spray {
-  from { opacity: 0; clip-path: circle(0% at 0% 0%); filter: blur(3px); }
-  to { opacity: 1; clip-path: circle(145% at 0% 0%); filter: none; }
+  from { opacity: 0; clip-path: circle(0% at 0% 0%); }
+  to { opacity: 1; clip-path: circle(145% at 0% 0%); }
 }
 
-@keyframes gc-plate-warm {
-  from { box-shadow: var(--gc-plate), inset 0 0 22px rgb(233 207 142 / 60%); }
-  to { box-shadow: var(--gc-plate), inset 0 0 0 rgb(233 207 142 / 0%); }
-}
-
-@keyframes gc-plate-glint {
-  from { translate: 0; }
-  to { translate: 440%; }
-}
-
-@keyframes gc-plate-shine {
-  0% { translate: 0; }
-  20%, 100% { translate: 560%; }
-}
-
-@keyframes gc-thanks-flash {
-  0% { opacity: 0; }
-  18% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-@keyframes gc-badge-glow {
-  from { box-shadow: 0 0 0 1px #b08d3c, 0 0 0 5px #fbf7ee, 0 0 0 6px rgb(176 141 60 / 45%), 0 0 0 0 rgb(233 207 142 / 0%); }
-  to { box-shadow: 0 0 0 1px #b08d3c, 0 0 0 5px #fbf7ee, 0 0 0 6px rgb(176 141 60 / 45%), 0 0 30px 8px rgb(233 207 142 / 55%); }
-}
-
-@keyframes gc-rays-in {
-  from { opacity: 0; scale: 0.3; }
-  to { opacity: 1; scale: 1; }
-}
-
-@keyframes gc-rays-turn {
-  to { rotate: 360deg; }
-}
-
-@keyframes gc-gilt-run {
-  from { background-position: 100% 0; }
-  to { background-position: 0 0; }
+@keyframes gc-press {
+  from { opacity: 0; transform: scale(1.12); }
 }

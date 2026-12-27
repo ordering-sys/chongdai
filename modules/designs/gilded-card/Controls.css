@@ -21,6 +21,9 @@
 
   & button:focus-visible { outline: 2px solid #b08d3c; outline-offset: -2px; }
 
+  & > [role="group"] { padding: 0; }
+  & > [role="group"] button { min-height: 44px; }
+
   /* The music button: navy ink, gold bars while it plays. */
   & > button { margin-left: 3px; border-left: 1px solid rgb(176 141 60 / 50%); }
   & > button span span { background: #b08d3c; }
