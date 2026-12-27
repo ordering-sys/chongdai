@@ -67,7 +67,7 @@ function WaxSeal() {
  */
 export function GuestNotice({ km, en, bodyKm, bodyEn, before, action }: { km: string; en: string; bodyKm: string; bodyEn: string; before?: React.ReactNode; action: React.ReactNode }) {
   return (
-    <main className="relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-[#F4EFE8] px-5 py-6 text-center text-charcoal">
+    <main className="relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-white px-5 py-6 text-center text-charcoal">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         {FALLING.map((p, i) => (
           <img
