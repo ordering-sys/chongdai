@@ -437,6 +437,11 @@ const khmerKitePhotoCredits = (uses: [string, string, string]): PhotoCredit[] =>
   { use: uses[2], title: "Ipomee tricolor", href: "https://commons.wikimedia.org/wiki/File:Ipomee_tricolor.JPG", author: "Hugues CREPIN", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
 ];
 
+/** The same for the Golden Lotus design's leaf (modules/designs/golden-lotus/README.md). Its flowers are in the public domain. */
+const goldenLotusPhotoCredits = (use: string): PhotoCredit[] => [
+  { use, title: "Nelumbo lutea 262162089", href: "https://commons.wikimedia.org/wiki/File:Nelumbo_lutea_262162089.jpg", author: "Alex Abair", licence: "CC BY 4.0", licenceHref: "https://creativecommons.org/licenses/by/4.0/" },
+];
+
 /** The same for the Angkor Dusk design's pink lotus (modules/designs/angkor-dusk/README.md). `uses`: in the same order. */
 const angkorPhotoCredits = (uses: [string, string, string, string]): PhotoCredit[] => [
   { use: uses[0], title: "Nelumbo nucifera, also known as Indian lotus in bud stage (Image 7 of 7)", href: "https://commons.wikimedia.org/wiki/File:Nelumbo_nucifera,_also_known_as_Indian_lotus_in_bud_stage_(Image_7_of_7).jpg", author: "Subhrajyoti07", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
@@ -585,6 +590,8 @@ const termsEn: LegalDoc = {
         { credits: neangNeakPhotoCredits(["White crinum lily by the arch and beside the closing ring", "Crinum bloom and bud at the edge of the letter"]) },
         "The Khmer Kite design uses these morning glory photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
         { credits: khmerKitePhotoCredits(["Morning glory pressed into the letter", "Morning glory seen from the side, on the bamboo post", "Morning glory buds on the portrait's frame and the bamboo post"]) },
+        "The Golden Lotus design uses this lotus leaf photo from Wikimedia Commons, cut out, retouched and recoloured.",
+        { credits: goldenLotusPhotoCredits("Lotus leaf at the opening, beside the portrait and at the end") },
         "The Sapphire Night design uses these water lily photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
         { credits: sapphirePhotoCredits(["Blue water lily in the left corners", "Blue water lily on the staircase", "Open blue water lily in the right corners", "Lily leaf under the flowers"]) },
         "The Angkor Dusk design uses these lotus photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way. Its carved stone frame was made with AI.",
@@ -719,6 +726,8 @@ const termsKm: LegalDoc = {
         { credits: neangNeakPhotoCredits(["ផ្កាគ្រីនុមពណ៌ស នៅក្បែរក្របនាគ និងនៅឈុតចុងក្រោយ", "ផ្កា និងក្រពុំគ្រីនុម នៅគែមលិខិត"]) },
         "គំរូ «ខ្លែងខ្មែរ» ប្រើរូបថតផ្កាខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: khmerKitePhotoCredits(["ផ្កាម៉នីងគ្លរីសង្កត់លើលិខិត", "ផ្កាម៉នីងគ្លរីមើលពីចំហៀង លើបង្គោលឫស្សី", "ក្រពុំផ្កាម៉នីងគ្លរី លើស៊ុមរូបថត និងបង្គោលឫស្សី"]) },
+        "គំរូ «ផ្កាឈូកមាស» ប្រើរូបថតស្លឹកឈូកខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌។",
+        { credits: goldenLotusPhotoCredits("ស្លឹកឈូក នៅពេលបើកធៀប ក្បែររូបថត និងនៅចុងបញ្ចប់") },
         "គំរូ «រាត្រីត្បូងនីល» ប្រើរូបថតផ្កាព្រលឹតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: sapphirePhotoCredits(["ផ្កាព្រលឹតខៀវ នៅជ្រុងខាងឆ្វេង", "ផ្កាព្រលឹតខៀវ នៅលើជណ្តើរ", "ផ្កាព្រលឹតខៀវរីក នៅជ្រុងខាងស្តាំ", "ស្លឹកព្រលឹត នៅក្រោមផ្កា"]) },
         "គំរូ «អង្គរពេលព្រលប់» ប្រើរូបថតផ្កាឈូកខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ និងកែពណ៌ និងចែករំលែកតាមរបៀបដូចគ្នា។ ស៊ុមថ្មចម្លាក់ក្នុងគំរូនេះ បង្កើតដោយ AI។",
