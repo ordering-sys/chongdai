@@ -1,12 +1,12 @@
 /** Names an FAQ answer, so the help chat (`modules/assistant`) can use it too. */
-type FaqId = "app" | "edit" | "gifts" | "ledger" | "rsvp" | "upgrade" | "duration";
+type FaqId = "what" | "app" | "edit" | "gifts" | "ledger" | "rsvp" | "upgrade" | "duration";
 
 const en = {
   nav: { label: "Main", menu: "Open menu", how: "How it works", templates: "Templates", pricing: "Pricing", faq: "FAQ" },
   create: "Create your invitation",
   dashboard: "Dashboard",
   hero: {
-    badge: "Digital invitations in Khmer and English",
+    badge: "Digital wedding invitations in Khmer and English",
     title: "Beautiful invitations, shared in one link",
     sub: "Make a wedding or engagement invitation in 10 minutes, send it on Telegram and Messenger, and see who is coming right away.",
     sample: "See a sample invitation",
@@ -76,6 +76,7 @@ const en = {
   faq: {
     title: "Questions",
     items: [
+      { id: "what", q: "What is a digital wedding invitation?", a: "A wedding invitation your guests open on their phone instead of on paper. It has the names, date, program, photos, music and a map, and guests can reply in the same place. With Chongdai you make one in Khmer and English and share it as a link." },
       { id: "app", q: "Do guests need to install an app?", a: "No. Guests tap the link in Telegram or Messenger and it opens in their browser." },
       { id: "edit", q: "Can I edit after I pay?", a: "Yes. Editing after publishing is free." },
       { id: "gifts", q: "How do KHQR gifts work?", a: "You upload your own KHQR image. Guests scan it with ABA, ACLEDA or Wing, and the money goes straight to your account. Chongdai never handles it." },
@@ -103,7 +104,7 @@ const km: typeof en = {
   create: "បង្កើតលិខិតអញ្ជើញរបស់អ្នក",
   dashboard: "ផ្ទាំងគ្រប់គ្រង",
   hero: {
-    badge: "លិខិតអញ្ជើញឌីជីថល ជាភាសាខ្មែរ និងអង់គ្លេស",
+    badge: "ធៀបការឌីជីថល ជាភាសាខ្មែរ និងអង់គ្លេស",
     title: "លិខិតអញ្ជើញដ៏\u2060ស្រស់\u2060ស្អាត ចែករំលែកតែមួយតំណ",
     sub: "បង្កើតលិខិតអញ្ជើញអាពាហ៍ពិពាហ៍ ឬភ្ជាប់ពាក្យក្នុង ១០ នាទី ផ្ញើតាម Telegram និង Messenger ហើយមើលថាអ្នកណានឹងមក ភ្លាមៗ។",
     sample: "មើលលិខិតអញ្ជើញឧទាហរណ៍",
@@ -171,6 +172,7 @@ const km: typeof en = {
   faq: {
     title: "សំណួរញឹកញាប់",
     items: [
+      { id: "what", q: "ធៀបការឌីជីថល គឺជាអ្វី?", a: "គឺជាលិខិតអញ្ជើញអាពាហ៍ពិពាហ៍ដែលភ្ញៀវបើកមើលលើទូរសព្ទ ជំនួសធៀបក្រដាស។ វាមានឈ្មោះ កាលបរិច្ឆេទ កម្មវិធី រូបថត តន្ត្រី និងផែនទី ហើយភ្ញៀវអាចឆ្លើយតបនៅកន្លែងតែមួយ។ ជាមួយ Chongdai អ្នកបង្កើតធៀបជាភាសាខ្មែរ និងអង់គ្លេស ហើយចែករំលែកជាតំណមួយ។" },
       { id: "app", q: "ភ្ញៀវត្រូវដំឡើងកម្មវិធីទេ?", a: "ទេ។ ភ្ញៀវគ្រាន់តែចុចតំណពី Telegram ឬ Messenger ហើយបើកក្នុងកម្មវិធីរុករក។" },
       { id: "edit", q: "ខ្ញុំអាចកែប្រែបន្ទាប់ពីបង់ប្រាក់បានទេ?", a: "បាន។ ការកែសម្រួលក្រោយផ្សព្វផ្សាយ ឥតគិតថ្លៃ។" },
       { id: "gifts", q: "ចំណងដៃតាម KHQR ដំណើរការយ៉ាងដូចម្ដេច?", a: "អ្នកបង្ហោះរូប KHQR ផ្ទាល់ខ្លួន។ ភ្ញៀវស្កេនដោយ ABA, ACLEDA ឬ Wing ហើយប្រាក់ចូលគណនីអ្នកផ្ទាល់។ Chongdai មិនកាន់កាប់ប្រាក់នេះទេ។" },

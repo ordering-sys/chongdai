@@ -70,6 +70,7 @@ There is no test runner yet.
 
 ## Routes
 
+- `/en`: the landing page in English from the server, for search engines (`EnglishPage` in `lib/i18n.tsx`). SEO lives in `modules/seo/` (titles, descriptions, structured data), `app/robots.ts` and `app/sitemap.ts`; link preview pictures are `opengraph-image.jpg` beside each page. Guest invitations are private: keep their `noindex`, never add them to the sitemap, and don't block `/i/` in robots (link previews need it).
 - `/`: landing page (pricing, FAQ). `/privacy`, `/terms`: legal pages. `/signin`: sign in.
 - `/auth/callback` (Supabase auth callback), `/auth/google` and `/auth/google/callback` (Google sign-in on our own domain).
 - `/i/[slug]`: public guest invitation, server-rendered with Open Graph tags. Shows a bilingual "this invitation has ended" page after its online period.

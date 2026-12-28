@@ -52,7 +52,8 @@ ADMIN_REVALIDATE_SECRET=
 
 | Variable | Needed | What it is |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Always | The public address of the site, without a trailing slash. Share links, QR codes, calendar files and link previews (Open Graph) use it. Locally: `http://localhost:3000`. In production: your real domain, such as `https://chongdai.com`. If it's wrong, links shared on Telegram point to the wrong place. |
+| `NEXT_PUBLIC_SITE_URL` | Always | The public address of the site, without a trailing slash. Share links, QR codes, calendar files and link previews (Open Graph) use it. Locally: `http://localhost:3000`. In production: your real domain, such as `https://chongdai.com`. If it's wrong, links shared on Telegram point to the wrong place, and search engines are told the wrong address. |
+| `GOOGLE_SITE_VERIFICATION` | Optional | The code from Google Search Console's "HTML tag" check (only the `content` value). It proves the site is yours. Not needed if you verify by DNS. Read at build time, so redeploy after setting it. |
 
 ### Supabase
 

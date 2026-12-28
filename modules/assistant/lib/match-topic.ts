@@ -24,6 +24,7 @@ const KEYWORDS: [TopicId, string[]][] = [
   ["contact", ["contact", "email", "support", "phone", "human", "admin", "ទាក់ទង", "អ៊ីមែល", "លេខទូរស័ព្ទ", "លេខទូរសព្ទ"]],
   ["designs", ["design", "template", "preview", "sample", "style", "theme", "គំរូ", "ម៉ូដ", "មើលជាមុន"]],
   ["start", ["start", "create", "make", "build", "how does it work", "បង្កើត", "ចាប់ផ្ដើម", "ចាប់ផ្តើម", "ធ្វើធៀប", "របៀប"]],
+  ["what", ["what is a digital", "digital wedding", "digital invitation", "ធៀបការឌីជីថល", "ធៀបឌីជីថល"]],
   ["thanks", ["thank", "thanks", "អរគុណ"]],
   ["hello", ["hello", "hi", "hey", "សួស្ដី", "សួស្តី", "ជំរាបសួរ", "ជម្រាបសួរ"]],
 ];

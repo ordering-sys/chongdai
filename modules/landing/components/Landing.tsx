@@ -252,7 +252,7 @@ function useActiveSection(ids: readonly string[]) {
 
 function Footer() {
   const c = useContent(landingContent);
-  const { lang } = useLanguage();
+  const { lang, setLang } = useLanguage();
   const product = [
     ["#templates", c.nav.templates],
     ["#how", c.nav.how],
@@ -352,6 +352,12 @@ function Footer() {
           {/* Room for the help chat button, which sits over this corner until the page is wider than the footer. */}
           <div className="flex items-center justify-between gap-5 pr-16 min-[1400px]:pr-0">
             <span>{c.footer.made}</span>
+            {/* A real link, so search engines find the other language too. */}
+            {lang === "km" ? (
+              <Link href="/en" lang="en" hrefLang="en" className="flex min-h-11 items-center text-body underline underline-offset-4">English</Link>
+            ) : (
+              <Link href="/" lang="km" hrefLang="km" onClick={() => setLang("km")} className="flex min-h-11 items-center text-body underline underline-offset-4">ខ្មែរ</Link>
+            )}
             <a href="#top" className="flex min-h-11 items-center gap-1.5 font-semibold text-gold-deep no-underline transition-colors hover:text-heading">
               {c.footer.top}
               <ArrowUpIcon size={14} />

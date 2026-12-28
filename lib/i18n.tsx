@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { dictionaries, type Dictionary, type Lang } from "./dictionary";
 
@@ -40,6 +41,30 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   const value = useMemo(() => ({ lang, t: dictionaries[lang], setLang }), [lang, setLang]);
 
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+}
+
+/**
+ * Around a page whose address means English (`/en`): English from the server on, whatever was saved.
+ * Opening it also picks English for the rest of the site, and picking Khmer goes to the Khmer page.
+ */
+export function EnglishPage({ children }: { children: React.ReactNode }) {
+  const { setLang } = useLanguage();
+  const router = useRouter();
+
+  useEffect(() => setLang("en"), [setLang]);
+
+  const value = useMemo<LanguageContextValue>(
+    () => ({
+      lang: "en",
+      t: dictionaries.en,
+      setLang: (next) => {
+        setLang(next);
+        if (next === "km") router.push("/");
+      },
+    }),
+    [setLang, router],
+  );
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 

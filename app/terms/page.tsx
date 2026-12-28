@@ -6,6 +6,7 @@ import { getPlanPrices } from "@/modules/plans/server";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description: "The terms for creating, paying for and sharing Chongdai invitations.",
+  alternates: { canonical: "/terms" },
 };
 
 export default async function TermsPage() {
