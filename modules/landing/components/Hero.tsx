@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
+import { MessengerIcon, TelegramIcon } from "@/components/ui/Icons";
 import { cn } from "@/lib/cn";
 import { useContent } from "@/lib/i18n";
 import { templates } from "@/lib/mock-data";
@@ -73,15 +75,31 @@ function Rings() {
   );
 }
 
-/** The apps guests open the link, pay and find the venue with, on a glass strip across the hero's edge. Names only, no logos. */
+/** Each app with its own logo: our drawn brand marks, or the company's app icon in `public/brand/apps/`. */
+const APPS = [
+  { name: "Telegram", Icon: TelegramIcon },
+  { name: "Messenger", Icon: MessengerIcon },
+  { name: "ABA", src: "/brand/apps/aba.png" },
+  { name: "ACLEDA", src: "/brand/apps/acleda.png" },
+  { name: "Wing", src: "/brand/apps/wing.png" },
+  { name: "Google Maps", src: "/brand/apps/google-maps.png" },
+];
+
+/** The apps guests open the link, pay and find the venue with, on a glass strip across the hero's edge. */
 export function WorksWith() {
   const c = useContent(landingContent).worksWith;
   return (
     <section aria-label={c.title} className="relative z-10 mx-auto -mt-16 max-w-[1240px] px-5">
       <div className="glass-pane flex flex-col items-center gap-3 rounded-3xl px-5 py-6 text-center lg:py-7">
         <p className="text-[15px] leading-[1.7] text-muted">{c.title}</p>
-        <ul lang="en" className="flex flex-wrap justify-center gap-x-7 gap-y-2 text-lg leading-[1.6] font-semibold text-heading lg:gap-x-14 lg:text-[22px]">
-          {["Telegram", "Messenger", "ABA", "ACLEDA", "Wing", "Google Maps"].map((name) => <li key={name}>{name}</li>)}
+        <ul lang="en" className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-[17px] leading-[1.6] font-semibold text-heading lg:gap-x-10 lg:text-xl">
+          {APPS.map(({ name, Icon, src }) => (
+            <li key={name} className="flex items-center gap-2.5">
+              {Icon && <Icon size={32} className="size-7 shrink-0 lg:size-8" />}
+              {src && <Image src={src} alt="" width={32} height={32} className="size-7 shrink-0 rounded-[22%] lg:size-8" />}
+              {name}
+            </li>
+          ))}
         </ul>
       </div>
     </section>

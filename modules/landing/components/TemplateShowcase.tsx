@@ -1,97 +1,79 @@
 "use client";
 
-import { useRef } from "react";
-import { useReducedMotion } from "@/components/motion/useReducedMotion";
+import { useMemo, useRef, useState } from "react";
+import { Button } from "@/components/ui/Button";
 import { ChevronRightIcon } from "@/components/ui/Icons";
+import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
-import { templates, type Template } from "@/lib/mock-data";
+import { formatNumber } from "@/lib/khmer";
+import type { Template } from "@/lib/mock-data";
 import { OpeningThumb } from "@/modules/designs/shared/OpeningThumb";
 import { landingContent } from "@/modules/landing/content";
+import { homeDesigns, type HomeTemplate } from "@/modules/landing/lib/home-designs";
 import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
-import { oneDesignEach } from "@/modules/templates/lib/one-design-each";
 import { LandingHeading } from "./LandingHeading";
 
-/** Shown first, as a mix of colours and openings; every other design follows. */
-const LEAD = ["emerald", "heritage", "parisian", "sapphire", "pavilion", "scarlet", "kite", "orchid"];
-const rank = (id: string) => (LEAD.includes(id) ? LEAD.indexOf(id) : LEAD.length);
-const shown = oneDesignEach(templates).toSorted((a, b) => rank(a.id) - rank(b.id));
+/** Designs phones start with, whatever the number on wider screens. */
+const PHONE_LEAD = 4;
 
-/** Every design by its opening screen, in a row that slides off both edges of the page. */
-export function TemplateShowcase({ onPreview }: { onPreview: (template: Template) => void }) {
+/** The designs staff lead with, by their opening screen (at most four on phones), and a button that shows the rest in place. */
+export function TemplateShowcase({ home, onPreview }: { home: HomeTemplate[] | null; onPreview: (template: Template) => void }) {
   const c = useContent(landingContent).templates;
   const { lang, t } = useLanguage();
   const plan = usePlanPrices();
-  const reduce = useReducedMotion();
-  const track = useRef<HTMLUListElement>(null);
-  const goal = useRef({ left: 0, at: -Infinity });
+  const { designs, lead } = useMemo(() => homeDesigns(home), [home]);
+  const [all, setAll] = useState(false);
+  const section = useRef<HTMLElement>(null);
 
-  // Swiping or wheeling the row takes over from the arrows.
-  const forget = () => {
-    goal.current.at = -Infinity;
+  const toggle = () => {
+    setAll(!all);
+    // Closing a long list would leave the visitor far down the page.
+    if (all) section.current?.scrollIntoView({ block: "start" });
   };
 
-  // One card at a time on phones, two on wider screens.
-  const slide = (dir: 1 | -1) => {
-    const el = track.current;
-    const card = el?.querySelector("li");
-    if (!el || !card) return;
-    const step = card.offsetWidth + (parseFloat(getComputedStyle(el).columnGap) || 0);
-    const by = dir * step * (el.clientWidth > step * 3 ? 2 : 1);
-    // A quick second press continues from where the first one is heading, not from halfway there.
-    const now = performance.now();
-    const from = now - goal.current.at < 1500 ? goal.current.left : el.scrollLeft;
-    const left = Math.max(0, Math.min(from + by, el.scrollWidth - el.clientWidth));
-    goal.current = { left, at: now };
-    el.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
-  };
-
-  const arrow =
-    "flex size-[52px] cursor-pointer items-center justify-center rounded-card border border-line-strong bg-raised text-heading transition-[color,background-color,scale] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-sand-light active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
+  if (designs.length === 0) return null;
 
   return (
-    <section id="templates" className="scroll-mt-6 lg:scroll-mt-0 pt-20 lg:pt-[140px]">
-      <div>
-        <div className="mx-auto mb-8 flex max-w-[1240px] flex-col gap-6 px-5 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-[700px]">
-            <LandingHeading className="text-heading">{c.heading}</LandingHeading>
-            <p className="mt-4 max-w-[560px] text-ink-soft leading-[1.75] lg:text-lg">{c.lead}</p>
-          </div>
-          <div className="flex gap-2.5">
-            <button type="button" aria-label={c.prev} onClick={() => slide(-1)} className={arrow}>
-              <ChevronRightIcon size={22} className="rotate-180" />
-            </button>
-            <button type="button" aria-label={c.next} onClick={() => slide(1)} className={arrow}>
-              <ChevronRightIcon size={22} />
-            </button>
-          </div>
-        </div>
-
-        <ul ref={track} onPointerDown={forget} onWheel={forget} className="flex snap-x snap-proximity scroll-px-[max(20px,calc(50vw-600px))] gap-5 overflow-x-auto overscroll-x-contain px-[max(20px,calc(50vw-600px))] py-1 scrollbar-none lg:gap-8">
-          {shown.map((tpl) => {
-            const price = plan.priceOf(tpl.tier, lang);
-            const name = lang === "km" ? tpl.nameKm : tpl.nameEn;
-            return (
-              <li key={tpl.id} className="w-[220px] shrink-0 snap-start lg:w-[264px]">
-                {/* Opens the template's preview right here: no sign-in needed just to look. */}
-                <button
-                  type="button"
-                  onClick={() => onPreview(tpl)}
-                  aria-label={`${c.preview}: ${name} · ${t.tier[tpl.tier]} · ${price.both}`}
-                  className="group w-full cursor-pointer rounded-card text-left transition-[scale] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:active:scale-[0.98] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-gold"
-                >
-                  <OpeningThumb template={tpl} size="lg" sizes="264px" className="aspect-[13/24] shadow-card" />
-                  <span className="mt-5 block truncate text-lg leading-[1.7] font-semibold text-heading">{name}</span>
-                  <span className="block text-sm leading-[1.7] text-muted">{t.tier[tpl.tier]} · {price.usd} · {price.riel}</span>
-                  <span className="mt-1.5 flex items-center gap-1 text-[15px] leading-[1.7] font-semibold text-heading transition-colors group-hover:text-gold-deep">
-                    {c.preview}
-                    <ChevronRightIcon size={15} className="transition-[translate] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:translate-x-0.5" />
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+    <section ref={section} id="templates" className="mx-auto max-w-[1240px] scroll-mt-6 px-5 pt-20 lg:scroll-mt-0 lg:pt-[110px]">
+      <div className="mb-7 max-w-[700px] lg:mb-10">
+        <LandingHeading className="text-heading">{c.heading}</LandingHeading>
+        <p className="mt-3 max-w-[560px] leading-[1.75] text-ink-soft">{c.lead}</p>
       </div>
+
+      <ul id="template-list" className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-6 lg:gap-y-9">
+        {(all ? designs : designs.slice(0, lead)).map((tpl, i) => {
+          const price = plan.priceOf(tpl.tier, lang);
+          const name = lang === "km" ? tpl.nameKm : tpl.nameEn;
+          return (
+            <li key={tpl.id} className={cn("min-w-0", !all && i >= PHONE_LEAD && "max-sm:hidden")}>
+              {/* Opens the template's preview right here: no sign-in needed just to look. */}
+              <button
+                type="button"
+                onClick={() => onPreview(tpl)}
+                aria-label={`${c.preview}: ${name} · ${t.tier[tpl.tier]} · ${price.both}`}
+                className="group w-full cursor-pointer rounded-card text-left transition-[scale] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:active:scale-[0.98] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              >
+                <OpeningThumb template={tpl} size="md" sizes="(min-width: 1024px) 184px, (min-width: 640px) 32vw, 46vw" className="aspect-[13/24] shadow-card" />
+                <span className="mt-3 block truncate text-[15px] leading-[1.7] font-semibold text-heading">{name}</span>
+                <span className="block truncate text-[13px] leading-[1.7] text-muted">{t.tier[tpl.tier]} · {price.usd} · {price.riel}</span>
+                <span className="mt-0.5 flex items-center gap-1 text-sm leading-[1.7] font-semibold text-heading transition-colors group-hover:text-gold-deep">
+                  {c.preview}
+                  <ChevronRightIcon size={14} className="transition-[translate] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:translate-x-0.5" />
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      {/* Nothing more to show: no button, or a button on phones only when just they hold some back. */}
+      {designs.length > Math.min(lead, PHONE_LEAD) && (
+      <div className={cn("mt-8 flex justify-center lg:mt-10", designs.length <= lead && "sm:hidden")}>
+        <Button variant="outline" onClick={toggle} aria-expanded={all} aria-controls="template-list" className="leading-[1.7]">
+          {all ? c.showFewer : c.showAll.replace("{n}", formatNumber(designs.length, lang))}
+        </Button>
+      </div>
+      )}
     </section>
   );
 }

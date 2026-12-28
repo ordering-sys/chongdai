@@ -95,7 +95,7 @@ export function HostShell({ title, children, vivid = false, ...nav }: HostShellP
         {loading && <PageSkeleton page={skeletonFor(next)} />}
         <div hidden={loading}>{children}</div>
       </div>
-      <ContactAdmin open={contact} onClose={() => setContact(false)} session={nav.session} slug={nav.invitation?.slug} />
+      <ContactAdmin open={contact} onClose={() => setContact(false)} />
     </div>
   );
 }

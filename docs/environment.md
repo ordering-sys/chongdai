@@ -109,7 +109,7 @@ You only need the variables for the provider you choose.
 | Variable | Needed | Secret? | What it is |
 |---|---|---|---|
 | `CRON_SECRET` | In production | **Yes** | Protects `/api/cron/retention`, the daily job that ends old invitations and deletes expired content (see `docs/supabase-setup.md`, "Data retention"). Generate a long random string (`openssl rand -hex 32`). Vercel Cron sends it automatically; any other scheduler must send `Authorization: Bearer <CRON_SECRET>`. Without it the route refuses every call. |
-| `ADMIN_REVALIDATE_SECRET` | With the admin console | **Yes** | Protects `/api/admin/revalidate`, which the admin console (admin-chongdai) calls to refresh a guest invitation page after marking a payment paid or unpublishing. Set the same value in both apps (`openssl rand -hex 32`). Without it the route refuses every call. |
+| `ADMIN_REVALIDATE_SECRET` | With the admin console | **Yes** | Protects the routes the admin console (admin-chongdai) calls: `/api/admin/revalidate`, to refresh a guest invitation page after marking a payment paid or unpublishing, and `/api/admin/check-payment`, to look a payment up at Bakong. Set the same value in both apps (`openssl rand -hex 32`). Without it the route refuses every call. |
 
 ### Set automatically (don't add these)
 

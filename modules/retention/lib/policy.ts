@@ -1,6 +1,6 @@
 /**
  * Data retention rules. Pure, safe on client and server.
- * The database enforces the same rules (supabase/migrations/20261124090000_data_retention.sql);
+ * The database enforces the same rules (supabase/migrations/20261124090000_data_retention.sql and 20261228110000_purge_paid_offline.sql);
  * keep the two in sync, and keep the privacy policy (modules/legal/content.ts) in sync with both.
  */
 import { PLANS, type Tier } from "@/lib/mock-data";
@@ -54,13 +54,15 @@ export function purgeOn(until: string): string {
   return addDays(until, PURGE_GRACE_DAYS + 1);
 }
 
-/** Day an untouched draft is deleted. */
+/** Day an untouched unpaid draft is deleted. */
 export function draftDeleteOn(updatedAt: string): string {
   return addMonths(khmerToday(new Date(updatedAt)), DRAFT_IDLE_MONTHS);
 }
 
 export type RetentionState =
   | { kind: "draft"; deleteOn: string }
+  /** Paid, then taken offline by an admin: not a draft to publish, and deleted on the paid schedule. */
+  | { kind: "offline"; purgeOn: string }
   | { kind: "online"; until: string }
   | { kind: "ended"; until: string; purgeOn: string }
   | { kind: "purged" };
@@ -70,8 +72,8 @@ export function retentionState(
   today = khmerToday(),
 ): RetentionState {
   if (inv.purgedAt) return { kind: "purged" };
-  if (inv.status === "draft") return { kind: "draft", deleteOn: draftDeleteOn(inv.updatedAt) };
   const until = onlineUntil(inv);
   if (!until) return { kind: "draft", deleteOn: draftDeleteOn(inv.updatedAt) };
+  if (inv.status === "draft") return { kind: "offline", purgeOn: purgeOn(until) };
   return today <= until ? { kind: "online", until } : { kind: "ended", until, purgeOn: purgeOn(until) };
 }

@@ -347,8 +347,9 @@ export async function createDraft(templateId: string): Promise<Draft> {
  */
 export async function deleteDraft(id: string): Promise<boolean> {
   const supabase = db();
-  const { data: row } = await supabase.from("invitations").select("user_id, status").eq("id", id).maybeSingle();
-  if (!row || row.status !== "draft") return false;
+  const { data: row } = await supabase.from("invitations").select("user_id, status, paid_tier").eq("id", id).maybeSingle();
+  // Checked before any file is removed. A paid invitation an admin took offline is also a "draft".
+  if (!row || row.status !== "draft" || row.paid_tier) return false;
   const folder = `${row.user_id}/${id}`;
   await Promise.all(
     (["photos", "music", "gift-qr"] as const).map(async (bucket) => {

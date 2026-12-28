@@ -61,7 +61,11 @@ async function purgeEndedInvitations(limit: number) {
   return { purged, failed };
 }
 
-/** Delete unpaid drafts not edited for DRAFT_IDLE_MONTHS (rows cascade to photos, RSVPs and views). */
+/**
+ * Delete unpaid drafts not edited for DRAFT_IDLE_MONTHS (rows cascade to photos, RSVPs and views).
+ * status = 'draft' alone isn't enough: a paid invitation taken offline by an admin is a draft too,
+ * and is purged by purgeEndedInvitations() on the paid schedule instead.
+ */
 async function deleteStaleDrafts(limit: number) {
   const admin = getSupabaseAdminClient();
   const cutoff = new Date();
@@ -70,6 +74,7 @@ async function deleteStaleDrafts(limit: number) {
     .from("invitations")
     .select("id, user_id")
     .eq("status", "draft")
+    .is("paid_tier", null)
     .lt("updated_at", cutoff.toISOString())
     .order("updated_at")
     .limit(limit);
@@ -78,13 +83,14 @@ async function deleteStaleDrafts(limit: number) {
   const failed: string[] = [];
   for (const inv of data ?? []) {
     try {
-      // Row first, re-checking both conditions, so a draft paid for or edited during
+      // Row first, re-checking every condition, so a draft paid for or edited during
       // this run is never touched. Its files are then removed by path prefix.
       const { data: gone, error: delError } = await admin
         .from("invitations")
         .delete()
         .eq("id", inv.id)
         .eq("status", "draft")
+        .is("paid_tier", null)
         .lt("updated_at", cutoff.toISOString())
         .select("id");
       if (delError) throw new Error(delError.message);

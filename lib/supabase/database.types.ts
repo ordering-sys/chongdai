@@ -55,6 +55,8 @@ export type TemplateRow = {
   theme: Json;
   position: number;
   active: boolean;
+  /** Where the design appears on the public home page; set in the admin console. */
+  home_place: "first" | "more" | "hidden";
   created_at: string;
 };
 

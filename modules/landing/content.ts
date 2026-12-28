@@ -1,3 +1,6 @@
+/** Names an FAQ answer, so the help chat (`modules/assistant`) can use it too. */
+type FaqId = "app" | "edit" | "gifts" | "ledger" | "rsvp" | "upgrade" | "duration";
+
 const en = {
   nav: { label: "Main", menu: "Open menu", how: "How it works", templates: "Templates", pricing: "Pricing", faq: "FAQ" },
   create: "Create your invitation",
@@ -21,7 +24,7 @@ const en = {
     ],
     stats: { attending: "Attending", notAttending: "Not attending" },
   },
-  templates: { heading: "Choose the doors your guests will open", lead: "Every design opens in its own way: a carved gate, a sealed letter, a scroll. Building and previewing are free.", prev: "Previous designs", next: "More designs", use: "Use this template", preview: "Preview", closePreview: "Close preview", paidOnce: "Paid once, when you publish. Building and previewing are free.", scrollHint: "Scroll inside the phone to see the whole invitation." },
+  templates: { heading: "Choose the doors your guests will open", lead: "Every design opens in its own way: a carved gate, a sealed letter, a scroll. Building and previewing are free.", showAll: "Show all {n} designs", showFewer: "Show fewer", use: "Use this template", preview: "Preview", closePreview: "Close preview", paidOnce: "Paid once, when you publish. Building and previewing are free.", scrollHint: "Scroll inside the phone to see the whole invitation." },
   guests: {
     title: "Guests open it instantly, no app needed",
     sub: "The invitation opens in the phone browser, straight from Telegram or Messenger. Replying takes a few seconds.",
@@ -73,14 +76,14 @@ const en = {
   faq: {
     title: "Questions",
     items: [
-      { q: "Do guests need to install an app?", a: "No. Guests tap the link in Telegram or Messenger and it opens in their browser." },
-      { q: "Can I edit after I pay?", a: "Yes. Editing after publishing is free." },
-      { q: "How do KHQR gifts work?", a: "You upload your own KHQR image. Guests scan it with ABA, ACLEDA or Wing, and the money goes straight to your account. Chongdai never handles it." },
-      { q: "What is the gift ledger?", a: "With Premium, you can write down each envelope and gift you receive (who gave it, the amount in riel or dollars, and which side they're from) and download it as an Excel file. It's a record for you only: guests never see it, and Chongdai never handles the money." },
-      { q: "What counts as one RSVP?", a: "One form a guest sends. A family or group coming together sends one RSVP for everyone, up to 10 people, so 150 RSVPs usually covers 300 to 450 guests. Basic takes up to 150 RSVPs; Premium has no limit." },
-      { q: "Can I upgrade to Premium later?", a: "Yes, even after you publish. Pay only the difference, and your link stays the same." },
-      { q: "How long does the link stay up?", a: "3 months after the event date with Basic, 6 months with Premium. After that the link says the invitation has ended, and 30 days later we delete its photos, music and guest replies." },
-    ],
+      { id: "app", q: "Do guests need to install an app?", a: "No. Guests tap the link in Telegram or Messenger and it opens in their browser." },
+      { id: "edit", q: "Can I edit after I pay?", a: "Yes. Editing after publishing is free." },
+      { id: "gifts", q: "How do KHQR gifts work?", a: "You upload your own KHQR image. Guests scan it with ABA, ACLEDA or Wing, and the money goes straight to your account. Chongdai never handles it." },
+      { id: "ledger", q: "What is the gift ledger?", a: "With Premium, you can write down each envelope and gift you receive (who gave it, the amount in riel or dollars, and which side they're from) and download it as an Excel file. It's a record for you only: guests never see it, and Chongdai never handles the money." },
+      { id: "rsvp", q: "What counts as one RSVP?", a: "One form a guest sends. A family or group coming together sends one RSVP for everyone, up to 10 people, so 150 RSVPs usually covers 300 to 450 guests. Basic takes up to 150 RSVPs; Premium has no limit." },
+      { id: "upgrade", q: "Can I upgrade to Premium later?", a: "Yes, even after you publish. Pay only the difference, and your link stays the same." },
+      { id: "duration", q: "How long does the link stay up?", a: "3 months after the event date with Basic, 6 months with Premium. After that the link says the invitation has ended, and 30 days later we delete its photos, music and guest replies." },
+    ] as { id: FaqId; q: string; a: string }[],
   },
   cta: { title: "Ready to invite your guests?", sub: "Make your first invitation. It is free until you publish." },
   legal: { label: "Legal", privacy: "Privacy Policy", terms: "Terms of Service" },
@@ -118,7 +121,7 @@ const km: typeof en = {
     ],
     stats: { attending: "ចូលរួម", notAttending: "មិនចូលរួម" },
   },
-  templates: { heading: "ជ្រើសរើសទ្វារដែលភ្ញៀវនឹងបើក", lead: "គំរូនីមួយៗបើកតាមរបៀបរបស់ខ្លួន។ ការបង្កើត និងមើលជាមុន ឥតគិតថ្លៃ។", prev: "គំរូមុន", next: "គំរូបន្ទាប់", use: "ប្រើគំរូនេះ", preview: "មើលជាមុន", closePreview: "បិទការមើលជាមុន", paidOnce: "បង់តែម្ដង ពេលផ្សព្វផ្សាយ។ ការបង្កើត និងមើលជាមុន ឥតគិតថ្លៃ។", scrollHint: "រំកិលក្នុងទូរសព្ទ ដើម្បីមើលលិខិតអញ្ជើញទាំងមូល។" },
+  templates: { heading: "ជ្រើសរើសទ្វារដែលភ្ញៀវនឹងបើក", lead: "គំរូនីមួយៗបើកតាមរបៀបរបស់ខ្លួន។ ការបង្កើត និងមើលជាមុន ឥតគិតថ្លៃ។", showAll: "បង្ហាញគំរូទាំង {n}", showFewer: "បង្ហាញតិចវិញ", use: "ប្រើគំរូនេះ", preview: "មើលជាមុន", closePreview: "បិទការមើលជាមុន", paidOnce: "បង់តែម្ដង ពេលផ្សព្វផ្សាយ។ ការបង្កើត និងមើលជាមុន ឥតគិតថ្លៃ។", scrollHint: "រំកិលក្នុងទូរសព្ទ ដើម្បីមើលលិខិតអញ្ជើញទាំងមូល។" },
   guests: {
     title: "ភ្ញៀវបើកភ្លាម មិនចាំបាច់ដំឡើងកម្មវិធី",
     sub: "លិខិតអញ្ជើញបើកក្នុងកម្មវិធីរុករកលើទូរស័ព្ទ ដោយផ្ទាល់ពី Telegram ឬ Messenger។ ឆ្លើយតបបានក្នុងពីរបីវិនាទី។",
@@ -168,14 +171,14 @@ const km: typeof en = {
   faq: {
     title: "សំណួរញឹកញាប់",
     items: [
-      { q: "ភ្ញៀវត្រូវដំឡើងកម្មវិធីទេ?", a: "ទេ។ ភ្ញៀវគ្រាន់តែចុចតំណពី Telegram ឬ Messenger ហើយបើកក្នុងកម្មវិធីរុករក។" },
-      { q: "ខ្ញុំអាចកែប្រែបន្ទាប់ពីបង់ប្រាក់បានទេ?", a: "បាន។ ការកែសម្រួលក្រោយផ្សព្វផ្សាយ ឥតគិតថ្លៃ។" },
-      { q: "ចំណងដៃតាម KHQR ដំណើរការយ៉ាងដូចម្ដេច?", a: "អ្នកបង្ហោះរូប KHQR ផ្ទាល់ខ្លួន។ ភ្ញៀវស្កេនដោយ ABA, ACLEDA ឬ Wing ហើយប្រាក់ចូលគណនីអ្នកផ្ទាល់។ Chongdai មិនកាន់កាប់ប្រាក់នេះទេ។" },
-      { q: "បញ្ជីចំណងដៃ គឺជាអ្វី?", a: "ជាមួយកញ្ចប់ពិសេស អ្នកអាចកត់ត្រាស្រោមសំបុត្រ និងអំណោយនីមួយៗដែលអ្នកទទួលបាន (អ្នកណាជូន ចំនួនទឹកប្រាក់ជារៀល ឬដុល្លារ និងខាងប្រុស ឬខាងស្រី) ហើយទាញយកជាឯកសារ Excel។ វាជាកំណត់ត្រាសម្រាប់តែអ្នកប៉ុណ្ណោះ៖ ភ្ញៀវមិនដែលឃើញវាទេ ហើយ Chongdai មិនកាន់កាប់ប្រាក់ឡើយ។" },
-      { q: "RSVP មួយ គឺជាអ្វី?", a: "គឺទម្រង់មួយដែលភ្ញៀវផ្ញើ។ គ្រួសារ ឬក្រុមដែលមកជាមួយគ្នា ផ្ញើ RSVP តែមួយសម្រាប់គ្រប់គ្នា រហូតដល់ ១០ នាក់ ដូច្នេះ RSVP ១៥០ ជាធម្មតាគ្រប់គ្រាន់សម្រាប់ភ្ញៀវ ៣០០ ទៅ ៤៥០ នាក់។ កញ្ចប់មូលដ្ឋានទទួល RSVP បានរហូតដល់ ១៥០ ហើយកញ្ចប់ពិសេសគ្មានកំណត់។" },
-      { q: "ខ្ញុំអាចដំឡើងទៅកញ្ចប់ពិសេសពេលក្រោយបានទេ?", a: "បាន សូម្បីតែក្រោយពេលផ្សព្វផ្សាយរួច។ បង់តែប្រាក់លើសប៉ុណ្ណោះ ហើយតំណរបស់អ្នកនៅដដែល។" },
-      { q: "តំណនៅបានរយៈពេលប៉ុន្មាន?", a: "៣ ខែក្រោយថ្ងៃកម្មវិធី សម្រាប់កញ្ចប់មូលដ្ឋាន និង ៦ ខែ សម្រាប់កញ្ចប់ពិសេស។ បន្ទាប់មក តំណនឹងបង្ហាញថាលិខិតអញ្ជើញបានបញ្ចប់ ហើយ ៣០ ថ្ងៃក្រោយមក យើងលុបរូបថត បទចម្រៀង និងការឆ្លើយតបរបស់ភ្ញៀវ។" },
-    ],
+      { id: "app", q: "ភ្ញៀវត្រូវដំឡើងកម្មវិធីទេ?", a: "ទេ។ ភ្ញៀវគ្រាន់តែចុចតំណពី Telegram ឬ Messenger ហើយបើកក្នុងកម្មវិធីរុករក។" },
+      { id: "edit", q: "ខ្ញុំអាចកែប្រែបន្ទាប់ពីបង់ប្រាក់បានទេ?", a: "បាន។ ការកែសម្រួលក្រោយផ្សព្វផ្សាយ ឥតគិតថ្លៃ។" },
+      { id: "gifts", q: "ចំណងដៃតាម KHQR ដំណើរការយ៉ាងដូចម្ដេច?", a: "អ្នកបង្ហោះរូប KHQR ផ្ទាល់ខ្លួន។ ភ្ញៀវស្កេនដោយ ABA, ACLEDA ឬ Wing ហើយប្រាក់ចូលគណនីអ្នកផ្ទាល់។ Chongdai មិនកាន់កាប់ប្រាក់នេះទេ។" },
+      { id: "ledger", q: "បញ្ជីចំណងដៃ គឺជាអ្វី?", a: "ជាមួយកញ្ចប់ពិសេស អ្នកអាចកត់ត្រាស្រោមសំបុត្រ និងអំណោយនីមួយៗដែលអ្នកទទួលបាន (អ្នកណាជូន ចំនួនទឹកប្រាក់ជារៀល ឬដុល្លារ និងខាងប្រុស ឬខាងស្រី) ហើយទាញយកជាឯកសារ Excel។ វាជាកំណត់ត្រាសម្រាប់តែអ្នកប៉ុណ្ណោះ៖ ភ្ញៀវមិនដែលឃើញវាទេ ហើយ Chongdai មិនកាន់កាប់ប្រាក់ឡើយ។" },
+      { id: "rsvp", q: "RSVP មួយ គឺជាអ្វី?", a: "គឺទម្រង់មួយដែលភ្ញៀវផ្ញើ។ គ្រួសារ ឬក្រុមដែលមកជាមួយគ្នា ផ្ញើ RSVP តែមួយសម្រាប់គ្រប់គ្នា រហូតដល់ ១០ នាក់ ដូច្នេះ RSVP ១៥០ ជាធម្មតាគ្រប់គ្រាន់សម្រាប់ភ្ញៀវ ៣០០ ទៅ ៤៥០ នាក់។ កញ្ចប់មូលដ្ឋានទទួល RSVP បានរហូតដល់ ១៥០ ហើយកញ្ចប់ពិសេសគ្មានកំណត់។" },
+      { id: "upgrade", q: "ខ្ញុំអាចដំឡើងទៅកញ្ចប់ពិសេសពេលក្រោយបានទេ?", a: "បាន សូម្បីតែក្រោយពេលផ្សព្វផ្សាយរួច។ បង់តែប្រាក់លើសប៉ុណ្ណោះ ហើយតំណរបស់អ្នកនៅដដែល។" },
+      { id: "duration", q: "តំណនៅបានរយៈពេលប៉ុន្មាន?", a: "៣ ខែក្រោយថ្ងៃកម្មវិធី សម្រាប់កញ្ចប់មូលដ្ឋាន និង ៦ ខែ សម្រាប់កញ្ចប់ពិសេស។ បន្ទាប់មក តំណនឹងបង្ហាញថាលិខិតអញ្ជើញបានបញ្ចប់ ហើយ ៣០ ថ្ងៃក្រោយមក យើងលុបរូបថត បទចម្រៀង និងការឆ្លើយតបរបស់ភ្ញៀវ។" },
+    ] as { id: FaqId; q: string; a: string }[],
   },
   cta: { title: "ត្រៀមអញ្ជើញភ្ញៀវរបស់អ្នកហើយឬនៅ?", sub: "បង្កើតលិខិតអញ្ជើញដំបូងរបស់អ្នក ឥតគិតថ្លៃ រហូតដល់ពេលផ្សព្វផ្សាយ។" },
   legal: { label: "ច្បាប់", privacy: "គោលការណ៍ឯកជនភាព", terms: "លក្ខខណ្ឌប្រើប្រាស់" },

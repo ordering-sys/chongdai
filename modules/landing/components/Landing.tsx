@@ -17,6 +17,8 @@ import { useContent, useLanguage } from "@/lib/i18n";
 import type { Template } from "@/lib/mock-data";
 import { useAnchorScroll } from "@/modules/landing/hooks/useAnchorScroll";
 import { landingContent } from "@/modules/landing/content";
+import type { HomeTemplate } from "@/modules/landing/lib/home-designs";
+import { ChatWidget } from "@/modules/assistant/components/ChatWidget";
 import { useSession } from "@/modules/auth/components/RequireSession";
 import { useStartHref } from "@/modules/landing/hooks/useStartHref";
 import { Faq } from "./Faq";
@@ -28,7 +30,7 @@ import { Pricing } from "./Pricing";
 import { TemplatePreview } from "./TemplatePreview";
 import { TemplateShowcase } from "./TemplateShowcase";
 
-export function Landing() {
+export function Landing({ homeTemplates }: { homeTemplates: HomeTemplate[] | null }) {
   const [preview, setPreview] = useState<Template | null>(null);
   const onClick = useAnchorScroll();
   const { dark } = useTheme();
@@ -45,7 +47,7 @@ export function Landing() {
         <main>
           <Hero />
           <WorksWith />
-          <TemplateShowcase onPreview={setPreview} />
+          <TemplateShowcase home={homeTemplates} onPreview={setPreview} />
           <HowItWorks />
           <ForGuests />
           <Pricing />
@@ -53,6 +55,7 @@ export function Landing() {
           <FinalCta />
         </main>
         <Footer />
+        <ChatWidget />
       </div>
       {/* The invitation inside keeps its own colours in dark mode (`.light-surface`). */}
       <TemplatePreview template={preview} onClose={() => setPreview(null)} />
@@ -256,11 +259,11 @@ function Footer() {
     ["#pricing", c.nav.pricing],
     ["#faq", c.nav.faq],
   ] as const;
-  // TODO: put the real Telegram and Facebook page links here; "Follow us" stays hidden until one is set.
+  // "Follow us" stays hidden until a link is set in lib/company.ts.
   const socials = [
-    { href: "", label: "Telegram", Icon: SendIcon },
-    { href: "", label: "Facebook", Icon: FacebookIcon },
-  ].filter((s) => s.href);
+    { href: COMPANY.telegram, label: "Telegram", Icon: SendIcon },
+    { href: COMPANY.facebook, label: "Facebook", Icon: FacebookIcon },
+  ].filter((s) => !isPlaceholder(s.href));
   const link = "flex min-h-11 items-center text-body no-underline transition-colors hover:text-gold-deep active:text-gold-deep lg:min-h-9";
   const heading = "mb-2 text-[13px] font-semibold text-gold-deep";
 
@@ -346,7 +349,8 @@ function Footer() {
         {/* Bottom bar */}
         <div className="mt-8 flex flex-col gap-3 border-t border-heading/15 pt-4 text-[13px] text-ink-soft lg:mt-8 lg:flex-row lg:items-center lg:justify-between">
           <div lang="en">© 2026 Chongdai{isPlaceholder(COMPANY.name) ? "" : ` · ${COMPANY.name}`}</div>
-          <div className="flex items-center justify-between gap-5">
+          {/* Room for the help chat button, which sits over this corner until the page is wider than the footer. */}
+          <div className="flex items-center justify-between gap-5 pr-16 min-[1400px]:pr-0">
             <span>{c.footer.made}</span>
             <a href="#top" className="flex min-h-11 items-center gap-1.5 font-semibold text-gold-deep no-underline transition-colors hover:text-heading">
               {c.footer.top}

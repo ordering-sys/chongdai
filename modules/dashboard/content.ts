@@ -5,6 +5,7 @@ const en = {
   newInv: "New invitation",
   draftLimit: "You have 5 drafts, the most you can keep. Delete or publish one to start a new invitation.",
   notPublished: "Not published yet",
+  offline: "Offline right now",
   going: "going",
   signOut: "Sign out",
   // Host sidebar (HostSidebar.tsx) and its phone menu (HostShell.tsx).
@@ -40,16 +41,9 @@ const en = {
     title: "Contact admin",
     cardTitle: "Need help?",
     cardBody: "Ask the Chongdai admin about your invitation, a payment or your account.",
-    body: "Choose a topic, then write your message by email. We'll reply to your email address.",
-    topic: "What is it about?",
-    topics: { invitation: "My invitation", payment: "Payment", account: "My account", other: "Something else" },
-    account: "Account",
-    invitation: "Invitation",
-    emailApp: "Open email app",
-    gmail: "Open in Gmail",
-    copy: "Copy",
-    copied: "Email address copied",
-    copyFailed: "Couldn't copy. Select the address and copy it yourself.",
+    body: "Send us a message and we'll reply to you there.",
+    bodyEmail: "Send us an email and we'll reply to you.",
+    email: "Send an email",
     close: "Close",
   },
   manage: "Manage",
@@ -85,6 +79,8 @@ const en = {
           ? `This invitation has ended, so guests can no longer open it. On ${purgeOn} we delete its photos, music, gift QR, guest replies and gift ledger. Download your guest list and gift ledger before then.`
           : `This invitation has ended, so guests can no longer open it. On ${purgeOn} we delete its photos, music, gift QR and guest replies. Note down any replies you want to keep before then.`,
       purged: "This invitation has ended, and its photos, music, gift QR and guest replies were deleted.",
+      offline: (purgeOn: string) =>
+        `This invitation is paid for, but it is offline right now, so guests can't open it. Contact us to find out why or to put it back online. Its content will be deleted on ${purgeOn}.`,
       draft: (deleteOn: string) => `Unpaid drafts are deleted after 3 months without edits. This one will be deleted on ${deleteOn} unless you edit or publish it.`,
     },
     // Personal invitation links (Premium): GuestList.tsx.
@@ -305,6 +301,7 @@ const km: DashboardContent = {
   newInv: "បង្កើតលិខិតអញ្ជើញថ្មី",
   draftLimit: "អ្នកមានសេចក្ដីព្រាង ៥ ដែលជាចំនួនអតិបរមា។ សូមលុប ឬបោះពុម្ពមួយ ដើម្បីបង្កើតលិខិតអញ្ជើញថ្មី។",
   notPublished: "មិនទាន់ផ្សព្វផ្សាយ",
+  offline: "មិននៅលើបណ្ដាញទេឥឡូវនេះ",
   going: "នាក់ចូលរួម",
   signOut: "ចាកចេញ",
   nav: {
@@ -338,16 +335,9 @@ const km: DashboardContent = {
     title: "ទាក់ទងអ្នកគ្រប់គ្រង",
     cardTitle: "ត្រូវការជំនួយមែនទេ?",
     cardBody: "សួរអ្នកគ្រប់គ្រង Chongdai អំពីលិខិតអញ្ជើញ ការបង់ប្រាក់ ឬគណនីរបស់អ្នក។",
-    body: "ជ្រើសរើសប្រធានបទ រួចសរសេរសារតាមអ៊ីមែល។ យើងនឹងឆ្លើយតបទៅអ៊ីមែលរបស់អ្នក។",
-    topic: "អំពីរឿងអ្វី?",
-    topics: { invitation: "លិខិតអញ្ជើញ", payment: "ការបង់ប្រាក់", account: "គណនីរបស់ខ្ញុំ", other: "ផ្សេងៗ" },
-    account: "គណនី",
-    invitation: "លិខិតអញ្ជើញ",
-    emailApp: "បើកកម្មវិធីអ៊ីមែល",
-    gmail: "បើកក្នុង Gmail",
-    copy: "ចម្លង",
-    copied: "បានចម្លងអាសយដ្ឋានអ៊ីមែល",
-    copyFailed: "មិនអាចចម្លងបានទេ។ សូមជ្រើសអាសយដ្ឋាន ហើយចម្លងដោយខ្លួនឯង។",
+    body: "ផ្ញើសារមកយើង យើងនឹងឆ្លើយតបទៅអ្នកនៅទីនោះ។",
+    bodyEmail: "ផ្ញើអ៊ីមែលមកយើង យើងនឹងឆ្លើយតបទៅអ្នក។",
+    email: "ផ្ញើអ៊ីមែល",
     close: "បិទ",
   },
   manage: "គ្រប់គ្រង",
@@ -382,6 +372,8 @@ const km: DashboardContent = {
           ? `លិខិតអញ្ជើញនេះបានបញ្ចប់ហើយ ភ្ញៀវមិនអាចបើកមើលបានទៀតទេ។ នៅ${purgeOn} យើងនឹងលុបរូបថត បទចម្រៀង KHQR ចំណងដៃ ការឆ្លើយតបរបស់ភ្ញៀវ និងបញ្ជីចំណងដៃ។ សូមទាញយកបញ្ជីភ្ញៀវ និងបញ្ជីចំណងដៃ មុនថ្ងៃនោះ។`
           : `លិខិតអញ្ជើញនេះបានបញ្ចប់ហើយ ភ្ញៀវមិនអាចបើកមើលបានទៀតទេ។ នៅ${purgeOn} យើងនឹងលុបរូបថត បទចម្រៀង KHQR ចំណងដៃ និងការឆ្លើយតបរបស់ភ្ញៀវ។ សូមកត់ត្រាការឆ្លើយតបដែលអ្នកចង់រក្សាទុក មុនថ្ងៃនោះ។`,
       purged: "លិខិតអញ្ជើញនេះបានបញ្ចប់ ហើយរូបថត បទចម្រៀង KHQR ចំណងដៃ និងការឆ្លើយតបរបស់ភ្ញៀវត្រូវបានលុបរួចហើយ។",
+      offline: (purgeOn) =>
+        `លិខិតអញ្ជើញនេះបានបង់ប្រាក់រួចហើយ ប៉ុន្តែឥឡូវនេះមិននៅលើបណ្ដាញទេ ដូច្នេះភ្ញៀវមិនអាចបើកមើលបានទេ។ សូមទាក់ទងមកយើង ដើម្បីដឹងពីមូលហេតុ ឬដាក់វានៅលើបណ្ដាញវិញ។ ខ្លឹមសាររបស់វានឹងត្រូវលុបនៅ${purgeOn}។`,
       draft: (deleteOn) => `សេចក្ដីព្រាងដែលមិនទាន់បង់ប្រាក់ ត្រូវលុបបន្ទាប់ពី ៣ ខែដែលគ្មានការកែសម្រួល។ សេចក្ដីព្រាងនេះនឹងត្រូវលុបនៅ${deleteOn} លុះត្រាតែអ្នកកែសម្រួល ឬផ្សព្វផ្សាយវា។`,
     },
     guests: {

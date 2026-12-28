@@ -160,22 +160,23 @@ The app reads songs from `music_tracks`, so the editor and guest pages pick up t
 
 ### Deleting drafts
 
-Hosts can delete an invitation from `/app` while it's still a draft (`deleteDraft()` in `lib/data/index.ts`, called through `lib/store.ts`):
+Hosts can delete an invitation from `/app` while it's still an unpaid draft (`deleteDraft()` in `lib/data/index.ts`, called through `lib/store.ts`):
 
-- The RLS policy `hosts delete own drafts` allows deleting only the caller's own rows with `status = 'draft'`. A live (paid) invitation can't be deleted from the client; the code also filters on `status = 'draft'` as a second guard.
+- The RLS policy `hosts delete own drafts` allows deleting only the caller's own rows with `status = 'draft'` and no `paid_tier`. A paid invitation can't be deleted from the client, live or taken offline by an admin; the code checks the same before it removes any file. Paid invitations don't count toward the 5-draft limit either.
 - Photos, RSVPs and views go with the row (`on delete cascade`). Payments keep their record, with `invitation_id` set to null.
 - Before the row is deleted, the app removes the draft's files under `<user_id>/<invitation_id>/` from all three buckets (owners may list and delete their own files).
 
 ### Data retention
 
-The rules live in `modules/retention/lib/policy.ts` and migration `20261124090000_data_retention.sql`; the privacy policy and terms (`modules/legal/content.ts`) describe them to users. Keep all three in sync.
+The rules live in `modules/retention/lib/policy.ts` and migrations `20261124090000_data_retention.sql` and `20261228110000_purge_paid_offline.sql`; the privacy policy and terms (`modules/legal/content.ts`) describe them to users. Keep all three in sync.
 
 | Data | Kept for |
 | --- | --- |
 | Live invitation | Online until `plans.online_months` after the event date (Basic 3, Premium 6). The period counts from the event date, capped at 12 months after publishing. |
 | Ended invitation | The guest link shows "this invitation has ended" (names and date only). RSVPs, views and file reads stop. |
 | Its content | 30 days after it ends: photos, music, gift QR, RSVPs, views and event details are deleted; `purged_at` is set and the row stays as a tombstone. Hosts can no longer edit it. |
-| Unpaid drafts | Deleted after 3 months without edits (`updated_at`), with their files. |
+| Paid invitation taken offline by an admin | Its `status` is `draft`, but it is never deleted as a draft. Its content is deleted on the same day as if it had stayed live. |
+| Unpaid drafts (`paid_tier` is null) | Deleted after 3 months without edits (`updated_at`), with their files. |
 | Payments | Pending/expired: deleted after 30 days. Paid: `raw` and `qr_payload` cleared after 30 days; the accounting fields stay. |
 
 The job runs daily at 03:00 Cambodia time: `GET /api/cron/retention` (`modules/retention/server/retention.ts`), scheduled in `vercel.json`. It needs `CRON_SECRET` and `SUPABASE_SERVICE_ROLE_KEY`. Each run handles up to 50 invitations and 50 drafts and is safe to repeat. To run it by hand:

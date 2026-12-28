@@ -19,7 +19,7 @@ import { dashboardContent, type DashboardContent } from "@/modules/dashboard/con
 import { HostShell } from "./HostShell";
 import { ListCards } from "./PageSkeleton";
 
-/** Same limit as the invitations_draft_limit trigger (supabase/migrations/20261205090000_draft_limit.sql). */
+/** Same limit as the invitations_draft_limit trigger (supabase/migrations/20261228120000_protect_paid_invitations.sql): unpaid drafts only. */
 const MAX_DRAFTS = 5;
 
 type Row = Draft & { going: number };
@@ -75,7 +75,7 @@ export function InvitationList({ session }: { session: Session }) {
   }, [session.userId]);
   // Khmer names put the given name last ("Sok Dara" -> "Dara").
   const firstName = session.name?.split(/\s+/).at(-1);
-  const atDraftLimit = (list?.filter((inv) => inv.status === "draft").length ?? 0) >= MAX_DRAFTS;
+  const atDraftLimit = (list?.filter((inv) => inv.status === "draft" && !inv.paidTier).length ?? 0) >= MAX_DRAFTS;
 
   return (
     <HostShell session={session} active="list" title={c.myInv} invitations={list ?? undefined}>
@@ -176,7 +176,9 @@ function InvitationCard({ inv, c, onDelete }: { inv: Row; c: DashboardContent; o
   const { lang, t } = useLanguage();
   const tpl = getTemplate(inv.templateId) ?? templates[0];
   const live = inv.status === "live";
-  const href = live ? `/app/${inv.id}/dashboard` : `/app/${inv.id}/edit`;
+  // Paid, then taken offline by an admin: its dashboard explains why, and it can't be deleted.
+  const offline = !live && !!inv.paidTier;
+  const href = live || offline ? `/app/${inv.id}/dashboard` : `/app/${inv.id}/edit`;
   const days = daysUntil(inv.eventDate);
   const countdown =
     days === null ? null : days < 0 ? c.past : days === 0 ? c.today : days === 1 ? c.tomorrow : c.daysLeft(formatNumber(days, lang));
@@ -202,10 +204,10 @@ function InvitationCard({ inv, c, onDelete }: { inv: Row; c: DashboardContent; o
           </span>
         </span>
 
-        <span className={cn("flex min-w-0 grow flex-col", !live && "pr-8")}>
+        <span className={cn("flex min-w-0 grow flex-col", !live && !offline && "pr-8")}>
           <span className="flex flex-wrap items-center gap-1.5">
-            <StatusBadge status={inv.status} />
-            {live && <StatusBadge status="paid" />}
+            {!offline && <StatusBadge status={inv.status} />}
+            {(live || offline) && <StatusBadge status="paid" />}
           </span>
           <span lang="km" className="mt-1.5 block truncate text-[16px] leading-[1.6] font-bold">
             {short(inv.groomKm)} &amp; {short(inv.brideKm)}
@@ -235,18 +237,18 @@ function InvitationCard({ inv, c, onDelete }: { inv: Row; c: DashboardContent; o
               )}
             </>
           ) : (
-            <span className="truncate">{c.notPublished}</span>
+            <span className="truncate">{offline ? c.offline : c.notPublished}</span>
           )}
         </span>
         <span className="flex shrink-0 items-center gap-1 font-semibold text-maroon">
-          {!live && <EditIcon size={14} />}
-          {live ? c.manage : c.continueEdit}
+          {!live && !offline && <EditIcon size={14} />}
+          {live || offline ? c.manage : c.continueEdit}
           <ChevronRightIcon size={16} />
         </span>
       </span>
     </Link>
-    {/* Drafts only: live invitations can't be deleted. Outside the link so it isn't a button inside an <a>. */}
-    {!live && (
+    {/* Unpaid drafts only: paid invitations can't be deleted. Outside the link so it isn't a button inside an <a>. */}
+    {!live && !offline && (
       <button
         type="button"
         onClick={onDelete}

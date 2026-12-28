@@ -37,7 +37,16 @@ export type WebhookEvent = {
   raw: unknown;
 };
 
-export type StatusCheckContext = { amount: number; currency: PaymentCurrency; createdAt: Date };
+export type StatusCheckContext = {
+  amount: number;
+  currency: PaymentCurrency;
+  createdAt: Date;
+  /**
+   * Throw ProviderCheckError when the provider gives no usable answer, instead of reporting "pending".
+   * For a person asking "did this arrive?", where "we couldn't ask" must not look like "no".
+   */
+  strict?: boolean;
+};
 
 export interface PaymentAdapter {
   readonly id: ProviderId;
@@ -52,6 +61,17 @@ export class InvalidSignatureError extends Error {
   constructor(message = "invalid_signature") {
     super(message);
     this.name = "InvalidSignatureError";
+  }
+}
+
+/** The provider refused or couldn't answer a strict status check. */
+export class ProviderCheckError extends Error {
+  constructor(
+    readonly code: "provider_refused" | "provider_unreachable",
+    detail: string,
+  ) {
+    super(`${code}: ${detail}`);
+    this.name = "ProviderCheckError";
   }
 }
 
