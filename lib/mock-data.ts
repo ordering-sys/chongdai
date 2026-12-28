@@ -85,9 +85,10 @@ export type Template = {
  * "golden-harvest": one day in the Cambodian rice fields: a sunrise that lights a woven palm-leaf frame strip by strip, a walk through the ripe rice to the letter, a palm's shadow that grows short by noon, woven mats that open over the photographs, and two stalks of rice bound together at sunset (Golden Harvest).
  * "neang-neak": one pool at first light after the Khmer legend of Preah Thong and Neang Neak: a pearl that rises through the water between two Nagas to the couple's portrait under their arch, a golden cloth that sweeps across the view and becomes the letter's border, photographs that come up out of the pool over their own reflections, and two wakes that close into a ring round the pearl (Neang Neak Legend).
  * "khmer-kite": two Khleng Ek in one wide, bright sky, in daylight from beginning to end: the wind takes both kites up, the couple's portrait hangs in a bamboo and paper frame above the place where their lines cross once, a cloud turns into the paper of the letter, photographs ride up the lines, and both lines end on one bamboo reel in a meadow (Khmer Kite).
+ * "golden-lotus": the first light of a morning: a closed yellow lotus that opens at a tap and settles at the foot of the couple's gold arch of three petals, the arch's rim that becomes the letter's top rule, buds along one gold stem, a folding fan of ivory silk that opens behind the photographs as the page scrolls, and a bead of dew that runs down a leaf (Golden Lotus).
  * "angkor-dusk": the last light at Angkor: doors held by a bronze lotus, one photograph of Angkor Wat behind the whole page, the couple in a carved sandstone window that rises out of the moat between real pink lotuses, a letter in the same stone with a countdown in bronze lotuses, fireflies over the moat, the photographs in the doorways of a sunlit stone passage, and the first star over the same temple (Angkor Dusk).
  */
-export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace", "autumn-serenade", "celestial-love", "silk-and-stone", "lavender-chateau", "pearl-sonata", "emerald-dynasty", "scarlet-promise", "golden-harvest", "neang-neak", "khmer-kite"] as const;
+export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace", "autumn-serenade", "celestial-love", "silk-and-stone", "lavender-chateau", "pearl-sonata", "emerald-dynasty", "scarlet-promise", "golden-harvest", "neang-neak", "khmer-kite", "golden-lotus"] as const;
 export type TemplateLayout = (typeof TEMPLATE_LAYOUTS)[number];
 
 const t = (
@@ -102,7 +103,7 @@ const t = (
 
 export const templates: Template[] = [
   t("royal", "ក្រហមរាជ", "Royal Maroon", "wedding", "premium", "#7A1F2B", "#FBF6EE", "#C9A24B", "#2B2B2B", "royal-frame"),
-  t("lotus", "ផ្កាឈូកមាស", "Golden Lotus", "wedding", "premium", "#FBF6EE", "#2B2B2B", "#8A6A1F", "#FFFFFF"),
+  t("lotus", "ផ្កាឈូកមាស", "Golden Lotus", "wedding", "premium", "#FBF6EE", "#2B2B2B", "#8A6A1F", "#FFFFFF", "golden-lotus"),
   t("jasmine", "ផ្កាម្លិះ", "Jasmine", "wedding", "basic", "#FFFFFF", "#2B2B2B", "#4C7564", "#FFFFFF", "modern-minimal"),
   t("angkor", "អង្គរពេលព្រលប់", "Angkor Dusk", "wedding", "premium", "#3B2A4A", "#F6EEDD", "#D9B866", "#2B2B2B", "angkor-dusk"),
   t("ivory", "ភ្លុកបុរាណ", "Classic Ivory", "wedding", "basic", "#F4ECDD", "#2B2B2B", "#7A1F2B", "#FFFFFF", "palm-scroll"),

@@ -24,6 +24,7 @@ import { EmeraldDynastyLayout } from "./emerald-dynasty/Layout";
 import { ScarletPromiseLayout } from "./scarlet-promise/Layout";
 import { GoldenHarvestLayout } from "./golden-harvest/Layout";
 import { NeangNeakLayout } from "./neang-neak/Layout";
+import { GoldenLotusLayout } from "./golden-lotus/Layout";
 import { KhmerKiteLayout } from "./khmer-kite/Layout";
 import { SilkAndStoneLayout } from "./silk-and-stone/Layout";
 
@@ -58,6 +59,7 @@ const LAYOUTS = {
   "golden-harvest": GoldenHarvestLayout,
   "neang-neak": NeangNeakLayout,
   "khmer-kite": KhmerKiteLayout,
+  "golden-lotus": GoldenLotusLayout,
 } satisfies Record<TemplateLayout, ComponentType<LayoutProps>>;
 
 /** Renders the template's design, in the invitation palette rather than the app's. */
