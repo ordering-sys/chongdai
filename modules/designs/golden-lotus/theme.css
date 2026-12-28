@@ -1,0 +1,103 @@
+/* Golden Lotus's paper, buttons and every section that is read. The scenes are in scene.css. */
+/* In the components layer, so a utility on the element still wins. */
+@layer components {
+  .gl-page { isolation: isolate; color: #2b2b2b; background: #fbf6ee; overflow: clip; }
+  @media (min-width: 481px) { body:has([data-guest-controls="golden-lotus"]) .gl-page { overflow: visible; } }
+  /* The ivory ground is as wide as the scenes. */
+  .gl-page::before { content: ""; position: absolute; inset: 0 calc(50% - var(--full) / 2); z-index: 0; background: #fbf6ee; }
+
+  /* A section that is read: as wide as the column, clear of the menu when a link brings it up. */
+  .gl-part { position: relative; z-index: 2; width: min(100%, 100cqw); margin: 0 auto; padding: 52px 24px; }
+
+  .gl-btn { display: flex; min-height: 50px; cursor: pointer; align-items: center; justify-content: center; gap: 10px; padding: 7px 24px 6px; border-radius: 999px; font-size: 16px; font-weight: 600; line-height: 1.7; text-decoration: none; transition: background-color 0.2s ease; }
+  .gl-btn:active { translate: 0 1px; }
+  .gl-btn:focus-visible { outline: 2.5px solid #6f5418; outline-offset: 3px; }
+  .gl-btn-gold { border: 1px solid #6f5418; color: #fff; background: #8a6a1f; }
+  .gl-btn-gold:hover { background: #775a18; }
+  .gl-btn-line { border: 1px solid #b5974d; color: #5d4613; background: #fffdf8; }
+  .gl-btn-line:hover { background: #f6edd2; }
+
+  /* A round control with one icon in it, in the photo viewer. */
+  .gl-viewer .gl-knob { display: inline-flex; width: 46px; height: 46px; flex: none; cursor: pointer; align-items: center; justify-content: center; border: 1px solid rgb(243 227 176 / 60%); border-radius: 50%; color: #f3e3b0; background: #2f3427; transition: background-color 0.2s ease; }
+  .gl-viewer .gl-knob:hover { background: #434a37; }
+  .gl-viewer .gl-knob[aria-disabled="true"] { cursor: default; opacity: 0.42; }
+  .gl-viewer .gl-knob:focus-visible { outline: 2.5px solid #fff6d6; outline-offset: 3px; }
+
+  .gl-missing { display: flex; width: 100%; height: 100%; min-height: 150px; align-items: center; justify-content: center; color: #8a6a1f; background: #f3ead5; }
+  /* The one filled petal in every icon. */
+  .gl-petal-fill { fill: var(--petal, rgb(233 214 120 / 60%)); }
+}
+
+/* An engraved gold bud, and the light on it. */
+.gl-bud { display: block; & > img { display: block; width: 100%; max-width: none; height: 100%; filter: drop-shadow(0 2px 2px rgb(84 64 18 / 30%)); } & > .gl-lit { position: absolute; inset: -35%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 236 150 / 95%), rgb(255 238 168 / 45%) 50%, rgb(255 240 180 / 0%)); } }
+
+/* The gold line that joins two sections, with the morning light running down it. */
+.gl-thread { position: relative; z-index: 2; display: block; width: 2px; height: 104px; margin: 0 auto; background: linear-gradient(rgb(176 141 60 / 0%), #b08d3c 16% 84%, rgb(176 141 60 / 0%)); }
+.gl-thread > i { position: absolute; inset: 0; will-change: transform, opacity; }
+.gl-thread > i::before { content: ""; position: absolute; top: -20px; left: -7px; width: 16px; height: 40px; border-radius: 50%; background: radial-gradient(closest-side, #fffdf0, rgb(255 232 140 / 72%) 40%, rgb(255 232 140 / 0%)); }
+
+/* --- The letter: one sheet of ivory paper. --- */
+.gl-letter { position: relative; z-index: 2; width: min(100%, 100cqw); margin: 0 auto; padding: 0 14px 26px; text-align: center; }
+.gl-sheet { position: relative; padding: 64px 34px 58px 38px; }
+.gl-sheet-shadow { position: absolute; inset: 0; box-shadow: 0 22px 44px rgb(84 64 18 / 20%), 0 2px 6px rgb(84 64 18 / 16%); }
+.gl-paper { position: absolute; inset: 0; overflow: hidden; background: #fdfaf3 url("/templates/golden-lotus/paper.webp") 0 0 / 210px; & > img { position: absolute; right: -34%; bottom: -13%; width: 64%; max-width: 280px; height: auto; opacity: 0.5; } }
+.gl-letter-rule { position: absolute; z-index: 1; top: -3px; left: -2px; width: calc(100% + 4px); transform-origin: 0 0; height: 6px; border-image-width: 0 9.6px; }
+.gl-margin { position: absolute; top: 34px; bottom: 34px; left: 10px; width: 16px; height: calc(100% - 68px); fill: none; stroke: #b08d3c; stroke-width: 1.2; opacity: 0.75; }
+.gl-drift { position: absolute; z-index: 1; top: 20px; right: -34px; width: 108px; max-width: none; height: auto; transform: rotate(62deg); filter: drop-shadow(0 6px 5px rgb(74 60 18 / 26%)); pointer-events: none; }
+.gl-and { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 9px 0; line-height: 1.8; color: #6f5418; & > i { width: 56px; height: 1px; background: linear-gradient(90deg, rgb(176 141 60 / 0%), #a98634); } & > i:last-child { rotate: 180deg; } }
+
+/* --- The day between two stems. --- */
+.gl-day-frame { position: relative; width: min(86cqw, 350px); margin: 0 auto; padding: 26px 74px 10px; }
+.gl-stem { position: absolute; top: 0; bottom: 0; left: 0; width: 70px; & > svg { position: absolute; bottom: 0; left: 0; width: 70px; height: 260px; overflow: visible; fill: none; stroke: #a98634; stroke-width: 1.6; stroke-linecap: round; } }
+.gl-stem[data-side="right"] { right: 0; left: auto; transform: scaleX(-1); }
+.gl-stem-bud { position: absolute; bottom: 222px; left: 32px; width: 26px; height: 34px; transform: rotate(38deg); transform-origin: 50% 100%; }
+
+/* --- The programme: buds on one stem. --- */
+.gl-day { position: relative; max-width: 400px; margin: 34px auto 0; }
+.gl-day-line { position: absolute; top: 18px; bottom: 18px; left: 17px; width: 2px; background: rgb(176 141 60 / 45%); & > i { position: absolute; inset: 0; transform-origin: 0 0; background: #a98634; } }
+.gl-day li { position: relative; padding-left: 60px; }
+.gl-day li + li { margin-top: 30px; }
+.gl-time-bud { position: absolute; top: -4px; left: 3px; z-index: 1; width: 30px; height: 39px; }
+.gl-day[data-one] { width: fit-content; }
+
+/* --- The venue. The fan's outer ribs, level at last, are the rule above it. --- */
+.gl-place { padding-top: 26px; }
+.gl-venue-rule { display: block; width: min(100%, 520px); height: 2px; margin: 0 auto 44px; background: linear-gradient(90deg, rgb(176 141 60 / 0%), #b08d3c 30% 70%, rgb(176 141 60 / 0%)); }
+.gl-fan[data-film] ~ .gl-place { margin-top: -22px; & > .gl-venue-rule { display: none; } }
+/* A margin on both sides stays free of the map, so a thumb can always scroll past it. */
+.gl-map { margin: 0 16px; overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px #8a6a1f, 0 0 0 5px #fffdf6, 0 0 0 6px rgb(176 141 60 / 70%), 0 20px 34px rgb(84 64 18 / 22%); }
+/* The pin's hole is a petal. */
+.gl-map .leaflet-marker-icon svg { mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill-rule='evenodd' d='M0 0H24V24H0ZM12 5.6c2.5 2.7 2.5 6.200 0 9-2.500-2.800-2.500-6.300 0-9Z'/></svg>") 0 0 / 100% 100%; }
+
+/* --- Good to know: how to reply and how to send a gift. --- */
+.gl-know-row { display: grid; gap: 74px; margin-top: 84px; }
+.gl-know { display: grid; }
+.gl-know-card { position: relative; display: flex; flex-direction: column; padding: 76px 24px 26px; border-top: 2px solid #b08d3c; text-align: center; background: #fdfaf3 url("/templates/golden-lotus/paper.webp") 0 0 / 210px; box-shadow: 0 18px 36px rgb(84 64 18 / 17%), 0 2px 5px rgb(84 64 18 / 14%); }
+.gl-know-lines { margin: 14px 0 24px; font-size: 16px; text-wrap: pretty; & > li { padding: 11px 2px; } & > li + li { background: linear-gradient(90deg, rgb(176 141 60 / 0%), rgb(176 141 60 / 60%), rgb(176 141 60 / 0%)) 50% 0 / 78% 1px no-repeat; } }
+.gl-know-card > .gl-btn { margin-top: auto; }
+.gl-know-art { position: absolute; left: 50%; pointer-events: none; translate: -50% 0; }
+/* The three photographs of the opening, on the same point (Doors.css). */
+.gl-know-flower { top: -74px; width: 184px; aspect-ratio: 1000 / 750; scale: var(--grow, 1); filter: drop-shadow(0 7px 7px rgb(74 60 18 / 26%)); & > img { position: absolute; max-width: none; height: auto; } & > .gl-key-full { inset: 0; width: 100%; opacity: 1; } & > .gl-key-half { top: -2.4%; left: 12.9%; width: 78%; opacity: 0; } & > .gl-key-bud { top: 26.5%; left: 32%; width: 36%; opacity: 0; filter: none; animation: none; } }
+.gl-know-gold { top: -52px; width: 230px; height: 104px; & > i { position: absolute; bottom: 8px; width: 104px; &[data-side="left"] { right: 50%; transform: rotate(12deg); } &[data-side="right"] { left: 50%; transform: scaleX(-1) rotate(12deg); } } & .gl-know-petal { display: block; width: 100%; max-width: none; height: auto; transform-origin: 100% 60%; filter: drop-shadow(0 5px 5px rgb(74 60 18 / 24%)); } }
+.gl-know-bud { position: absolute; bottom: 6px; left: 50%; width: 66px; height: 86px; translate: -50% 0; }
+
+/* Loose petals between two sections. */
+.gl-petals { position: absolute; left: calc(50% - var(--full) / 2); z-index: 1; display: block; width: var(--full); height: 1px; pointer-events: none; & > img { position: absolute; top: 0; left: calc(50% - 38px); width: 76px; max-width: none; height: auto; opacity: 0; will-change: transform, opacity; } & > img:nth-child(2) { width: 54px; } & > img:nth-child(3) { width: 40px; } }
+
+/* --- On a wide screen. --- */
+@media (min-width: 900px) {
+  body:has([data-guest-controls="golden-lotus"]) {
+    & .gl-beside { --row: min(100vw - 96px, 1080px); display: grid; width: var(--row); margin-left: calc(50% - var(--row) / 2); grid-template-columns: 1fr 1fr; align-items: center; column-gap: clamp(48px, 6vw, 96px); }
+    & .gl-map > * { height: clamp(300px, 50svh, 480px); }
+    & .gl-letter { width: 668px; margin-left: calc(50% - 334px); }
+    & .gl-sheet { padding: 84px 84px 76px; }
+    & .gl-margin { left: 24px; }
+    & .gl-drift { right: -52px; width: 150px; }
+    & .gl-part { padding-block: 72px; }
+    & .gl-place { padding-top: 34px; }
+    & .gl-know-row[data-two] { --row: min(100vw - 96px, 920px); width: var(--row); margin-left: calc(50% - var(--row) / 2); grid-template-columns: 1fr 1fr; gap: 56px; }
+    & .gl-petals > img { width: 112px; } & .gl-petals > img:nth-child(2) { width: 80px; } & .gl-petals > img:nth-child(3) { width: 58px; }
+    & .gl-day { max-width: 460px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .gl-btn, .gl-door-words, .gl-door-open { transition: none; } }

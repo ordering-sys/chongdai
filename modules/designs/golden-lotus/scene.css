@@ -1,0 +1,122 @@
+/*
+ * Golden Lotus's scenes: the arch, the fan and the closing. `--full` is how wide a scene may be
+ * (the column, or the whole window on the guest page of a tablet or a computer), `--ph` the
+ * height it is shown in, `--bar` what the bottom menu covers, and `--tall` what a phone's
+ * screen gains when the browser's own bar folds away.
+ *
+ * With its film (`data-film`, set by the component) a scene is held while its reel goes by.
+ * Without it everything stands in its settled place, so the page is whole before React, without
+ * a canvas, and for a guest who asked for less motion.
+ */
+.gl-page { --full: 100cqw; --bar: 0px; --tall: 0px; }
+.gl-geo { --pw: 100cqw; --ph: max(100cqh / var(--gl-zoom, 1), 440px); --screen: calc(var(--ph) + var(--tall)); }
+.gl-geo-doors { --pw: 100vw; --full: 100vw; }
+.gl-geo-card { --pw: 100cqw; --full: 100cqw; --ph: 100cqh; --screen: 100cqh; --bar: 4cqh; --tall: 0px; }
+body:has([data-guest-controls="golden-lotus"]) .gl-page { --bar: calc(62px + max(12px, env(safe-area-inset-bottom))); --tall: calc(100lvh - 100svh); }
+@media (min-width: 481px) { body:has([data-guest-controls="golden-lotus"]) .gl-page { --full: 100vw; } }
+
+/* --- The arch. The letter comes up over it: `.gl-letter` starts 1.32 screens down (heroFilm.ts). --- */
+.gl-hero { position: relative; z-index: 1; width: var(--full); height: calc(var(--screen) * 2.32); margin: 0 0 calc(var(--screen) * -1) calc(50% - var(--full) / 2); }
+.gl-hero:not([data-film]) { height: auto; margin-bottom: 0; }
+.gl-front { position: sticky; top: 0; height: var(--screen); overflow: clip; text-align: center; }
+.gl-hero:not([data-film]) > .gl-front { position: relative; }
+.gl-morning { position: absolute; inset: 0; background: radial-gradient(70% 52% at 50% 46%, #fffef6, rgb(255 254 246 / 0%)), radial-gradient(90% 70% at 10% 0%, #fffef8, rgb(255 254 248 / 0%)), linear-gradient(165deg, #fdf9ef, #fbf6ee 40%, #f3ead5); &::after { content: ""; position: absolute; top: -12%; right: -14%; width: min(var(--pw) * 0.74, var(--ph) * 0.4, 520px); aspect-ratio: 1; opacity: 0.1; background: url("/templates/golden-lotus/shade.webp") 50% / contain no-repeat; } }
+.gl-hero:not([data-film]) .gl-morning { mask: linear-gradient(#000 70%, rgb(0 0 0 / 0%)); }
+.gl-far-leaf { position: absolute; bottom: calc(var(--leaf) * -0.36); left: calc(var(--leaf) * -0.44); width: var(--leaf); max-width: none; height: auto; --leaf: clamp(230px, var(--ph) * 0.42, 460px); }
+.gl-first-in { --name-km: clamp(19px, var(--ph) * 0.031, 34px); --name-en: clamp(28px, var(--ph) * 0.047, 54px); --name-room: var(--pw) - 40px; position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 60px 14px calc(var(--bar) + var(--tall) + clamp(6px, var(--ph) * 0.014, 18px)); }
+.gl-geo-card .gl-first-in { padding-top: 6cqh; }
+.gl-first-words { position: relative; z-index: 2; width: min(100%, 720px); overflow-wrap: anywhere; text-wrap: balance; }
+/* A little morning light behind the words, so a long address stays clear of the leaf. */
+.gl-first-foot::before { content: ""; position: absolute; inset: 4% 4% -8%; z-index: -1; background: radial-gradient(closest-side, rgb(253 249 239 / 88%) 40%, rgb(253 249 239 / 0%)); }
+.gl-first-head { font-size: clamp(15px, var(--ph) * 0.02, 20px); color: #6f5418; }
+.gl-first-day { font-size: clamp(14.5px, var(--ph) * 0.0185, 18px); }
+.gl-first-place { font-size: clamp(14px, var(--ph) * 0.0175, 17px); color: #6f5418; }
+/* The arch takes all the room the words leave, so long names make it smaller and never push anything off the screen. */
+.gl-slot { position: relative; flex: 1 1 0; width: 100%; min-height: 0; container-type: size; }
+.gl-arch { --w: min(100cqw - 18px, 100cqh / 1.42, 640px); position: absolute; top: calc(50% - var(--w) * 0.018); left: 50%; width: var(--w); height: calc(var(--w) * 1.19); translate: -50% -50%; }
+.gl-pane { position: absolute; inset: 0; background: linear-gradient(170deg, #fffef9, #f6eed9); mask: url("/templates/golden-lotus/mask.webp") 0 0 / 100% 100%; clip-path: inset(0 0 2.7%); }
+.gl-portrait { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
+.gl-pane-names { display: grid; height: 100%; place-content: center; gap: 10px; padding: 12% 11% 22%; --name-km: calc(var(--w) * 0.085); --name-en: calc(var(--w) * 0.135); --name-room: calc(var(--w) * 0.76); }
+/* The render's own box: 1.16 x 1.227 of an arch 1 wide and 1.19 high. */
+.gl-arch-gold { position: absolute; top: calc(var(--w) * -0.07); left: -8%; width: 116%; max-width: none; height: auto; filter: drop-shadow(0 10px 14px rgb(84 64 18 / 26%)); pointer-events: none; }
+.gl-rim, .gl-letter-rule { display: block; border-style: solid; border-color: transparent; border-width: 0; border-image: url("/templates/golden-lotus/rim.webp") 0 122 fill / 0 1.6em / 0 round stretch; pointer-events: none; }
+.gl-rim { position: absolute; z-index: 1; bottom: calc(var(--w) * -0.038); left: -8%; width: 116%; height: calc(var(--w) * 0.076); border-image-width: 0 calc(var(--w) * 0.122); transform-origin: 0 0; }
+.gl-behind { position: absolute; top: 6%; right: -26%; width: 62%; max-width: none; height: auto; rotate: 40deg; opacity: 0.8; }
+.gl-foot { position: absolute; z-index: 2; bottom: 0; left: 0; width: 100%; height: 0; transform-origin: 50% 0; }
+.gl-bloom { position: absolute; bottom: calc(var(--w) * -0.155); left: 27%; width: 46%; aspect-ratio: 1000 / 750; & > img { display: block; width: 100%; max-width: none; height: 100%; filter: drop-shadow(0 8px 8px rgb(74 60 18 / 30%)); } }
+/* A narrow reflection that crosses the flower's heart, once after a whole trip. */
+.gl-shine { position: absolute; inset: 0; opacity: 0; mask: radial-gradient(closest-side at 53% 48%, #000 34%, transparent 62%), url("/templates/golden-lotus/full.webp") 0 0 / 100% 100%; mask-composite: intersect; background: linear-gradient(108deg, rgb(255 255 255 / 0%) 44%, rgb(255 255 246 / 92%) 50%, rgb(255 255 255 / 0%) 56%) 130% 0 / 300% 100% no-repeat; }
+.gl-foot-petal { position: absolute; bottom: calc(var(--w) * -0.1); width: 34%; max-width: none; height: auto; filter: drop-shadow(0 5px 5px rgb(74 60 18 / 24%)); &[data-side="left"] { left: 6%; } &[data-side="right"] { right: 6%; scale: -1 1; } }
+
+/* --- "The Lotus Fan". --- */
+.gl-fan { position: relative; z-index: 1; display: flow-root; width: var(--full); margin-left: calc(50% - var(--full) / 2); }
+.gl-fan-stage { position: relative; height: var(--screen); overflow: clip; isolation: isolate; }
+.gl-fan[data-film] > .gl-fan-stage { position: sticky; top: 0; }
+.gl-fan[data-film] > .gl-run { height: calc(var(--screen) * var(--len)); }
+.gl-fan-light { position: absolute; inset: 0; background: radial-gradient(62% 54% at 50% 46%, #fffef8, rgb(255 254 248 / 0%)); }
+.gl-fan-title { position: absolute; top: 60px; right: 0; left: 0; z-index: 3; text-align: center; color: #6f5418; & > [lang="km"] { font-size: clamp(17px, var(--ph) * 0.024, 24px); } & > [lang="en"] { font-size: clamp(22px, var(--ph) * 0.032, 34px); } }
+.gl-fan-count { position: absolute; right: 0; bottom: calc(var(--bar) + var(--tall) + clamp(30px, var(--ph) * 0.052, 52px)); left: 0; z-index: 3; width: fit-content; margin: 0 auto; padding: 0 16px; border-radius: 99px; text-align: center; font-size: 17px; line-height: 1.7; font-variant-numeric: tabular-nums; background: rgb(255 253 246 / 90%); box-shadow: 0 0 0 1px rgb(138 106 31 / 34%); }
+.gl-fan-line { position: absolute; top: 0; left: calc(50% - 1px); z-index: 0; width: 2px; background: #b08d3c; }
+.gl-fan-silk { position: absolute; left: 0; z-index: 0; pointer-events: none; }
+.gl-open-photo { position: relative; display: block; width: 100%; height: 100%; cursor: zoom-in; padding: var(--mat, 10px); border-radius: 2px; background: #fffefa; box-shadow: 0 0 0 1px rgb(138 106 31 / 30%); }
+.gl-open-photo:focus-visible { outline: 3px solid #6f5418; outline-offset: 2px; }
+.gl-shot-shadow { position: absolute; inset: 0; border-radius: 3px; box-shadow: 0 0 22px 2px rgb(70 54 16 / 44%); background: rgb(70 54 16 / 34%); }
+/* The prints that wait at the sides stand in the fan's shade. Never the one that is looked at. */
+.gl-shot-dim { position: absolute; inset: 0; border-radius: 2px; background: #efe4c8; opacity: 0; pointer-events: none; }
+.gl-fan[data-film] .gl-shots { position: absolute; inset: 0; z-index: 1; }
+.gl-fan[data-film] .gl-shot { position: absolute; will-change: transform; &[data-shown="false"] { pointer-events: none; } }
+.gl-fan[data-film] .gl-shot img { object-fit: contain; }
+.gl-fan:not([data-film]) {
+  & > .gl-fan-stage { height: auto; padding: 40px 24px 56px; }
+  & .gl-fan-title { position: relative; top: auto; margin-bottom: 26px; }
+  & .gl-shots { display: flex; flex-flow: row wrap; align-items: center; justify-content: center; gap: 30px; max-width: 1200px; margin: 0 auto; }
+  & .gl-shot { position: relative; width: min(100%, 420px); min-height: 150px; & img { height: auto; } }
+  & .gl-shot-shadow { transform: translateY(6px); }
+  & :is(.gl-fan-silk, .gl-fan-line, .gl-fan-count, .gl-fan-light) { display: none; }
+}
+@media (min-width: 900px) { .gl-fan:not([data-film]) .gl-shot { width: 340px; } }
+
+/* --- "A Drop of Morning Light". --- */
+.gl-closing { --len: 1; --leaf: min(var(--ph) * 0.86, 1000px); --tip: calc(var(--ph) * 0.5); position: relative; z-index: 2; display: flow-root; width: var(--full); margin-left: calc(50% - var(--full) / 2); text-align: center; }
+/* (The leaf comes out of the light at the top, not out of a straight edge.) */
+.gl-closing-stage { position: relative; height: var(--screen); overflow: clip; mask: linear-gradient(rgb(0 0 0 / 0%), #000 15%); }
+.gl-closing[data-film] > .gl-closing-stage { position: sticky; top: 0; }
+.gl-closing[data-film] > .gl-run { height: calc(var(--screen) * var(--len)); }
+.gl-last-light { position: absolute; inset: 0; background: radial-gradient(56% 40% at 50% 62%, #fffdee, rgb(255 253 238 / 0%)); }
+/* The leaf turns on its own heart, so that the vein points straight down and its tip is at `--tip`. */
+.gl-broad { position: absolute; top: calc(var(--tip) - var(--leaf) * 0.968); left: calc(50% - var(--leaf) / 2); width: var(--leaf); aspect-ratio: 1000 / 1013; transform: rotate(-54deg); filter: drop-shadow(12px 14px 20px rgb(74 72 24 / 26%)); & > img { display: block; width: 100%; max-width: none; height: 100%; } }
+.gl-dew { --size: clamp(30px, var(--ph) * 0.044, 46px); position: absolute; top: calc(76% - var(--size) / 2); left: calc(12.5% - var(--size) / 2); width: var(--size); height: var(--size); }
+.gl-dew-body { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 50%; rotate: 54deg; background: radial-gradient(26% 18% at 32% 24%, #fff, rgb(255 255 255 / 0%)), radial-gradient(70% 52% at 60% 92%, rgb(250 255 214 / 92%), rgb(236 246 176 / 0%)), radial-gradient(circle at 36% 20%, rgb(34 52 14 / 46%), rgb(52 74 22 / 12%) 62%), url("/templates/golden-lotus/leaf.webp") 60% 34% / 460% 460%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 34%), inset 2px 3px 5px rgb(28 44 10 / 46%), inset -2px -3px 6px rgb(250 255 220 / 70%), 2px 5px 6px rgb(28 40 10 / 46%); & > img { position: absolute; bottom: 12%; left: 14%; width: 72%; max-width: none; height: auto; scale: 1 -1; } }
+.gl-near-dew .gl-dew-body { rotate: 0deg; }
+.gl-thanks { position: absolute; top: calc(var(--tip) + clamp(34px, var(--ph) * 0.052, 60px)); right: 0; left: 0; z-index: 2; padding: 0 18px; overflow-wrap: anywhere; }
+.gl-last-ways { position: absolute; right: 0; bottom: calc(var(--bar) + var(--tall)); left: 0; z-index: 3; & > a { width: fit-content; margin: 0 auto; } }
+
+/* --- A tablet or a computer: the words beside the arch, both large. --- */
+@media (min-width: 900px) and (min-height: 480px) {
+  body:has([data-guest-controls="golden-lotus"]) .gl-page {
+    & .gl-first-in { --name-km: clamp(26px, 2.5vw, 46px); --name-en: clamp(46px, 4.6vw, 88px); --name-room: 40vw; display: grid; grid-template: "head slot" 1fr "foot slot" 1fr / 1fr 1fr; justify-items: center; align-items: center; column-gap: 24px; width: min(100%, 1440px); margin: 0 auto; padding: 34px 48px calc(var(--bar) + 6px); }
+    & .gl-first-head { grid-area: head; align-self: end; font-size: clamp(18px, 1.5vw, 26px); }
+    & .gl-first-foot { grid-area: foot; align-self: start; padding-top: 14px; }
+    & .gl-first-words { width: 100%; }
+    & .gl-first-day, & .gl-first-place { font-size: clamp(17px, 1.2vw, 21px); }
+    & .gl-first-day { margin-top: 18px; }
+    & .gl-slot { grid-area: slot; height: 100%; }
+    & .gl-arch { --w: min(100cqw - 60px, 100cqh / 1.42, 760px); }
+    & .gl-far-leaf { --leaf: clamp(420px, 40vw, 820px); }
+    & .gl-fan[data-film] .gl-fan-title { top: 64px; }
+  }
+}
+
+/* A phone on its side: the words beside the picture, and nothing is held for long. */
+@media (max-height: 479px) and (min-width: 560px) {
+  body:has([data-guest-controls="golden-lotus"]) {
+    & .gl-geo { --ph: max(100cqh / var(--gl-zoom, 1), 320px); }
+    & .gl-first-in { display: grid; grid-template: "slot head" 1fr "slot foot" 1fr / 1fr 1.1fr; align-items: center; column-gap: 12px; padding: 12px 18px calc(var(--bar) + 2px); --name-room: 50vw; }
+    & .gl-first-words { width: auto; } & .gl-first-head { grid-area: head; align-self: end; padding-top: 48px; } & .gl-slot { grid-area: slot; height: 100%; padding-top: 54px; } & .gl-first-foot { grid-area: foot; align-self: start; }
+    & .gl-closing { --tip: calc(var(--ph) * 0.46); --leaf: 420px; & .gl-broad { left: calc(24% - var(--leaf) / 2); } & .gl-thanks { top: 60px; left: 44%; } & .gl-last-ways { left: 44%; } }
+  }
+}
+
+/* What the first scene moves, each on a layer of its own while it is filmed: the pictures are then never painted again. */
+.gl-hero[data-film] :is(.gl-pane, .gl-arch-gold, .gl-behind, .gl-foot, .gl-far-leaf, .gl-morning) { will-change: transform, opacity; }
+.gl-hero[data-film] .gl-foot-petal { will-change: transform; }
