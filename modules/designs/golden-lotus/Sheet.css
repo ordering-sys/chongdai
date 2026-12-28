@@ -1,0 +1,49 @@
+/* Golden Lotus's reply and gift sheets. The shared light sheet, turned to ivory paper and antique gold (the panel carries data-design="golden-lotus"). */
+[data-design="golden-lotus"] {
+  /* The app's names for its strong colour, so buttons, choices and errors follow. */
+  --color-maroon: #7a5c19;
+  --color-maroon-dark: #644a12;
+  --color-rose-soft: #f6ecd2;
+  --color-jade: #8a6a1f;
+  --color-jade-soft: #f8f0d4;
+  --color-jade-ink: #5d4613;
+  --color-gold-soft: #f6ecd2;
+  isolation: isolate;
+  color: #2b2b2b;
+  background: #fdfaf3 url("/templates/golden-lotus/paper.webp") 0 0 / 210px;
+  border-top: 2px solid #b08d3c;
+
+  & h2 { color: #6f5418; }
+  & [data-sheet-handle] { background: #cdb57a; }
+  & [data-sheet-close] { border: 1px solid rgb(176 141 60 / 60%); background: #fffdf8; color: #5d4613; }
+  & :is(input, textarea) { font-size: 16px; border-color: #bca566; background: #fffefb; }
+  & :is(input, textarea)[aria-invalid="true"] { border-color: #a32626; }
+  & [id$="-name-err"], & [role="alert"] { color: #96201f; }
+  & [role="alert"] { border: 1px solid #c98080; background: #fdeeec; }
+  & button[type="submit"], & [data-sheet-action] { border-radius: 999px; background: #8a6a1f; color: #fff; }
+  & button[type="submit"]:hover, & [data-sheet-action]:hover { background: #775a18; }
+
+  /* The reply has been taken: one open flower pressed into the paper, and nothing falling. */
+  & [role="status"] > svg { display: none; }
+  & [role="status"] > .size-\[84px\] { width: 190px; height: 142px; border-radius: 0; background: url("/templates/golden-lotus/full.webp") 50% / contain no-repeat; box-shadow: none; filter: drop-shadow(1px 1px 0 #fff) drop-shadow(0 3px 3px rgb(84 64 18 / 30%)); & > svg { display: none; } }
+
+  /* The code stands flat on pure white, with its whole white margin. */
+  & .rounded-\[14px\] { position: relative; border-radius: 4px; background: #fff; box-shadow: none; }
+}
+.gl-sheet-leaf { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; & > img { position: absolute; right: -74px; bottom: -84px; width: 190px; max-width: none; height: auto; opacity: 0.55; } }
+.gl-qr-frame { position: absolute; inset: -9px; border-radius: 8px; box-shadow: inset 0 0 0 1px #b08d3c, inset 0 0 0 4px #fdfaf3, inset 0 0 0 5px rgb(176 141 60 / 55%); pointer-events: none; & > img { position: absolute; z-index: -1; width: 84px; max-width: none; height: auto; } & > img:first-child { bottom: -10px; left: -46px; rotate: -28deg; } & > img:last-child { top: -10px; right: -46px; rotate: 152deg; } }
+
+/* The sheet comes to life as it opens: its parts rise one after the other, the leaf comes in from the corner and the petals fold out round the code. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-design="golden-lotus"] form > *, [data-design="golden-lotus"] .items-center.flex-col > * { animation: gl-sheet-rise 0.5s 0.32s cubic-bezier(0.2, 0.7, 0.3, 1) backwards; }
+  [data-design="golden-lotus"] :is(form, .items-center.flex-col) > :nth-child(1) { animation-delay: 0.12s; }
+  [data-design="golden-lotus"] :is(form, .items-center.flex-col) > :nth-child(2) { animation-delay: 0.18s; }
+  [data-design="golden-lotus"] :is(form, .items-center.flex-col) > :nth-child(3) { animation-delay: 0.24s; }
+  [data-design="golden-lotus"] .gl-sheet-leaf > img { animation: gl-sheet-leaf 0.9s 0.1s cubic-bezier(0.2, 0.7, 0.3, 1) backwards; }
+  [data-design="golden-lotus"] .gl-qr-frame > img { animation: gl-sheet-petal 0.8s 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) backwards; }
+  [data-design="golden-lotus"] [role="status"] > .size-\[84px\] { animation: gl-sheet-bloom 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) backwards; }
+}
+@keyframes gl-sheet-rise { from { opacity: 0; translate: 0 18px; } }
+@keyframes gl-sheet-leaf { from { opacity: 0; translate: 70px 60px; rotate: 24deg; } }
+@keyframes gl-sheet-petal { from { opacity: 0; scale: 0.3; rotate: 60deg; } }
+@keyframes gl-sheet-bloom { from { scale: 0.5; rotate: -14deg; } }
