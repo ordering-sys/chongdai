@@ -1,17 +1,14 @@
 import type { DoorsSpec } from "../types";
+import { RoyalFrameFront } from "./DoorsFront";
 
-/** Royal Frame: a second ruled line inside each door, echoing the page border. */
+/**
+ * "The Lacquer Doors": two leaves with brass fittings, over the page (./DoorsFront). The leaves
+ * are drawn there, with everything that is fixed to them, so the shared panels stay empty.
+ * `opening` is the time line in Doors.css: change both together.
+ */
 export const royalFrameDoors: DoorsSpec = {
-  Panel: ({ side, accent }) =>
-    side === "left" ? (
-      <>
-        <span className="absolute inset-y-4 right-2 left-4 rounded-l-card border" style={{ borderColor: accent }} />
-        <span className="absolute inset-y-6 right-3.5 left-6 rounded-l-lg border opacity-70" style={{ borderColor: accent }} />
-      </>
-    ) : (
-      <>
-        <span className="absolute inset-y-4 right-4 left-2 rounded-r-card border" style={{ borderColor: accent }} />
-        <span className="absolute inset-y-6 right-6 left-3.5 rounded-r-lg border opacity-70" style={{ borderColor: accent }} />
-      </>
-    ),
+  opening: { start: 0.75, end: 1.85, total: 2.25 },
+  panelBg: () => "transparent",
+  Panel: () => null,
+  Content: RoyalFrameFront,
 };

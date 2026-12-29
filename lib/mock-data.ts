@@ -63,7 +63,7 @@ export type Template = {
  * design in modules/designs/<id>/ (see its README); templates may share one.
  * "classic": full-height cover, then an invitation card and section cards.
  * "pavilion": blossom canopy, ivory pillars, gold crest and garden pavilion (Blush Pavilion).
- * "royal-frame": the whole page inside one double kbach border, symmetric, like a printed card.
+ * "royal-frame": two lacquer doors open on the couple in a gilded arch; one ivory letter inside a double kbach border, photographs that turn on brass pins, a burgundy orchid (Royal Maroon).
  * "palm-scroll": one narrow palm-leaf sheet between two rollers, no cards, unrolls on open.
  * "gilded-card": an ivory A5 card, double square gold rule with corner flourishes, navy ink (Gilded Card).
  * "photo-story": full-width photo chapters (couple, day, place) with the details on white between them.

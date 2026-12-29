@@ -1,0 +1,50 @@
+/* Royal Maroon's reply and gift sheets. The shared light sheet, turned to ivory paper and antique gold (the panel carries data-design="royal-frame"). */
+[data-design="royal-frame"] {
+  /* The app's names for its strong colour, so buttons, choices and errors follow. */
+  --color-maroon: #7A1F2B;
+  --color-maroon-dark: #5E1620;
+  --color-rose-soft: #f6e7dd;
+  --color-jade: #7A1F2B;
+  --color-jade-soft: #f8f0d4;
+  --color-jade-ink: #5E1620;
+  --color-gold-soft: #f6ecd2;
+  isolation: isolate;
+  color: #2b2b2b;
+  background: #fdfaf3 url("/templates/royal-frame/paper.webp") 0 0 / 210px;
+  box-shadow: inset 0 5px #7A1F2B, inset 0 7px #C9A24B;
+
+  & h2 { color: #7A1F2B; }
+  & [data-sheet-handle] { background: #cdb57a; }
+  & [data-sheet-close] { border: 1px solid rgb(201 162 75 / 60%); background: #FFFBF4; color: #5E1620; }
+  & :is(input, textarea) { font-size: 16px; border-color: #bca566; background: #fffefb; }
+  & :is(input, textarea)[aria-invalid="true"] { border-color: #a32626; }
+  & [id$="-name-err"], & [role="alert"] { color: #96201f; }
+  & [role="alert"] { border: 1px solid #c98080; background: #fdeeec; }
+  & button[type="submit"], & [data-sheet-action] { border-radius: 6px; background: #7A1F2B; color: #fff; }
+  & button[type="submit"]:hover, & [data-sheet-action]:hover { background: #651722; }
+
+  /* The reply has been taken: one open flower pressed into the paper, and nothing falling. */
+  & [role="status"] > svg { display: none; }
+  & [role="status"] > .size-\[84px\] { width: 150px; height: 145px; border-radius: 0; background: url("/templates/royal-frame/bloom.webp") 50% / contain no-repeat; box-shadow: none; filter: drop-shadow(1px 1px 0 #fff) drop-shadow(0 3px 3px rgb(70 14 22 / 30%)); & > svg { display: none; } }
+
+  /* The code stands flat on pure white, with its whole white margin. */
+  & .rounded-\[14px\] { position: relative; border-radius: 4px; background: #fff; box-shadow: none; }
+}
+.rf-sheet-flower { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; & > img { position: absolute; right: -26px; bottom: -30px; width: 118px; max-width: none; height: auto; opacity: 0.9; } }
+/* Brass round the white card, wholly outside it. */
+.rf-qr-frame { position: absolute; inset: -14px; border: 12px solid transparent; border-image: url("/templates/royal-frame/frame.webp") 37 / 12px / 0 stretch; filter: drop-shadow(0 7px 8px rgb(60 10 18 / 30%)); pointer-events: none; }
+
+/* The sheet comes to life as it opens: its parts rise one after the other and the orchid comes in from the corner. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-design="royal-frame"] form > *, [data-design="royal-frame"] .items-center.flex-col > * { animation: rf-sheet-rise 0.5s 0.32s cubic-bezier(0.2, 0.7, 0.3, 1) backwards; }
+  [data-design="royal-frame"] :is(form, .items-center.flex-col) > :nth-child(1) { animation-delay: 0.12s; }
+  [data-design="royal-frame"] :is(form, .items-center.flex-col) > :nth-child(2) { animation-delay: 0.18s; }
+  [data-design="royal-frame"] :is(form, .items-center.flex-col) > :nth-child(3) { animation-delay: 0.24s; }
+  [data-design="royal-frame"] .rf-sheet-flower > img { animation: rf-sheet-flower 0.9s 0.1s cubic-bezier(0.2, 0.7, 0.3, 1) backwards; }
+  [data-design="royal-frame"] [role="status"] > .size-\[84px\] { animation: rf-sheet-bloom 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) backwards; }
+}
+@keyframes rf-sheet-rise { from { opacity: 0; translate: 0 18px; } }
+@keyframes rf-sheet-flower { from { opacity: 0; translate: 70px 60px; rotate: 24deg; } }
+@keyframes rf-sheet-bloom { from { scale: 0.5; rotate: -14deg; } }
+/* The gift sheet has small print where the orchid would lie. */
+[data-design="royal-frame"]:has(.rf-qr-frame) .rf-sheet-flower { display: none; }

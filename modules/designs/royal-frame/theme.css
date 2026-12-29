@@ -1,0 +1,91 @@
+/* Royal Maroon's letter, buttons and every section that is read. The scenes are in scene.css. */
+/* In the components layer, so a utility on the element still wins. */
+@layer components {
+  .rf-page { isolation: isolate; color: #2b2b2b; background: var(--rf-bg); overflow: clip; }
+  @media (min-width: 481px) { body:has([data-guest-controls="royal-frame"]) .rf-page { overflow: visible; } }
+
+  .rf-part { position: relative; z-index: 2; width: min(100%, 620px); margin: 0 auto; padding: 38px 30px; }
+
+  .rf-btn { display: flex; min-height: 50px; cursor: pointer; align-items: center; justify-content: center; gap: 10px; padding: 7px 24px 6px; border-radius: 6px; font-size: 16px; font-weight: 600; line-height: 1.7; text-decoration: none; transition: background-color 0.2s ease; }
+  .rf-btn:active { translate: 0 1px; }
+  .rf-btn:focus-visible { outline: 2.5px solid var(--rf-bg); outline-offset: 3px; }
+  /* Lacquer with a brass line let into it. */
+  .rf-btn-full { color: #fffaf0; background: var(--rf-bg); box-shadow: inset 0 0 0 1px rgb(20 0 5 / 40%), inset 0 0 0 4px var(--rf-bg), inset 0 0 0 5px var(--rf-accent); }
+  .rf-btn-full:hover { background: color-mix(in srgb, var(--rf-bg), #000 16%); }
+  .rf-btn-line { border: 1px solid var(--rf-accent); color: var(--rf-bg); background: #fffdf8; }
+  .rf-btn-line:hover { background: #f8eee2; }
+  .rf-btn-dark { width: fit-content; margin: 0 auto; border: 1px solid var(--rf-accent); color: #f8e6bd; background: rgb(28 2 8 / 34%); }
+  .rf-btn-dark:hover { background: rgb(28 2 8 / 58%); }
+  .rf-btn-dark:focus-visible { outline-color: #ffeebd; }
+
+  /* A control with one icon in it, in the photo viewer. */
+  .rf-viewer .rf-knob { display: inline-flex; width: 46px; height: 46px; flex: none; cursor: pointer; align-items: center; justify-content: center; border: 1px solid rgb(201 162 75 / 80%); border-radius: 6px; color: #f6dfa4; background: #4a101a; transition: background-color 0.2s ease; }
+  .rf-viewer .rf-knob:hover { background: #651722; }
+  .rf-viewer .rf-knob[aria-disabled="true"] { cursor: default; opacity: 0.42; }
+  .rf-viewer .rf-knob:focus-visible { outline: 2.5px solid #ffeebd; outline-offset: 3px; }
+
+  .rf-missing { display: flex; width: 100%; height: 100%; min-height: 150px; align-items: center; justify-content: center; color: #7a5c19; background: #f1e6d2; }
+}
+/* The one filled part in every icon. */
+.rf-inlaid { fill: color-mix(in srgb, currentColor, transparent 74%); }
+
+/* A brass diamond, and the light on it. */
+.rf-gem { position: relative; display: block; flex: none; width: 30px; height: 30px; & > img { display: block; width: 100%; max-width: none; height: 100%; filter: drop-shadow(0 2px 2px rgb(60 10 18 / 34%)); } & > .rf-lit { position: absolute; inset: -30%; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, rgb(255 248 214 / 96%), rgb(255 226 150 / 44%) 40%, rgb(255 226 150 / 0%)); } }
+
+/* The diamond rule between two parts, with a light that crosses it. */
+.rf-divider { position: relative; z-index: 2; width: min(72%, 380px); margin: 14px auto; }
+.rf-divider > i { position: absolute; inset: 0; opacity: 0; pointer-events: none; &::before { content: ""; position: absolute; top: 50%; left: calc(50% - 38px); width: 76px; height: 11px; translate: 0 -50%; border-radius: 50%; background: radial-gradient(closest-side, #fffef2, rgb(255 218 128 / 72%) 34%, rgb(255 218 128 / 0%)); } }
+
+/* --- The letter: one sheet of ivory paper, under the arch's lower line. --- */
+.rf-letter { --margin: 11px; position: relative; z-index: 3; width: var(--letter); margin: 0 0 0 calc(50% - var(--letter) / 2); padding-top: 34px; text-align: center; }
+.rf-hero:not([data-film]) + .rf-letter { margin-top: 26px; }
+.rf-paper { position: absolute; inset: 0; background: #fdfaf3 url("/templates/royal-frame/paper.webp") 0 0 / 210px; box-shadow: 0 0 0 1px rgb(201 162 75 / 70%), 0 20px 34px rgb(20 0 5 / 46%), 0 3px 8px rgb(20 0 5 / 40%); }
+.rf-letter-edge { position: absolute; z-index: 4; top: -11px; left: -6px; width: calc(100% + 12px); height: 11px; filter: drop-shadow(0 3px 3px rgb(60 10 18 / 30%)); }
+.rf-margins > i { position: absolute; z-index: 1; top: 14px; bottom: var(--margin); width: 5px; border-left: 1px solid color-mix(in srgb, var(--rf-accent), transparent 40%); & > b { position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--rf-accent); transform-origin: 0 0; } &[data-side="left"] { left: var(--margin); } &[data-side="right"] { right: var(--margin); scale: -1 1; } }
+
+.rf-words { padding-top: 16px; & .rf-for { margin-top: 18px; } & .rf-couple { zoom: 1.08; } }
+.rf-couple > div > * { min-width: 0; overflow-wrap: anywhere; }
+@container (max-width: 480px) { .rf-couple[data-long] > div { grid-template-columns: 1fr; gap: 10px; & > :nth-child(2) { padding-top: 0; & > :last-child { display: none; } } } }
+@media (max-width: 359px) { .rf-words .rf-couple { zoom: 1; } }
+
+/* --- The day between two diamonds. --- */
+.rf-date-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 2px 0; }
+.rf-date-line { height: 1.5px; flex: 1 1 0; max-width: 90px; background: linear-gradient(90deg, transparent, var(--rf-accent)); transform-origin: 100% 50%; &[data-side="right"] { background: linear-gradient(270deg, transparent, var(--rf-accent)); transform-origin: 0 50%; } }
+
+/* --- The programme: diamonds on one margin. --- */
+.rf-day { position: relative; max-width: 400px; margin: 30px auto 0; text-align: left; }
+.rf-day-line { position: absolute; top: 18px; bottom: 18px; left: 17px; width: 2px; background: color-mix(in srgb, var(--rf-accent), transparent 55%); & > i { position: absolute; inset: 0; transform-origin: 0 0; background: var(--rf-accent); } }
+.rf-day li { position: relative; padding-left: 58px; }
+.rf-day li + li { margin-top: 28px; }
+.rf-day .rf-time-gem { position: absolute; top: 2px; left: 4px; z-index: 1; width: 28px; height: 28px; }
+.rf-day[data-one] { width: fit-content; }
+
+/* --- The venue. A margin on both sides stays free of the map, so a thumb can always scroll past it. --- */
+.rf-map { margin: 0 8px; overflow: hidden; border-radius: 3px; box-shadow: 0 0 0 1px var(--rf-accent), 0 0 0 6px #fffdf6, 0 0 0 7px color-mix(in srgb, var(--rf-accent), transparent 30%), 0 18px 28px rgb(60 10 18 / 22%); }
+
+/* --- Good to know: how to reply and how to send a gift. --- */
+.rf-know-row { display: grid; gap: 26px; margin-top: 26px; justify-items: center; }
+.rf-know { display: flex; width: 100%; max-width: 420px; flex-direction: column; align-items: center; & > .rf-btn { margin-top: auto; } }
+.rf-know-art { position: relative; display: flex; height: 112px; align-items: flex-end; margin-bottom: 14px; & > img { display: block; max-width: none; height: auto; filter: drop-shadow(0 7px 7px rgb(60 10 18 / 28%)); } & > .rf-know-gleam { position: absolute; right: 0; bottom: 0; left: 0; opacity: 0; background: linear-gradient(108deg, rgb(255 250 230 / 0%) 42%, rgb(255 250 230 / 84%) 50%, rgb(255 250 230 / 0%) 58%) 120% 0 / 300% 100% no-repeat; } }
+.rf-know-lines { margin: 8px 0 20px; font-size: 16px; text-wrap: pretty; & > p + p { margin-top: 8px; } }
+
+.rf-last { position: relative; z-index: 2; padding: 44px 24px calc(var(--bar) + 26px); text-align: center; }
+
+/* --- On a wide screen. --- */
+@media (min-width: 481px) { body:has([data-guest-controls="royal-frame"]) .rf-letter { --margin: 16px; } }
+@media (min-width: 900px) {
+  body:has([data-guest-controls="royal-frame"]) {
+    & .rf-letter { --margin: 22px; padding-top: 56px; }
+    & .rf-part { padding-block: 56px; }
+    & .rf-words > * + * { zoom: 1.24; }
+    & .rf-divider { width: 460px; }
+    & .rf-part:has(> .rf-beside) { width: min(100%, 1060px); padding-inline: 64px; }
+    & .rf-beside { display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: clamp(40px, 5vw, 80px); }
+    & .rf-map > * { height: clamp(300px, 50svh, 460px); }
+    & .rf-day { max-width: 460px; }
+    & #rf-know:has([data-two]) { width: min(100%, 960px); padding-inline: 64px; }
+    & .rf-know-row[data-two] { grid-template-columns: 1fr 0 1fr; gap: 60px; align-items: stretch; & > .rf-know-between { width: 240px; margin: 0; place-self: center; rotate: 90deg; } }
+    & .rf-closing { padding-bottom: 150px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .rf-btn { transition: none; } }

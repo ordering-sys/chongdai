@@ -1,100 +1,93 @@
-/* eslint-disable @next/next/no-img-element -- sample photos are SVGs; real ones come from Supabase Storage */
-import { eventType } from "@/lib/event-types";
-import { Lotus } from "@/components/invitation/Lotus";
-import { RoyalFrame, RoyalRule } from "@/modules/designs/royal-frame/art";
-import { formatEnglishDate, formatKhmerDate } from "@/lib/khmer";
+import { coverPhoto, galleryPhotos, hasMapPin, photoAlt } from "@/modules/guest/components/sections";
 import { MadeWith } from "@/modules/guest/components/islands";
-import { GuestReveal, GuestStagger, GuestStaggerItem } from "@/modules/guest/components/reveal";
-import { CoupleSides, EventDate, GuestGreeting, InviteText, PhotoGrid, ScheduleList, SectionTitle, VenueDetails, coverPhoto, galleryPhotos, shortName } from "@/modules/guest/components/sections";
 import type { LayoutProps } from "../types";
+import { RoyalFrame } from "./art";
+import { Cabinet } from "./Cabinet";
+import { Closing } from "./Closing";
+import { Divider } from "./Divider";
+import { Hero } from "./Hero";
+import { ArchIcon } from "./icons";
+import { Know } from "./Know";
+import { Letter } from "./Letter";
+import { Margins } from "./Margins";
+import { coupleNames, themeVars } from "./palette";
+import { PhotographsProvider } from "./Photographs";
+import { Programme } from "./Programme";
+import { Heading } from "./text";
+import { TheDay } from "./TheDay";
+import { Venue } from "./Venue";
+import "./scene.css";
+import "./theme.css";
 
 /**
- * Royal Frame: the whole invitation sits inside one double kbach border, like a
- * printed card. A symmetric crest and arched photo at the top, then a single
- * ivory "paper" panel that holds every section in turn, separated by rules
- * instead of separate cards.
+ * Royal Maroon (Premium): the whole invitation inside one double kbach border on polished
+ * lacquer. The couple stand in a gilded arch (./Hero); the arch's lower line becomes the top
+ * edge of one ivory letter, which holds every part in turn, separated by diamond rules; the
+ * photographs turn on brass pins in a lacquer recess (./Cabinet); and at the foot the gold
+ * margins join (./Closing). It is one film the guest scrolls, down and up (./film.ts).
  */
 export function RoyalFrameLayout({ invitation: inv, photos, template, url, guest }: LayoutProps) {
-  const { bg, fg, accent } = template.theme;
-  const cover = coverPhoto(inv, photos);
-  const hasGallery = galleryPhotos(inv, photos).length > 0;
+  const type = template.eventType, gallery = galleryPhotos(inv, photos);
+  const shots = gallery.map((p, i) => ({ id: p.id, src: p.url, alt: photoAlt(inv, i, gallery.length) }));
+  const names = coupleNames(inv), pin = hasMapPin(inv), cover = coverPhoto(inv, photos);
+  const hasVenue = !!(inv.venueNameKm || inv.venueNameEn || inv.venueAddressKm || inv.venueAddressEn) || pin;
 
   return (
-    <div className="relative px-5 pt-12 pb-28" style={{ background: bg, color: fg }}>
-      <RoyalFrame color={accent} />
+    <PhotographsProvider shots={shots}>
+      {/* A size container: sections measure this column (cqw), not the window, so they also fit the narrower previews. The scenes may be wider than it (scene.css). */}
+      <div className="rf-page @container relative min-h-full" style={themeVars(template.theme)}>
+        <div aria-hidden className="rf-wall rf-lacquered"><RoyalFrame color="var(--rf-accent)" /></div>
+        <Hero names={names} type={type} date={inv.eventDate} photo={cover?.url} alt={cover ? photoAlt(inv, Math.max(0, gallery.indexOf(cover)), gallery.length) : ""} />
 
-      {/* Crest: lotus, heading, arched photo, names and date, all centred. */}
-      <GuestStagger onMount delay={0.55} stagger={0.12} as="header" className="relative flex flex-col items-center text-center">
-        <GuestStaggerItem><Lotus size={34} color={accent} strokeWidth={1.3} /></GuestStaggerItem>
-        <GuestStaggerItem lang="km" className="mt-1 font-moul text-[15px] leading-[1.9]" style={{ color: accent }}>
-          {eventType(template.eventType).headingKm}
-        </GuestStaggerItem>
-        <GuestStaggerItem lang="en" className="mt-1 font-serif text-[17px] italic" style={{ color: accent }}>
-          {eventType(template.eventType).headingEn}
-        </GuestStaggerItem>
-        {cover && (
-          <GuestStaggerItem variant="popIn" className="mt-5 rounded-t-full border-[1.5px] p-1.5" style={{ borderColor: accent }}>
-            <img src={cover.url} alt="" className="h-[260px] w-[200px] rounded-t-full object-cover" />
-          </GuestStaggerItem>
-        )}
-        <GuestStaggerItem lang="km" className="mt-5 text-lg leading-[1.8] font-semibold">
-          {inv.groomKm} &amp; {inv.brideKm}
-        </GuestStaggerItem>
-        <GuestStaggerItem as="h1" lang="en" className="font-serif text-[36px] leading-[1.15] italic">
-          {shortName(inv.groomEn)} &amp; {shortName(inv.brideEn)}
-        </GuestStaggerItem>
-        <GuestStaggerItem className="mt-4">
-          <RoyalRule color={accent} />
-          <div lang="km" className="mt-3 text-sm leading-[1.8]">{formatKhmerDate(inv.eventDate)}</div>
-          <div lang="en" className="text-xs opacity-80">{formatEnglishDate(inv.eventDate)}</div>
-        </GuestStaggerItem>
-      </GuestStagger>
-
-      {/* One paper panel for every section. data-preview-section markers keep the editor preview in step. */}
-      <GuestReveal
-        delay={0.3}
-        className="relative mt-10 rounded-[16px] bg-ivory px-5 pt-9 pb-7 text-center text-charcoal shadow-lift ring-1"
-        style={{ ["--tw-ring-color" as string]: `${accent}55` }}
-      >
-        <span aria-hidden className="pointer-events-none absolute inset-2 rounded-[10px] border" style={{ borderColor: `${accent}66` }} />
-
-        <section className="relative">
+        <div className="rf-letter">
+          <span aria-hidden className="rf-paper" />
+          <Margins />
+          <span aria-hidden className="rf-letter-edge" />
           <div data-preview-section="card" />
-          {guest && <GuestGreeting guest={guest} accent={accent} />}
-          <InviteText eventType={template.eventType} />
-          <CoupleSides invitation={inv} accent={accent} />
-          <RoyalRule color={accent} className="mt-7 mb-4" />
-          <EventDate invitation={inv} url={url} />
-        </section>
+          <Letter invitation={inv} type={type} guest={guest} />
 
-        <div data-preview-section="schedule" />
-        {inv.schedule.length > 0 && (
-          <section className="relative mt-9 text-left">
-            <SectionTitle km="កម្មវិធី" en="Schedule" accent={accent} />
-            <ScheduleList schedule={inv.schedule} />
-          </section>
-        )}
+          {inv.eventDate && (
+            <>
+              <Divider />
+              <section aria-labelledby="rf-date-title" className="rf-part">
+                <h2 id="rf-date-title" className="sr-only"><span lang="km">កាលបរិច្ឆេទ</span><span lang="en">The date</span></h2>
+                <TheDay invitation={inv} url={url} />
+              </section>
+            </>
+          )}
 
-        <div data-preview-section="gallery" />
-        {hasGallery && (
-          <section className="relative mt-7 -mx-4">
-            <SectionTitle km="រូបភាពអនុស្សាវរីយ៍" en="Gallery" accent={accent} />
-            <PhotoGrid invitation={inv} photos={photos} />
-          </section>
-        )}
+          <div data-preview-section="schedule" />
+          {inv.schedule.length > 0 && (
+            <>
+              <Divider />
+              <section id="rf-schedule" aria-labelledby="rf-schedule-title" className="rf-part scroll-mt-6">
+                <Heading id="rf-schedule-title" km="កម្មវិធី" en="Schedule" />
+                <Programme schedule={inv.schedule} />
+              </section>
+            </>
+          )}
 
-        <div data-preview-section="venue" />
-        <section className="relative mt-9">
-          <SectionTitle km="ទីកន្លែង" en="Venue" accent={accent} />
-          <div className="overflow-hidden rounded-[14px] bg-white text-left shadow-card">
-            <VenueDetails invitation={inv} />
-          </div>
-        </section>
-      </GuestReveal>
+          <div data-preview-section="gallery" />
+          <Cabinet />
 
-      <div className="relative">
-        <MadeWith />
+          <div data-preview-section="venue" />
+          {hasVenue && (
+            <>
+              {shots.length === 0 && <Divider />}
+              <section id="rf-venue" aria-labelledby="rf-venue-title" className="rf-part scroll-mt-4"><Venue invitation={inv} pin={pin} /></section>
+            </>
+          )}
+          {(hasVenue || shots.length === 0) && <Divider />}
+          <Know gift={!!inv.giftQrUrl} />
+          <Divider />
+          <Closing names={names} />
+        </div>
+
+        <footer className="rf-last">
+          <a href="#invitation" className="rf-btn rf-btn-dark"><ArchIcon size={22} /><span lang="km">ទៅខាងលើ</span><span lang="en">To the top</span></a>
+          <MadeWith tone="dark" />
+        </footer>
       </div>
-    </div>
+    </PhotographsProvider>
   );
 }
