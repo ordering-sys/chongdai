@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import type { TemplateLayout } from "@/lib/mock-data";
 import type { LayoutProps } from "./types";
 import { ClassicLayout } from "./classic/Layout";
+import { ClassicIvoryLayout } from "./classic-ivory/Layout";
 import { PalmScrollLayout } from "./palm-scroll/Layout";
 import { RoyalFrameLayout } from "./royal-frame/Layout";
 import { ModernMinimalLayout } from "./modern-minimal/Layout";
@@ -60,6 +61,7 @@ const LAYOUTS = {
   "neang-neak": NeangNeakLayout,
   "khmer-kite": KhmerKiteLayout,
   "golden-lotus": GoldenLotusLayout,
+  "classic-ivory": ClassicIvoryLayout,
 } satisfies Record<TemplateLayout, ComponentType<LayoutProps>>;
 
 /** Renders the template's design, in the invitation palette rather than the app's. */

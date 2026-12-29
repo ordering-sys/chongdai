@@ -1,6 +1,7 @@
 import type { TemplateLayout } from "@/lib/mock-data";
 import type { DesignManifest } from "./types";
 import { classic } from "./classic";
+import { classicIvory } from "./classic-ivory";
 import { gildedCard } from "./gilded-card";
 import { modernMinimal } from "./modern-minimal";
 import { palmScroll } from "./palm-scroll";
@@ -59,6 +60,7 @@ export const DESIGNS = {
   "neang-neak": neangNeak,
   "khmer-kite": khmerKite,
   "golden-lotus": goldenLotus,
+  "classic-ivory": classicIvory,
 } satisfies Record<TemplateLayout, DesignManifest>;
 
 export function getDesign(id: TemplateLayout): DesignManifest {

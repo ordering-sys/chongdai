@@ -1,0 +1,15 @@
+/* Classic Ivory's language and music controls: ivory paper and maroon, in place of the shared grey pills. The shell draws and runs them. */
+[data-guest-controls="classic-ivory"] {
+  & > [role="group"], & > button { border: 1px solid #d9c6a2; background: rgb(255 251 243 / 97%); color: #7a1f2b; backdrop-filter: none; box-shadow: 0 5px 16px -8px rgb(70 40 14 / 40%); }
+  & > [role="group"] { align-items: center; padding: 5px; border-radius: 999px; }
+  /* A palm leaflet marks the languages. */
+  & > [role="group"]::before { content: ""; width: 20px; height: 13px; margin: 0 3px 0 6px; background: #7a1f2b; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 26'%3E%3Cpath fill-rule='evenodd' d='M1 21C8 5 22 0 39 3 35 19 22 27 8 23L4 26zM8 20C16 14 24 9 33 6 23 11 15 16 9 21z'/%3E%3C/svg%3E") 50% / contain no-repeat; }
+  & [role="group"] button { border-radius: 999px; color: #7a1f2b; }
+  & [role="group"] button[aria-pressed="true"] { background: #7a1f2b; color: #fff; }
+  & button:focus-visible { outline: 2px solid #7a1f2b; outline-offset: 2px; }
+}
+/* Small phones need the room: no leaf, and the sample's link leaves out its badge. */
+@media (max-width: 389px) { [data-guest-controls="classic-ivory"] > [role="group"]::before { content: none; } }
+@media (max-width: 359px) { a:has(+ [data-guest-controls="classic-ivory"]) { padding-left: 14px; & > span { display: none; } } }
+/* Beside the open letter on computers, not over it. The shell places both with classes of its own. */
+@media (min-width: 1240px) { [data-guest-controls="classic-ivory"][data-guest-controls] { right: calc(50vw - 600px); } a:has(+ [data-guest-controls="classic-ivory"]):not(#_) { left: calc(50vw - 600px); } }

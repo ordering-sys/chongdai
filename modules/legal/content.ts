@@ -442,6 +442,12 @@ const goldenLotusPhotoCredits = (use: string): PhotoCredit[] => [
   { use, title: "Nelumbo lutea 262162089", href: "https://commons.wikimedia.org/wiki/File:Nelumbo_lutea_262162089.jpg", author: "Alex Abair", licence: "CC BY 4.0", licenceHref: "https://creativecommons.org/licenses/by/4.0/" },
 ];
 
+/** The same for the Classic Ivory design's ivory freesia (modules/designs/classic-ivory/README.md). `uses`: the spray, the open flower and bud. */
+const classicIvoryPhotoCredits = (uses: [string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "Freesia alba x liechtlinii - Flickr - Kevin Thiele", href: "https://commons.wikimedia.org/wiki/File:Freesia_alba_x_liechtlinii_-_Flickr_-_Kevin_Thiele.jpg", author: "Kevin Thiele", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
+  { use: uses[1], title: "Freesia leichtlinii subsp. alba 1DS-II 3-5759", href: "https://commons.wikimedia.org/wiki/File:Freesia_leichtlinii_subsp._alba_1DS-II_3-5759.jpg", author: "SAplants", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
+
 /** The same for the Royal Maroon design's orchid (modules/designs/royal-frame/README.md). */
 const royalMaroonPhotoCredits = (use: string): PhotoCredit[] => [
   { use, title: "210409 055 SD Botanic Gdn - Dickinson Family Conservatory, World of Orchids, Cymbidium Kiwi Midnight 'Geyserland'", href: "https://commons.wikimedia.org/wiki/File:210409_055_SD_Botanic_Gdn_-_Dickinson_Family_Conservatory,_World_of_Orchids,_Cymbidium_Kiwi_Midnight_%27Geyserland%27.jpg", author: "cultivar413", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
@@ -634,6 +640,8 @@ const termsEn: LegalDoc = {
         { credits: jadeGardenPhotoCredits(["Open hellebore on the menu and wherever there is no portrait", "Spray of hellebore on the garden gate and the place", "Hellebore bud beside the day", "Single hellebore on the garden gate and the bench"]) },
         "Its butterflies and bee come from these photos, cut out, retouched and brightened, and shared in the same way.",
         { credits: jadeGardenInsectCredits(["Lime butterfly", "Emerald butterfly", "Bee by the schedule"]) },
+        "The Classic Ivory design uses these freesia photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
+        { credits: classicIvoryPhotoCredits(["Spray of ivory freesia at the head of the letter and on the cover", "Open freesia at the end of the letter, on the menu and after a reply, and the bud beside the day"]) },
       ],
     },
   ],
@@ -778,6 +786,8 @@ const termsKm: LegalDoc = {
         { credits: jadeGardenPhotoCredits(["ផ្ការីក នៅលើម៉ឺនុយ និងកន្លែងដែលគ្មានរូបថតគូ", "មែកផ្កា នៅលើទ្វារសួន និងផ្នែកទីកន្លែង", "ក្រពុំផ្កា នៅផ្នែកថ្ងៃមង្គល", "ផ្កាមួយទង នៅលើទ្វារសួន និងលើកៅអី"]) },
         "មេអំបៅ និងឃ្មុំក្នុងគំរូនេះ យកចេញពីរូបថតខាងក្រោម ដែលយើងបានកាត់ កែសម្រួល និងធ្វើឱ្យពណ៌ភ្លឺ និងចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: jadeGardenInsectCredits(["មេអំបៅពណ៌បៃតងខ្ចី", "មេអំបៅពណ៌បៃតងមរកត", "ឃ្មុំ នៅផ្នែកកម្មវិធី"]) },
+        "គំរូ «ភ្លុកបុរាណ» ប្រើរូបថតផ្កាហ្វ្រីស៊ា (Freesia) ខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
+        { credits: classicIvoryPhotoCredits(["មែកផ្កា នៅក្បាលសំបុត្រ និងលើគម្រប", "ផ្ការីក នៅចុងសំបុត្រ លើម៉ឺនុយ និងក្រោយពេលឆ្លើយតប ព្រមទាំងក្រពុំក្បែរថ្ងៃខែ"]) },
       ],
     },
   ],

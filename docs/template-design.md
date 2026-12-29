@@ -12,7 +12,7 @@ The [template picker](../modules/templates/components/TemplatePicker.tsx) filter
 | **Golden Lotus** · ផ្កាឈូកមាស | Premium | Classic and understated | [classic](../modules/designs/classic/Layout.tsx) | `#FBF6EE` · `#2B2B2B` · `#8A6A1F` |
 | **Jasmine** · ផ្កាម្លិះ | Basic | Minimal and contemporary | [modern-minimal](../modules/designs/modern-minimal/Layout.tsx) | `#FFFFFF` · `#2B2B2B` · `#4C7564` |
 | **Angkor Dusk** · អង្គរពេលព្រលប់ | Premium | Scenic and dramatic | [angkor-dusk](../modules/designs/angkor-dusk/Layout.tsx) | `#3B2A4A` · `#F6EEDD` · `#D9B866` |
-| **Classic Ivory** · ភ្លុកបុរាណ | Basic | Traditional and restrained | [palm-scroll](../modules/designs/palm-scroll/Layout.tsx) | `#F4ECDD` · `#2B2B2B` · `#7A1F2B` |
+| **Classic Ivory** · ភ្លុកបុរាណ | Basic | Traditional and restrained | [classic-ivory](../modules/designs/classic-ivory/Layout.tsx) | `#F4ECDD` · `#2B2B2B` · `#7A1F2B` |
 | **Blush Pavilion** · ពន្លាពណ៌ផ្កាឈូក | Premium | Floral and painterly | [pavilion](../modules/designs/pavilion/Layout.tsx) | `#F7D7D3` · `#2B2B2B` · `#7A5A16` |
 | **Gilded Card** · លិខិតមាស | Premium | Formal printed stationery | [gilded-card](../modules/designs/gilded-card/Layout.tsx) | `#FBF7EE` · `#1F2A44` · `#B08D3C` |
 
@@ -25,7 +25,7 @@ The [template picker](../modules/templates/components/TemplatePicker.tsx) filter
 | **Silk Rose** · កុលាបសូត្រ | Basic | Soft and romantic | [classic](../modules/designs/classic/Layout.tsx) | `#F2DCD7` · `#2B2B2B` · `#8E3B46` |
 | **Sapphire Night** · រាត្រីត្បូងនីល | Premium | Romantic evening ceremony | [sapphire-night](../modules/designs/sapphire-night/Layout.tsx) | `#0E1F3A` · `#F6EBD0` · `#C9A24B` |
 
-The 11 templates use nine [registered layouts](../modules/designs/registry.ts). Golden Lotus and Silk Rose share a layout, as do Classic Ivory and Rumduol. The [Sapphire Night layout](../modules/designs/sapphire-night/index.ts) supports both events, but its current catalogue entry appears under engagements.
+The 11 templates use ten [registered layouts](../modules/designs/registry.ts). Golden Lotus and Silk Rose share a layout. The [Sapphire Night layout](../modules/designs/sapphire-night/index.ts) supports both events, but its current catalogue entry appears under engagements.
 
 ## Choosing between similar styles
 
@@ -38,7 +38,7 @@ The 11 templates use nine [registered layouts](../modules/designs/registry.ts). 
 ### A light wedding invitation
 
 - **Jasmine** draws attention to the day of the month with a large numeral. Left-aligned names, an offset portrait shown whole, and warm window light on white paper leave plenty of space. Upright and wide photos both work, because none are cropped.
-- **Classic Ivory** reads like a letter on a single palm-leaf sheet. Rollers and leaf dividers give it structure. Choose it when the family wording and ceremony details should feel continuous.
+- **Classic Ivory** reads like one long letter between two rollers, bound with a maroon thread. A folded strip of photographs opens as the guest reads. Choose it when the family wording and ceremony details should feel continuous.
 - **Blush Pavilion** frames each section like a separate painted page. Pink blossoms and layered branches set the scene before guests reach the details. Soft daylight portraits complement the artwork.
 
 ### An evening setting
@@ -118,20 +118,20 @@ These notes describe the guest page in the repository. Timings are configured va
 
 ### 5. Classic Ivory
 
-**Wedding · Basic · [Palm Scroll](../modules/designs/palm-scroll/Layout.tsx)**
+**Wedding · Basic · [Classic Ivory](../modules/designs/classic-ivory/Layout.tsx)**
 
-- **Look** — ivory paper, charcoal writing and maroon details. A narrow sheet up to 360 px wide has rollers, fibres, binding holes and leaf rules. The optional 4:3 photograph has a light sepia tint.
-- **Opening** — plain tap cover. A CSS animation reveals the sheet from top to bottom over 1.4 s after a 0.5 s delay. The animation is attached to the mounted sheet and can finish behind the cover if the guest waits.
-- **Lenis and motion** — 0.085 / 0.9. Scrolling moves one continuous letter. The unroll plays once, independently of scroll position. Schedule rows and gallery tiles still animate as they enter view.
-- **Reading order** — heading, couple and family details, invitation, programme, optional gallery and venue on the same sheet.
-- **Check** — try a long family introduction and a landscape photo. Reduced motion skips the unroll and shows the complete sheet.
+- **Look** — "A Letter Bound in Maroon": warm fibrous paper between turned walnut rollers with maroon ends, a twisted maroon thread and real ivory freesia (*Freesia leichtlinii* subsp. *alba*). Photographs keep their own colours and shape. The letter is as wide as the phone, and up to 780 px on tablets and computers (`--wide`).
+- **Opening** — Basic's still cover. After the tap, and never before, the paper clears the roller, the first stitch and the heading appear and the portrait settles in its corner mount, in 0.95 s. Scrolling ends it at once.
+- **Lenis and motion** — 0.085 / 0.9. The thread is drawn down the margin and taken back, a light rests on the nearest programme stitch, and the photographs unfold and fold along the same ivory hinges both ways. After a whole trip one glint crosses the first stitch.
+- **Reading order** — heading, optional portrait, names, invitation, day, programme, gallery, venue, Good to Know (reply and gift) and the last stitch. A tab bar leads to each part.
+- **Check** — none, one, two and three photos, long names in each language, a phone held sideways and a wide screen. With motion reduced everything stands in its place.
 
 ### 6. Rumduol
 
 **Engagement · Basic · [Palm Scroll](../modules/designs/palm-scroll/Layout.tsx)**
 
 - **Look** — warmer parchment and brown accents give the engagement invitation the feel of a handwritten letter. [Paper grain and rollers](../modules/designs/palm-scroll/art.tsx) frame the text. A lightly sepia-toned 4:3 image is optional.
-- **Opening** — plain tap cover with the same mount-timed 0.5 s delay and 1.4 s paper reveal as Classic Ivory. Waiting before tapping can hide the effect.
+- **Opening** — plain tap cover with the same mount-timed 0.5 s delay and 1.4 s paper reveal, attached to the mounted sheet. Waiting before tapping can hide the effect.
 - **Lenis and motion** — 0.085 / 0.9. The page follows a single vertical sheet. Programme rows rise 0.1 s apart after a 0.2 s delay. Gallery tiles pop 0.08 s apart.
 - **Reading order** — engagement heading and names, family wording, date, programme, photos and venue. Leaf rules mark changes of subject.
 - **Check** — preview without a photo to judge the type and spacing. Check the brown accent against the textured paper and verify the full sheet is visible with reduced motion.

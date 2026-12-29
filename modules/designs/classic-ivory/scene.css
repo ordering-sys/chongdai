@@ -1,0 +1,202 @@
+/*
+ * Classic Ivory: one letter on ivory paper between two wooden rollers. Everything stands in its
+ * settled place here; the films only move it (film.ts). `--wide` is how wide the letter gets on
+ * tablets and computers: set it to 480px to keep the guest column's width everywhere.
+ */
+.ci-page, .ci-cover, .ci-cover-card, .ci-thumb, .ci-bar, [data-design="classic-ivory"] {
+  --ci-paper: color-mix(in srgb, var(--ci-bg, #F4ECDD) 30%, #fffdf8); --ci-soft: #65574a; --ci-line: color-mix(in srgb, var(--ci-accent, #7A1F2B) 24%, #e6d9c0);
+  --ci-deep: color-mix(in srgb, var(--ci-accent, #7A1F2B) 82%, black);
+}
+.ci-page { --wide: 780px; position: relative; min-height: 100%; padding: 66px 0 104px; background: var(--ci-bg); color: var(--ci-fg); }
+/* The shared blocks inside use the app's names for its colours. */
+.ci-page { --color-maroon: var(--ci-accent); --color-maroon-dark: var(--ci-deep); --color-muted: var(--ci-soft); --color-ink-soft: #3d342d; --color-ivory: transparent; }
+.ci-page :focus-visible, .ci-viewer :focus-visible { outline: 2px solid var(--ci-accent, #7A1F2B); outline-offset: 3px; }
+.ci-letter { position: relative; width: calc(100% - 22px); margin-inline: auto; container-type: inline-size; }
+/* On a real page wider than a phone the letter opens past the 480 px guest column, evenly on both sides. */
+@media (min-width: 600px) { .guest-page .ci-letter { --w: min(var(--wide), 100vw - 88px); width: var(--w); margin-inline: calc(50% - var(--w) / 2); } }
+
+.ci-sheet, .ci-cover-paper, .ci-thumb-paper, .ci-panel, .ci-hinge { background: var(--ci-paper) url("/templates/classic-ivory/paper.webp") 50% 0 / 420px; background-blend-mode: multiply; }
+.ci-sheet { --side: 38px; position: relative; overflow: clip; margin: 0 9px; box-shadow: 0 0 0 0.5px rgb(120 90 50 / 26%), 0 10px 26px -14px rgb(84 56 24 / 42%), inset 14px 0 18px -16px rgb(120 86 44 / 34%), inset -14px 0 18px -16px rgb(120 86 44 / 34%); text-align: center; }
+/* The rollers' shade on the paper that goes round them. */
+.ci-sheet::before, .ci-sheet::after { content: ""; position: absolute; inset-inline: 0; top: 0; z-index: 3; height: 26px; background: linear-gradient(rgb(70 42 16 / 36%), rgb(110 76 36 / 12%) 42%, transparent); pointer-events: none; }
+.ci-sheet::after { top: auto; bottom: 0; transform: scaleY(-1); opacity: 0.7; }
+
+.ci-roller { --high: 38px; position: relative; z-index: 4; display: flex; height: var(--high); margin-block: calc(var(--high) * -0.18); filter: drop-shadow(0 5px 5px rgb(66 38 12 / 34%)); }
+/* The ends lie over the shaft and fade into it, so no joint shows. */
+.ci-roller > i { --fade: to right; position: relative; z-index: 1; flex: none; width: calc(var(--high) * 1.51); background: url("/templates/classic-ivory/roller-left.webp") 0 50% / 100% 100% no-repeat; mask: linear-gradient(var(--fade), #000 74%, transparent 99%); }
+.ci-roller > i:nth-child(2) { z-index: 0; flex: 1; width: auto; margin-inline: calc(var(--high) * -0.42); mask: none; background: url("/templates/classic-ivory/roller-shaft.webp") 0 50% / auto 100% repeat-x; }
+.ci-roller > i:nth-child(3) { --fade: to left; background-image: url("/templates/classic-ivory/roller-right.webp"); }
+
+/* --- Thread and holes --- */
+.ci-hole { position: absolute; width: 15px; height: 15px; background: url("/templates/classic-ivory/hole.webp") 50% / contain no-repeat; }
+.ci-part { position: relative; padding: 0 var(--side) 40px; }
+.ci-thread { position: absolute; top: 16px; bottom: 16px; left: var(--margin, 7px); width: 17px; pointer-events: none; }
+.ci-thread::before, .ci-thread::after { content: ""; position: absolute; left: 1px; width: 15px; height: 15px; background: url("/templates/classic-ivory/hole.webp") 50% / contain no-repeat; }
+.ci-thread::before { top: -8px; }
+.ci-thread::after { bottom: -8px; }
+.ci-thread > * { position: absolute; inset: 0; z-index: 1; background: url("/templates/classic-ivory/thread.webp") 50% 0 / 17px 51px repeat-y; text-decoration: none; }
+.ci-thread > s { opacity: 0.3; }
+.ci-thread > u { overflow: hidden; background: none; mask: url("/templates/classic-ivory/thread.webp") 50% 0 / 17px 51px repeat-y; & > i { position: absolute; inset: 0; background: linear-gradient(to top, transparent 0, rgb(255 214 170 / 58%) 16px, transparent 48px); } }
+
+/* --- The head of the letter --- */
+.ci-hero { position: relative; padding: 24px 20px 30px; }
+.ci-lip { position: absolute; inset: 0 0 auto; z-index: 2; height: 150px; background: linear-gradient(rgb(96 62 26 / 30%), rgb(255 252 244 / 30%) 55%, rgb(110 76 36 / 22%) 96%, rgb(255 253 246 / 90%)), var(--ci-paper); transform: translateY(-100%); box-shadow: 0 6px 10px -4px rgb(80 52 20 / 40%); }
+.ci-binding { --bind: 104px; position: relative; display: block; width: var(--bind); height: calc(var(--bind) * 1.24); margin: 0 auto; }
+.ci-binding .ci-hole { bottom: calc(var(--bind) * 0.085); }
+.ci-binding .ci-hole:nth-child(1) { left: calc(var(--bind) * -0.13 - 5px); }
+.ci-binding .ci-hole:nth-child(2) { right: calc(var(--bind) * -0.13 - 5px); }
+.ci-spray { position: absolute; top: 0; left: 6%; width: 94%; height: auto; transform-origin: 34% 96%; filter: drop-shadow(2px 5px 4px rgb(92 64 30 / 34%)); }
+.ci-stitch { position: absolute; bottom: calc(var(--bind) * -0.02); left: 50%; width: calc(var(--bind) * 1.52); max-width: none; height: auto; margin-left: calc(var(--bind) * -0.76); }
+.ci-glint { position: absolute; bottom: calc(var(--bind) * 0.09); left: calc(var(--bind) * -0.13); width: calc(var(--bind) * 1.26); height: 12px; overflow: hidden; & > i { position: absolute; inset-block: 0; left: 0; width: 30%; opacity: 0; background: radial-gradient(closest-side, #fff8e6, rgb(255 224 170 / 70%) 45%, transparent); } }
+.ci-heading { margin-top: 10px; color: var(--ci-accent); & > span { display: block; } & > [lang="km"] { font-size: 17px; line-height: 1.95; } & > [lang="en"] { font-size: 22px; line-height: 1.4; } }
+.ci-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.ci-portrait { margin-top: 14px; }
+.ci-print { position: relative; display: block; width: min(100%, var(--view, 62svh) * var(--r)); aspect-ratio: var(--r); margin-inline: auto; overflow: hidden; background: #e9dfcc; & > img { display: block; width: 100%; height: 100%; object-fit: cover; } }
+.ci-missing { display: flex; width: 100%; height: 100%; min-height: 120px; align-items: center; justify-content: center; color: #a08a6c; background: #efe5d1; }
+.ci-portrait .ci-print { --view: 45svh; }
+.ci-mount { --edge: 78px; position: relative; display: block; width: fit-content; max-width: 100%; margin-inline: auto; padding: 10px; background: linear-gradient(135deg, #fffdf8, #f3e6cd); box-shadow: 0 0 0 0.5px rgb(120 90 50 / 34%), 0 2px 3px rgb(84 56 24 / 18%), 0 14px 22px -14px rgb(84 56 24 / 55%); & > .ci-print { width: min(100cqw - var(--edge), var(--view, 62svh) * var(--r)); } & > i { position: absolute; width: 54px; height: 54px; background: url("/templates/classic-ivory/corner-tl.webp") 0 0 / contain no-repeat; } & > [data-at="tl"] { top: -3px; left: -3px; } & > [data-at="br"] { right: -3px; bottom: -3px; background-image: url("/templates/classic-ivory/corner-br.webp"); } }
+
+.ci-names { --name-km: 34px; --name-en: 50px; display: block; margin-top: 20px; color: var(--ci-fg); overflow-wrap: anywhere; & > span { display: block; } & > span > span { display: block; } & > [lang="km"] { line-height: 1.85; } & > [lang="en"] { line-height: 1.16; } & i { display: block; color: var(--ci-accent); font-family: var(--font-serif); font-size: 0.72em; line-height: 1.15; } }
+.ci-hero-day { margin-top: 12px; color: var(--ci-accent); font-size: 17px; font-weight: 600; line-height: 1.8; }
+
+/* --- Words --- */
+.ci-rule { display: block; width: 150px; height: 17px; margin: 0 auto 26px; color: var(--ci-accent); }
+.ci-label { margin-bottom: 20px; color: var(--ci-accent); scroll-margin-top: 84px; overflow-wrap: anywhere; & [lang] { display: block; } & [lang="km"] { font-size: 21px; line-height: 1.95; } & [lang="en"] { font-size: 29px; line-height: 1.35; } }
+.ci-invite [lang="km"].text-sm { margin-top: 0; font-size: 16.5px; line-height: 2.05; text-wrap: pretty; }
+.ci-invite [lang="en"].text-sm { font-size: 18px; line-height: 1.7; }
+.ci-invite .text-xs { font-size: 14px; line-height: 1.85; }
+.ci-invite .text-\[11px\] { font-size: 13.5px; line-height: 1.8; }
+.ci-invite :is(.font-moul, .font-serif) { min-width: 0; overflow-wrap: anywhere; }
+.ci-invite .bg-ivory { padding-inline: 0; }
+.ci-invite .rounded-card { margin-bottom: 18px; }
+.ci-btn { display: flex; width: fit-content; min-height: 50px; align-items: center; justify-content: center; gap: 9px; margin: 20px auto 0; padding: 6px 24px; border: 1.5px solid var(--ci-accent); border-radius: 12px; background: #fffdf8; color: var(--ci-accent); font-size: 15.5px; font-weight: 600; line-height: 1.7; text-align: center; text-decoration: none; cursor: pointer; transition: background-color 0.18s; }
+.ci-btn:hover { background: #fbf0e4; }
+.ci-btn-full { background: var(--ci-accent); color: var(--ci-cta, #fff); }
+.ci-btn-full:hover { background: var(--ci-deep); }
+
+/* --- The day --- */
+.ci-day { display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--ci-accent); & > [lang="km"] { font-size: 76px; font-weight: 500; line-height: 1.45; } & > [lang="en"] { font-size: 88px; line-height: 1.25; font-variant-numeric: lining-nums; } }
+.ci-stroke { width: 58px; height: 24px; flex: none; }
+.ci-date { & > span { display: block; } & > [lang="km"] { font-size: 19px; font-weight: 600; line-height: 1.85; } & > [lang="km"] + [lang="km"], & > span:not(.font-serif)[lang="en"] { color: var(--ci-soft); font-size: 16.5px; font-weight: 500; line-height: 1.8; } & > .font-serif { font-size: 22px; line-height: 1.5; } }
+/* The bud's stem goes out over the edge of the paper. */
+.ci-bud { position: absolute; top: 84px; right: -14px; width: 74px; height: auto; transform: scaleX(-1) rotate(24deg); filter: drop-shadow(-2px 4px 3px rgb(92 64 30 / 34%)); pointer-events: none; }
+
+/* --- The programme --- */
+.ci-programme { position: relative; width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; & li { position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding-bottom: 24px; } & li:last-child { padding-bottom: 4px; } & time { display: block; color: var(--ci-accent); font-weight: 700; & [lang="km"] { font-size: 16px; line-height: 1.75; } & [lang="en"] { font-size: 20px; line-height: 1.4; font-variant-numeric: lining-nums; } } & p { font-size: 17px; overflow-wrap: anywhere; & [lang="km"] { line-height: 1.85; } & [lang="en"] { line-height: 1.55; } } }
+.ci-knot { position: relative; height: 28px; & .ci-hole { top: 8px; width: 13px; height: 13px; } & .ci-hole:nth-child(1) { left: 0; } & .ci-hole:nth-child(2) { right: 0; } & > b { position: absolute; top: 9px; left: 3px; width: 40px; height: 11px; background: url("/templates/classic-ivory/stitch.webp") 50% / 106% auto no-repeat; } }
+.ci-light { position: absolute; top: -9px; left: -12px; width: 70px; height: 46px; background: radial-gradient(closest-side, rgb(246 186 96 / 78%), rgb(248 206 140 / 40%) 55%, transparent); pointer-events: none; }
+
+/* --- "The Concertina" --- */
+.ci-gallery { --side: 38px; padding-bottom: 46px; }
+.ci-strip { position: relative; margin-inline: -4px; }
+.ci-panel { position: relative; z-index: 2; padding: 13px; transform-origin: 50% 0; box-shadow: 0 0 0 0.5px rgb(120 90 50 / 36%), 0 3px 5px -1px rgb(84 56 24 / 22%), 0 16px 24px -16px rgb(84 56 24 / 55%); }
+.ci-panel .ci-print { --view: 68svh; }
+.ci-rest { position: relative; z-index: 1; }
+.ci-hinge { position: relative; display: block; height: 34px; transform-origin: 50% 0; box-shadow: 0 0 0 0.5px rgb(120 90 50 / 36%); & > i { position: absolute; inset: 0 0 50%; background: linear-gradient(rgb(96 62 26 / 36%), rgb(96 62 26 / 8%)); opacity: 0.22; } & > i + i { inset: 50% 0 0; background: linear-gradient(rgb(96 62 26 / 44%), rgb(96 62 26 / 6%)); opacity: 0.28; } }
+.ci-shade { position: absolute; inset: 0; background: linear-gradient(rgb(60 34 10 / 46%), rgb(60 34 10 / 10%) 55%, transparent); opacity: 0; pointer-events: none; }
+.ci-strip[data-one] .ci-mount { --edge: 108px; }
+.ci-strip[data-one] .ci-panel { padding: 0; background: none; box-shadow: none; }
+
+/* --- The venue --- */
+.ci-pin { margin: -6px auto 8px; color: var(--ci-accent); }
+.ci-place { overflow-wrap: anywhere; & > [lang="km"] { font-size: 20px; font-weight: 600; line-height: 1.85; } & > [lang="en"] { font-size: 26px; line-height: 1.35; } }
+.ci-address { margin-top: 6px; color: #3d342d; font-size: 16px; overflow-wrap: anywhere; text-wrap: balance; & > [lang="km"] { line-height: 1.95; } & > [lang="en"] { line-height: 1.65; } }
+/* Paper on both sides of the map, so a thumb can always scroll past it. */
+.ci-map { position: relative; z-index: 0; overflow: hidden; margin: 22px 4px 0; border: 5px solid #fffdf8; box-shadow: 0 0 0 0.5px rgb(120 90 50 / 40%), 0 12px 20px -14px rgb(84 56 24 / 55%); }
+
+/* --- Good to Know --- */
+.ci-ink { width: 112px; height: 78px; margin: 0 auto 10px; color: var(--ci-accent); }
+.ci-entry { max-width: 420px; margin-inline: auto; scroll-margin-top: 84px; & h3 { color: var(--ci-accent); font-weight: 600; & [lang="km"] { font-size: 19px; line-height: 1.8; } & [lang="en"] { font-size: 25px; font-weight: 400; line-height: 1.4; } } & p { margin-top: 8px; font-size: 16px; text-wrap: balance; & [lang="km"] { line-height: 1.95; } & [lang="en"] { line-height: 1.65; } } }
+.ci-entry + .ci-entry { margin-top: 40px; }
+
+/* --- "The Last Stitch" --- */
+.ci-closing { --end-km: 24px; --end-en: 36px; position: relative; padding: 0 var(--side) 34px; & h2 { color: var(--ci-accent); & > span { display: block; } & > [lang="km"] { font-size: 27px; line-height: 1.95; } & > [lang="en"] { font-size: 42px; line-height: 1.25; } } & .ci-names { margin-top: 6px; } }
+.ci-last { position: relative; width: 236px; aspect-ratio: 900 / 621; margin: 2px auto 0; translate: -20px 0; }
+.ci-loop, .ci-loop-whole { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ci-last > .ci-hole { top: 71%; width: 17px; height: 17px; margin: -8px; }
+.ci-last > .ci-hole:nth-child(1) { left: 11.6%; }
+.ci-last > .ci-hole:nth-child(2) { left: 88.3%; }
+.ci-last-bloom { position: absolute; top: 6%; left: 74%; width: 90px; max-width: none; height: auto; filter: drop-shadow(2px 6px 5px rgb(92 64 30 / 38%)); }
+
+/* --- A wider sheet: the words keep a letter's measure, the photographs may use the margins --- */
+@container (min-width: 560px) {
+  .ci-roller { --high: 50px; }
+  .ci-sheet { --side: 84px; --margin: 34px; margin-inline: 13px; }
+  .ci-hero { padding: 44px 70px 44px; }
+  .ci-binding { --bind: 136px; }
+  .ci-heading { & > [lang="km"] { font-size: 24px; } & > [lang="en"] { font-size: 32px; } }
+  .ci-portrait { margin-top: 24px; }
+  .ci-portrait .ci-print { --view: 58svh; }
+  .ci-mount { --edge: 210px; padding: 15px; & > i { width: 78px; height: 78px; } }
+  .ci-names { --name-km: 46px; --name-en: 70px; margin-top: 32px; }
+  .ci-part { padding-bottom: 60px; & [data-rise] { max-width: 540px; margin-inline: auto; } }
+  .ci-rule { width: 210px; height: 24px; margin-bottom: 38px; }
+  .ci-label { margin-bottom: 26px; & [lang="km"] { font-size: 25px; } & [lang="en"] { font-size: 36px; } }
+  .ci-invite [lang="km"].text-sm { font-size: 18px; }
+  .ci-invite [lang="en"].text-sm { font-size: 20px; }
+  .ci-day { gap: 30px; & > [lang="km"] { font-size: 104px; } & > [lang="en"] { font-size: 120px; } }
+  .ci-stroke { width: 92px; height: 38px; }
+  .ci-bud { top: 120px; width: 116px; right: -18px; }
+  .ci-programme { & li { grid-template-columns: 46px minmax(0, 1fr); gap: 20px; padding-bottom: 30px; } & li > div { display: grid; grid-template-columns: 150px fit-content(340px); align-items: baseline; } }
+  .ci-gallery { --side: 72px; }
+  .ci-strip { margin: 0; }
+  .ci-panel { padding: 22px; & .ci-print { --view: 74svh; } }
+  .ci-hinge { height: 46px; }
+  .ci-strip[data-one] .ci-mount { --edge: 210px; }
+  .ci-ink { width: 140px; height: 98px; }
+  .ci-last { width: 320px; }
+  .ci-last-bloom { width: 126px; }
+  .ci-closing { --end-km: 32px; --end-en: 48px; }
+}
+@container (min-width: 700px) {
+  .ci-know[data-two] { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; & .ci-entry + .ci-entry { margin-top: 0; } }
+}
+/* The narrowest phones keep the width of the words first. */
+@container (max-width: 330px) {
+  .ci-sheet { --side: 30px; --margin: 3px; }
+  .ci-hero { padding-inline: 12px; }
+  .ci-mount { --edge: 60px; padding: 8px; }
+  .ci-names { --name-km: 29px; --name-en: 43px; }
+  .ci-heading > [lang="km"] { font-size: 15.5px; }
+}
+@media (max-height: 480px) { .ci-hero { padding-top: 14px; & .ci-binding { --bind: 84px; } } .ci-portrait .ci-print, .ci-panel .ci-print, .ci-print { --view: calc(100svh - 110px); } .ci-label, .ci-entry { scroll-margin-top: 62px; } }
+
+/* --- The still cover, its card in previews, and the thumbnail --- */
+.ci-cover-ground { position: fixed; inset: 0; background: inherit; background-color: var(--ci-bg, #F4ECDD); }
+.ci-cover { position: fixed; inset: 0; display: flex; overflow: hidden auto; padding: max(18px, env(safe-area-inset-top)) 12px max(18px, env(safe-area-inset-bottom)); background: var(--ci-bg); color: var(--ci-fg); }
+.ci-cover-card { position: relative; display: flex; height: 100%; overflow: hidden; padding: 10px 8px; background: var(--ci-bg); color: var(--ci-fg); }
+.ci-cover-letter { display: flex; width: min(100%, 460px); min-height: min(100%, 780px); flex: none; flex-direction: column; margin: auto; text-align: center; container-type: inline-size; }
+.ci-cover-paper { position: relative; display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; margin: 0 9px; padding: 34px 20px 30px; box-shadow: 0 0 0 0.5px rgb(120 90 50 / 26%), 0 10px 26px -14px rgb(84 56 24 / 42%), inset 0 20px 18px -16px rgb(80 50 20 / 40%), inset 0 -16px 16px -16px rgb(80 50 20 / 34%); & .ci-binding { --bind: min(46cqw, 24svh); flex: none; } & .ci-heading { margin-top: 24px; } & .ci-names { margin-top: 14px; } & .ci-rule { margin: 22px auto 0; } }
+.ci-cover-tap { margin-top: 26px; padding-inline: 26px; }
+.ci-cover-card { & .ci-roller { --high: 28px; } & .ci-binding { --bind: 38cqw; } & .ci-names { --name-km: 9cqw; --name-en: 13cqw; } & .ci-heading > [lang="km"] { font-size: max(11px, 4.6cqw); } & .ci-heading > [lang="en"] { font-size: 6cqw; } }
+@media (max-height: 480px) { .ci-cover-letter { width: min(100%, 620px); } .ci-cover-paper { display: grid; grid-template-columns: auto 1fr; grid-auto-rows: auto; align-content: center; column-gap: 34px; padding: 18px 30px 14px; & .ci-binding { --bind: 38svh; grid-row: 1 / 6; align-self: center; margin-left: 24px; } & .ci-heading, & .ci-names { margin-top: 0; } & .ci-rule { display: none; } & .ci-cover-tap { margin-top: 10px; } & .ci-names { --name-km: 22px; --name-en: 32px; } } }
+.ci-thumb { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 4cqh 0 0; border-radius: 8px; background: var(--ci-bg); color: var(--ci-fg); container-type: size; text-align: center; & .ci-roller { --high: clamp(9px, 12cqw, 34px); margin-top: 5cqh; margin-inline: 3cqw; } }
+.ci-thumb-paper { display: flex; flex: 1; flex-direction: column; align-items: center; margin: 0 7cqw; box-shadow: 0 0 0 0.5px rgb(120 90 50 / 30%), inset 0 8px 8px -7px rgb(80 50 20 / 46%); }
+/* The flower stands out above and below its stitch, so the margins leave it that room. */
+.ci-thumb-bind { --b: min(62cqw, 40cqh); position: relative; display: block; width: var(--b); margin-block: calc(var(--b) * 0.13 + 3cqh) calc(var(--b) * 0.13); & > img { display: block; } & > img:first-child { width: 100%; } & > img + img { position: absolute; top: 50%; left: 50%; width: 46%; max-width: none; translate: -50% -50%; filter: drop-shadow(1px 3px 2px rgb(92 64 30 / 42%)); } }
+.ci-thumb-words { display: flex; flex: 1; flex-direction: column; justify-content: center; padding: 0 2cqw 3cqh; }
+.ci-thumb-head { color: var(--ci-accent); font-size: clamp(7.5px, min(5.6cqw, 4.2cqh), 17px); line-height: 1.85; }
+.ci-thumb-names { font-size: clamp(10px, min(9.6cqw, 6.6cqh), 29px); line-height: 1.7; & > i { display: block; color: var(--ci-accent); font-family: var(--font-serif); font-size: 0.7em; line-height: 1.1; } }
+.ci-thumb-date { margin-top: 2cqh; color: var(--ci-soft); font-size: clamp(7.5px, min(4.8cqw, 3.5cqh), 13px); line-height: 1.7; }
+.ci-thumb[data-small] { padding-top: 0; & .ci-thumb-paper { justify-content: center; } & .ci-thumb-bind { --b: min(84cqw, 100cqh); margin-block: 0; } }
+/* Wider than tall: the names share a line. */
+@container (min-aspect-ratio: 5 / 6) { .ci-thumb-bind { --b: min(62cqw, 46cqh); } .ci-thumb-names { font-size: clamp(9.5px, min(7.4cqw, 9cqh), 26px); white-space: nowrap; & > i { display: inline; margin: 0 0.3em; } } }
+
+/* --- The tab bar --- */
+.ci-bar { position: relative; display: flex; margin: 0 clamp(6px, 2.5vw, 14px) max(12px, env(safe-area-inset-bottom)); padding: 4px; border: 1px solid #d9c6a2; border-radius: 20px; background: #fffbf3; box-shadow: 0 12px 30px -12px rgb(70 40 14 / 55%); }
+.ci-tab { position: relative; isolation: isolate; display: flex; flex: 1 1 0; min-width: 0; min-height: 54px; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px 0 2px; border: 0; border-radius: 16px; background: none; color: #5b4c40; font-size: clamp(11px, 3vw, 12.5px); font-weight: 500; line-height: 1.65; white-space: nowrap; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: background-color 0.18s, color 0.18s; & > svg { color: var(--ci-accent); } }
+.ci-tab:is([aria-current], [data-here]):not(.ci-tab-reply) { color: var(--ci-deep); font-weight: 600; }
+.ci-tab-plate { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--tabs)); transform: translateX(calc(var(--at) * 100%)); transition: transform 0.38s cubic-bezier(0.22, 0.8, 0.28, 1); border-radius: 16px; background: #f3e3cb; & > img { position: absolute; top: -13px; right: 0; width: 28px; height: auto; filter: drop-shadow(1px 3px 2px rgb(70 40 14 / 45%)); } }
+.ci-tab-plate.ci-tab-bloom { background: none; pointer-events: none; }
+.ci-tab-reply { background: var(--ci-accent); color: var(--ci-cta, #fff); font-weight: 600; & > svg { color: inherit; } }
+.ci-tab-reply[data-here] { box-shadow: 0 0 0 2px #fffbf3, 0 0 0 3.5px #c39a5c; }
+@media (hover: hover) { .ci-tab:not([aria-current], [data-here], .ci-tab-reply):hover { background: #f9efdf; } .ci-tab-reply:hover { background: var(--ci-deep); } }
+.ci-tab:active { background: #ecd9bb; }
+.ci-tab-reply:active { background: var(--ci-deep); }
+.ci-tab:focus-visible { outline: 2px solid var(--ci-deep); outline-offset: 2px; }
+@media (max-height: 480px) { .ci-bar { margin-bottom: 6px; } .ci-tab { min-height: 44px; flex-direction: row; gap: 4px; padding: 0; font-size: 11px; & > svg { width: 16px; } } .ci-tab-plate > img { top: -17px; right: -4px; } }
+
+/* --- The viewer --- */
+.ci-knob { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border: 1px solid #d9c6a2; border-radius: 50%; background: #fffdf8; color: #7a1f2b; cursor: pointer; }
+.ci-knob[aria-disabled="true"] { opacity: 0.35; }
+@media (prefers-reduced-motion: reduce) { .ci-tab-plate, .ci-btn, .ci-tab { transition: none; } }

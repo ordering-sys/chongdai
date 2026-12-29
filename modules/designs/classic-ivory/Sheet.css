@@ -1,0 +1,32 @@
+/* Classic Ivory's reply and gift sheets: the shared light sheet as a leaf of the letter (the panel carries data-design="classic-ivory"). Errors stay red. */
+[data-design="classic-ivory"] {
+  --color-maroon: #7A1F2B;
+  --color-maroon-dark: #5f1721;
+  --color-rose-soft: #f8ece8;
+  --color-jade: #7A1F2B;
+  --color-jade-soft: #f7ebe4;
+  --color-jade-ink: #5f1721;
+  --color-gold: #7A1F2B;
+  --color-gold-light: #96404b;
+  --color-gold-soft: #f7ebe4;
+  --color-gold-ink: #5f1721;
+  --color-ivory: #f8f1e4;
+  isolation: isolate;
+  padding-bottom: max(38px, calc(env(safe-area-inset-bottom) + 30px)) !important; /* room for the roller, over the shared sheet's own class */
+  background: #fdf9f0;
+
+  & [data-sheet-handle] { background: #cdb48a; }
+  & [data-sheet-close] { border: 1px solid #d9c6a2; background: #fffdf8; color: #7a1f2b; }
+  & :is(input, textarea) { font-size: 16px; }
+  & :is(input, textarea)[aria-invalid="true"] { border-color: #c62828; }
+  & [id$="-name-err"], & [role="alert"] { color: #b3261e; }
+  & [role="alert"] { border: 1px solid #e3a7a2; background: #fdf0ef; }
+  /* "Send a gift" after a reply: white on maroon, beside the quiet button. */
+  & .bg-gold { color: #fff; }
+  & [data-gift-details] { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 10px; }
+
+  /* The reply has been taken: one open freesia, and nothing falling. */
+  & [role="status"] > svg { display: none; }
+  & [role="status"] > .size-\[84px\] { width: 132px; height: 125px; border-radius: 0; background: url("/templates/classic-ivory/bloom.webp") 50% / contain no-repeat; filter: drop-shadow(3px 6px 6px rgb(92 64 30 / 34%)); & > svg { display: none; } }
+}
+.ci-sheet-roller.ci-roller { position: absolute; inset: auto 14px 6px; z-index: -1; --high: 20px; margin: 0; opacity: 0.9; }
