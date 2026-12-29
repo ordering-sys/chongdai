@@ -1,105 +1,121 @@
-/* eslint-disable @next/next/no-img-element -- sample photos are SVGs; real ones come from Supabase Storage */
+/* eslint-disable @next/next/no-img-element -- static design art, sized by CSS */
+import { Fragment, type ReactNode } from "react";
+import { cn } from "@/lib/cn";
+import { VenueMap } from "@/components/ui/VenueMap";
 import { eventType } from "@/lib/event-types";
-import { formatEnglishDate, khmerDateParts } from "@/lib/khmer";
-import { MadeWith } from "@/modules/guest/components/islands";
-import { GuestReveal, GuestStagger, GuestStaggerItem } from "@/modules/guest/components/reveal";
-import { CoupleSides, EventDate, GuestGreeting, InviteText, PhotoGrid, ScheduleList, VenueDetails, coverPhoto, galleryPhotos, shortName } from "@/modules/guest/components/sections";
+import { formatEnglishDate, formatKhmerDate } from "@/lib/khmer";
+import { DirectionsLink, MadeWith } from "@/modules/guest/components/islands";
+import { CoupleSides, EventDate, GuestGreeting, InviteText, coverPhoto, galleryPhotos, hasMapPin, photoAlt, shortName } from "@/modules/guest/components/sections";
 import type { LayoutProps } from "../types";
+import { Closing } from "./Closing";
+import { Hero } from "./Hero";
+import { LeafPinIcon } from "./icons";
+import { Know } from "./Know";
+import { Month } from "./Month";
+import { Names } from "./Names";
+import { ART, dayParts, themeVars } from "./palette";
+import { PhotographsProvider } from "./Photographs";
+import { Programme } from "./Programme";
+import { Scene } from "./Scene";
+import { BigDay, Label } from "./text";
+import { Windows } from "./Windows";
+import "./scene.css";
 
-/** A section head: a hairline, then a small Khmer label with the English beside it, left-aligned. */
-function Label({ km, en, accent }: { km: string; en: string; accent: string }) {
+/** One part of the letter: its label and rule, then the words. `flower`: a jasmine at its head; `className`: a ground of its own. */
+function Part({ id, km, en, flower, className, children }: { id: string; km: string; en: string; flower?: ReactNode; className?: string; children: ReactNode }) {
   return (
-    <h2 className="mb-5 flex items-baseline gap-2 border-t border-charcoal/10 pt-5 text-sm">
-      <span lang="km" className="leading-[1.7] font-semibold" style={{ color: accent }}>{km}</span>
-      <span lang="en" className="text-xs tracking-[0.14em] text-muted uppercase">{en}</span>
-    </h2>
+    <Scene className={cn("jm-part", className)} aria-labelledby={id}>
+      {flower}
+      <Label id={id} km={km} en={en} />
+      <div data-glide className="jm-part-words">{children}</div>
+    </Scene>
   );
 }
 
 /**
- * Modern Minimal: large type, lots of white space and almost no ornament. The
- * day of the month is set as a huge Khmer numeral, the names run left-aligned,
- * the cover photo sits off-centre, and sections are divided by hairlines only.
+ * Jasmine (Basic), "A Morning in White": white paper beside a sunlit window. The day of the month
+ * is a huge numeral with the names under it and the portrait off-centre. The parts take turns: the
+ * invitation is centred on a pale green ground under a jasmine sprig, the day and the photographs
+ * lie on white, the venue stands on deep green, and a cluster of blossoms closes the page. The
+ * sunlight and the flowers follow the guest's scrolling, down and up (./film.ts).
  */
 export function ModernMinimalLayout({ invitation: inv, photos, template, url, guest }: LayoutProps) {
-  const { bg, fg, accent } = template.theme;
-  const cover = coverPhoto(inv, photos);
-  const date = khmerDateParts(inv.eventDate);
-  const hasGallery = galleryPhotos(inv, photos).length > 0;
-  const type = eventType(template.eventType);
-  const event = { km: type.headingKm, en: type.en };
+  const type = eventType(template.eventType), parts = dayParts(inv.eventDate), pin = hasMapPin(inv);
+  const cover = coverPhoto(inv, photos), gallery = galleryPhotos(inv, photos);
+  const shots = gallery.map((p, i) => ({ id: p.id, src: p.url, alt: photoAlt(inv, i, gallery.length) }));
+  const nameKm = `${inv.groomKm || inv.groomEn} & ${inv.brideKm || inv.brideEn}`;
+  const nameEn = `${shortName(inv.groomEn) || inv.groomKm} & ${shortName(inv.brideEn) || inv.brideKm}`;
+  const venueKm = inv.venueNameKm || inv.venueNameEn, venueEn = inv.venueNameEn || inv.venueNameKm;
+  const addressKm = inv.venueAddressKm || inv.venueAddressEn, addressEn = inv.venueAddressEn || inv.venueAddressKm;
+  // The first two photographs of the gallery carry the couple's names and the day in their margins.
+  const captions: ReactNode[] = [
+    <Fragment key="names"><span lang="km" className="block leading-[1.8]">{nameKm}</span><span lang="en" className="block font-serif leading-[1.5] italic">{nameEn}</span></Fragment>,
+    inv.eventDate && <Fragment key="day"><span lang="km" className="block leading-[1.8]">{formatKhmerDate(inv.eventDate)}</span><span lang="en" className="block font-serif leading-[1.5] italic">{formatEnglishDate(inv.eventDate)}</span></Fragment>,
+  ];
 
   return (
-    <div className="px-7 pt-14 pb-28" style={{ background: bg, color: fg }}>
-      <GuestStagger onMount delay={0.55} stagger={0.12} as="header">
-        <GuestStaggerItem className="flex items-baseline gap-2 text-sm">
-          <span lang="km" className="leading-[1.7] font-semibold" style={{ color: accent }}>{event.km}</span>
-          <span lang="en" className="text-xs tracking-[0.14em] text-muted uppercase">{event.en}</span>
-        </GuestStaggerItem>
+    <PhotographsProvider shots={shots}>
+      {/* A size container: the parts measure this column (cqw), not the window, so they also fit the narrower previews. */}
+      <div className="jm-page @container" style={themeVars(template.theme)}>
+        <div className="jm-sheet">
+          <Hero photo={cover?.url} alt={cover ? photoAlt(inv, 0, gallery.length) : ""}>
+            <div className="jm-heading">
+              <p>
+                <span lang="km" className="block text-[17px] leading-[1.8] font-semibold">{type.headingKm}</span>
+                <span lang="en" className="block font-serif text-[21px] leading-[1.4] italic">{type.headingEn}</span>
+              </p>
+            </div>
+            {parts && <BigDay parts={parts} />}
+            <Names invitation={inv} as="h1" />
+          </Hero>
 
-        {/* Big date: the day as a huge numeral, weekday and month stacked beside it. */}
-        {date.day && (
-          <GuestStaggerItem className="mt-6 flex items-end gap-4">
-            <span lang="km" className="text-[120px] leading-[0.95] font-semibold tracking-tight" style={{ color: accent }}>{date.day}</span>
-            <span className="flex flex-col pb-3">
-              <span lang="km" className="text-base leading-[1.7] font-semibold">{date.weekday}</span>
-              <span lang="km" className="text-base leading-[1.7]">{date.monthYear}</span>
-              <span lang="en" className="text-xs text-muted">{formatEnglishDate(inv.eventDate)}</span>
-            </span>
-          </GuestStaggerItem>
-        )}
+          <div data-preview-section="card" />
+          <Part id="jm-letter" km="សូមគោរពអញ្ជើញ" en="Invitation" className="jm-letter" flower={<img src={ART.sprig} width={1100} height={757} alt="" loading="lazy" data-move="0,-40" className="jm-letter-sprig" />}>
+            <div className="jm-invite">
+            {guest && <GuestGreeting guest={guest} accent={template.theme.accent} />}
+            <InviteText eventType={template.eventType} />
+            <CoupleSides invitation={inv} accent={template.theme.accent} nameColor={template.theme.accent} />
+            </div>
+          </Part>
 
-        <GuestStaggerItem lang="km" className="mt-8 text-xl leading-[1.8] font-semibold">{inv.groomKm} &amp; {inv.brideKm}</GuestStaggerItem>
-        <GuestStaggerItem as="h1" lang="en" className="font-serif text-[52px] leading-[1.02]">
-          {shortName(inv.groomEn)}
-          <span className="block italic" style={{ color: accent }}>&amp; {shortName(inv.brideEn)}</span>
-        </GuestStaggerItem>
-      </GuestStagger>
+          {inv.eventDate && <Part id="jm-when" km="ពេលវេលា" en="When"><div className="jm-when"><EventDate invitation={inv} url={url} /></div><Month date={inv.eventDate} /></Part>}
 
-      {cover && (
-        <GuestReveal variant="fadeUp" className="mt-10 -mr-7 ml-12">
-          <img src={cover.url} alt="" className="aspect-[3/4] w-full object-cover" />
-        </GuestReveal>
-      )}
+          <div data-preview-section="schedule" />
+          {inv.schedule.length > 0 && <Part id="jm-schedule" km="កម្មវិធី" en="Schedule"><Programme schedule={inv.schedule} /></Part>}
 
-      <GuestReveal as="section" className="mt-14">
-        <div data-preview-section="card" />
-        <Label km="សូមគោរពអញ្ជើញ" en="Invitation" accent={accent} />
-        {guest && <GuestGreeting guest={guest} accent={accent} />}
-        <InviteText eventType={template.eventType} />
-        <CoupleSides invitation={inv} accent={accent} />
-      </GuestReveal>
+          <div data-preview-section="gallery" />
+          {shots.length > 0 && (
+            <section aria-labelledby="jm-gallery" className="jm-gallery">
+              <Scene as="div" className="jm-part jm-part-head"><Label id="jm-gallery" km="រូបភាព" en="Gallery" /></Scene>
+              <Windows from={shots.length > 1 ? 1 : 0} captions={captions} />
+            </section>
+          )}
 
-      <GuestReveal as="section" className="mt-12">
-        <Label km="ពេលវេលា" en="When" accent={accent} />
-        <EventDate invitation={inv} url={url} />
-      </GuestReveal>
+          <div data-preview-section="venue" />
+          {(venueKm || addressKm || pin) && (
+            <Part id="jm-venue" km="ទីកន្លែង" en="Venue" className="jm-place" flower={<img src={ART.bloomLeft} width={440} height={946} alt="" loading="lazy" data-move="0,-50" className="jm-place-bloom" />}>
+              <div className="flex gap-3 wrap-anywhere">
+                <LeafPinIcon size={30} className="mt-1" />
+                <div className="min-w-0">
+                  {venueKm && <p><span lang="km" className="block text-[19px] leading-[1.8] font-semibold">{venueKm}</span><span lang="en" className="block font-serif text-[23px] leading-[1.35]">{venueEn}</span></p>}
+                  {addressKm && <p className="mt-1 text-[15.5px]"><span lang="km" className="block leading-[1.9]">{addressKm}</span><span lang="en" className="block leading-[1.65]">{addressEn}</span></p>}
+                </div>
+              </div>
+              {pin && (
+                <>
+                  <DirectionsLink invitation={inv} icon={<LeafPinIcon size={20} />} className="jm-btn jm-btn-full mt-5" />
+                  <div className="jm-map"><VenueMap lat={inv.lat} lng={inv.lng} zoom={15} pin={{ fill: template.theme.accent, ink: "#FFFFFF" }} label={`ផែនទី · Map: ${venueEn}`} className="h-64" /></div>
+                </>
+              )}
+            </Part>
+          )}
 
-      <div data-preview-section="schedule" />
-      {inv.schedule.length > 0 && (
-        <GuestReveal as="section" className="mt-12">
-          <Label km="កម្មវិធី" en="Schedule" accent={accent} />
-          <ScheduleList schedule={inv.schedule} />
-        </GuestReveal>
-      )}
+          <Part id="jm-know" km="ព័ត៌មានគួរជ្រាប" en="Good to Know"><Know gift={!!inv.giftQrUrl} /></Part>
 
-      <div data-preview-section="gallery" />
-      {hasGallery && (
-        <section className="mt-12">
-          <Label km="រូបភាព" en="Gallery" accent={accent} />
-          <div className="-mx-4"><PhotoGrid invitation={inv} photos={photos} /></div>
-        </section>
-      )}
-
-      <div data-preview-section="venue" />
-      <GuestReveal as="section" className="mt-12">
-        <Label km="ទីកន្លែង" en="Venue" accent={accent} />
-        <div className="-mx-1 overflow-hidden border border-charcoal/10 bg-white">
-          <VenueDetails invitation={inv} />
+          <Closing km={nameKm} en={nameEn} />
+          <MadeWith />
         </div>
-      </GuestReveal>
-
-      <MadeWith />
-    </div>
+      </div>
+    </PhotographsProvider>
   );
 }

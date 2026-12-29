@@ -67,7 +67,7 @@ export type Template = {
  * "palm-scroll": one narrow palm-leaf sheet between two rollers, no cards, unrolls on open.
  * "gilded-card": an ivory A5 card, double square gold rule with corner flourishes, navy ink (Gilded Card).
  * "photo-story": full-width photo chapters (couple, day, place) with the details on white between them.
- * "modern-minimal": large type, white space, a huge Khmer day numeral, hairline dividers, almost no ornament.
+ * "modern-minimal": large type, white space, a huge day numeral, white paper in warm window light with real jasmine, photographs in their own shapes (Jasmine).
  * "sapphire-night": a moonlit night sky with drifting sapphire light and star dust, gold flourishes, ivory panels in crested gold frames (Sapphire Night).
  * "ocean-vows": a tropical shore from morning to sunset, white silk that parts on a mother-of-pearl seal, the couple in a pearl arch, pearl stationery chapters and real white hibiscus petals (Ocean Vows).
  * "khmer-heritage": royal Cambodian heritage: carved teak gates with real kbach panels that swing open on a gold seal, a courtyard of emerald silk under golden shower (Cassia fistula), the couple under a carved Khmer gable, parchment chapters bound in silk, a golden sunset over the rice fields (Khmer Heritage).

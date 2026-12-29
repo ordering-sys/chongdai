@@ -1,0 +1,154 @@
+/*
+ * Jasmine: white paper beside a sunlit window. The page is one column at every screen size: the
+ * guest column (480 px at most) in the middle of a tablet or a computer, with the page's plain
+ * tint on both sides. Everything stands in its settled place here; the films only move it (film.ts).
+ */
+.jm-page { --side: 28px; --soft: color-mix(in srgb, var(--jm-accent) 26%, #fff); position: relative; min-height: 100%; background: var(--jm-bg); color: var(--jm-fg); }
+/* The shared blocks inside use the app's names for its strong colour. */
+.jm-page { --color-maroon: var(--jm-accent); --color-maroon-dark: color-mix(in srgb, var(--jm-accent) 80%, #000); --color-ivory: #f4f7f5; --color-sand-light: #f4f7f5; }
+.jm-sheet { position: relative; overflow: clip; padding-bottom: 116px; background: var(--jm-bg); }
+.jm-page :focus-visible, .jm-viewer :focus-visible { outline: 2px solid var(--jm-accent, #4C7564); outline-offset: 3px; }
+
+/* --- Buttons --- */
+.jm-btn { display: flex; width: fit-content; min-height: 50px; align-items: center; justify-content: center; gap: 9px; padding: 6px 24px; border: 1.5px solid var(--jm-accent, #4C7564); border-radius: 12px; background: #fff; color: var(--jm-accent, #4C7564); font-size: 15.5px; font-weight: 600; line-height: 1.7; text-align: center; text-decoration: none; cursor: pointer; transition: background-color 0.18s, color 0.18s; }
+.jm-btn:hover { background: #f1f5f3; }
+.jm-btn-full { background: var(--jm-accent, #4C7564); color: var(--jm-cta, #fff); }
+.jm-btn-full:hover { background: color-mix(in srgb, var(--jm-accent, #4C7564) 86%, #000); }
+
+/* --- The tab bar --- */
+.jm-bar { position: relative; display: flex; margin: 0 clamp(6px, 2.5vw, 14px) max(12px, env(safe-area-inset-bottom)); padding: 4px; border: 1px solid #d3ded8; border-radius: 20px; background: #fff; box-shadow: 0 12px 30px -14px rgb(43 60 52 / 42%); }
+.jm-tab { position: relative; isolation: isolate; display: flex; flex: 1 1 0; min-width: 0; min-height: 54px; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px 0 2px; border: 0; border-radius: 16px; background: none; color: #46554e; font-size: clamp(11px, 3vw, 12.5px); font-weight: 500; line-height: 1.65; white-space: nowrap; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: background-color 0.18s, color 0.18s; & > svg { color: var(--jm-accent); } }
+.jm-tab[aria-current] { color: color-mix(in srgb, var(--jm-accent) 80%, #000); font-weight: 600; }
+.jm-tab-plate { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--tabs)); transform: translateX(calc(var(--at) * 100%)); transition: transform 0.38s cubic-bezier(0.22, 0.8, 0.28, 1); border-radius: 16px; background: color-mix(in srgb, var(--jm-accent) 13%, #fff); & > img { position: absolute; top: -13px; right: 3px; width: 25px; height: auto; filter: drop-shadow(1px 3px 2px rgb(92 80 48 / 38%)); } }
+@media (prefers-reduced-motion: reduce) { .jm-tab-plate { transition: none; } }
+.jm-tab-reply { background: var(--jm-accent); color: var(--jm-cta); font-weight: 600; & > svg { color: inherit; } }
+@media (hover: hover) { .jm-tab:not([aria-current], .jm-tab-reply):hover { background: #f1f5f3; } .jm-tab-reply:hover { background: color-mix(in srgb, var(--jm-accent) 86%, #000); } }
+.jm-tab:active { background: color-mix(in srgb, var(--jm-accent) 20%, #fff); }
+.jm-tab-reply:active { background: color-mix(in srgb, var(--jm-accent) 80%, #000); }
+.jm-tab:focus-visible { outline: 2px solid var(--jm-accent); outline-offset: 2px; }
+/* A tab stops with the heading clear of the controls at the top. */
+.jm-label h2 { scroll-margin-top: 84px; }
+
+/* --- The wedding day and the names --- */
+.jm-day { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 18px; color: var(--jm-fg); }
+.jm-numeral { color: var(--jm-accent); font-size: var(--day-size, 148px); font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; }
+.jm-numeral-en { font-family: var(--font-serif); font-weight: 500; font-variant-numeric: lining-nums; }
+.jm-numeral.jm-numeral-en { line-height: 1; }
+.jm-day-words { padding-bottom: calc(var(--day-size, 148px) * 0.14); font-size: 17px; line-height: 1.75; }
+.jm-names { display: block; margin-top: 18px; overflow-wrap: anywhere; --name-size: 52px; --name-km: 36px; }
+.jm-names-km { display: block; font-size: var(--name-km); font-weight: 400; line-height: 1.85; }
+.jm-names-en { display: block; font-family: var(--font-serif); font-weight: 400; line-height: 1.1; }
+
+/* --- The first view --- */
+.jm-hero { position: relative; padding: 78px var(--side) 0; }
+/* Its shadows end softly at the first rule, before the words of the letter. */
+.jm-hero-light { position: absolute; inset: 0 0 -64px; overflow: hidden; pointer-events: none; mask-image: linear-gradient(#000 calc(100% - 110px), transparent); }
+.jm-hero-light > img { position: absolute; max-width: none; height: auto; }
+.jm-window-light { top: -90px; right: -120px; width: 560px; opacity: 0.8; }
+.jm-hero-leaf { top: 90px; left: 120px; width: 210px; opacity: 0; }
+.jm-hero-words { position: relative; }
+.jm-heading { max-width: 58%; color: var(--jm-accent); }
+.jm-hero-bloom { position: absolute; top: -34px; right: 0; width: min(43%, 176px); height: auto; filter: drop-shadow(-4px 12px 9px rgb(92 80 48 / 20%)); }
+.jm-print { position: relative; overflow: hidden; display: block; width: min(100%, var(--high, 100vh) * var(--r)); aspect-ratio: var(--r); background: #f1f4f2; box-shadow: 0 16px 28px -20px rgb(43 60 52 / 45%); }
+.jm-print > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.jm-missing { display: flex; width: 100%; height: 100%; min-height: 120px; align-items: center; justify-content: center; color: #8ba498; }
+.jm-hero .jm-portrait { display: block; margin: 34px calc(var(--side) * -1) 0 auto; width: calc(100% + var(--side) - 48px); }
+.jm-hero .jm-portrait:has([data-wide]) { width: calc(100% + var(--side) - 24px); }
+
+/* --- The parts of the letter --- */
+.jm-part { position: relative; padding: 58px var(--side) 0; }
+.jm-part-words { position: relative; }
+.jm-rule { display: block; height: 1px; margin-bottom: 18px; background: var(--soft); transform-origin: 0 50%; }
+.jm-label { position: relative; margin-bottom: 14px; color: var(--jm-accent); }
+/* The invitation, centred on a pale green ground; the sprig stands over its upper edge. */
+.jm-letter { margin-top: 150px; padding-block: 118px 64px; background: #eaf2ea; text-align: center; & .jm-rule { display: none; } }
+.jm-letter-sprig { position: absolute; top: -108px; left: calc(50% - 150px); width: 300px; height: auto; filter: drop-shadow(4px 14px 9px rgb(92 80 48 / 24%)); }
+.jm-letter .jm-invite { & > .mx-auto { margin-inline: auto; } & .grid { text-align: center; } }
+/* The venue on deep green, a blossom leaning in from the right. */
+.jm-place { margin-top: 178px; padding-block: 64px 60px; background: var(--jm-accent); color: #fff; & .jm-label { color: #fff; max-width: 52%; } & .jm-rule { background: rgb(255 255 255 / 45%); } & .jm-part-words { padding-top: 26px; } & .jm-btn { border-color: #fff; background: #fff; color: color-mix(in srgb, var(--jm-accent) 85%, #000); } & .jm-btn:hover { background: #eef3f0; } & .jm-map { border: 0; } & :focus-visible { outline-color: #fff; } }
+.jm-place-bloom { position: absolute; top: -146px; right: 0; width: 128px; height: auto; scale: -1 1; filter: drop-shadow(-5px 12px 8px rgb(20 40 30 / 35%)); }
+.jm-invite { overflow-wrap: anywhere; & > .mx-auto { margin-left: 0; } }
+.jm-invite > p { font-size: 16.5px; }
+.jm-invite > p[lang="en"] { font-size: 19px; line-height: 1.6; }
+/* The two families side by side: a fine rule under each name instead of a box. */
+.jm-invite .grid { margin-top: 30px; column-gap: 12px; & [aria-hidden] { padding-top: 30px; } }
+.jm-invite .grid .text-muted:first-child { font-size: 13px; letter-spacing: 0; }
+.jm-invite .grid .font-serif.text-base { font-size: 21px; line-height: 1.4; }
+.jm-invite .bg-ivory { margin-top: 10px; padding: 10px 0 0; border-top: 1px solid var(--soft); border-radius: 0; background: none; font-size: 14px; line-height: 1.8; }
+.jm-when > button { margin-left: 0; }
+.jm-when > div { font-size: 17px; color: var(--jm-fg); &:first-child { font-size: 20px; color: var(--jm-accent); } }
+.jm-month { margin-top: 30px; padding: 18px 0 8px; border-top: 1px solid var(--soft); }
+.jm-month > div { margin-inline: -8px; }
+.jm-month-name { padding-left: 8px; color: var(--jm-accent); font-size: 16px; font-weight: 600; line-height: 1.8; }
+.jm-month [lang="en"] .jm-month-name { font-family: var(--font-serif); font-size: 19px; font-weight: 400; font-style: italic; }
+.jm-month-days { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 8px; font-size: 15px; line-height: 1.6; text-align: center; font-variant-numeric: lining-nums; & > * { position: relative; isolation: isolate; display: flex; height: 42px; align-items: center; justify-content: center; } & > b { height: 32px; color: var(--jm-accent); font-size: 13px; font-weight: 600; } & > span { color: #5d6963; } }
+.jm-month-days > [data-day] { color: var(--jm-cta); font-weight: 700; &::before { content: ""; position: absolute; z-index: -1; width: 38px; height: 38px; border-radius: 50%; background: var(--jm-accent); } & > img { position: absolute; top: -13px; left: calc(50% + 6px); width: 32px; max-width: none; height: auto; filter: drop-shadow(2px 4px 3px rgb(92 80 48 / 40%)); } }
+.jm-map { margin-top: 26px; overflow: hidden; border: 1px solid var(--soft); }
+
+.jm-programme { position: relative; padding-left: 40px; }
+.jm-programme li { position: relative; padding-bottom: 22px; }
+.jm-programme li::before { content: ""; position: absolute; top: 11px; left: -31.5px; width: 7px; height: 7px; border-radius: 50%; background: var(--jm-accent); }
+.jm-programme li:last-child { padding-bottom: 0; }
+.jm-programme li:not(:last-child)::after { content: ""; position: absolute; top: 14px; bottom: -14px; left: -28.5px; width: 1px; background: var(--soft); }
+/* How far the guest has read; the film gives it its height. */
+.jm-day-line { position: absolute; top: 14px; left: 11.5px; z-index: 1; width: 1px; height: 0; & > i { position: absolute; inset: 0; background: var(--jm-accent); transform-origin: 50% 0; } }
+.jm-bud { position: absolute; top: -8px; left: -2px; z-index: 1; width: 25px; & > img { width: 100%; height: auto; rotate: 20deg; filter: drop-shadow(2px 4px 2px rgb(92 80 48 / 35%)); } }
+
+.jm-entry + .jm-entry { margin-top: 30px; padding-top: 28px; border-top: 1px solid var(--soft); }
+
+/* --- "Three Windows of Light" --- */
+.jm-part-head .jm-label { margin-bottom: 0; }
+.jm-windows { position: relative; margin-top: 10px; }
+.jm-window { position: relative; padding: 38px 0 34px; }
+.jm-mat { position: absolute; inset: 0; overflow: hidden; pointer-events: none; mask-image: linear-gradient(transparent, #000 70px, #000 calc(100% - 70px), transparent); & > img { position: absolute; max-width: none; height: auto; } }
+.jm-mat-bars { top: -8%; left: -10%; width: 125%; opacity: 0; }
+.jm-open { position: relative; display: block; width: fit-content; max-width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.jm-window .jm-open { width: calc(100% - 60px); margin-left: 60px; }
+.jm-window[data-at="left"] .jm-open { margin-left: 0; }
+.jm-window:is([data-at="wide"], [data-at="one"]) .jm-open { width: 100%; margin-left: 0; }
+.jm-open .jm-print { margin-inline: auto; }
+.jm-window[data-at="right"] .jm-print { margin-right: 0; }
+.jm-window[data-at="left"] .jm-print { margin-left: 0; }
+.jm-caption { position: relative; padding: 12px var(--side) 0; color: var(--jm-accent); font-size: 14.5px; overflow-wrap: anywhere; }
+
+/* --- "One Last Blossom" --- */
+.jm-petals { position: absolute; inset: 0 0 -60px; overflow: hidden; pointer-events: none; & > img { position: absolute; top: 0; height: auto; opacity: 0; filter: drop-shadow(2px 5px 4px rgb(92 80 48 / 42%)); } }
+.jm-closing > :not(.jm-petals) { position: relative; }
+.jm-closing { position: relative; text-align: center; padding: 64px var(--side) 34px; }
+.jm-last { position: relative; margin: 0 calc(var(--side) * -1) 6px; }
+.jm-last-bouquet { display: block; width: 100%; height: auto; filter: drop-shadow(0 16px 12px rgb(92 80 48 / 20%)); }
+
+/* --- The still cover, its card and the thumbnail --- */
+.jm-cover { background: var(--jm-bg, #fff); color: var(--jm-fg); }
+/* The same column as the page. */
+.jm-cover-fixed { position: fixed; inset: 0; width: min(100%, 480px); margin-inline: auto; overflow: hidden; }
+.jm-cover-light { position: absolute; top: -8%; right: -22%; width: 135%; max-width: none; height: auto; pointer-events: none; }
+.jm-cover-in { position: absolute; inset: 0; display: flex; flex-direction: column; padding: max(44px, 7%) 28px max(34px, env(safe-area-inset-bottom)); text-align: left; container-type: inline-size; color: var(--jm-fg); }
+.jm-cover-words { position: relative; display: block; flex: none; max-width: 100%; --day-size: clamp(92px, 38cqw, 148px); & .jm-names { --name-km: clamp(24px, 8.6cqw, 34px); } & .jm-day { display: flex; } & > .items-center { align-items: flex-start; } }
+.jm-cover-sprig { position: relative; flex: 1 1 0; min-height: 0; width: calc(100% + 44px); max-width: none; margin: 10px -44px 14px auto; object-fit: contain; object-position: 100% 60%; filter: drop-shadow(10px 18px 9px rgb(92 80 48 / 24%)); }
+.jm-cover-tap { flex: none; width: 100%; }
+/* A phone on its side: smaller words, so the day, the names and the button share one low screen. */
+@media (max-height: 480px) {
+  .jm-hero { padding-top: 58px; }
+  .jm-print { --high: calc(100svh - 74px); }
+  .jm-cover-fixed .jm-cover-in { padding-block: 14px; }
+  .jm-cover-fixed .jm-cover-words { --day-size: 92px; }
+  .jm-cover-fixed .jm-names { --name-size: 32px; --name-km: 22px; max-width: 250px; margin-top: 2px; }
+  .jm-cover-fixed .jm-cover-sprig { position: absolute; right: 0; bottom: 76px; width: 200px; height: 138px; margin: 0; }
+  .jm-cover-fixed .jm-cover-tap { margin-top: auto; }
+  .jm-bar { margin-bottom: 6px; }
+  .jm-tab { min-height: 44px; flex-direction: row; gap: 4px; padding: 0; font-size: 11px; & > svg { width: 16px; } }
+  .jm-tab-plate > img { top: -17px; right: -4px; }
+  .jm-label h2 { scroll-margin-top: 66px; }
+}
+
+.jm-thumb { position: relative; overflow: hidden; border-radius: 8px; background: var(--jm-bg); color: var(--jm-fg); container-type: size; text-align: left; box-shadow: inset 0 0 0 1px #dfe7e3; }
+.jm-thumb-head { position: absolute; top: 5cqh; left: 8cqw; right: 6cqw; color: var(--jm-accent); font-size: clamp(8px, min(6cqw, 4.4cqh), 17px); font-weight: 600; line-height: 1.8; }
+.jm-thumb-day { position: absolute; top: 11cqh; left: 7cqw; color: var(--jm-accent); font-size: min(46cqw, 34cqh); font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; }
+.jm-thumb-names { position: absolute; top: 49cqh; left: 8cqw; right: 6cqw; font-size: clamp(10px, min(9.5cqw, 7cqh), 28px); font-weight: 400; line-height: 1.85; &.font-serif { font-weight: 400; line-height: 1.25; } }
+.jm-thumb-sprig { position: absolute; right: -9cqw; bottom: 2cqh; width: min(74cqw, 48cqh); max-width: none; height: auto; filter: drop-shadow(2px 4px 3px rgb(92 80 48 / 28%)); }
+.jm-thumb[data-small] { & .jm-thumb-day { top: 2cqh; font-size: min(62cqw, 58cqh); } & .jm-thumb-sprig { right: -8cqw; bottom: 3cqh; width: min(92cqw, 74cqh); } }
+
+/* --- The viewer --- */
+.jm-knob { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border: 1px solid #c3d1ca; border-radius: 50%; background: #fff; color: #34564a; cursor: pointer; }
+.jm-knob[aria-disabled="true"] { opacity: 0.35; }

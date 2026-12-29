@@ -447,6 +447,13 @@ const royalMaroonPhotoCredits = (use: string): PhotoCredit[] => [
   { use, title: "210409 055 SD Botanic Gdn - Dickinson Family Conservatory, World of Orchids, Cymbidium Kiwi Midnight 'Geyserland'", href: "https://commons.wikimedia.org/wiki/File:210409_055_SD_Botanic_Gdn_-_Dickinson_Family_Conservatory,_World_of_Orchids,_Cymbidium_Kiwi_Midnight_%27Geyserland%27.jpg", author: "cultivar413", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
 ];
 
+/** The same for the Jasmine design's Arabian jasmine (modules/designs/modern-minimal/README.md). `uses`: the open flower with its leaves, the buds, the cluster. */
+const jasminePhotoCredits = (uses: [string, string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "Jasminum sambac Flower", href: "https://commons.wikimedia.org/wiki/File:Jasminum_sambac_Flower.jpg", author: "PapiPijuan", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[1], title: "Jasminum sambac 10zz", href: "https://commons.wikimedia.org/wiki/File:Jasminum_sambac_10zz.jpg", author: "David J. Stang", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[2], title: "Melati Putih (Jasminum sambac), Bandung, Jawa Barat", href: "https://commons.wikimedia.org/wiki/File:Melati_Putih_(Jasminum_sambac),_Bandung,_Jawa_Barat.jpg", author: "Jaka firman purnama", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
+
 /** The same for the Angkor Dusk design's pink lotus (modules/designs/angkor-dusk/README.md). `uses`: in the same order. */
 const angkorPhotoCredits = (uses: [string, string, string, string]): PhotoCredit[] => [
   { use: uses[0], title: "Nelumbo nucifera, also known as Indian lotus in bud stage (Image 7 of 7)", href: "https://commons.wikimedia.org/wiki/File:Nelumbo_nucifera,_also_known_as_Indian_lotus_in_bud_stage_(Image_7_of_7).jpg", author: "Subhrajyoti07", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
@@ -599,6 +606,8 @@ const termsEn: LegalDoc = {
         { credits: goldenLotusPhotoCredits("Lotus leaf at the opening, beside the portrait and at the end") },
         "The Royal Maroon design uses this orchid photo from Wikimedia Commons, cut out and retouched. Its carved kbach corners were made with AI.",
         { credits: royalMaroonPhotoCredits("Burgundy orchids on the doors, beside the portrait and at the end") },
+        "The Jasmine design uses these jasmine photos from Wikimedia Commons, cut out, joined, retouched and recoloured, and shared in the same way.",
+        { credits: jasminePhotoCredits(["Open jasmine and its leaves on the cover, above the invitation, on the calendar and menu, the falling petals and the leaf shadow", "Jasmine buds and stem on the cover, above the invitation and on the schedule", "Cluster of jasmine at the top, beside the venue and at the end"]) },
         "The Sapphire Night design uses these water lily photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
         { credits: sapphirePhotoCredits(["Blue water lily in the left corners", "Blue water lily on the staircase", "Open blue water lily in the right corners", "Lily leaf under the flowers"]) },
         "The Angkor Dusk design uses these lotus photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way. Its carved stone frame was made with AI.",
@@ -737,6 +746,8 @@ const termsKm: LegalDoc = {
         { credits: goldenLotusPhotoCredits("ស្លឹកឈូក នៅពេលបើកធៀប ក្បែររូបថត និងនៅចុងបញ្ចប់") },
         "គំរូ «ក្រហមរាជ» ប្រើរូបថតផ្កាអ័រគីដេខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ និងកែសម្រួល។ ក្បាច់នៅជ្រុងទាំងបួនធ្វើដោយ AI។",
         { credits: royalMaroonPhotoCredits("ផ្កាអ័រគីដេពណ៌ក្រហមចាស់ នៅលើទ្វារ ក្បែររូបថត និងនៅចុងបញ្ចប់") },
+        "គំរូ «ផ្កាម្លិះ» ប្រើរូបថតផ្កាម្លិះខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ តភ្ជាប់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
+        { credits: jasminePhotoCredits(["ផ្កាម្លិះរីក និងស្លឹក នៅលើគម្រប ខាងលើពាក្យអញ្ជើញ ប្រតិទិន និងម៉ឺនុយ ព្រមទាំងត្របកផ្កាជ្រុះ និងស្រមោលស្លឹក", "ក្រពុំ និងទងផ្កាម្លិះ នៅលើគម្រប ខាងលើពាក្យអញ្ជើញ និងលើកម្មវិធី", "កញ្ចុំផ្កាម្លិះ នៅខាងលើ ក្បែរទីកន្លែង និងនៅចុងបញ្ចប់"]) },
         "គំរូ «រាត្រីត្បូងនីល» ប្រើរូបថតផ្កាព្រលឹតខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: sapphirePhotoCredits(["ផ្កាព្រលឹតខៀវ នៅជ្រុងខាងឆ្វេង", "ផ្កាព្រលឹតខៀវ នៅលើជណ្តើរ", "ផ្កាព្រលឹតខៀវរីក នៅជ្រុងខាងស្តាំ", "ស្លឹកព្រលឹត នៅក្រោមផ្កា"]) },
         "គំរូ «អង្គរពេលព្រលប់» ប្រើរូបថតផ្កាឈូកខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ និងកែពណ៌ និងចែករំលែកតាមរបៀបដូចគ្នា។ ស៊ុមថ្មចម្លាក់ក្នុងគំរូនេះ បង្កើតដោយ AI។",

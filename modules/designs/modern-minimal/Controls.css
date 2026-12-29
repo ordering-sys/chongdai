@@ -1,0 +1,13 @@
+/* Jasmine's language and music controls: white paper and green, in place of the shared grey pills. The shell draws and runs them. */
+[data-guest-controls="modern-minimal"] {
+  & > [role="group"], & > button { border: 1px solid #cfdad4; background: rgb(255 255 255 / 95%); color: #34564a; backdrop-filter: none; box-shadow: 0 5px 16px -8px rgb(43 60 52 / 35%); }
+  & > [role="group"] { padding: 5px; border-radius: 999px; }
+  & [role="group"] button { border-radius: 999px; color: #34564a; }
+  & [role="group"] button[aria-pressed="true"] { background: #4C7564; color: #fff; }
+  & button:focus-visible { outline: 2px solid #4C7564; outline-offset: 2px; }
+  & > button span span { background: currentColor; }
+}
+/* On the narrowest phones the sample's link leaves out its badge, so it stays clear of these controls. */
+@media (max-width: 359px) {
+  a:has(+ [data-guest-controls="modern-minimal"]) { padding-left: 14px; & > span { display: none; } }
+}

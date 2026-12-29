@@ -1,0 +1,30 @@
+/* Jasmine's reply and gift sheets: the shared light sheet in white and sage (the panel carries data-design="modern-minimal"). Errors stay red. */
+[data-design="modern-minimal"] {
+  --color-maroon: #4C7564;
+  --color-maroon-dark: #3b5d4f;
+  --color-rose-soft: #eef3f0;
+  --color-jade: #4C7564;
+  --color-jade-soft: #eaf1ed;
+  --color-jade-ink: #34564a;
+  --color-gold: #4C7564;
+  --color-gold-light: #5b8472;
+  --color-gold-soft: #eaf1ed;
+  --color-gold-ink: #34564a;
+  --color-ivory: #f4f7f5;
+  isolation: isolate;
+  background: #fff;
+
+  & [data-sheet-handle] { background: #c3d1ca; }
+  & [data-sheet-close] { border: 1px solid #cfdad4; background: #fff; color: #34564a; }
+  & :is(input, textarea) { font-size: 16px; }
+  & :is(input, textarea)[aria-invalid="true"] { border-color: #b3261e; }
+  & [id$="-name-err"], & [role="alert"] { color: #a3211a; }
+  & [role="alert"] { border: 1px solid #dfa39f; background: #fdf0ef; }
+  /* "Send a gift" after a reply: green on white, beside the quiet button. */
+  & .bg-gold { color: #fff; }
+
+  /* The reply has been taken: one open jasmine, and nothing falling. */
+  & [role="status"] > svg { display: none; }
+  & [role="status"] > .size-\[84px\] { width: 132px; height: 137px; border-radius: 0; background: url("/templates/modern-minimal/blossom.webp") 50% / contain no-repeat; filter: drop-shadow(3px 6px 6px rgb(58 80 70 / 30%)); & > svg { display: none; } }
+}
+.jm-sheet-shade { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; & > img { position: absolute; top: -60px; right: -90px; width: 420px; max-width: none; height: auto; opacity: 0.8; } }

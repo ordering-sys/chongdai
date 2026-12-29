@@ -1,0 +1,92 @@
+"use client";
+/* eslint-disable @next/next/no-img-element -- static design art, sized by CSS */
+
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { getTemplate, templates } from "@/lib/mock-data";
+import type { GuestBarProps } from "../types";
+import { DayIcon, FlowerIcon, GiftIcon, LeafPinIcon, PrintsIcon, ReplyIcon } from "./icons";
+import { ART, themeVars } from "./palette";
+import "./scene.css";
+import "./Controls.css";
+
+/** `id`: the heading each tab goes to. A part the host left empty has no heading, so it gets no tab. */
+const links = [
+  { id: "invitation", km: "ទំព័រដើម", en: "Home", Icon: FlowerIcon },
+  { id: "jm-schedule", km: "កម្មវិធី", en: "Schedule", Icon: DayIcon },
+  { id: "jm-gallery", km: "រូបភាព", en: "Photos", Icon: PrintsIcon },
+  { id: "jm-venue", km: "ទីតាំង", en: "Venue", Icon: LeafPinIcon },
+];
+
+/**
+ * The tab bar: a slip of the same white paper. A pale leaf-green plate with one real jasmine on
+ * its edge slides to the part being read; the gift and the reply open their sheets.
+ */
+export function JasmineBar({ invitation, onRsvp, onGift }: GuestBarProps) {
+  const bar = useRef<HTMLElement>(null);
+  const [available, setAvailable] = useState(links);
+  const [visible, setVisible] = useState("invitation");
+  const [destination, setDestination] = useState<string | null>(null);
+  const active = destination ?? visible;
+  const tabs = available.length + (onGift ? 2 : 1), at = Math.max(0, available.findIndex(({ id }) => id === active));
+
+  // The plate stays on the chosen tab while the page glides past the parts between. Photographs that load
+  // on the way make the page longer, so the glide is aimed at the heading again whenever that happens.
+  useEffect(() => {
+    if (!destination) return;
+    const over = new AbortController(), passive = { passive: true, signal: over.signal };
+    const release = () => setDestination(null);
+    let timer = window.setTimeout(release, 350), long = 0;
+    const page = document.getElementById("invitation");
+    const longer = new ResizeObserver(() => {
+      const now = page?.offsetHeight ?? 0;
+      if (long && now !== long) bar.current?.querySelector<HTMLElement>("[aria-current]")?.click();
+      long = now;
+    });
+    if (page) longer.observe(page);
+    window.addEventListener("scroll", () => { window.clearTimeout(timer); timer = window.setTimeout(release, 150); }, passive);
+    window.addEventListener("wheel", release, passive);
+    window.addEventListener("touchmove", release, passive);
+    return () => { window.clearTimeout(timer); over.abort(); longer.disconnect(); };
+  }, [destination]);
+
+  useEffect(() => {
+    const parts = links.flatMap(({ id }) => { const el = document.getElementById(id); return el ? [{ id, el }] : []; });
+    const over = new AbortController(), options = { passive: true, signal: over.signal };
+    const update = () => setVisible(parts.findLast(({ el }) => el.getBoundingClientRect().top <= Math.max(110, window.innerHeight * 0.36))?.id ?? "invitation");
+    const first = requestAnimationFrame(() => {
+      setAvailable(links.filter(({ id }) => parts.some((p) => p.id === id)));
+      update();
+    });
+    window.addEventListener("scroll", update, options);
+    window.addEventListener("resize", update, options);
+    return () => { cancelAnimationFrame(first); over.abort(); };
+  }, []);
+
+  const go = (e: MouseEvent, id: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    setDestination(id);
+    // Lenis glides there by itself (it hears the click at the window). The browser's own jump would race it and can leave the page halfway.
+    if (document.documentElement.classList.contains("lenis")) e.preventDefault();
+  };
+
+  return (
+    <nav ref={bar} aria-label="ម៉ឺនុយ · Menu" className="jm-bar" style={themeVars((getTemplate(invitation.templateId) ?? templates[0]).theme)}>
+      {/* Slid by CSS in one step: motion would rewrite its style on every frame, which restyles the whole page (see README, Movement). */}
+      <span aria-hidden className="jm-tab-plate" style={{ "--tabs": tabs, "--at": at } as CSSProperties}><img src={ART.blossom} width={420} height={435} alt="" /></span>
+      {available.map(({ id, km, en, Icon }) => (
+        <a
+          key={id}
+          href={`#${id}`}
+          aria-current={active === id ? "location" : undefined}
+          onClick={(e) => go(e, id)}
+          className="jm-tab"
+        >
+          <Icon size={22} />
+          <span lang="km">{km}</span><span lang="en">{en}</span>
+        </a>
+      ))}
+      {onGift && <button type="button" data-tab="gift" onClick={onGift} className="jm-tab"><GiftIcon size={22} /><span lang="km">ចំណងដៃ</span><span lang="en">Gift</span></button>}
+      <button type="button" data-tab="reply" onClick={onRsvp} className="jm-tab jm-tab-reply"><ReplyIcon size={22} /><span lang="km">ឆ្លើយតប</span><span lang="en">RSVP</span></button>
+    </nav>
+  );
+}

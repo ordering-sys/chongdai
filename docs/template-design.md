@@ -37,7 +37,7 @@ The 11 templates use nine [registered layouts](../modules/designs/registry.ts). 
 
 ### A light wedding invitation
 
-- **Jasmine** draws attention to the day of the month with a large numeral. Left-aligned names, an offset photo and fine rules leave plenty of white space. A portrait with a simple background works well here.
+- **Jasmine** draws attention to the day of the month with a large numeral. Left-aligned names, an offset portrait shown whole, and warm window light on white paper leave plenty of space. Upright and wide photos both work, because none are cropped.
 - **Classic Ivory** reads like a letter on a single palm-leaf sheet. Rollers and leaf dividers give it structure. Choose it when the family wording and ceremony details should feel continuous.
 - **Blush Pavilion** frames each section like a separate painted page. Pink blossoms and layered branches set the scene before guests reach the details. Soft daylight portraits complement the artwork.
 
@@ -98,13 +98,13 @@ These notes describe the guest page in the repository. Timings are configured va
 
 ### 3. Jasmine
 
-**Wedding · Basic · [Modern Minimal](../modules/designs/modern-minimal/Layout.tsx)**
+**Wedding · Basic · [Modern Minimal](../modules/designs/modern-minimal/Layout.tsx)** ([how it is made](../modules/designs/modern-minimal/README.md))
 
-- **Look** — white space, charcoal type, muted green details and hairline dividers. The oversized day numeral and left-aligned names lead the layout. English names use a 52 px serif. The optional photo sits off-centre.
-- **Opening** — the plain cover clears on tap. The large date supplies the visual emphasis.
-- **Lenis and motion** — 0.085 / 0.9. Header items rise after 0.55 s at 0.12 s intervals. The offset photo uses the shorter 0.55 s fade-up. Later sections use the 1.2 s rise.
-- **Reading order** — date and names, optional portrait, invitation, schedule, gallery and venue. Thin rules separate the sections. The schedule and grid animate item by item.
-- **Check** — preview a two-digit day and long names in each language. With motion reduced, check the reading order using only type size and spacing.
+- **Look** — white paper beside a sunlit window. An oversized day numeral and left-aligned names lead, the Khmer ones in Moul. Real jasmine (*Jasminum sambac*) leans in at the top, over the invitation, beside the venue and at the end. The invitation lies on pale green and the venue on deep green, with white between them. The page stays one 480 px column on tablets and computers.
+- **Opening** — Basic's still cover: the date, the names, a jasmine sprig and one button. It clears on tap.
+- **Lenis and motion** — 0.085 / 0.9. The window light, the flowers, the fine rules and the schedule's bud follow the scroll and run back the same way. Photographs are uncovered from the page's edge as they come up, then lie still; words slide in without fading. Petals fall once at the end. One leaf's shadow passes the numeral on returning to the top after a whole trip.
+- **Reading order** — date and names, optional portrait, invitation, day, schedule, gallery, venue, Good to Know (reply and gift) and a closing cluster of jasmine. The portrait is not repeated in the gallery when there are other photographs. The day has a small month calendar, and a tab bar leads to each part.
+- **Check** — a one-digit and a two-digit day, long names in each language, upright and wide photos, and a phone held sideways. With motion reduced everything stands in its place.
 
 ### 4. Angkor Dusk
 
