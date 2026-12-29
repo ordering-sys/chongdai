@@ -546,6 +546,7 @@ export function MusicSection({ draft, update, tier }: SectionProps) {
         onClick={() => (canUpload ? input.current?.click() : setError(c.premiumOnly))}
         aria-disabled={!canUpload || uploading}
         aria-busy={uploading}
+        aria-describedby="song-note"
         className={cn(
           "flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-card border-[1.5px] border-dashed border-gold bg-white px-4 font-semibold text-maroon",
           !canUpload && "opacity-70",
@@ -555,6 +556,7 @@ export function MusicSection({ draft, update, tier }: SectionProps) {
         {uploading ? errs.uploading : c.upload}
         <Badge tone="maroon" className="text-[11px]">{t.tier.premium}</Badge>
       </button>
+      <p id="song-note" className="text-xs leading-[1.6] text-muted">{c.uploadNote}</p>
       <input ref={input} type="file" accept="audio/*" hidden onChange={(e) => onFile(e.target.files?.[0])} />
       {error && <Alert onDismiss={() => setError(null)} dismissLabel={t.common.close}>{error}</Alert>}
       </EditorCard>
