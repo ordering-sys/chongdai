@@ -9,6 +9,9 @@ export const COMPANY = {
   cityKm: "ភ្នំពេញ",
   email: "chongdai@joubknea.com",
   phone: "[PHONE]",
+  /** Full links, e.g. "https://t.me/…" and "https://www.facebook.com/…". Used by "Contact admin" and the footer. */
+  telegram: "https://t.me/VathanakSol",
+  facebook: "[FACEBOOK LINK]",
 } as const;
 
 /** Date the privacy policy and terms were last changed (YYYY-MM-DD). Update it with every edit. */

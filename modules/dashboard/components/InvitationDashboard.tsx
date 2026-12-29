@@ -363,10 +363,14 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
                 }
               />
             </>
-          ) : retention.kind === "ended" || retention.kind === "purged" ? (
+          ) : retention.kind === "ended" || retention.kind === "purged" || retention.kind === "offline" ? (
             <div role="status" className="rounded-card bg-white p-4 shadow-card lg:px-5">
               <p className="text-sm leading-[1.7] text-charcoal">
-                {retention.kind === "ended" ? c.retention.ended(fmtDate(retention.purgeOn), canDownload) : c.retention.purged}
+                {retention.kind === "ended"
+                  ? c.retention.ended(fmtDate(retention.purgeOn), canDownload)
+                  : retention.kind === "offline"
+                    ? c.retention.offline(fmtDate(retention.purgeOn))
+                    : c.retention.purged}
               </p>
             </div>
           ) : (

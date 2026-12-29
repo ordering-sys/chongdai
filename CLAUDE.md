@@ -28,16 +28,18 @@ All 9 screens and the extra states are built, plus data retention, RSVP limits, 
 - Google sign-in runs on our own domain (`/auth/google`, `lib/auth/google-oauth.ts`) when `NEXT_PUBLIC_GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set, otherwise through Supabase's hosted flow.
 - The Premium guest list download is an Excel file built with `exceljs` (`modules/dashboard/lib/rsvp-xlsx.ts`). Animations use `motion` (`components/motion/`).
 - Templates, plans and music tracks are static in `lib/mock-data.ts` (the database seeds the same ids). Its sample couple and RSVPs are only demo content for the landing page and editor placeholders, never a host's data. The sample invitation is `/i/dara-sophea`, with a sample personal link at `/i/dara-sophea/sample`.
+- Which designs the home page shows is set in the admin console: `templates.home_place` (`first`, `more` behind "Show all", `hidden`), read by `modules/landing/server/home-templates.ts` and cached under a tag that `/api/admin/revalidate` drops. If it can't be read, `modules/landing/lib/home-designs.ts` has the default list. The pictures in the hero and the guests section are fixed.
 - Schema, RLS, storage and database functions live in `supabase/migrations/` (apply them in order; never edit an applied one, add a new migration). `lib/supabase/database.types.ts` is hand-written to match them; update it with every migration.
 - Docs: setup steps in `docs/supabase-setup.md`, env vars in `docs/environment.md`.
 - Built-in songs: the `music_tracks` table is the source of truth. Each `url` is a direct link to an audio file (e.g. an `.mp3` on a public bucket or CDN), not a local path and not a YouTube page. The editor lists and previews them from the database, new drafts start with the first active track, and the sample invitation plays the `special-someone` track. `musicTracks` in `lib/mock-data.ts` is only a static reference.
 - Venue map: `components/ui/VenueMap.tsx` (Leaflet, OpenStreetMap tiles, no API key). Hosts paste a Google Maps link (parsed in `lib/maps-link.ts`; short `maps.app.goo.gl` links are resolved by `/api/maps/resolve`, Google hosts only) and fine-tune by tapping or dragging the pin. Guests see the same map read-only.
+- Help chat (`modules/assistant/`, landing page only): a round button at the bottom right. It is not AI: `lib/match-topic.ts` matches keywords to our own answers, taken from the landing FAQ (by `id`) and `modules/assistant/content.ts`, with prices from `usePlanPrices`. Nothing a visitor types leaves the page.
 - shadcn/ui and PostHog are not installed.
 
 Code layout (modular, by feature):
 
 - `app/`: routes only. Pages stay thin and render a module's component.
-- `modules/<feature>/`: one folder per feature: `auth`, `landing`, `templates`, `editor`, `payments`, `dashboard`, `guest`, `legal`, `share`, `retention`, `designs` (invitation designs). Inside each one: `components/` (UI), `content.ts` (page copy with `km` and `en` objects, read with `useContent`), and only when needed `hooks/`, `lib/` (pure helpers, safe on client and server) and `server/` (server-only code, never imported by client components).
+- `modules/<feature>/`: one folder per feature: `auth`, `landing`, `templates`, `editor`, `payments`, `dashboard`, `guest`, `legal`, `share`, `retention`, `assistant` (help chat), `designs` (invitation designs). Inside each one: `components/` (UI), `content.ts` (page copy with `km` and `en` objects, read with `useContent`), and only when needed `hooks/`, `lib/` (pure helpers, safe on client and server) and `server/` (server-only code, never imported by client components).
 - `components/`: UI shared across modules only: `ui/` (buttons, `BottomSheet`, `Select`, toasts), `motion/`, `invitation/` (lotus, kbach, phone frame).
 - `lib/`: core infrastructure shared by every module: `store.ts`, `data/`, `auth/`, `supabase/`, `i18n.tsx`, `khmer.ts`, `mock-data.ts`, `cn.ts`, `company.ts`.
 
@@ -68,6 +70,7 @@ There is no test runner yet.
 
 ## Routes
 
+- `/en`: the landing page in English from the server, for search engines (`EnglishPage` in `lib/i18n.tsx`). SEO lives in `modules/seo/` (titles, descriptions, structured data), `app/robots.ts` and `app/sitemap.ts`; link preview pictures are `opengraph-image.jpg` beside each page. Guest invitations are private: keep their `noindex`, never add them to the sitemap, and don't block `/i/` in robots (link previews need it).
 - `/`: landing page (pricing, FAQ). `/privacy`, `/terms`: legal pages. `/signin`: sign in.
 - `/auth/callback` (Supabase auth callback), `/auth/google` and `/auth/google/callback` (Google sign-in on our own domain).
 - `/i/[slug]`: public guest invitation, server-rendered with Open Graph tags. Shows a bilingual "this invitation has ended" page after its online period.
@@ -81,6 +84,7 @@ There is no test runner yet.
 - `/app/[id]/gifts`: the gift ledger as a gift book (Premium)
 - `/preview`: the guest page inside the tablet and computer previews (`modules/designs/shared/DevicePreview.tsx`); it shows only the invitation posted to it by our own page
 - `/api/payments/khqr` (create a charge; `upgrade: true` for upgrades), `/api/payments/status`, `/api/payments/webhook`, `/api/cron/retention`
+- `/api/admin/revalidate`, `/api/admin/check-payment` (looks an unconfirmed payment up at Bakong): called only by the admin console, gated by `lib/auth/admin-secret.ts`
 
 ## Product rules
 
@@ -126,7 +130,7 @@ There is no test runner yet.
   - Use `components/ui/Select`, `DatePicker` and `TimePicker` instead of a native `<select>`, `type="date"` or `type="time"`.
   - Loading: `RouteProgress` (root layout) shows a gold bar while a new page loads, and the page area of `HostShell` turns into the next page's placeholder (`PageSkeleton`, also used by `DashboardSkeleton` on a first load). No spinners in the sidebar.
   - The editor's preview switches between phone, tablet and computer (`DeviceSwitch`). Tablet and computer are a real `/preview` frame at that screen size, because designs change with the window width. The page behind the invitation column (`GuestColumn`) is shared with the guest page.
-  - "Contact admin" (`ContactAdmin`, in the sidebar and on the profile page) opens an email to `COMPANY.email`; the message is written in the email app because long Khmer text does not fit in a `mailto:` link.
+  - "Contact admin" (`ContactAdmin`, in the sidebar and on the profile page) offers Telegram and Facebook only. The links are `COMPANY.telegram` and `COMPANY.facebook` in `lib/company.ts` (also used by the landing page footer); while both are still placeholders it offers `COMPANY.email` instead.
   - `SiteGuard` (root layout, production only) blocks inspect shortcuts, the mouse's right-click menu and image dragging, and sends visitors of a copied page to `NEXT_PUBLIC_SITE_URL`. It is only a deterrent: never rely on it for security. `next.config.ts` stops other sites from framing ours.
   - Keep one strong (green) button per area; secondary actions go in a quiet button or a ⋯ menu.
   - Show a Premium badge only where a Basic host meets a locked feature, never to Premium hosts.

@@ -893,3 +893,29 @@ html[data-theme="dark"] .glass-pane.glass-pane-bar {
   --color-sand-light: #fbeee8;
   color: var(--color-pv-ink);
 }
+
+/* The help chat's round button: pops in after the page, floats gently, and sends out a gold ring now and then. */
+@media (prefers-reduced-motion: no-preference) {
+  .chat-pop {
+    animation: chat-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s backwards;
+  }
+  .chat-float {
+    animation: chat-float 3.2s ease-in-out 1.4s infinite;
+  }
+  .chat-ring {
+    animation: chat-ring 4.8s ease-out 2s infinite;
+  }
+  .chat-pop:is(:hover, :focus-visible) > :is(.chat-float, .chat-ring) {
+    animation-play-state: paused;
+  }
+}
+@keyframes chat-pop {
+  from { opacity: 0; transform: translateY(24px) scale(0.4); }
+}
+@keyframes chat-float {
+  50% { transform: translateY(-6px); }
+}
+@keyframes chat-ring {
+  0% { opacity: 0.55; transform: scale(1); }
+  35%, 100% { opacity: 0; transform: scale(1.75); }
+}

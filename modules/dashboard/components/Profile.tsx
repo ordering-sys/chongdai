@@ -115,7 +115,7 @@ export function Profile({ session }: { session: Session }) {
           </div>
         </div>
       </main>
-      <ContactAdmin open={contact} onClose={() => setContact(false)} session={session} />
+      <ContactAdmin open={contact} onClose={() => setContact(false)} />
     </HostShell>
   );
 }

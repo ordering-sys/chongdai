@@ -2,6 +2,7 @@ import { buildKhqr, khqrMd5 } from "./khqr";
 import { parseJson, toCurrency, toMajorString, toMinorUnits, toState } from "./parse";
 import { signatureHeaderName, verifyHmac } from "./signature";
 import {
+  ProviderCheckError,
   ProviderNotConfiguredError,
   type CreateChargeInput,
   type CreateChargeResult,
@@ -89,11 +90,24 @@ export const bakongAdapter: PaymentAdapter = {
     if (res.status === 401 || res.status === 403) {
       // Expired token, or the request came from outside Cambodia (the API is geo-restricted).
       console.error(`[payments/bakong] check refused: HTTP ${res.status}`);
+      if (ctx.strict) throw new ProviderCheckError("provider_refused", `HTTP ${res.status}`);
       return "pending";
     }
-    if (!res.ok) return "pending";
+    if (!res.ok) {
+      if (ctx.strict) throw new ProviderCheckError("provider_unreachable", `HTTP ${res.status}`);
+      return "pending";
+    }
     // responseCode 0 = found; 1 = no transaction for this QR yet.
-    const body = (await res.json().catch(() => ({}))) as { responseCode?: number; data?: BakongTransaction | null };
+    const body = (await res.json().catch(() => ({}))) as {
+      responseCode?: number;
+      errorCode?: number | null;
+      data?: BakongTransaction | null;
+    };
+    // "Not found" is responseCode 1 with errorCode 1 (or none). Anything else is not an answer about this QR.
+    const answered = body.responseCode === 0 ? Boolean(body.data) : body.responseCode === 1 && (body.errorCode ?? 1) === 1;
+    if (ctx.strict && !answered) {
+      throw new ProviderCheckError("provider_unreachable", `responseCode ${body.responseCode}, errorCode ${body.errorCode}`);
+    }
     if (body.responseCode !== 0 || !body.data) return "pending";
 
     // Only accept money that reached our account in the expected amount and currency.

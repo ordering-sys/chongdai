@@ -39,6 +39,7 @@ export const EditIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><path d
 export const QrIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3" /></Icon>;
 export const SendIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><path d="M4 12l16-8-6 16-3-7z" /></Icon>;
 export const ClockIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Icon>;
+export const ChatIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><path d="M12 4c5 0 9 3.4 9 7.6s-4 7.6-9 7.6c-1 0-2-.1-2.900-.4L4.500 21l.9-3.900C3.900 15.700 3 13.700 3 11.600 3 7.400 7 4 12 4z" /><path d="M8.200 11.700h.01M12 11.700h.01M15.800 11.700h.01" strokeWidth={2.4} /></Icon>;
 export const MailIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><path d="M4 6h16v12H4zM4 7l8 6 8-6" /></Icon>;
 export const PinIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></Icon>;
 export const GiftIcon = (p: IconProps) => <Icon strokeWidth={1.8} {...p}><path d="M3 9h18v12H3zM12 9v12M3 13h18M12 9c-2-4-6-4-6-1s6 1 6 1zM12 9c2-4 6-4 6-1s-6 1-6 1z" /></Icon>;
@@ -76,6 +77,14 @@ export const TelegramIcon = ({ size = 20, ...props }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden {...props}>
     <circle cx="12" cy="12" r="12" fill="var(--color-telegram)" />
     <path fill="#fff" d="M5.4 11.8l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.7-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.3-.4-.1l-6.9 4.4-3-.9c-.6-.2-.7-.6.2-.9z" />
+  </svg>
+);
+
+/** Facebook's brand mark (blue circle with the white "f"), in its own colours. */
+export const FacebookBrandIcon = ({ size = 20, ...props }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden {...props}>
+    <circle cx="12" cy="12" r="12" fill="var(--color-messenger)" />
+    <path fill="#fff" d="M16.7 15.5l.5-3.500h-3.300V9.800c0-.95.46-1.870 1.950-1.870h1.500V5s-1.370-.23-2.680-.23c-2.730 0-4.520 1.650-4.520 4.650V12H7.100v3.500h3.050v8.360a12.100 12.100 0 0 0 3.750 0V15.500z" />
   </svg>
 );
 
