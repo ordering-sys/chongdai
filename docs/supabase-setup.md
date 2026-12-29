@@ -62,6 +62,7 @@ The migrations create:
 | `20261203090000_plan_prices.sql` | New plan prices: Basic 900 cents / 36,000 riel, Premium 2,500 cents / 100,000 riel (upgrade 1,600 / 64,000) |
 | `20261223120000_template_collection.sql` | Rows for the 15 designs of the Premium collection, wedding and engagement (30 rows). Also fills in the design (`theme.layout`) of the older templates where it is missing, for databases that skipped the `template_layout` migrations. Can run more than once; don't run a `template_layout` file by hand after it. A design appears in the app only when it is added to `lib/mock-data.ts`. |
 | `20261223130000_basic_price_10.sql` | Raises Basic from $9 to $10 (1,000 cents / 40,000 riel; upgrade 1,500 / 60,000). Leaves any other price alone, so it never undoes one set in the admin console. |
+| `20261229120000_checked_uploads.sql` | Hosts can no longer attach, overwrite or rename files themselves; only the server does, after checking them (`/api/uploads`). **Run it only after the app version with `/api/uploads` is live**, or uploads stop. |
 
 Optional: regenerate the TypeScript types once linked:
 
@@ -143,7 +144,7 @@ Code: `lib/auth/google-oauth.ts`, `app/auth/google/route.ts`, `app/auth/google/c
 
 The migration creates the buckets and policies. Nothing to click, but verify:
 
-- Paths are `<user_id>/<invitation_id>/<random>.<ext>`.
+- Paths are `<user_id>/<invitation_id>/<random>.<ext>`. A new upload is named `new-<random>.<ext>` until the server has checked and renamed it.
 - Owners can upload only into their own folder for an invitation they own. Music uploads also require a Premium invitation.
 - Anyone can read files of a **live** invitation (through signed URLs). Draft files are visible only to the owner.
 - If you change limits, do it in a new migration, not in the dashboard, so environments stay in sync.

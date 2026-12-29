@@ -34,12 +34,20 @@ export function urlToRef(url: string | null | undefined): string | null {
   return url;
 }
 
-/** Storage path for a new upload: <user_id>/<invitation_id>/<uuid>.<ext> */
+/**
+ * Storage path for a new upload: <user_id>/<invitation_id>/new-<uuid>.<ext>. "new-" means not yet
+ * checked: hosts can only write such names, and the server renames the file (/api/uploads).
+ */
 export function newObjectPath(userId: string, invitationId: string, file: { name?: string; type: string }) {
   const fromName = file.name?.includes(".") ? file.name.split(".").pop() : undefined;
   const fromType = file.type.split("/")[1]?.replace("mpeg", "mp3").replace("x-m4a", "m4a").replace("jpeg", "jpg");
   const ext = (fromName ?? fromType ?? "bin").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5) || "bin";
-  return `${userId}/${invitationId}/${crypto.randomUUID()}.${ext}`;
+  return `${userId}/${invitationId}/new-${crypto.randomUUID()}.${ext}`;
+}
+
+/** True for a path made by newObjectPath(). The storage policies use the same pattern. */
+export function isNewObjectPath(path: string) {
+  return /^[^/]+\/[^/]+\/new-[0-9a-f-]{36}\.[a-z0-9]{1,5}$/.test(path);
 }
 
 /**

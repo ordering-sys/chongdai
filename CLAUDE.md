@@ -23,6 +23,7 @@ All 9 screens and the extra states are built, plus data retention, RSVP limits, 
 - Event types: all wording per type (labels, headings, invitation sentence) lives in `lib/event-types.ts`; never write `eventType === "wedding" ? … : …`.
 - Server-side guest lookups go through `modules/guest/server/published.ts`; both guest routes render `InvitationPageView` from `modules/guest/server/invitation-page.tsx`.
 - Storage buckets (`photos`, `music`, `gift-qr`) are private. Database columns hold refs (`storage://<bucket>/<path>`, see `lib/data/storage-refs.ts`), turned into signed URLs on read. Upload size and type limits are in `lib/data/limits.ts`; the buckets enforce the same rules.
+- Uploads: the browser puts the file in Storage under a `new-` name, then calls `/api/uploads`. `modules/editor/server/uploads.ts` renames it, reads its first bytes (`modules/editor/lib/file-kind.ts`) and attaches it, or deletes a fake. Only the server may add `photos` rows or set `gift_qr_url` / `custom_music_ref` to a file; the browser can only remove them.
 - After a host saves a live invitation, call the `refreshPublishedInvitation` server action (`lib/data/actions.ts`) so guests see the edit at once.
 - `proxy.ts` (Next 16's replacement for middleware) keeps the Supabase session cookie fresh on `/app/*` and `/signin` only; guest pages are untouched.
 - Google sign-in runs on our own domain (`/auth/google`, `lib/auth/google-oauth.ts`) when `NEXT_PUBLIC_GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set, otherwise through Supabase's hosted flow.
@@ -85,6 +86,7 @@ There is no test runner yet.
 - `/app/[id]/gifts`: the gift ledger as a gift book (Premium)
 - `/preview`: the guest page inside the tablet and computer previews (`modules/designs/shared/DevicePreview.tsx`); it shows only the invitation posted to it by our own page
 - `/api/payments/khqr` (create a charge; `upgrade: true` for upgrades), `/api/payments/status`, `/api/payments/webhook`, `/api/cron/retention`
+- `/api/uploads`: checks a file the editor just uploaded and puts it on the invitation
 - `/api/admin/revalidate`, `/api/admin/check-payment` (looks an unconfirmed payment up at Bakong): called only by the admin console, gated by `lib/auth/admin-secret.ts`
 
 ## Product rules

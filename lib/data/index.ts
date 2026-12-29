@@ -9,7 +9,7 @@
  */
 import { blankInvitationContent } from "@/lib/mock-data";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
-import type { GiftEntryRow, InvitationGuestRow, InvitationRow, PhotoRow } from "@/lib/supabase/database.types";
+import type { GiftEntryRow, InvitationGuestRow, InvitationRow } from "@/lib/supabase/database.types";
 import {
   GIFT_QR_TYPES,
   HOST_URL_TTL,
@@ -18,7 +18,7 @@ import {
   PHOTO_TYPES,
 } from "./limits";
 import { draftToWritable, refsFor, rowToDraft, rowToMusicTrack, rowToRsvp, rowToTemplate } from "./mappers";
-import { newObjectPath, parseRef, signRefs, toRef, type Bucket } from "./storage-refs";
+import { newObjectPath, parseRef, signRefs, type Bucket } from "./storage-refs";
 import type {
   Draft,
   GiftEntry,
@@ -483,6 +483,35 @@ async function putObject(
   return { path };
 }
 
+/**
+ * Upload a file, then let the server check that it is a real photo or song and put it on the
+ * invitation (/api/uploads). A fake file is deleted there. The plan's limits are enforced by the
+ * database. Returns the file's final path.
+ */
+async function uploadChecked(
+  bucket: Bucket,
+  invitationId: string,
+  file: File | Blob,
+  extra: { position?: number; name?: string } = {},
+): Promise<{ path: string; photo?: { id: string; position: number } } | { error: UploadError }> {
+  const put = await putObject(bucket, invitationId, file);
+  if ("error" in put) return put;
+  try {
+    const res = await fetch("/api/uploads", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ bucket, invitationId, path: put.path, ...extra }),
+    });
+    const body = await res.json().catch(() => null);
+    if (res.ok && body?.path) return body;
+    void db().storage.from(bucket).remove([put.path]);
+    return { error: (body?.error as UploadError | undefined) ?? "server" };
+  } catch (e) {
+    void db().storage.from(bucket).remove([put.path]);
+    return { error: mapError(e instanceof Error ? e.message : undefined) };
+  }
+}
+
 async function signOne(bucket: Bucket, path: string) {
   const { data } = await db().storage.from(bucket).createSignedUrl(path, HOST_URL_TTL);
   return data?.signedUrl ?? null;
@@ -499,31 +528,10 @@ export async function uploadPhoto(
 ): Promise<UploadResult<{ photo: Photo }>> {
   const bad = precheck(file, PHOTO_TYPES);
   if (bad) return { ok: false, error: bad };
-  const put = await putObject("photos", invitationId, file);
-  if ("error" in put) return { ok: false, error: put.error };
-
-  let pos = position;
-  if (pos === undefined) {
-    const { count } = await db()
-      .from("photos")
-      .select("id", { count: "exact", head: true })
-      .eq("invitation_id", invitationId);
-    pos = count ?? 0;
-  }
-  const { data, error } = await db()
-    .from("photos")
-    .insert({ invitation_id: invitationId, storage_path: put.path, position: pos })
-    .select(PHOTO_COLUMNS)
-    .single();
-  if (error || !data) {
-    void db().storage.from("photos").remove([put.path]);
-    return { ok: false, error: mapError(error?.message) };
-  }
-  const row = data as Pick<PhotoRow, "id" | "invitation_id" | "storage_path" | "position">;
-  return {
-    ok: true,
-    photo: { id: row.id, invitationId: row.invitation_id, url: (await signOne("photos", put.path)) ?? "", position: row.position },
-  };
+  const done = await uploadChecked("photos", invitationId, file, { position });
+  if ("error" in done) return { ok: false, error: done.error };
+  if (!done.photo) return { ok: false, error: "server" };
+  return { ok: true, photo: { ...done.photo, invitationId, url: (await signOne("photos", done.path)) ?? "" } };
 }
 
 /** Remove one photo (row and file). saveDraft() also does this for photos dropped from the draft. */
@@ -534,23 +542,6 @@ export async function deletePhoto(photoId: string): Promise<boolean> {
   return true;
 }
 
-async function replaceRefColumn(
-  invitationId: string,
-  column: "gift_qr_url" | "custom_music_ref",
-  ref: string | null,
-  extra: { custom_music_name?: string | null; music_url?: string | null } = {},
-) {
-  const { data: before } = await db().from("invitations").select(column).eq("id", invitationId).maybeSingle();
-  const { error } = await db()
-    .from("invitations")
-    .update({ [column]: ref, ...extra })
-    .eq("id", invitationId);
-  if (error) return error;
-  const old = parseRef((before as Record<string, string | null> | null)?.[column]);
-  if (old && toRef(old.bucket, old.path) !== ref) void db().storage.from(old.bucket).remove([old.path]);
-  return null;
-}
-
 /**
  * Upload the host's own gift KHQR image and save it on the invitation.
  * Returns a signed URL to put in draft.giftQrUrl (saveDraft maps it back to the stored file).
@@ -558,14 +549,9 @@ async function replaceRefColumn(
 export async function uploadGiftQr(invitationId: string, file: File | Blob): Promise<UploadResult<{ url: string }>> {
   const bad = precheck(file, GIFT_QR_TYPES);
   if (bad) return { ok: false, error: bad };
-  const put = await putObject("gift-qr", invitationId, file);
-  if ("error" in put) return { ok: false, error: put.error };
-  const error = await replaceRefColumn(invitationId, "gift_qr_url", toRef("gift-qr", put.path));
-  if (error) {
-    void db().storage.from("gift-qr").remove([put.path]);
-    return { ok: false, error: mapError(error.message) };
-  }
-  return { ok: true, url: (await signOne("gift-qr", put.path)) ?? "" };
+  const done = await uploadChecked("gift-qr", invitationId, file);
+  if ("error" in done) return { ok: false, error: done.error };
+  return { ok: true, url: (await signOne("gift-qr", done.path)) ?? "" };
 }
 
 /**
@@ -579,21 +565,20 @@ export async function uploadMusic(
 ): Promise<UploadResult<{ url: string; name: string; musicUrl: string }>> {
   const bad = precheck(file, MUSIC_TYPES);
   if (bad) return { ok: false, error: bad };
-  const put = await putObject("music", invitationId, file);
-  if ("error" in put) return { ok: false, error: put.error };
   const name = file.name.slice(0, 200);
-  const ref = toRef("music", put.path);
-  const error = await replaceRefColumn(invitationId, "custom_music_ref", ref, { custom_music_name: name, music_url: ref });
-  if (error) {
-    void db().storage.from("music").remove([put.path]);
-    return { ok: false, error: mapError(error.message) };
-  }
-  return { ok: true, name, musicUrl: `custom:${name}`, url: (await signOne("music", put.path)) ?? "" };
+  const done = await uploadChecked("music", invitationId, file, { name });
+  if ("error" in done) return { ok: false, error: done.error };
+  return { ok: true, name, musicUrl: `custom:${name}`, url: (await signOne("music", done.path)) ?? "" };
 }
 
 /** Remove the uploaded song (the selection falls back to no music). */
 export async function removeCustomMusic(invitationId: string): Promise<boolean> {
-  return (await replaceRefColumn(invitationId, "custom_music_ref", null)) === null;
+  const { data: before } = await db().from("invitations").select("custom_music_ref").eq("id", invitationId).maybeSingle();
+  const { error } = await db().from("invitations").update({ custom_music_ref: null }).eq("id", invitationId);
+  if (error) return false;
+  const old = parseRef(before?.custom_music_ref);
+  if (old) void db().storage.from(old.bucket).remove([old.path]);
+  return true;
 }
 
 /** Playable signed URL of the uploaded song, for the editor preview. */

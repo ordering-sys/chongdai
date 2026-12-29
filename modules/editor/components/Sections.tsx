@@ -483,7 +483,7 @@ export function MusicSection({ draft, update, tier }: SectionProps) {
     setUploading(true);
     const r = await uploadMusic(draft.id, file);
     setUploading(false);
-    if (!r.ok) return setError(r.error === "premium" ? c.premiumOnly : r.error === "size" ? c.tooBig : r.error === "type" ? c.notAudio : errs.errors[r.error]);
+    if (!r.ok) return setError(r.error === "premium" ? c.premiumOnly : r.error === "size" ? c.tooBig : r.error === "type" ? c.notAudio : r.error === "fake" ? c.fake : errs.errors[r.error]);
     update({ customMusicName: r.name, musicUrl: r.musicUrl });
   }
 
