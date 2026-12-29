@@ -33,12 +33,31 @@ export const OvGiftIcon = ({ size }: P) => (
   </Icon>
 );
 
-/** Calendar with a pearl marking the day. */
+/** The couple's shell: home. */
+export const OvShellIcon = ({ size }: P) => (
+  <Icon size={size}>
+    <path d="M10 18.5L3.8 11.4c.1-1.8 1-3 2.5-3.5.6-1.6 1.8-2.4 3.3-2.3 1.4-1.3 3.4-1.3 4.8 0 1.5-.1 2.7.7 3.3 2.3 1.5.5 2.4 1.7 2.5 3.5L14 18.5z" />
+    <path d="M12 18.5V5M12 18.5L8.3 6.2M12 18.5l3.7-12.3" strokeWidth="1.1" />
+    <path d="M10 18.5l-1.8 2h7.6l-1.8-2" />
+  </Icon>
+);
+
+/** Two prints, a wave on the nearer one: the photographs. */
+export const OvPhotosIcon = ({ size }: P) => (
+  <Icon size={size}>
+    <rect x="3.5" y="6.5" width="13" height="14" rx="1.5" />
+    <path d="M7.5 6.5V5A1.5 1.5 0 0 1 9 3.5h10A1.5 1.5 0 0 1 20.5 5v10.5A1.5 1.5 0 0 1 19 17h-2.5" />
+    <path d="M3.5 16c1.6-1.8 3.2-1.8 4.8 0s3.2 1.8 4.8 0 2.4-1.5 3.4-.8" strokeWidth="1.2" />
+    <circle cx="12.2" cy="10.5" r="1.3" fill="currentColor" stroke="none" />
+  </Icon>
+);
+
+/** Calendar with a scallop marking the day. */
 export const OvCalendarIcon = ({ size }: P) => (
   <Icon size={size}>
     <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
     <path d="M3.5 9.5h17M8 3v4M16 3v4" />
-    <circle cx="12" cy="15" r="1.8" fill="currentColor" stroke="none" />
+    <path d="M12 18l-3.6-3.4a3.7 3.7 0 0 1 7.2 0zM12 18v-5.6M12 18l-1.9-5M12 18l1.9-5" strokeWidth="1.1" />
   </Icon>
 );
 

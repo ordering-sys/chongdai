@@ -26,18 +26,3 @@ export function OceanScene({ scene = "ocean", className, imgClassName, eager = f
     </PauseOffscreen>
   );
 }
-
-/**
- * Wide screens (tablets and computers): the same shore fills the window behind
- * the invitation's column under a pearl veil, so the page reads as a card held
- * up against the sea. Phones never see it.
- */
-export function OceanBackdrop() {
-  return (
-    <span className="absolute inset-0 hidden overflow-hidden min-[481px]:block">
-      {/* Hidden on phones, so the lazy image is never fetched there. */}
-      <img src={ART.ocean[1440]} alt="" loading="lazy" className="absolute inset-0 size-full scale-110 object-cover blur-[6px]" />
-      <span className="absolute inset-0 bg-[#FCFBF7]/45" />
-    </span>
-  );
-}

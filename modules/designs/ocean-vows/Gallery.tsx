@@ -1,23 +1,16 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- host photos are Supabase signed URLs of unknown size */
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { cn } from "@/lib/cn";
 import { useLanguage } from "@/lib/i18n";
 import { toKhmerNumerals } from "@/lib/khmer";
-import { ARCH_CLIP, ARCH_OPENING, PearlArch, PearlStrand } from "./art";
+import { clamp, drawn, ease, going, scroller, wind } from "./film";
 import { OvChevronIcon, OvCloseIcon, OvExpandIcon, OvPauseIcon, OvPlayIcon } from "./icons";
 import { ART, TIDE } from "./palette";
-
-/**
- * Memories by the Sea: Ocean Vows' gallery and its full-screen viewer. The
- * photos are laid out like an edited wedding film, each shot framed its own way
- * in a repeating sequence: a full-bleed portrait that slowly pushes in, an
- * editorial pair on paper, a floating print under a strand of pearls, a
- * panorama across the page, and the pearl arch. Every photo opens the viewer.
- */
+import { playReel, photoAt } from "./reel";
 
 type Shot = { src: string; alt: string };
 type Open = (index: number) => void;
@@ -55,112 +48,111 @@ function Photo({ src, alt, className, onSize }: { src: string; alt: string; clas
   return <img src={src} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(true)} onLoad={onSize && ((e) => onSize(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight))} className={className} />;
 }
 
-/** Fades and lifts a frame in as it scrolls into view (instant for "reduce motion"). */
-function Enter({ children, className, delay = 0, x = 0 }: { children: ReactNode; className?: string; delay?: number; x?: number }) {
-  const reduced = useReducedMotion();
+/** One photograph, whole and in its own shape, in a frame of pearl paper. */
+function Slide({ shot, index }: { shot: Shot; index: number }) {
+  const [ratio, setRatio] = useState(0.8);
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 34, x }}
-      whileInView={{ opacity: 1, y: 0, x: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={reduced ? { duration: 0 } : { delay, duration: 1.1, ease: TIDE }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-/** A full-bleed photo that pushes in slowly as it crosses the screen, like a camera move. */
-function PushIn({ shot, index, aspect, fit = false }: { shot: Shot; index: number; aspect: string; fit?: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [ratio, setRatio] = useState<number | null>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const scale = useTransform(scrollYProgress, [0, 1], [1.12, 1]);
-  return (
-    <div ref={ref} className="relative overflow-hidden" style={{ aspectRatio: fit && ratio ? String(Math.min(2.4, Math.max(1.2, ratio))) : aspect }}>
-      <OvPhotoButton index={index} inset className="absolute inset-0">
-        <motion.span className="absolute inset-0 block" style={reduced ? undefined : { scale }}>
-          <Photo src={shot.src} alt={shot.alt} onSize={fit ? setRatio : undefined} className="size-full object-cover object-[50%_30%]" />
-        </motion.span>
-      </OvPhotoButton>
-      <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-[#102F3C]/25 to-transparent" />
-    </div>
-  );
-}
-
-/** One photo printed on pearl paper with a deckled white border and a soft shadow. */
-function Print({ shot, index, className, rotate = 0, aspect = "4 / 5" }: { shot: Shot; index: number; className?: string; rotate?: number; aspect?: string }) {
-  return (
-    <div className={cn("bg-[#FCFBF7] p-[3.5%] pb-[9%] shadow-[0_18px_40px_-12px_rgba(18,63,75,0.35),0_0_0_1px_rgba(184,160,120,0.25)]", className)} style={{ rotate: `${rotate}deg` }}>
-      <OvPhotoButton index={index} className="relative w-full">
-        <span className="block overflow-hidden" style={{ aspectRatio: aspect }}>
-          <Photo src={shot.src} alt={shot.alt} className="size-full object-cover object-[50%_30%]" />
-        </span>
-      </OvPhotoButton>
-    </div>
-  );
-}
-
-/** The gallery as a film sequence. Renders nothing without photos. */
-export function OvGallery({ shots }: { shots: Shot[] }) {
-  if (shots.length === 0) return null;
-  // One photo: a single portrait in the pearl arch.
-  if (shots.length === 1) {
-    return (
-      <Enter className="mx-auto w-[min(70%,280px)]">
-        <ArchShot shot={shots[0]} index={0} />
-      </Enter>
-    );
-  }
-  const blocks: ReactNode[] = [];
-  let i = 0;
-  let step = 0;
-  while (i < shots.length) {
-    const kind = step % 5;
-    if (kind === 0) {
-      blocks.push(<Enter key={i} className="-mx-6"><PushIn shot={shots[i]} index={i} aspect="4 / 5" /></Enter>);
-      i += 1;
-    } else if (kind === 1 && i + 1 < shots.length) {
-      blocks.push(
-        <div key={i} className="grid grid-cols-2 items-start gap-4">
-          <Enter x={-14}><Print shot={shots[i]} index={i} rotate={-1.5} /></Enter>
-          <Enter x={14} delay={0.15} className="mt-14"><Print shot={shots[i + 1]} index={i + 1} rotate={1.2} /></Enter>
-        </div>,
-      );
-      i += 2;
-    } else if (kind === 2) {
-      blocks.push(
-        <Enter key={i} className="relative mx-auto w-[78%]">
-          <PearlStrand id={`ov-print-${i}`} sag={14} className="absolute -top-3 left-1/2 z-10 w-[86%] -translate-x-1/2" />
-          <Print shot={shots[i]} index={i} rotate={-2} aspect="5 / 4" />
-          <img src={ART.hibiscusSmall} alt="" aria-hidden className="pointer-events-none absolute -right-[12%] -bottom-[10%] w-[34%] rotate-[18deg] drop-shadow-[0_8px_12px_rgba(18,63,75,0.22)]" />
-        </Enter>,
-      );
-      i += 1;
-    } else if (kind === 3) {
-      blocks.push(<Enter key={i} className="-mx-6"><PushIn shot={shots[i]} index={i} aspect="16 / 10" fit /></Enter>);
-      i += 1;
-    } else {
-      blocks.push(<Enter key={i} className="mx-auto w-[min(66%,260px)]"><ArchShot shot={shots[i]} index={i} /></Enter>);
-      i += 1;
-    }
-    step += 1;
-  }
-  return <div className="flex flex-col gap-14">{blocks}</div>;
-}
-
-function ArchShot({ shot, index }: { shot: Shot; index: number }) {
-  return (
-    <div className="relative aspect-[5/7]">
-      <div className="absolute overflow-hidden bg-[#E5F2F0]" style={{ ...ARCH_OPENING, clipPath: ARCH_CLIP }}>
+    <li className="ov-slide">
+      <div className="ov-frame" style={{ "--ratio": ratio, "--across": ratio > 1.15 ? "89cqw" : "78cqw" } as CSSProperties}>
         <OvPhotoButton index={index} inset className="relative size-full">
-          <Photo src={shot.src} alt={shot.alt} className="size-full object-cover object-[50%_30%]" />
+          <span className="relative block size-full overflow-hidden bg-[#E5F2F0]">
+            <Photo src={shot.src} alt={shot.alt} onSize={(r) => setRatio(Math.min(2.2, Math.max(0.5, r || 0.8)))} className="ov-shot size-full object-cover" />
+            <span aria-hidden className="ov-sun" />
+          </span>
         </OvPhotoButton>
       </div>
-      <PearlArch id={`ov-arch-${index}`} className="absolute inset-0 size-full" />
-    </div>
+    </li>
+  );
+}
+
+/** How far a photograph is followed on its way through, in photographs each side of the middle. */
+const REACH = 2.2;
+
+/**
+ * Memories by the Sea ("The Tide Reel"): the page holds still and the photographs glide by over the shallows,
+ * one large one at a time, each carried in and out by a wave. The scroll moves it, both ways, and
+ * it also plays by itself (./reel). A guest can swipe, use the arrows, pause it, or open a photo.
+ * With "reduce motion" the photographs simply stand under each other.
+ */
+export function OvGallery({ shots, heading }: { shots: Shot[]; heading: ReactNode }) {
+  const n = shots.length, box = useRef<HTMLElement>(null), reel = useRef<ReturnType<typeof playReel>>(null), touch = useRef<[number, number] | null>(null);
+  const paused = useRef(false);
+  const [playing, setPlaying] = useState(true);
+  const [here, setHere] = useState(0);
+  const reduced = useReducedMotion();
+  const km = useLanguage().lang === "km", num = (v: number) => (km ? toKhmerNumerals(v) : String(v));
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el || reduced || n < 2) return;
+    const root = scroller(el), stage = el.querySelector<HTMLElement>(".ov-stage")!;
+    // Where each one is at `d` photographs from the middle: a shallow curve, like something afloat.
+    const path = [...el.querySelectorAll(".ov-slide")].map((slide) => wind(slide, drawn((at) => { const d = (at * 2 - 1) * REACH, far = Math.abs(d); return { transform: `translate3d(${(-d * 78).toFixed(2)}%, ${(26 * Math.min(1, far) + Math.sin(d * Math.PI) * 9).toFixed(2)}px, 0) rotate(${(-d * 4).toFixed(2)}deg) scale(${(1 - 0.14 * Math.min(1.5, far)).toFixed(4)})` }; }, 88)));
+    // The picture leans against its frame's movement, and lies exactly in it at rest.
+    const lean = [...el.querySelectorAll(".ov-shot")].map((img) => wind(img, drawn((at) => { const d = (at * 2 - 1) * REACH, far = Math.min(1, Math.abs(d)); return { transform: `translate3d(${(clamp(d, -1, 1) * 7).toFixed(2)}%, 0, 0) scale(${(1 + far * 0.16).toFixed(4)})` }; }, 88)));
+    const suns = [...el.querySelectorAll(".ov-sun")].map((sun) => wind(sun, [{ transform: "translate3d(-130%, 0, 0)" }, { transform: "translate3d(130%, 0, 0)" }]));
+    const sea = wind(el.querySelector(".ov-stage-sea"), [{ transform: "translate3d(0, 0, 0)" }, { transform: "translate3d(-16.6%, 0, 0)" }]);
+    const dusk = wind(el.querySelector(".ov-stage-warm"), [{ opacity: 0 }, { opacity: 1 }]);
+    // One wave to each change: up the sand between two photographs, back again as the next one rests.
+    const wave = wind(el.querySelector(".ov-stage-wave"), drawn((at) => { const p = at * (n - 1), up = Math.sin(Math.PI * (p % 1)); return { transform: `translate3d(${(Math.sin(p * 1.7) * 5).toFixed(2)}%, ${(-34 + 40 * up).toFixed(2)}%, 0)`, opacity: 0.25 + 0.75 * up }; }, (n - 1) * 16));
+    let shown = 0;
+    const stop = going(el, { from: 0, to: 1 }, {
+      lag: 80,
+      measure: () => {
+        // In a preview the reel is as tall as the preview's own box, which may be zoomed.
+        if (root) el.style.setProperty("--view", `${root.clientHeight / (stage.getBoundingClientRect().width / stage.offsetWidth || 1)}px`);
+      },
+      draw: (q) => {
+        const p = photoAt(q, n);
+        path.forEach((f, i) => { const at = (p - i) / REACH / 2 + 0.5; f.to(at); lean[i].to(at); suns[i].to(ease(-0.62, -0.08, p - i)); });
+        sea.to(q);
+        dusk.to(q);
+        wave.to(p / (n - 1));
+        const now = Math.round(p);
+        if (now !== shown) setHere((shown = now));
+      },
+    });
+    const player = (reel.current = playReel(el, n, () => paused.current));
+    return () => { stop(); player.end(); reel.current = null; for (const f of [...path, ...lean, ...suns, sea, dusk, wave]) f.end(); };
+  }, [reduced, n]);
+
+  if (n === 0) return null;
+  return (
+    <section ref={box} id="ov-gallery" className="ov-reel" data-one={n < 2 || undefined} style={{ "--steps": (n - 1) * (n > 8 ? 0.55 : 0.75) } as CSSProperties}>
+      <div
+        className="ov-stage"
+        onTouchStart={(e) => { touch.current = [e.touches[0].clientX, e.touches[0].clientY]; }}
+        onTouchEnd={(e) => {
+          if (!touch.current) return;
+          const dx = e.changedTouches[0].clientX - touch.current[0], dy = e.changedTouches[0].clientY - touch.current[1];
+          touch.current = null;
+          if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.4) reel.current?.go(here + (dx < 0 ? 1 : -1));
+        }}
+      >
+        <span aria-hidden className="ov-stage-back">
+          <img src={ART.ocean[1080]} alt="" loading="lazy" className="ov-stage-sea" />
+          <span className="ov-stage-veil" />
+          <span className="ov-stage-warm" />
+          <img src={ART.foam} alt="" loading="lazy" className="ov-stage-wave" />
+        </span>
+        {heading}
+        <ol className="ov-slides" onFocus={(e) => {
+          // Keyboard: the photograph in focus comes to the middle.
+          const i = [...e.currentTarget.children].findIndex((li) => li.contains(e.target));
+          if (e.target.matches(":focus-visible") && i !== here) reel.current?.go(i);
+        }}>
+          {shots.map((shot, i) => <Slide key={i} shot={shot} index={i} />)}
+        </ol>
+        {n > 1 && (
+          <div className="ov-reel-bar">
+            <button type="button" disabled={here === 0} onClick={() => reel.current?.go(here - 1)} aria-label={km ? "រូបមុន" : "Previous photo"}><OvChevronIcon dir="left" /></button>
+            <button type="button" onClick={() => { paused.current = playing; setPlaying(!playing); }} aria-label={playing ? (km ? "ផ្អាកការបង្ហាញ" : "Pause slideshow") : (km ? "ចាក់ការបង្ហាញ" : "Play slideshow")}>{playing ? <OvPauseIcon /> : <OvPlayIcon />}</button>
+            <span className="lang-both ov-reel-count">{num(here + 1)} / {num(n)}</span>
+            <button type="button" disabled={here === n - 1} onClick={() => reel.current?.go(here + 1)} aria-label={km ? "រូបបន្ទាប់" : "Next photo"}><OvChevronIcon dir="right" /></button>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
 

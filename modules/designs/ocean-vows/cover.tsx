@@ -23,17 +23,17 @@ export function OceanCoverCard({ invitation: inv, className }: { invitation: Inv
       <span className="absolute inset-x-0 bottom-0 h-[30%] bg-linear-to-t from-[#F7F2E9]/75 to-transparent" />
       <img src={ART.silk} alt="" className="absolute top-0 left-0 h-full w-auto max-w-none -translate-x-[40%]" />
       <img src={ART.silk} alt="" className="absolute top-0 right-0 h-full w-auto max-w-none translate-x-[40%] -scale-x-100" />
-      <PearlStrand id="ov-cover-card-strand" sag={8} className="absolute inset-x-[6%] -top-[2%] w-[88%] opacity-90" />
+      <PearlStrand className="absolute inset-x-[6%] -top-[2%] w-[88%] opacity-90" />
 
       <div className="relative mt-[14%] flex w-full flex-col items-center px-6">
         <span lang="km" className="font-moul text-[13px] leading-[1.9]" style={{ color: OV.lagoon }}>{type.headingKm}</span>
-        <span lang="en" className="text-[10px] tracking-[0.32em] uppercase" style={{ color: OV.lagoon }}>{type.headingEn}</span>
+        <span lang="en" className="font-serif text-[16px] italic" style={{ color: OV.lagoon }}>{type.headingEn}</span>
         <span lang="km" className="mt-3 font-moul text-[20px] leading-[1.8] break-words">{last(inv.groomKm) || "—"} &amp; {last(inv.brideKm) || "—"}</span>
         <span lang="en" className="font-serif leading-[1.15] wrap-anywhere" style={{ fontSize: fitWords("30px", `${last(inv.groomEn)} ${last(inv.brideEn)}`, "100cqw - 48px", 18) }}>{last(inv.groomEn) || "—"} <span className="italic" style={{ color: OV.champagneInk }}>&amp;</span> {last(inv.brideEn) || "—"}</span>
         {inv.eventDate && (
           <>
             <span lang="km" className="mt-2 text-[13px] leading-[1.8]">{formatKhmerDate(inv.eventDate)}</span>
-            <span lang="en" className="text-[11px] tracking-[0.26em] uppercase">{formatEnglishDate(inv.eventDate)}</span>
+            <span lang="en" className="text-[13px]">{formatEnglishDate(inv.eventDate)}</span>
           </>
         )}
       </div>
@@ -45,10 +45,10 @@ export function OceanCoverCard({ invitation: inv, className }: { invitation: Inv
       {(["left", "right"] as const).map((side) => (
         <img
           key={side}
-          src={ART.hibiscusSmall}
+          src={side === "left" ? ART.hibiscusSmall : ART.hibiscusSide}
           alt=""
           className="absolute bottom-[-6%] w-[52%] drop-shadow-[0_10px_14px_rgba(18,63,75,0.25)]"
-          style={{ [side]: "-18%", transform: side === "left" ? "rotate(-18deg)" : "rotate(162deg) scaleY(-1)" }}
+          style={{ [side]: "-18%", transform: side === "left" ? "rotate(-18deg)" : "rotate(-30deg)" }}
         />
       ))}
     </div>

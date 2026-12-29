@@ -4,7 +4,7 @@ import { oceanVowsThumb } from "./Thumb";
 import { OceanBar } from "./Bar";
 import { OceanCoverCard } from "./cover";
 import { OvMusicIcon } from "./icons";
-import { OceanBackdrop } from "./Ocean";
+import { OceanBackdrop } from "./Backdrop";
 import { OvGiftQrFrame, OvSheetClose, OvSheetDecor } from "./sheet";
 
 export const oceanVows: DesignManifest = {
@@ -15,7 +15,7 @@ export const oceanVows: DesignManifest = {
   // The Silk Tide: silk drapes part over the shore after the pearl seal is tapped.
   doors: oceanVowsDoors,
   CoverCard: OceanCoverCard,
-  // Pearl paper chrome: the tide-curved bar, the nacre music medallion, pearl sheets (Sheet.css) and a mother-of-pearl QR frame.
+  // Pearl paper chrome: the tab bar, the nacre music medallion, pearl sheets (Sheet.css) and a mother-of-pearl QR frame.
   chrome: {
     tone: "light",
     Bar: OceanBar,
@@ -25,6 +25,6 @@ export const oceanVows: DesignManifest = {
     GiftQrFrame: OvGiftQrFrame,
     sheet: { Decor: OvSheetDecor, CloseIcon: OvSheetClose },
   },
-  // A long, calm glide, like water.
-  scroll: { lerp: 0.075 },
+  // A long, calm glide, like water: shorter steps of the wheel, and a softer end to each.
+  scroll: { lerp: 0.06, wheelMultiplier: 0.8 },
 };

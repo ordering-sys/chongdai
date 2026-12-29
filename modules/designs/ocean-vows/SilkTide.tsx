@@ -89,37 +89,39 @@ export function TideContent({ invitation: inv, template, guest, opening }: { inv
         />
       </motion.span>
 
-      <span className="absolute inset-x-0 top-[max(10vh,56px)] flex flex-col items-center px-8 text-center">
+      {/* Words, then the seal: at 63 % of the height, or lower when a long name needs the room. */}
+      <span className="absolute inset-0 flex flex-col">
+      <span className="flex min-h-[calc(63%-62px)] flex-none flex-col items-center px-8 pt-[max(9vh,44px)] pb-3 text-center [@media(max-height:480px)]:pt-7 [@media(max-height:480px)]:pb-0">
         {guest && (
-          <motion.span {...words(0)} className="mb-5 flex flex-col items-center">
+          <motion.span {...words(0)} className="mb-3 flex flex-col items-center">
             <span lang="km" className="text-[12.5px] leading-[1.8] opacity-80">សូមគោរពអញ្ជើញ</span>
-            <span lang="km" className="font-moul text-[15px] leading-[1.9] break-words" style={{ color: OV.lagoon }}>{guestNameKm(guest)}</span>
+            <span lang="km" className="font-moul text-[15px] leading-[1.9] break-words" style={{ color: OV.lagoonInk }}>{guestNameKm(guest)}</span>
             <span lang="en" className="text-[13px] opacity-80">Dear</span>
-            <span lang="en" className="font-serif text-[19px] italic break-words" style={{ color: OV.lagoon }}>{guestNameEn(guest)}</span>
+            <span lang="en" className="font-serif text-[clamp(16px,4.8vw,19px)] leading-snug italic break-words" style={{ color: OV.lagoonInk }}>{guestNameEn(guest)}</span>
           </motion.span>
         )}
         <motion.span {...words(0.04)} className="flex flex-col items-center">
-          <span lang="km" className="font-moul text-[14px] leading-[1.9]" style={{ color: OV.lagoon }}>{type.headingKm}</span>
-          <span lang="en" className="text-[11px] tracking-[0.34em] uppercase" style={{ color: OV.lagoon }}>{type.headingEn}</span>
+          <span lang="km" className="font-moul text-[14px] leading-[1.9]" style={{ color: OV.lagoonInk }}>{type.headingKm}</span>
+          <span lang="en" className="font-serif text-[18px] italic" style={{ color: OV.lagoonInk }}>{type.headingEn}</span>
         </motion.span>
-        <motion.span {...words(0.08)} className="mt-4 flex w-full flex-col items-center">
+        <motion.span {...words(0.08)} className="mt-2 flex w-full flex-col items-center">
           <span lang="km" className="font-moul text-[clamp(22px,7.4vw,30px)] leading-[1.75] break-words">
             {last(inv.groomKm)} <span className="font-khmer text-[0.7em]" style={{ color: OV.champagneInk }}>&amp;</span> {last(inv.brideKm)}
           </span>
-          <span lang="en" className="font-serif leading-[1.1] wrap-anywhere" style={{ fontSize: fitWords("clamp(34px, 11vw, 46px)", `${last(inv.groomEn)} ${last(inv.brideEn)}`) }}>
+          <span lang="en" className="font-serif leading-[1.1] wrap-anywhere" style={{ fontSize: fitWords("clamp(30px, min(11vw, 9vh), 46px)", `${last(inv.groomEn)} ${last(inv.brideEn)}`) }}>
             {last(inv.groomEn)} <span className="italic" style={{ color: OV.champagneInk }}>&amp;</span> {last(inv.brideEn)}
           </span>
         </motion.span>
         {inv.eventDate && (
           <motion.span {...words(0.12)} className="mt-3 flex flex-col items-center">
             <span lang="km" className="text-[14px] leading-[1.8]">{formatKhmerDate(inv.eventDate)}</span>
-            <span lang="en" className="text-[12px] tracking-[0.3em] uppercase">{formatEnglishDate(inv.eventDate)}</span>
+            <span lang="en" className="text-[15px]">{formatEnglishDate(inv.eventDate)}</span>
           </motion.span>
         )}
       </span>
 
       {/* The silk ribbon across the water, tied through the seal; it slips loose to both sides on the tap. */}
-      <span className="absolute inset-x-0 top-[63%] block h-0">
+      <span className="relative mt-[62px] block h-0 flex-none [@media(max-height:480px)]:mt-[44px] [@media(max-height:480px)]:-mx-[20%] [@media(max-height:480px)]:scale-[0.72]">
         {(["left", "right"] as const).map((side) => (
           <motion.span
             key={side}
@@ -157,23 +159,24 @@ export function TideContent({ invitation: inv, template, guest, opening }: { inv
           <span lang="en">Tap the seal to open</span>
         </motion.span>
       </span>
+      </span>
 
       {/* Pearls caught in the silk at the top, and the hibiscus in the foreground, parting as it opens. */}
       <motion.span
-        className="absolute inset-x-[6%] -top-[2%] block"
+        className="absolute inset-x-[6%] -top-[2%] block [@media(max-height:480px)]:hidden"
         initial={false}
         animate={opening ? { y: "-120%", opacity: 0 } : { y: "0%", opacity: 1 }}
         transition={at(0.6, 1.1)}
       >
-        <PearlStrand id="ov-cover-strand" sag={8} className="w-full opacity-90" />
+        <PearlStrand className="w-full opacity-90" />
       </motion.span>
       {(["left", "right"] as const).map((side) => (
         <motion.img
           key={side}
-          src={ART.hibiscus}
+          src={side === "left" ? ART.hibiscus : ART.hibiscusSide}
           alt=""
-          className="absolute bottom-[-7%] w-[58%] max-w-[280px] drop-shadow-[0_12px_18px_rgba(18,63,75,0.25)]"
-          style={{ [side]: "-20%", rotate: side === "left" ? -18 : 162, scaleY: side === "left" ? 1 : -1 }}
+          className="absolute bottom-[-7%] w-[58%] max-w-[min(280px,34vh)] drop-shadow-[0_12px_18px_rgba(18,63,75,0.25)]"
+          style={{ [side]: "-20%", rotate: side === "left" ? -18 : -30 }}
           initial={false}
           animate={opening ? { x: side === "left" ? "-45%" : "45%", y: "14%", opacity: 0.4 } : { x: "0%", y: "0%", opacity: 1 }}
           transition={at(0.65, 1.3)}

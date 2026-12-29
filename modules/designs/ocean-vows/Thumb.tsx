@@ -33,7 +33,7 @@ function OceanThumb({ text, size, className, style }: ComponentProps<NonNullable
               <div className="absolute overflow-hidden" style={{ ...ARCH_OPENING, clipPath: ARCH_CLIP }}>
                 <img src={samplePhotos[0].url} alt="" className="size-full object-cover object-[50%_30%]" />
               </div>
-              <PearlArch id={`ov-thumb-${size}`} className="absolute inset-0 size-full" />
+              <PearlArch className="absolute inset-0 size-full" />
             </div>
             <img src={ART.hibiscusSmall} alt="" className="absolute -bottom-[8%] -left-[24%] w-[54%] -rotate-12" />
           </div>

@@ -1,51 +1,88 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- static design art, sized by CSS */
 
-import { motion } from "motion/react";
-import { useContent } from "@/lib/i18n";
-import { guestContent } from "@/modules/guest/content";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import type { GuestBarProps } from "../types";
 import "./Controls.css";
-import { OvGiftIcon, OvLetterIcon } from "./icons";
-import { OV } from "./palette";
+import { OvCalendarIcon, OvGiftIcon, OvLetterIcon, OvPhotosIcon, OvPinIcon, OvShellIcon } from "./icons";
+import { ART } from "./palette";
+
+/** `id`: the part each tab goes to. A part the host left empty isn't on the page, so it gets no tab. In the order of the page, so the marker always goes one way. */
+const links = [
+  { id: "invitation", km: "ទំព័រដើម", en: "Home", Icon: OvShellIcon },
+  { id: "ov-schedule", km: "កម្មវិធី", en: "Schedule", Icon: OvCalendarIcon },
+  { id: "ov-gallery", km: "រូបភាព", en: "Photos", Icon: OvPhotosIcon },
+  { id: "ov-venue", km: "ទីតាំង", en: "Venue", Icon: OvPinIcon },
+];
+
+/** The two parts of Good to Know. The marker rests on RSVP, then on Gift, while they are read and to the end of the page; a tap on these tabs opens the sheet. */
+const guide = ["ov-reply", "ov-gift"];
 
 /**
- * Ocean Vows' bottom bar: a strip of pearl paper whose top edge rises in one
- * soft tide curve, the reply as the one strong lagoon button and the gift as a
- * quiet pearl one with a champagne edge, both with the design's own icons.
+ * Ocean Vows' tab bar: a slip of pearl paper with a nacre edge. A pool of sea mist, with one pearl on
+ * its rim, slides to the part being read; the reply and the gift open their sheets.
  */
 export function OceanBar({ onRsvp, onGift }: GuestBarProps) {
-  const c = useContent(guestContent);
+  const bar = useRef<HTMLElement>(null);
+  const [available, setAvailable] = useState(links);
+  const [visible, setVisible] = useState("invitation");
+  const [destination, setDestination] = useState<string | null>(null);
+  const active = destination ?? visible;
+  const tabs = available.length + (onGift ? 2 : 1), order = [...available.map(({ id }) => id), ...(onGift ? guide : guide.slice(0, 1))], at = Math.max(0, order.indexOf(active));
+
+  // The marker stays on the chosen tab while the page glides past the parts between. Photographs that load
+  // on the way make the page longer, so the glide is aimed at the part again whenever that happens. A slow phone
+  // can stand still for a few hundred ms in the middle of it, so it has only ended after half a second of rest.
+  useEffect(() => {
+    if (!destination) return;
+    const over = new AbortController(), passive = { passive: true, signal: over.signal };
+    const release = () => setDestination(null);
+    let timer = window.setTimeout(release, 700), long = 0;
+    const page = document.getElementById("invitation");
+    const longer = new ResizeObserver(() => {
+      const now = page?.offsetHeight ?? 0;
+      if (long && now !== long) bar.current?.querySelector<HTMLElement>("[aria-current]")?.click();
+      long = now;
+    });
+    if (page) longer.observe(page);
+    window.addEventListener("scroll", () => { window.clearTimeout(timer); timer = window.setTimeout(release, 500); }, passive);
+    window.addEventListener("wheel", release, passive);
+    window.addEventListener("touchmove", release, passive);
+    return () => { window.clearTimeout(timer); over.abort(); longer.disconnect(); };
+  }, [destination]);
+
+  useEffect(() => {
+    const parts = [...links.map(({ id }) => id), ...guide].flatMap((id) => { const el = document.getElementById(id); return el ? [{ id, el }] : []; });
+    const over = new AbortController(), options = { passive: true, signal: over.signal };
+    const update = () => setVisible(parts.findLast(({ id, el }) => el.getBoundingClientRect().top <= Math.max(110, window.innerHeight * (guide.includes(id) ? 0.62 : 0.36)))?.id ?? "invitation");
+    const first = requestAnimationFrame(() => {
+      setAvailable(links.filter(({ id }) => parts.some((p) => p.id === id)));
+      update();
+    });
+    window.addEventListener("scroll", update, options);
+    window.addEventListener("resize", update, options);
+    return () => { cancelAnimationFrame(first); over.abort(); };
+  }, []);
+
+  const go = (e: MouseEvent, id: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    setDestination(id);
+    // Lenis glides there by itself (it hears the click at the window). The browser's own jump would race it and can leave the page halfway.
+    if (document.documentElement.classList.contains("lenis")) e.preventDefault();
+  };
+
   return (
-    <div className="relative">
-      {/* The tide curve along the top edge, with a fine champagne line on it. */}
-      <svg aria-hidden viewBox="0 0 480 18" preserveAspectRatio="none" className="absolute inset-x-0 -top-[17px] h-[18px] w-full">
-        <path d="M0 18 V 10 C 80 2, 160 2, 240 9 S 400 16, 480 6 V 18 Z" fill={OV.pearl} />
-        <path d="M0 10 C 80 2, 160 2, 240 9 S 400 16, 480 6" fill="none" stroke={OV.champagne} strokeOpacity="0.7" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <div className="flex gap-2.5 px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-10px_24px_-14px_rgba(18,63,75,0.35)]" style={{ background: OV.pearl }}>
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.97 }}
-          onClick={onRsvp}
-          className="flex min-h-[50px] flex-[2] cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 text-[15px] font-semibold whitespace-nowrap text-white min-[360px]:gap-2 min-[360px]:px-4 shadow-[0_8px_18px_-10px_rgba(18,63,75,0.7),inset_0_1px_0_rgba(255,255,255,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#247C80]"
-          style={{ background: `linear-gradient(160deg, ${OV.lagoon}, ${OV.deep})` }}
-        >
-          <OvLetterIcon size={19} />
-          {c.rsvp}
-        </motion.button>
-        {onGift && (
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.97 }}
-            onClick={onGift}
-            className="flex min-h-[50px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border bg-white px-3 text-[15px] font-semibold whitespace-nowrap min-[360px]:gap-2 min-[360px]:px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#247C80]"
-            style={{ borderColor: OV.champagne, color: OV.deep }}
-          >
-            <span style={{ color: OV.champagneInk }}><OvGiftIcon size={19} /></span>
-            {c.gift}
-          </motion.button>
-        )}
-      </div>
-    </div>
+    <nav ref={bar} aria-label="ម៉ឺនុយ · Menu" className="ov-bar">
+      {/* Slid by CSS in one step: motion would rewrite its style on every frame, which restyles the whole page. */}
+      <span aria-hidden className="ov-tab-pool" style={{ "--tabs": tabs, "--at": at } as CSSProperties}><img src={ART.pearl} width={72} height={72} alt="" /></span>
+      {available.map(({ id, km, en, Icon }) => (
+        <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={(e) => go(e, id)} className="ov-tab">
+          <Icon size={22} />
+          <span lang="km">{km}</span><span lang="en">{en}</span>
+        </a>
+      ))}
+      <button type="button" data-tab="reply" data-here={active === "ov-reply" || undefined} onClick={onRsvp} className="ov-tab ov-tab-reply"><OvLetterIcon size={22} /><span lang="km">ឆ្លើយតប</span><span lang="en">RSVP</span></button>
+      {onGift && <button type="button" data-tab="gift" data-here={active === "ov-gift" || undefined} onClick={onGift} className="ov-tab"><OvGiftIcon size={22} /><span lang="km">ចំណងដៃ</span><span lang="en">Gift</span></button>}
+    </nav>
   );
 }

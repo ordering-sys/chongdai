@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- static design art */
 import "./Sheet.css";
-import { Scallop, TideLine } from "./art";
+import { Pearl, TideLine } from "./art";
 import { OvCloseIcon } from "./icons";
 import { ART, OV } from "./palette";
 
@@ -14,7 +14,7 @@ export function OvSheetDecor() {
     <>
       <span aria-hidden className="ov-sheet-crest pointer-events-none absolute inset-x-0 top-3 flex items-center justify-center gap-2" style={{ color: OV.champagneInk }}>
         <TideLine className="w-16 -scale-x-100" />
-        <Scallop className="w-7" strokeWidth={2.6} />
+        <img src={ART.shell} width={360} height={280} alt="" className="w-9 drop-shadow-[0_2px_2px_rgba(18,63,75,0.25)]" />
         <TideLine className="w-16" />
       </span>
       <img src={ART.hibiscusSmall} alt="" aria-hidden className="ov-sheet-flower pointer-events-none absolute -top-5 -left-6 w-24 -rotate-12 drop-shadow-[0_8px_12px_rgba(18,63,75,0.2)]" />
@@ -45,7 +45,7 @@ export function OvGiftQrFrame() {
         }}
       />
       {["top-0 left-0", "top-0 right-0", "bottom-0 left-0", "right-0 bottom-0"].map((at) => (
-        <span key={at} className={`absolute ${at} size-3.5 -translate-x-[1px] rounded-full`} style={{ background: "radial-gradient(circle at 36% 30%, #fff, #efe8de 55%, #c9c0b2)", boxShadow: "0 1px 2px rgba(18,63,75,0.25)" }} />
+        <Pearl key={at} size={16} className={`absolute ${at} drop-shadow-[0_1px_1px_rgba(18,63,75,0.35)]`} />
       ))}
     </span>
   );

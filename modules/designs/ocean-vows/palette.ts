@@ -19,6 +19,8 @@ export const OV = {
   champagne: "#B8A078",
   /** Champagne dark enough for small text on pearl (4.6 : 1). */
   champagneInk: "#86704A",
+  /** Champagne for the initials on nacre (6 : 1). */
+  champagneDeep: "#6F5A36",
   peach: "#EAB69D",
 } as const;
 
@@ -28,9 +30,23 @@ const DIR = "/templates/ocean-vows";
 export const ART = {
   ocean: { 720: `${DIR}/ocean-720.webp`, 1080: `${DIR}/ocean-1080.webp`, 1440: `${DIR}/ocean-1440.webp` },
   sunset: { 720: `${DIR}/sunset-720.webp`, 1080: `${DIR}/sunset-1080.webp`, 1440: `${DIR}/sunset-1440.webp` },
+  /** True wide views of the two shores, for the page around the column. */
+  oceanWide: `${DIR}/ocean-wide.webp`,
+  sunsetWide: `${DIR}/sunset-wide.webp`,
   hibiscus: `${DIR}/hibiscus.webp`,
   hibiscusSmall: `${DIR}/hibiscus-360.webp`,
+  /** A second bloom, seen from its side, with the long column of stamens. */
+  hibiscusSide: `${DIR}/hibiscus-side.webp`,
   silk: `${DIR}/silk.webp`,
+  arch: `${DIR}/arch.webp`,
+  strand: `${DIR}/strand.webp`,
+  ring: `${DIR}/ring.webp`,
+  seal: `${DIR}/seal.webp`,
+  shell: `${DIR}/shell.webp`,
+  pearl: `${DIR}/pearl.webp`,
+  /** The wave and the wet sand it leaves: one edge, two pictures of the same shape. */
+  foam: `${DIR}/foam.webp`,
+  wetSand: `${DIR}/wet-sand.webp`,
   petals: [`${DIR}/petal-1.webp`, `${DIR}/petal-2.webp`, `${DIR}/petal-3.webp`],
 } as const;
 

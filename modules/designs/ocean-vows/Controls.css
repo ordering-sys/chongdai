@@ -24,3 +24,22 @@
     backdrop-filter: none;
   }
 }
+
+/* The tab bar. */
+.ov-bar { position: relative; display: flex; margin: 0 clamp(6px, 2.5vw, 14px) max(12px, env(safe-area-inset-bottom)); padding: 4px; border: 1px solid #cdbd9d; border-radius: 16px; background: #fcfbf7; box-shadow: inset 0 0 0 2px #fff, 0 12px 28px -8px rgb(16 47 60 / 50%); }
+.ov-tab { position: relative; display: flex; flex: 1 1 0; min-width: 0; min-height: 54px; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 5px 0 2px; border: 0; border-radius: 12px; background: none; color: #35565f; font-size: clamp(11px, 3vw, 12.5px); font-weight: 500; line-height: 1.65; white-space: nowrap; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: background-color 0.18s, color 0.18s; & > svg { color: #247c80; } }
+.ov-tab:is([aria-current], [data-here]):not(.ov-tab-reply) { color: #123f4b; font-weight: 600; }
+.ov-tab-pool { position: absolute; top: 4px; bottom: 4px; left: 4px; z-index: 1; width: calc((100% - 8px) / var(--tabs)); border-radius: 12px; background: rgb(159 210 207 / 34%); pointer-events: none; transform: translateX(calc(var(--at) * 100%)); transition: transform 0.42s cubic-bezier(0.22, 0.8, 0.28, 1); & > img { position: absolute; top: -10px; left: 50%; width: 14px; height: 14px; margin-left: -7px; filter: drop-shadow(0 2px 1.5px rgb(18 63 75 / 45%)); } }
+.ov-tab-reply { background: #1d6669; color: #fff; font-weight: 600; & > svg { color: inherit; } }
+.ov-tab-reply[data-here] { box-shadow: 0 0 0 2px #fcfbf7, 0 0 0 3.5px #b8a078; }
+@media (hover: hover) { .ov-tab:not([aria-current], [data-here], .ov-tab-reply):hover { background: #eef5f3; } .ov-tab-reply:hover { background: #123f4b; } }
+.ov-tab:active { background: #d5e9e6; }
+.ov-tab-reply:active { background: #123f4b; }
+.ov-tab:focus-visible { outline: 2px solid #123f4b; outline-offset: 2px; }
+@media (max-height: 480px) and (min-width: 480px) { .ov-bar { margin-bottom: 6px; } .ov-tab { min-height: 44px; flex-direction: row; gap: 4px; padding: 0; font-size: 11px; & > svg { width: 16px; } } }
+@media (prefers-reduced-motion: reduce) { .ov-tab-pool, .ov-tab { transition: none; } }
+/* A phone at 200 % zoom: the tabs keep their icons, the words stay for screen readers. */
+@media (max-width: 300px) { .ov-tab > span[lang] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+/* Very small phones need the room: the sample's link leaves out its badge. */
+@media (max-width: 359px) { a:has(+ [data-guest-controls="ocean-vows"]) { padding-left: 14px; & > span { display: none; } } }
