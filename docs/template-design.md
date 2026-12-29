@@ -50,7 +50,7 @@ The 11 templates use nine [registered layouts](../modules/designs/registry.ts). 
 
 - **Rumduol** uses warm parchment and brown details. The scroll gives a long invitation a natural reading order and works well with little photography.
 - **Silk Rose** pairs a blush background with a deep rose accent. Choose it for a single favourite portrait or a cover led by the couple’s names.
-- **Jade Garden** divides the invitation into chapters about the couple, the day and the place. Try three complementary photos in that order. White sections between the full-width images keep the details readable. Additional photos follow in the gallery.
+- **Jade Garden** divides the invitation into chapters about the couple, the day and the place. Try three complementary photos in that order. Ivory sections between the full-width images keep the details readable. Additional photos follow along a garden path.
 
 ## How scrolling and animation work
 
@@ -103,7 +103,7 @@ These notes describe the guest page in the repository. Timings are configured va
 - **Look** — white paper beside a sunlit window. An oversized day numeral and left-aligned names lead, the Khmer ones in Moul. Real jasmine (*Jasminum sambac*) leans in at the top, over the invitation, beside the venue and at the end. The invitation lies on pale green and the venue on deep green, with white between them. The page stays one 480 px column on tablets and computers.
 - **Opening** — Basic's still cover: the date, the names, a jasmine sprig and one button. It clears on tap.
 - **Lenis and motion** — 0.085 / 0.9. The window light, the flowers, the fine rules and the schedule's bud follow the scroll and run back the same way. Photographs are uncovered from the page's edge as they come up, then lie still; words slide in without fading. Petals fall once at the end. One leaf's shadow passes the numeral on returning to the top after a whole trip.
-- **Reading order** — date and names, optional portrait, invitation, day, schedule, gallery, venue, Good to Know (reply and gift) and a closing cluster of jasmine. The portrait is not repeated in the gallery when there are other photographs. The day has a small month calendar, and a tab bar leads to each part.
+- **Reading order** — date and names, optional portrait, invitation, day, schedule, gallery, venue, Good to Know (gift and reply) and a closing cluster of jasmine. The portrait is not repeated in the gallery when there are other photographs. The day has a small month calendar, and a tab bar leads to each part.
 - **Check** — a one-digit and a two-digit day, long names in each language, upright and wide photos, and a phone held sideways. With motion reduced everything stands in its place.
 
 ### 4. Angkor Dusk
@@ -138,13 +138,13 @@ These notes describe the guest page in the repository. Timings are configured va
 
 ### 7. Jade Garden
 
-**Engagement · Premium · [Photo Story](../modules/designs/photo-story/Layout.tsx)**
+**Engagement · Premium · [Photo Story](../modules/designs/photo-story/Layout.tsx)** ([how it is made](../modules/designs/photo-story/README.md))
 
-- **Look** — jade, cream and gold chapter titles alternate with white reading sections. Full-width photographs have a dark lower gradient for captions. English names use 44 px italic serif.
-- **Opening** — standard sliding doors clear in 1 s. The first chapter introduces the couple with a 0.55 s delay and 0.14 s spacing between heading items.
-- **Lenis and motion** — 0.085 / 0.9. Each chapter image zooms from 112% to 100% over 2.4 s when it enters view. Text sections rise separately. Photos advance with normal vertical scrolling.
-- **Reading order** — the first three gallery images introduce the couple, day and place respectively. The programme belongs to the day. Venue details follow the place image. Remaining photos appear in a fourth chapter using the shared grid.
-- **Check** — choose the cover first because that choice changes chapter order. Missing photos produce coloured panels with a lotus. Check zero, two and four photos, including the settled crops with reduced motion.
+- **Look** — a walk through a garden: jade-painted lattice, ivy, limestone and aged brass, with real pale green hellebore (*Helleborus odorus*). Full-width photographs alternate with ivory paper. The page stays one 480 px column on tablets and computers.
+- **Opening** — a garden gate, 2.4 s. The names stand in its misty oval (no photograph of the couple here); two butterflies fly off, the latch slides back and the two leaves swing away. Another tap skips it.
+- **Lenis and motion** — 0.07 / 0.85. Real butterflies and a bee, cut from photographs, fly along with the scroll. The trellis round the couple grows past the edges as the guest walks through, ivy parts at each chapter, and along the path each remaining photograph opens from an oval, holds still, then steps back. Everything follows the scroll and runs back the same way. A light goes round the oval on returning to the top after a whole trip.
+- **Reading order** — the couple, the invitation, the day, the programme, the place, the path of remaining photographs, Good to Know (reply and gift) and the bench. The first three gallery images introduce the couple, the day and the place. A tab bar leads to each part, and its marker goes on to Gift and RSVP.
+- **Check** — choose the cover first because that choice changes chapter order. Missing photos give painted boards with a hellebore; with three or fewer there is no path. Check zero, two, four and six photos, long names in each language, and a phone held sideways. With motion reduced everything stands in its place.
 
 ### 8. Silk Rose
 

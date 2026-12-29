@@ -1,0 +1,32 @@
+/* Jade Garden's reply and gift sheets: the shared light sheet in ivory and jade (the panel carries data-design="photo-story"). Errors stay red. */
+[data-design="photo-story"] {
+  --color-maroon: #3F6B5B;
+  --color-maroon-dark: #315547;
+  --color-rose-soft: #eef3f0;
+  --color-jade: #3F6B5B;
+  --color-jade-soft: #eaf1ed;
+  --color-jade-ink: #2c4d40;
+  --color-gold: #3F6B5B;
+  --color-gold-light: #547f6e;
+  --color-gold-soft: #eaf1ed;
+  --color-gold-ink: #2c4d40;
+  --color-ivory: #f4f7f5;
+  isolation: isolate;
+  background: #fdf9f0;
+
+  & [data-sheet-handle] { background: #cdb988; }
+  & [data-sheet-close] { border: 1px solid #d9c79c; background: #fff; color: #2c4d40; }
+  & :is(input, textarea) { font-size: 16px; }
+  & :is(input, textarea)[aria-invalid="true"] { border-color: #b3261e; }
+  & [id$="-name-err"], & [role="alert"] { color: #a3211a; }
+  & [role="alert"] { border: 1px solid #dfa39f; background: #fdf0ef; }
+  /* "Send a gift" after a reply: green on white, beside the quiet button. */
+  & .bg-gold { color: #fff; }
+
+  & [data-gift-details] { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 10px; }
+
+  /* The reply has been taken: one open hellebore, and nothing falling. */
+  & [role="status"] > svg { display: none; }
+  & [role="status"] > .size-\[84px\] { width: 140px; height: 131px; border-radius: 0; background: url("/templates/photo-story/bloom-small.webp") 50% / contain no-repeat; filter: drop-shadow(3px 6px 6px rgb(58 80 70 / 30%)); & > svg { display: none; } }
+}
+.jg-sheet-shade { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; & > img { position: absolute; top: -90px; right: -40px; width: 300px; max-width: none; height: auto; opacity: 0.32; scale: -1 1; } }

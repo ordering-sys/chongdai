@@ -454,6 +454,24 @@ const jasminePhotoCredits = (uses: [string, string, string]): PhotoCredit[] => [
   { use: uses[2], title: "Melati Putih (Jasminum sambac), Bandung, Jawa Barat", href: "https://commons.wikimedia.org/wiki/File:Melati_Putih_(Jasminum_sambac),_Bandung,_Jawa_Barat.jpg", author: "Jaka firman purnama", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
 ];
 
+/** The same for the Jade Garden design's pale green hellebore (modules/designs/photo-story/README.md). `uses`: the open flower, the spray, the bud, the single stem. */
+const jadeGardenPhotoCredits = (uses: [string, string, string, string]): PhotoCredit[] =>
+  ["211322", "211418", "211706", "212055"].map((n, i) => ({
+    use: uses[i],
+    title: `Helleborus odorus 'Zlavast' 20220220 ${n}`,
+    href: `https://commons.wikimedia.org/wiki/File:Helleborus_odorus_%27Zlavast%27_Waldst._%26_Kit._ex_Willd.-_Enum._Pl._-Willdenow-_1-_592_(1809)._20220220_${n}.jpg`,
+    author: "Motohiro Sunou",
+    licence: "CC BY 4.0",
+    licenceHref: "https://creativecommons.org/licenses/by/4.0/",
+  }));
+
+/** And for its butterflies and bee. `uses`: the lime butterfly, the emerald one, the bee. */
+const jadeGardenInsectCredits = (uses: [string, string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "Common emigrant new", href: "https://commons.wikimedia.org/wiki/File:Common_emigrant_new.png", author: "Samraj J M", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[1], title: "Green Banded Peacock (Papilio palinurus) (8367029867)", href: "https://commons.wikimedia.org/wiki/File:Green_Banded_Peacock_(Papilio_palinurus)_(8367029867).jpg", author: "Bernard Dupont", licence: "CC BY-SA 2.0", licenceHref: "https://creativecommons.org/licenses/by-sa/2.0/" },
+  { use: uses[2], title: "Apis mellifera (in flight) (cropped)", href: "https://commons.wikimedia.org/wiki/File:Apis_mellifera_(in_flight)_(cropped).jpg", author: "Hans Hillewaert", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
+
 /** The same for the Angkor Dusk design's pink lotus (modules/designs/angkor-dusk/README.md). `uses`: in the same order. */
 const angkorPhotoCredits = (uses: [string, string, string, string]): PhotoCredit[] => [
   { use: uses[0], title: "Nelumbo nucifera, also known as Indian lotus in bud stage (Image 7 of 7)", href: "https://commons.wikimedia.org/wiki/File:Nelumbo_nucifera,_also_known_as_Indian_lotus_in_bud_stage_(Image_7_of_7).jpg", author: "Subhrajyoti07", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
@@ -612,6 +630,10 @@ const termsEn: LegalDoc = {
         { credits: sapphirePhotoCredits(["Blue water lily in the left corners", "Blue water lily on the staircase", "Open blue water lily in the right corners", "Lily leaf under the flowers"]) },
         "The Angkor Dusk design uses these lotus photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way. Its carved stone frame was made with AI.",
         { credits: angkorPhotoCredits(["Pink lotus bud", "Pink lotus half open", "Pink lotus in full bloom", "Lotus leaf under the flowers"]) },
+        "The Jade Garden design uses these hellebore photos from Wikimedia Commons, cut out, retouched and recoloured. Its garden path was made with AI.",
+        { credits: jadeGardenPhotoCredits(["Open hellebore on the menu and wherever there is no portrait", "Spray of hellebore on the garden gate and the place", "Hellebore bud beside the day", "Single hellebore on the garden gate and the bench"]) },
+        "Its butterflies and bee come from these photos, cut out, retouched and brightened, and shared in the same way.",
+        { credits: jadeGardenInsectCredits(["Lime butterfly", "Emerald butterfly", "Bee by the schedule"]) },
       ],
     },
   ],
@@ -752,6 +774,10 @@ const termsKm: LegalDoc = {
         { credits: sapphirePhotoCredits(["ផ្កាព្រលឹតខៀវ នៅជ្រុងខាងឆ្វេង", "ផ្កាព្រលឹតខៀវ នៅលើជណ្តើរ", "ផ្កាព្រលឹតខៀវរីក នៅជ្រុងខាងស្តាំ", "ស្លឹកព្រលឹត នៅក្រោមផ្កា"]) },
         "គំរូ «អង្គរពេលព្រលប់» ប្រើរូបថតផ្កាឈូកខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ និងកែពណ៌ និងចែករំលែកតាមរបៀបដូចគ្នា។ ស៊ុមថ្មចម្លាក់ក្នុងគំរូនេះ បង្កើតដោយ AI។",
         { credits: angkorPhotoCredits(["ក្រពុំផ្កាឈូក", "ផ្កាឈូកដែលកំពុងរីក", "ផ្កាឈូករីកពេញ", "ស្លឹកឈូកនៅក្រោមផ្កា"]) },
+        "គំរូ «សួនមរកត» ប្រើរូបថតផ្កាហេលឡេប័រ (Helleborus) ខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌។ រូបផ្លូវក្នុងសួនត្រូវបានបង្កើតដោយ AI។",
+        { credits: jadeGardenPhotoCredits(["ផ្ការីក នៅលើម៉ឺនុយ និងកន្លែងដែលគ្មានរូបថតគូ", "មែកផ្កា នៅលើទ្វារសួន និងផ្នែកទីកន្លែង", "ក្រពុំផ្កា នៅផ្នែកថ្ងៃមង្គល", "ផ្កាមួយទង នៅលើទ្វារសួន និងលើកៅអី"]) },
+        "មេអំបៅ និងឃ្មុំក្នុងគំរូនេះ យកចេញពីរូបថតខាងក្រោម ដែលយើងបានកាត់ កែសម្រួល និងធ្វើឱ្យពណ៌ភ្លឺ និងចែករំលែកតាមរបៀបដូចគ្នា។",
+        { credits: jadeGardenInsectCredits(["មេអំបៅពណ៌បៃតងខ្ចី", "មេអំបៅពណ៌បៃតងមរកត", "ឃ្មុំ នៅផ្នែកកម្មវិធី"]) },
       ],
     },
   ],

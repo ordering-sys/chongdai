@@ -66,7 +66,7 @@ export type Template = {
  * "royal-frame": two lacquer doors open on the couple in a gilded arch; one ivory letter inside a double kbach border, photographs that turn on brass pins, a burgundy orchid (Royal Maroon).
  * "palm-scroll": one narrow palm-leaf sheet between two rollers, no cards, unrolls on open.
  * "gilded-card": an ivory A5 card, double square gold rule with corner flourishes, navy ink (Gilded Card).
- * "photo-story": full-width photo chapters (couple, day, place) with the details on white between them.
+ * "photo-story": a jade garden gate with the names in its oval, real butterflies and a bee, full-width photo chapters (couple, day, place), then photographs that open from ovals along a garden path to a bench, pale green hellebore (Jade Garden).
  * "modern-minimal": large type, white space, a huge day numeral, white paper in warm window light with real jasmine, photographs in their own shapes (Jasmine).
  * "sapphire-night": a moonlit night sky with drifting sapphire light and star dust, gold flourishes, ivory panels in crested gold frames (Sapphire Night).
  * "ocean-vows": a tropical shore from morning to sunset, white silk that parts on a mother-of-pearl seal, the couple in a pearl arch, pearl stationery chapters and real white hibiscus petals (Ocean Vows).

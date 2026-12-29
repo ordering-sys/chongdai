@@ -1,0 +1,150 @@
+/*
+ * Jade Garden. One column at every screen size: the guest column (480 px at most) in the middle of a
+ * tablet or a computer. Everything stands in its settled place here; the films only move it (film.ts).
+ */
+.jg-page, .jg-gate, .jg-card, .jg-thumb, .jg-bar { --jg-deep: #315547; --jg-paper: #fdf9f0; --jg-ink: #2b2b2b; --jg-brass: #8a6a22; }
+.jg-page { --side: 28px; position: relative; min-height: 100%; background: var(--jg-paper); color: var(--jg-ink); }
+/* The shared blocks inside use the app's names for its strong colour. */
+.jg-page { --color-maroon: var(--jg-deep); --color-maroon-dark: #26443a; --color-ivory: #f3ecdb; --color-sand-light: #f3ecdb; --color-muted: #5b6059; }
+.jg-sheet { position: relative; overflow: clip; padding-bottom: 104px; background: var(--jg-paper); }
+.jg-page :focus-visible, .jg-viewer :focus-visible { outline: 2px solid var(--jg-jade, #3F6B5B); outline-offset: 3px; }
+.jg-fill { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background-color: #d9e0d2; }
+button.jg-fill { cursor: zoom-in; &:focus-visible { outline: 3px solid var(--jg-gold); outline-offset: -6px; } }
+.jg-cover-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.jg-boards { background: var(--jg-jade) url("/templates/photo-story/boards.webp") 50% 0 / max(100%, 390px) auto; }
+.jg-missing { display: flex; width: 100%; height: 100%; min-height: 120px; align-items: center; justify-content: center; color: #6f8c7e; background: #e6eadd; }
+
+/* --- Words --- */
+.jg-chapter { scroll-margin-top: 84px; & > span { display: flex; align-items: center; gap: 11px; } & > [lang="km"] { font-size: 16px; font-weight: 600; line-height: 1.8; } & > [lang="en"] { font-size: 19px; line-height: 1.5; font-variant-numeric: lining-nums; } & b { font-weight: 600; } & i { width: 30px; height: 1px; background: currentColor; } }
+.jg-label { scroll-margin-top: 84px; margin-bottom: 22px; color: var(--jg-deep); text-align: center; & > span { display: block; } & > [lang="km"] { font-size: 19px; font-weight: 400; line-height: 1.9; } & > [lang="en"] { font-size: 28px; line-height: 1.4; } }
+.jg-names { display: block; margin: 0; overflow-wrap: anywhere; font-weight: 400; & > span { display: block; } & > [lang="km"] { line-height: 1.95; } & > [lang="en"] { line-height: 1.18; } & em { font-style: normal; font-size: 0.8em; color: var(--jg-gold); } }
+.jg-btn { display: flex; width: fit-content; min-height: 50px; align-items: center; justify-content: center; gap: 9px; margin-inline: auto; padding: 6px 26px; border: 1.5px solid var(--jg-jade); border-radius: 12px; background: #fffdf7; color: var(--jg-deep); font-size: 15.5px; font-weight: 600; line-height: 1.7; text-align: center; text-decoration: none; cursor: pointer; transition: background-color 0.18s; }
+.jg-btn:hover { background: #eef1e6; }
+.jg-btn-full { background: var(--jg-jade); color: #fff; }
+.jg-btn-full:hover { background: var(--jg-deep); }
+
+/* Gold leaf for their names on the painted wood. */
+.jg-foil .jg-name { background: linear-gradient(100deg, #f0d28f, #fff8dc 26%, #e6c477 48%, #fff3c8 66%, #d9b25c 88%, #f6e3ae) 0 0 / 100% 100%; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 1px rgb(14 32 24 / 55%)); }
+.jg-names[data-stack] { text-align: center; & .jg-name { display: block; } & > [lang="km"] { line-height: 1.8; } & > [lang="en"] { line-height: 1.12; } }
+.jg-amp { display: flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--font-serif), serif !important; font-style: italic !important; line-height: 1.2; &::before, &::after { content: ""; width: 46px; height: 1px; background: linear-gradient(to right, transparent, currentColor); } &::after { transform: scaleX(-1); } }
+
+/* --- 01, the couple in the oval trellis --- */
+.jg-hero { position: relative; }
+/* Room to hold the scene in; not padding, which a sticky scene cannot travel over. */
+.jg-hero[data-film]::after { content: ""; display: block; height: 42svh; }
+.jg-hero-stage { position: sticky; top: var(--hold, 0px); }
+.jg-view { position: relative; width: 100%; aspect-ratio: 960 / 1120; }
+.jg-view-photo, .jg-view-frame { position: absolute; inset: 0; }
+.jg-view-photo { overflow: hidden; }
+.jg-view-frame { overflow: hidden; pointer-events: none; & img { display: block; width: 100%; height: 100%; filter: drop-shadow(4px 8px 7px rgb(14 32 24 / 42%)); } & svg { position: absolute; inset: 0; width: 100%; height: 100%; } }
+.jg-frame-move { position: absolute; inset: 0; }
+.jg-round { fill: none; stroke: #fff3c9; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0.15 0.85; opacity: 0; filter: drop-shadow(0 0 3px #ffe9a6); }
+.jg-view-bloom { position: absolute; top: 50%; left: 50%; width: 62%; max-width: none; height: auto; translate: -50% -50%; filter: drop-shadow(5px 14px 10px rgb(14 32 24 / 45%)); }
+.jg-hero-words { position: relative; z-index: 2; padding: 50px var(--side) 40px; text-align: center; & .jg-chapter > span { justify-content: center; } color: var(--jg-ivory); box-shadow: 0 -10px 16px -8px rgb(14 32 24 / 45%), inset 0 1px 0 rgb(255 255 255 / 18%); }
+.jg-heading { margin: 10px 0 2px; color: var(--jg-gold); & > span { display: block; } }
+
+.jg-hero-bloom { position: absolute; top: -52px; left: calc(50% - 56px); width: 112px; height: auto; filter: drop-shadow(3px 7px 5px rgb(14 32 24 / 55%)); }
+
+/* --- The letter --- */
+/* The held scene's own room lies under the letter: the paper comes up over the couple's boards. */
+.jg-hero[data-film] + * + .jg-letter { margin-top: -42svh; }
+.jg-letter { position: relative; z-index: 3; overflow: clip; padding: 46px 18px 54px; background: #f3ecdb; box-shadow: 0 -12px 22px -10px rgb(14 32 24 / 40%); text-align: center; }
+.jg-letter-shade { position: absolute; top: -60px; left: -30px; width: 330px; max-width: none; height: auto; opacity: 0.55; }
+.jg-paper { position: relative; padding: 30px 18px 32px; background: var(--jg-paper); box-shadow: 0 0 0 1px #dcca9d, inset 0 0 0 6px var(--jg-paper), inset 0 0 0 7px #e2d3ad, 0 18px 26px -20px rgb(60 52 24 / 55%); overflow-wrap: anywhere; }
+.jg-letter .jg-paper { & > p[lang="km"] { font-size: 16.5px; line-height: 2; } & > p { text-wrap: balance; } & > p[lang="en"] { font-size: 20px; line-height: 1.6; color: #3f443e; } & .grid { display: flex; margin-top: 26px; flex-direction: column; align-items: center; gap: 6px; } & .grid .font-moul { font-size: clamp(22px, 7.4cqw, 31px); } & .grid > [aria-hidden] { align-self: center; width: 72%; padding: 6px 0 2px; flex-direction: row; gap: 14px; & > span:first-child { order: 2; font-size: 34px; line-height: 1.2; } &::before, &::after { content: ""; height: 1px; flex: 1; order: 1; background: linear-gradient(to right, transparent, #c79f4b); } &::after { order: 3; transform: scaleX(-1); } & > .w-px { display: none; } } & .grid .text-muted:first-child { font-size: 13px; letter-spacing: 0; } & .grid .font-serif.text-base { font-size: 32px; line-height: 1.25; color: var(--jg-deep); } & .bg-ivory { margin-top: 10px; padding: 2px 0 0; border-radius: 0; background: none; font-size: 15px; line-height: 1.8; } }
+
+/* --- 02 and 03 --- */
+/* As tall as its photograph would be whole, within reason. */
+.jg-scene { position: relative; display: flex; overflow: clip; min-height: clamp(112cqw, 100cqw / var(--r, 0.8), 150cqw); align-items: flex-end; color: var(--jg-ivory); }
+.jg-scene-words { position: relative; width: 100%; padding: 120px var(--side) 34px; pointer-events: none; color: #fbf6ea; &[data-dark] { background: linear-gradient(to top, rgb(16 32 25 / 93%) 12%, rgb(16 32 25 / 74%) 52%, transparent); } & .jg-chapter { color: var(--jg-gold); } }
+.jg-scene-fact { margin-top: 8px; & > span { display: block; } & > [lang="km"] { font-size: 25px; line-height: 1.9; } & > [lang="en"] { font-size: 32px; line-height: 1.35; } }
+.jg-scene-ivy { position: absolute; top: 0; left: 0; width: 31%; height: 100%; overflow: hidden; pointer-events: none; &[data-side="right"] { right: 0; left: auto; & img { scale: -1 1; } } & img { display: block; width: 100%; height: auto; filter: drop-shadow(5px 9px 6px rgb(14 32 24 / 45%)); } & > div { transform-origin: 0 0; margin: -14% 0 0 -12%; } &[data-side="right"] > div { transform-origin: 100% 0; margin: -14% -12% 0 0; } }
+/* The bud leans in over the corner: its stalk and leaves are cut by the picture's own edge, so they stay outside. */
+.jg-scene-bud { position: absolute; inset: 0; overflow: hidden; pointer-events: none; & > img { position: absolute; top: -22px; right: -30px; width: 38%; height: auto; filter: drop-shadow(4px 9px 6px rgb(14 32 24 / 45%)); } }
+/* Morning light that crosses the painted boards as the guest goes by. */
+.jg-beam { position: absolute; inset: 0; overflow: hidden; pointer-events: none; & > span { position: absolute; inset: -20% 18%; background: linear-gradient(104deg, transparent 24%, rgb(255 240 200 / 17%) 42%, rgb(255 240 200 / 21%) 54%, transparent 74%); } }
+.jg-scene-spray { position: absolute; top: 22%; left: 16%; width: 66%; height: auto; pointer-events: none; filter: drop-shadow(5px 14px 9px rgb(14 32 24 / 45%)); }
+.jg-part { position: relative; padding: 46px var(--side) 0; }
+.jg-gap { height: 56px; }
+.jg-when { text-align: center; & [lang="km"]:first-child { font-size: 20px; } & [lang="km"] { font-size: 17px; } & div[lang="en"] { font-family: var(--font-serif); font-size: 21px; line-height: 1.6; color: var(--jg-deep); } & button { min-height: 48px; border-color: var(--jg-jade); color: var(--jg-deep); font-size: 14.5px; background: #fffdf7; } }
+
+.jg-programme { position: relative; padding-left: 54px; & li { position: relative; padding-bottom: 26px; &:last-child { padding-bottom: 0; } &:not(:last-child)::before { content: ""; position: absolute; top: 20px; bottom: -8px; left: -35px; width: 2px; border-radius: 2px; background: #7f9a72; } } & time { font-size: 15px; font-weight: 600; color: var(--jg-brass); & > span { display: block; line-height: 1.8; } } & p { font-size: 17.5px; overflow-wrap: anywhere; & > span { display: block; } } }
+.jg-time-leaf { position: absolute; top: -1px; left: -49px; width: 32px; height: auto; rotate: -28deg; filter: drop-shadow(1px 3px 2px rgb(14 32 24 / 35%)); }
+.jg-mark { position: absolute; top: -20px; left: -10px; z-index: 1; }
+.jg-venue { padding-bottom: 60px; }
+.jg-map { margin-top: 24px; overflow: hidden; border: 1px solid #dcca9d; border-radius: 12px; }
+
+/* --- 04, "The Stepping Stones" --- */
+.jg-path { position: relative; background: #8fa187; }
+.jg-walk { position: sticky; top: 0; height: var(--view, 100svh); overflow: hidden; & > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform-origin: 54% 45%; } }
+.jg-path-in { position: relative; margin-top: calc(var(--view, 100svh) * -1); padding: 44px 0 76px; &::before { content: ""; position: absolute; inset: 0 0 auto; height: 230px; background: linear-gradient(var(--jg-paper) 22%, transparent); } & > .jg-chapter { position: relative; padding-inline: var(--side); color: var(--jg-deep); } & > ol { position: relative; margin-top: 34px; } }
+.jg-step { position: relative; }
+.jg-hold { display: flex; align-items: center; justify-content: center; padding: 18px 12px; }
+.jg-path[data-film] {
+  & .jg-step { &:first-child { margin-top: -96px; } &:not(:first-child) { margin-top: calc(var(--view, 100svh) * -0.3); } }
+  /* Held in the middle of what is free above the tab bar. */
+  & .jg-hold { position: sticky; top: 0; box-sizing: border-box; height: var(--view, 100svh); padding-bottom: 96px; }
+  /* The room each photograph is held for: an element, because a sticky one cannot travel over padding. */
+  & .jg-leave { height: calc(var(--view, 100svh) * 0.6); }
+}
+.jg-leave { display: block; }
+.jg-mount { position: relative; width: fit-content; }
+.jg-mat { position: absolute; inset: -11px -11px -2px; border-radius: 5px; background: var(--jg-paper); box-shadow: 0 0 0 1px #c9a75c, inset 0 0 0 4px var(--jg-paper), inset 0 0 0 5px #dcc48c, 0 26px 40px -16px rgb(8 22 16 / 75%), 0 6px 12px -4px rgb(8 22 16 / 45%); }
+.jg-mount-photo { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+/* Whole, in its own shape, as large as the column and the free height allow. */
+.jg-print { position: relative; display: block; width: min(93cqw, calc((var(--view, 100svh) - 212px) * var(--r))); aspect-ratio: var(--r); overflow: hidden; background: #dfe3d6; & > img { display: block; width: 100%; height: 100%; object-fit: cover; } }
+/* The gold rim that opens with the photograph: the same oval, drawn over it. */
+.jg-rim-box { position: absolute; inset: 0 0 41px; overflow: hidden; pointer-events: none; }
+.jg-rim { position: absolute; inset: -24%; border: 7px solid #e3c277; border-radius: 50%; box-shadow: 0 0 0 1.5px #8a6a22, inset 0 0 0 1.5px #8a6a22; opacity: 0; }
+.jg-mount-number { position: relative; height: 41px; padding-top: 8px; color: #6d5a2a; font-size: 15px; line-height: 1.8; text-align: center; & [lang="en"] { font-size: 18px; font-variant-numeric: lining-nums; } }
+
+/* --- Good to Know --- */
+.jg-know { position: relative; padding: 56px 18px 62px; background: #f3ecdb; & .jg-paper { padding: 30px 24px 8px; } }
+.jg-entry { position: relative; padding: 24px 0 26px; border-top: 1px solid #dcca9d; text-align: center; & h4 > span, & p > span { display: block; } & h4 { color: var(--jg-deep); } & p { margin-top: 8px; font-size: 15.5px; text-wrap: balance; } & .jg-btn { margin-top: 18px; } }
+.jg-entry-icon { position: absolute; top: -17px; left: calc(50% - 25px); display: flex; width: 50px; justify-content: center; padding: 4px 0; background: var(--jg-paper); color: var(--jg-jade); }
+.jg-entry:has(.jg-entry-icon) { padding-top: 26px; }
+.jg-know .jg-label { margin-bottom: 34px; }
+
+/* --- "The Garden Bench" --- */
+.jg-closing { position: relative; overflow: hidden; background: #f3ecdb; text-align: center; }
+/* The words lie over the pale top of the picture; longer names push the bench down instead of running into it. */
+.jg-closing-scene { position: relative; aspect-ratio: 1100 / 1500; margin-top: -58cqw; }
+.jg-bench { position: absolute; inset: 0; z-index: 0; overflow: hidden; & > img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 74%; } &::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(#f3ecdb 3%, rgb(249 244 232 / 88%) 26%, rgb(249 244 232 / 60%) 40%, transparent 56%); } }
+.jg-closing-words { position: relative; z-index: 2; box-sizing: border-box; min-height: 58cqw; padding: 40px var(--side) 0; color: var(--jg-deep); & h2 > span { display: block; } & .jg-names { margin-top: 4px; color: var(--jg-ink); & em { color: #a97a1f; } } }
+
+/* --- The tab bar --- */
+.jg-bar { position: relative; display: flex; margin: 0 clamp(6px, 2.5vw, 14px) max(12px, env(safe-area-inset-bottom)); padding: 4px; border: 1px solid #d9c79c; border-radius: 20px; background: var(--jg-paper); box-shadow: 0 12px 30px -12px rgb(24 46 36 / 55%); }
+.jg-tab { position: relative; isolation: isolate; display: flex; flex: 1 1 0; min-width: 0; min-height: 54px; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px 0 2px; border: 0; border-radius: 16px; background: none; color: #46554e; font-size: clamp(11px, 3vw, 12.5px); font-weight: 500; line-height: 1.65; white-space: nowrap; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: background-color 0.18s, color 0.18s; & > svg { color: var(--jg-jade); } }
+.jg-tab-plate.jg-tab-bloom { background: none; pointer-events: none; }
+.jg-tab-reply[data-here] { box-shadow: 0 0 0 2px var(--jg-paper), 0 0 0 3.5px #c79f4b; }
+.jg-tab:is([aria-current], [data-here]):not(.jg-tab-reply) { color: var(--jg-deep); font-weight: 600; }
+.jg-tab-plate { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--tabs)); transform: translateX(calc(var(--at) * 100%)); transition: transform 0.38s cubic-bezier(0.22, 0.8, 0.28, 1); border-radius: 16px; background: #dfe8dc; & > img { position: absolute; top: -14px; right: 1px; width: 29px; height: auto; filter: drop-shadow(1px 3px 2px rgb(24 46 36 / 45%)); } }
+.jg-tab-reply { background: var(--jg-jade); color: #fff; font-weight: 600; & > svg { color: inherit; } }
+@media (hover: hover) { .jg-tab:not([aria-current], [data-here], .jg-tab-reply):hover { background: #edf0e4; } .jg-tab-reply:hover { background: var(--jg-deep); } }
+.jg-tab:active { background: #d2dfd0; }
+.jg-tab-reply:active { background: var(--jg-deep); }
+.jg-tab:focus-visible { outline: 2px solid var(--jg-deep); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .jg-tab-plate { transition: none; } }
+@media (max-height: 480px) {
+  .jg-bar { margin-bottom: 6px; }
+  .jg-tab { min-height: 44px; flex-direction: row; gap: 4px; padding: 0; font-size: 11px; & > svg { width: 16px; } }
+  .jg-tab-plate > img { top: -17px; right: -4px; }
+  .jg-chapter, .jg-label { scroll-margin-top: 66px; }
+}
+
+/* --- The still card in previews, and the thumbnail --- */
+.jg-card { --side: 24px; color: var(--jg-ivory); text-align: center; container-type: inline-size; & .jg-view { flex: none; } }
+.jg-card-words { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 10px; box-shadow: none; }
+.jg-thumb { position: relative; overflow: hidden; border-radius: 8px; background: var(--jg-jade); color: #fbf6ea; container-type: size; text-align: center; }
+.jg-thumb-photo, .jg-thumb-frame { position: absolute; top: 0; left: 50%; width: max(100cqw, 66cqh); max-width: none; aspect-ratio: 960 / 1120; translate: -50% 0; }
+.jg-thumb-photo { object-fit: cover; object-position: 50% 26%; }
+.jg-thumb::before { content: ""; position: absolute; inset: 34cqh 0 0; z-index: 1; background: linear-gradient(to top, var(--jg-jade) 30%, rgb(16 32 25 / 62%) 58%, transparent); }
+.jg-thumb-words { position: absolute; right: 5cqw; bottom: 4cqh; left: 5cqw; z-index: 2; }
+.jg-thumb-head { display: block; color: var(--jg-gold); font-size: clamp(8px, min(6cqw, 4.2cqh), 17px); line-height: 1.8; }
+.jg-thumb-names { display: block; font-size: clamp(10px, min(9.4cqw, 6.6cqh), 27px); line-height: 1.7; }
+.jg-thumb-bloom { position: absolute; right: 2cqw; bottom: 27cqh; z-index: 2; width: min(28cqw, 24cqh); max-width: none; height: auto; filter: drop-shadow(1px 3px 2px rgb(14 32 24 / 50%)); }
+.jg-thumb[data-small] { &::before { content: none; } & .jg-thumb-photo, & .jg-thumb-frame { top: 50%; width: 100cqw; height: 100cqh; aspect-ratio: auto; translate: -50% -50%; } & .jg-thumb-bloom { right: 0; bottom: 0; width: 44cqw; } }
+
+/* --- The viewer --- */
+.jg-knob { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border: 1px solid #d9c79c; border-radius: 50%; background: #fffdf7; color: #315547; cursor: pointer; }
+.jg-knob[aria-disabled="true"] { opacity: 0.35; }

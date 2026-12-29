@@ -1,0 +1,13 @@
+/* Jade Garden's language and music controls: ivory paper and jade, in place of the shared grey pills. The shell draws and runs them. */
+[data-guest-controls="photo-story"] {
+  & > [role="group"], & > button { border: 1px solid #d9c79c; background: rgb(253 249 240 / 96%); color: #34564a; backdrop-filter: none; box-shadow: 0 5px 16px -8px rgb(43 60 52 / 35%); }
+  & > [role="group"] { padding: 5px; border-radius: 999px; }
+  & [role="group"] button { border-radius: 999px; color: #34564a; }
+  & [role="group"] button[aria-pressed="true"] { background: #3F6B5B; color: #fff; }
+  & button:focus-visible { outline: 2px solid #3F6B5B; outline-offset: 2px; }
+  & > button span span { background: currentColor; }
+}
+/* On the narrowest phones the sample's link leaves out its badge, so it stays clear of these controls. */
+@media (max-width: 359px) {
+  a:has(+ [data-guest-controls="photo-story"]) { padding-left: 14px; & > span { display: none; } }
+}

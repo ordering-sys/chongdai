@@ -1,125 +1,134 @@
-/* eslint-disable @next/next/no-img-element -- sample photos are SVGs; real ones come from Supabase Storage */
+/* eslint-disable @next/next/no-img-element -- static design art, sized by CSS */
+import { VenueMap } from "@/components/ui/VenueMap";
 import { eventType } from "@/lib/event-types";
-import { Lotus } from "@/components/invitation/Lotus";
-import { formatEnglishDate, formatKhmerDate, toKhmerNumerals } from "@/lib/khmer";
-import type { Photo } from "@/lib/mock-data";
-import { MadeWith } from "@/modules/guest/components/islands";
-import { GuestReveal, GuestStagger, GuestStaggerItem } from "@/modules/guest/components/reveal";
-import { CoupleSides, EventDate, GuestGreeting, InviteText, PhotoGrid, ScheduleList, VenueDetails, galleryPhotos, photoAlt, shortName } from "@/modules/guest/components/sections";
+import { formatEnglishDate, formatKhmerDate } from "@/lib/khmer";
+import { DirectionsLink, MadeWith } from "@/modules/guest/components/islands";
+import { CoupleSides, EventDate, GuestGreeting, InviteText, galleryPhotos, hasMapPin, photoAlt } from "@/modules/guest/components/sections";
 import type { LayoutProps } from "../types";
+import { Chapter } from "./Chapter";
+import { Closing } from "./Closing";
+import { Flight } from "./Flier";
+import { Hero } from "./Hero";
+import { LeafPinIcon } from "./icons";
+import { Know } from "./Know";
+import { ART, themeVars } from "./palette";
+import { Path } from "./Path";
+import { PhotographsProvider } from "./Photographs";
+import { Programme } from "./Programme";
+import { Scene } from "./Scene";
+import { ChapterLabel, Label, Names } from "./text";
+import "./scene.css";
 
-/** Small chapter label: Khmer number, then the Khmer and English titles. */
-function ChapterLabel({ n, km, en, color }: { n: number; km: string; en: string; color: string }) {
-  return (
-    <div className="flex items-center gap-2.5 text-xs tracking-[0.14em] uppercase" style={{ color }}>
-      <span lang="km" className="font-semibold">{toKhmerNumerals(String(n).padStart(2, "0"))}</span>
-      <span lang="en" className="font-semibold">{String(n).padStart(2, "0")}</span>
-      <span aria-hidden className="h-px w-6" style={{ background: color }} />
-      <span lang="km" className="tracking-normal normal-case">{km}</span>
-      <span lang="en">{en}</span>
-    </div>
-  );
-}
-
-/**
- * A full-width photo chapter with its caption laid over a dark fade. Without a
- * photo it becomes a colour chapter in the template colours, so the story still
- * reads with 0 photos.
- */
-function PhotoChapter({ photo, alt, bg, fg, accent, tall, children }: {
-  photo?: Photo; alt: string; bg: string; fg: string; accent: string; tall?: boolean; children: React.ReactNode;
-}) {
-  return (
-    <section className={tall ? "relative flex min-h-[640px] items-end overflow-hidden" : "relative flex min-h-[420px] items-end overflow-hidden"} style={{ background: bg }}>
-      {photo ? (
-        <GuestReveal variant="zoomOut" className="absolute inset-0">
-          <img src={photo.url} alt={alt} loading={tall ? undefined : "lazy"} className="size-full object-cover" />
-        </GuestReveal>
-      ) : (
-        <span aria-hidden className="absolute top-14 left-1/2 -translate-x-1/2 opacity-40"><Lotus size={72} color={accent} strokeWidth={1} /></span>
-      )}
-      <div
-        className="relative w-full px-6 pt-32 pb-10"
-        style={photo ? { color: "var(--color-ivory)", background: "linear-gradient(to top, rgba(20,14,12,0.88) 15%, rgba(20,14,12,0.45) 60%, transparent)" } : { color: fg }}
-      >
-        {children}
-      </div>
-    </section>
-  );
-}
+const ACROSS: [number, number][] = [[-14, 30], [8, 6], [40, 2], [80, 8], [98, 40], [92, 90], [112, 128]];
 
 /**
- * Photo Story: the invitation told in chapters. Full-width photos carry the big
- * moments (the couple, the date, the venue), and the details sit between them
- * on plain white, so every fact stays easy to read.
+ * Jade Garden (Premium, engagement), "A Walk Through the Jade Garden". The story keeps its chapters:
+ * the first photograph is the couple (01), the second the day (02), the third the place (03), and
+ * any others lie along a garden path (04). Between them the words stand on ivory paper. The guest's
+ * own scrolling is the walk, down and back up (./film.ts). One column at every screen size.
  */
 export function PhotoStoryLayout({ invitation: inv, photos, template, url, guest }: LayoutProps) {
-  const { bg, fg, accent } = template.theme;
+  const type = eventType(template.eventType), pin = hasMapPin(inv);
   const story = galleryPhotos(inv, photos);
-  const [first, second, third] = story;
-  const rest = story.slice(3);
-  const alt = (p: Photo | undefined) => (p ? photoAlt(inv, story.indexOf(p), story.length) : "");
-  const names = `${shortName(inv.groomEn)} & ${shortName(inv.brideEn)}`;
+  const shots = story.map((p, i) => ({ id: p.id, src: p.url, alt: photoAlt(inv, i, story.length) }));
+  const venueKm = inv.venueNameKm || inv.venueNameEn, venueEn = inv.venueNameEn || inv.venueNameKm;
+  const addressKm = inv.venueAddressKm || inv.venueAddressEn, addressEn = inv.venueAddressEn || inv.venueAddressKm;
 
   return (
-    <div className="bg-white pb-28">
-      {/* 01 · The couple */}
-      <PhotoChapter photo={first} alt={alt(first)} bg={bg} fg={fg} accent={accent} tall>
-        <GuestStagger onMount delay={0.55} stagger={0.14}>
-          <GuestStaggerItem><ChapterLabel n={1} km="គូស្វាមីភរិយា" en="The couple" color="var(--color-gold-light)" /></GuestStaggerItem>
-          <GuestStaggerItem lang="km" className="mt-4 font-moul text-[15px] leading-[1.9] text-gold-light">{eventType(template.eventType).headingKm}</GuestStaggerItem>
-          <GuestStaggerItem lang="en" className="mt-4 font-serif text-[17px] text-gold-light italic">{eventType(template.eventType).headingEn}</GuestStaggerItem>
-          <GuestStaggerItem lang="km" className="mt-1 text-lg leading-[1.8] font-semibold">{inv.groomKm} &amp; {inv.brideKm}</GuestStaggerItem>
-          <GuestStaggerItem as="h1" lang="en" className="font-serif text-[44px] leading-[1.05] italic">{names}</GuestStaggerItem>
-        </GuestStagger>
-      </PhotoChapter>
+    <PhotographsProvider shots={shots}>
+      {/* A size container: the parts measure this column (cqw), not the window, so they also fit the narrower previews. */}
+      <div className="jg-page @container" style={themeVars(template.theme)}>
+        <div className="jg-sheet">
+          <Hero photo={shots[0]?.src} alt={shots[0]?.alt ?? ""}>
+            <ChapterLabel n={1} km="កូនកំលោះ និងកូនក្រមុំ" en="The couple" />
+            <p className="jg-heading">
+              <span lang="km" className="font-moul text-[17px] leading-[1.9]">{type.headingKm}</span>
+              <span lang="en" className="font-serif text-[21px] leading-[1.4] italic">{type.headingEn}</span>
+            </p>
+            <Names invitation={inv} as="h1" stack km={42} en={64} className="jg-foil" />
+          </Hero>
 
-      {/* The invitation itself, on white. */}
-      <GuestReveal as="section" className="px-6 py-12 text-center">
-        <div data-preview-section="card" />
-        {guest && <GuestGreeting guest={guest} accent={accent} />}
-        <InviteText eventType={template.eventType} />
-        <CoupleSides invitation={inv} accent={accent} />
-      </GuestReveal>
+          <div data-preview-section="card" />
+          <Scene air className="jg-letter">
+            <Flight kind="emerald" path={ACROSS} size={66} />
+            <img src={ART.shade} width={460} height={966} alt="" loading="lazy" data-move="26,90,5" className="jg-letter-shade" />
+            <div className="jg-paper" data-rise>
+              {guest && <GuestGreeting guest={guest} accent="#315547" />}
+              <InviteText eventType={template.eventType} />
+              <CoupleSides invitation={inv} accent="#8a6a22" nameColor="#315547" />
+            </div>
+          </Scene>
 
-      {/* 02 · The day */}
-      <PhotoChapter photo={second} alt={alt(second)} bg={bg} fg={fg} accent={accent}>
-        <ChapterLabel n={2} km="ថ្ងៃមង្គល" en="The day" color="var(--color-gold-light)" />
-        <div lang="km" className="mt-3 text-[22px] leading-[1.7] font-semibold">{formatKhmerDate(inv.eventDate)}</div>
-        <div lang="en" className="text-sm opacity-85">{formatEnglishDate(inv.eventDate)}</div>
-      </PhotoChapter>
+          <Chapter photo={shots[1]?.src} alt={shots[1]?.alt ?? ""} index={1} side="left" flower labelledby="jg-day">
+            <ChapterLabel id="jg-day" n={2} km="ថ្ងៃមង្គល" en="The day" />
+            {/* Only the day and month here; the whole date, the time and the calendar follow below. */}
+            {inv.eventDate && (
+              <p className="jg-scene-fact">
+                <span lang="km" className="font-moul">{formatKhmerDate(inv.eventDate).split(" ").slice(1, 3).join(" ")}</span>
+                <span lang="en" className="font-serif">{formatEnglishDate(inv.eventDate).replace(/^\w+,? | \d{4}$/g, "")}</span>
+              </p>
+            )}
+          </Chapter>
+          {inv.eventDate && <Scene className="jg-part jg-when"><div data-rise><EventDate invitation={inv} url={url} /></div></Scene>}
 
-      <GuestReveal as="section" className="px-6 pt-10 text-center">
-        <EventDate invitation={inv} url={url} />
-      </GuestReveal>
-      <div data-preview-section="schedule" />
-      {inv.schedule.length > 0 && (
-        <GuestReveal as="section" className="px-6 pt-10 pb-4">
-          <ScheduleList schedule={inv.schedule} />
-        </GuestReveal>
-      )}
+          <div data-preview-section="schedule" />
+          {inv.schedule.length > 0 && (
+            <Scene className="jg-part" aria-labelledby="jg-schedule">
+              <div data-rise><Label id="jg-schedule" km="កម្មវិធី" en="Schedule" /></div>
+              <Programme schedule={inv.schedule} />
+            </Scene>
+          )}
+          {(inv.eventDate || inv.schedule.length > 0) && <div className="jg-gap" />}
 
-      {/* 03 · The place */}
-      <div data-preview-section="venue" />
-      <PhotoChapter photo={third} alt={alt(third)} bg={bg} fg={fg} accent={accent}>
-        <ChapterLabel n={3} km="ទីកន្លែង" en="The place" color="var(--color-gold-light)" />
-        <div lang="km" className="mt-3 text-[22px] leading-[1.7] font-semibold">{inv.venueNameKm}</div>
-        <div lang="en" className="text-sm opacity-85">{inv.venueNameEn}</div>
-      </PhotoChapter>
-      <GuestReveal className="mx-4 -mt-6 overflow-hidden rounded-[18px] bg-white shadow-lift">
-        <VenueDetails invitation={inv} />
-      </GuestReveal>
+          <div data-preview-section="venue" />
+          <Chapter photo={shots[2]?.src} alt={shots[2]?.alt ?? ""} index={2} side="right" labelledby="jg-venue">
+            <ChapterLabel id="jg-venue" n={3} km="ទីកន្លែង" en="The place" />
+            {venueKm && (
+              <p className="jg-scene-fact wrap-anywhere">
+                <span lang="km" className="font-semibold">{venueKm}</span>
+                <span lang="en" className="font-serif">{venueEn}</span>
+              </p>
+            )}
+          </Chapter>
+          {(addressKm || pin) && (
+            <Scene className="jg-part jg-venue">
+              <div data-rise>
+                {addressKm && (
+                  <div className="flex gap-3 wrap-anywhere">
+                    <LeafPinIcon size={28} className="mt-1 text-[var(--jg-jade)]" />
+                    <p className="min-w-0 text-[16px]"><span lang="km" className="block leading-[1.9]">{addressKm}</span><span lang="en" className="block leading-[1.65]">{addressEn}</span></p>
+                  </div>
+                )}
+                {pin && (
+                  <>
+                    <DirectionsLink invitation={inv} icon={<LeafPinIcon size={20} />} className="jg-btn jg-btn-full mt-5" />
+                    <div className="jg-map"><VenueMap lat={inv.lat} lng={inv.lng} zoom={15} pin={{ fill: template.theme.bg, ink: template.theme.accent }} label={`ផែនទី · Map: ${venueEn}`} className="h-60" /></div>
+                  </>
+                )}
+              </div>
+            </Scene>
+          )}
 
-      {/* 04 · More moments: photos the chapters didn't use. */}
-      <div data-preview-section="gallery" />
-      {rest.length > 0 && (
-        <section className="mt-12">
-          <div className="mb-4 px-6"><ChapterLabel n={4} km="អនុស្សាវរីយ៍" en="Moments" color={accent} /></div>
-          <PhotoGrid invitation={inv} photos={rest} />
-        </section>
-      )}
+          <div data-preview-section="gallery" />
+          {shots.length > 3 && <Path from={3}><ChapterLabel id="jg-gallery" n={4} km="អនុស្សាវរីយ៍" en="Moments" /></Path>}
 
-      <MadeWith />
-    </div>
+          <Scene className="jg-know" aria-labelledby="jg-know">
+            <div className="jg-paper" data-rise>
+              <Label id="jg-know" km="ព័ត៌មានគួរជ្រាប" en="Good to Know" />
+              <Know gift={!!inv.giftQrUrl} />
+            </div>
+          </Scene>
+
+          <Closing>
+            <h2 id="jg-closing">
+              <span lang="km" className="font-moul text-[24px] leading-[1.9]">សូមអរគុណ</span>
+              <span lang="en" className="font-serif text-[40px] leading-[1.25] italic">Thank you</span>
+            </h2>
+            <Names invitation={inv} stack km={27} en={40} />
+          </Closing>
+          <MadeWith />
+        </div>
+      </div>
+    </PhotographsProvider>
   );
 }
