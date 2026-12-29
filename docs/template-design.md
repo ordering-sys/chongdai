@@ -20,7 +20,7 @@ The [template picker](../modules/templates/components/TemplatePicker.tsx) filter
 
 | Template | Plan | Style preference | Layout | Background · text · accent |
 | --- | --- | --- | --- | --- |
-| **Rumduol** · រំដួល | Basic | Warm and traditional | [palm-scroll](../modules/designs/palm-scroll/Layout.tsx) | `#F3E3C3` · `#2B2B2B` · `#7A4A12` |
+| **Rumduol** · រំដួល | Basic | Warm and traditional | [rumduol](../modules/designs/rumduol/Layout.tsx) | `#F3E3C3` · `#2B2B2B` · `#7A4A12` |
 | **Jade Garden** · សួនមរកត | Premium | Photo-led and editorial | [photo-story](../modules/designs/photo-story/Layout.tsx) | `#3F6B5B` · `#F6EEDD` · `#E3C277` |
 | **Silk Rose** · កុលាបសូត្រ | Basic | Soft and romantic | [classic](../modules/designs/classic/Layout.tsx) | `#F2DCD7` · `#2B2B2B` · `#8E3B46` |
 | **Sapphire Night** · រាត្រីត្បូងនីល | Premium | Romantic evening ceremony | [sapphire-night](../modules/designs/sapphire-night/Layout.tsx) | `#0E1F3A` · `#F6EBD0` · `#C9A24B` |
@@ -128,13 +128,13 @@ These notes describe the guest page in the repository. Timings are configured va
 
 ### 6. Rumduol
 
-**Engagement · Basic · [Palm Scroll](../modules/designs/palm-scroll/Layout.tsx)**
+**Engagement · Basic · [Rumduol](../modules/designs/rumduol/Layout.tsx)**
 
-- **Look** — warmer parchment and brown accents give the engagement invitation the feel of a handwritten letter. [Paper grain and rollers](../modules/designs/palm-scroll/art.tsx) frame the text. A lightly sepia-toned 4:3 image is optional.
-- **Opening** — plain tap cover with the same mount-timed 0.5 s delay and 1.4 s paper reveal, attached to the mounted sheet. Waiting before tapping can hide the effect.
-- **Lenis and motion** — 0.085 / 0.9. The page follows a single vertical sheet. Programme rows rise 0.1 s apart after a 0.2 s delay. Gallery tiles pop 0.08 s apart.
-- **Reading order** — engagement heading and names, family wording, date, programme, photos and venue. Leaf rules mark changes of subject.
-- **Check** — preview without a photo to judge the type and spacing. Check the brown accent against the textured paper and verify the full sheet is visible with reduced motion.
+- **Look** — "An Afternoon on the Veranda": honey-coloured palm paper bound with woven palm leaf, lying on dark timber under a bamboo valance, with one real yellow ylang-ylang (*Cananga odorata* var. *fruticosa*). The flower is a garden accent, not a rumduol. Photographs keep their own colours and shape. The letter is as wide as the phone, and up to 980 px on tablets and computers (`--wide`).
+- **Opening** — Basic's still cover. After the tap, and never before, light comes between the slats, a shadow clears the woven band and the light rests beside the names, in 0.85 s. Scrolling ends it at once.
+- **Lenis and motion** — 0.085 / 0.9. Each photograph waits behind a bamboo blind that the guest's scrolling lifts and lowers along the same path. A warm light rests on the nearest woven knot of the programme. After a whole trip one strip of sunlight crosses the woven band.
+- **Reading order** — heading, optional portrait, names, invitation, day, programme, gallery, venue, Good to Know (reply and gift) and the last strip of sunlight. A tab bar leads to each part.
+- **Check** — none, one, two and three photos, long names in each language, a phone held sideways and a wide screen. With motion reduced every blind is up.
 
 ### 7. Jade Garden
 

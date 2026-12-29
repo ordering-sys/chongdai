@@ -87,9 +87,10 @@ export type Template = {
  * "khmer-kite": two Khleng Ek in one wide, bright sky, in daylight from beginning to end: the wind takes both kites up, the couple's portrait hangs in a bamboo and paper frame above the place where their lines cross once, a cloud turns into the paper of the letter, photographs ride up the lines, and both lines end on one bamboo reel in a meadow (Khmer Kite).
  * "golden-lotus": the first light of a morning: a closed yellow lotus that opens at a tap and settles at the foot of the couple's gold arch of three petals, the arch's rim that becomes the letter's top rule, buds along one gold stem, a folding fan of ivory silk that opens behind the photographs as the page scrolls, and a bead of dew that runs down a leaf (Golden Lotus).
  * "classic-ivory": one long letter on ivory paper between two wooden rollers, bound by a maroon thread that is drawn down its margin as the page scrolls, a folded strip of photographs that opens and closes both ways, and a last stitch beside an ivory freesia (Classic Ivory).
+ * "rumduol": one long letter on honey-coloured palm paper, bound with woven palm leaf and lying on a wooden veranda: sunlight between bamboo slats, photographs behind blinds that go up and down with the scroll, and a last strip of light beside a yellow ylang-ylang (Rumduol).
  * "angkor-dusk": the last light at Angkor: doors held by a bronze lotus, one photograph of Angkor Wat behind the whole page, the couple in a carved sandstone window that rises out of the moat between real pink lotuses, a letter in the same stone with a countdown in bronze lotuses, fireflies over the moat, the photographs in the doorways of a sunlit stone passage, and the first star over the same temple (Angkor Dusk).
  */
-export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace", "autumn-serenade", "celestial-love", "silk-and-stone", "lavender-chateau", "pearl-sonata", "emerald-dynasty", "scarlet-promise", "golden-harvest", "neang-neak", "khmer-kite", "golden-lotus", "classic-ivory"] as const;
+export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace", "autumn-serenade", "celestial-love", "silk-and-stone", "lavender-chateau", "pearl-sonata", "emerald-dynasty", "scarlet-promise", "golden-harvest", "neang-neak", "khmer-kite", "golden-lotus", "classic-ivory", "rumduol"] as const;
 export type TemplateLayout = (typeof TEMPLATE_LAYOUTS)[number];
 
 const t = (
@@ -108,7 +109,7 @@ export const templates: Template[] = [
   t("jasmine", "ផ្កាម្លិះ", "Jasmine", "wedding", "basic", "#FFFFFF", "#2B2B2B", "#4C7564", "#FFFFFF", "modern-minimal"),
   t("angkor", "អង្គរពេលព្រលប់", "Angkor Dusk", "wedding", "premium", "#3B2A4A", "#F6EEDD", "#D9B866", "#2B2B2B", "angkor-dusk"),
   t("ivory", "ភ្លុកបុរាណ", "Classic Ivory", "wedding", "basic", "#F4ECDD", "#2B2B2B", "#7A1F2B", "#FFFFFF", "classic-ivory"),
-  t("rumduol", "រំដួល", "Rumduol", "engagement", "basic", "#F3E3C3", "#2B2B2B", "#7A4A12", "#FFFFFF", "palm-scroll"),
+  t("rumduol", "រំដួល", "Rumduol", "engagement", "basic", "#F3E3C3", "#2B2B2B", "#7A4A12", "#FFFFFF", "rumduol"),
   t("jade", "សួនមរកត", "Jade Garden", "engagement", "premium", "#3F6B5B", "#F6EEDD", "#E3C277", "#2B2B2B", "photo-story"),
   t("rose", "កុលាបសូត្រ", "Silk Rose", "engagement", "basic", "#F2DCD7", "#2B2B2B", "#8E3B46", "#FFFFFF"),
   t("pavilion", "ពន្លាពណ៌ផ្កាឈូក", "Blush Pavilion", "wedding", "premium", "#F7D7D3", "#2B2B2B", "#7A5A16", "#FFFFFF", "pavilion"),

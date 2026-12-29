@@ -448,6 +448,11 @@ const classicIvoryPhotoCredits = (uses: [string, string]): PhotoCredit[] => [
   { use: uses[1], title: "Freesia leichtlinii subsp. alba 1DS-II 3-5759", href: "https://commons.wikimedia.org/wiki/File:Freesia_leichtlinii_subsp._alba_1DS-II_3-5759.jpg", author: "SAplants", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
 ];
 
+/** The same for the Rumduol design's yellow ylang-ylang (modules/designs/rumduol/README.md). */
+const rumduolPhotoCredits = (use: string): PhotoCredit[] => [
+  { use, title: "Cananga odorata var. fruticosa SF26087-02", href: "https://commons.wikimedia.org/wiki/File:Cananga_odorata_var._fruticosa_SF26087-02.jpg", author: "Steve Fitzgerald", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
+
 /** The same for the Royal Maroon design's orchid (modules/designs/royal-frame/README.md). */
 const royalMaroonPhotoCredits = (use: string): PhotoCredit[] => [
   { use, title: "210409 055 SD Botanic Gdn - Dickinson Family Conservatory, World of Orchids, Cymbidium Kiwi Midnight 'Geyserland'", href: "https://commons.wikimedia.org/wiki/File:210409_055_SD_Botanic_Gdn_-_Dickinson_Family_Conservatory,_World_of_Orchids,_Cymbidium_Kiwi_Midnight_%27Geyserland%27.jpg", author: "cultivar413", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
@@ -642,6 +647,8 @@ const termsEn: LegalDoc = {
         { credits: jadeGardenInsectCredits(["Lime butterfly", "Emerald butterfly", "Bee by the schedule"]) },
         "The Classic Ivory design uses these freesia photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
         { credits: classicIvoryPhotoCredits(["Spray of ivory freesia at the head of the letter and on the cover", "Open freesia at the end of the letter, on the menu and after a reply, and the bud beside the day"]) },
+        "The Rumduol design uses this yellow ylang-ylang photo from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
+        { credits: rumduolPhotoCredits("Yellow ylang-ylang on the cover, by the portrait and the day, and at the end of the letter") },
       ],
     },
   ],
@@ -788,6 +795,8 @@ const termsKm: LegalDoc = {
         { credits: jadeGardenInsectCredits(["មេអំបៅពណ៌បៃតងខ្ចី", "មេអំបៅពណ៌បៃតងមរកត", "ឃ្មុំ នៅផ្នែកកម្មវិធី"]) },
         "គំរូ «ភ្លុកបុរាណ» ប្រើរូបថតផ្កាហ្វ្រីស៊ា (Freesia) ខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: classicIvoryPhotoCredits(["មែកផ្កា នៅក្បាលសំបុត្រ និងលើគម្រប", "ផ្ការីក នៅចុងសំបុត្រ លើម៉ឺនុយ និងក្រោយពេលឆ្លើយតប ព្រមទាំងក្រពុំក្បែរថ្ងៃខែ"]) },
+        "គំរូ «រំដួល» ប្រើរូបថតផ្កាអ៊ីឡាងអ៊ីឡាងពណ៌លឿង (Ylang-ylang) ខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
+        { credits: rumduolPhotoCredits("ផ្កាលើគម្រប ក្បែររូបថត ក្បែរថ្ងៃខែ និងនៅចុងសំបុត្រ") },
       ],
     },
   ],

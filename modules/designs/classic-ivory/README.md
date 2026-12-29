@@ -1,6 +1,6 @@
 # Classic Ivory: "A Letter Bound in Maroon"
 
-One long letter on ivory paper between two turned wooden rollers. A maroon thread binds its head, runs down the margin, holds a folded strip of photographs and makes one last stitch beside the couple's thanks. Wedding, Basic, template id `ivory`. A contemporary design inspired by palm-leaf letters; it makes no claim about historical manuscripts. Rumduol keeps the older `palm-scroll` design.
+One long letter on ivory paper between two turned wooden rollers. A maroon thread binds its head, runs down the margin, holds a folded strip of photographs and makes one last stitch beside the couple's thanks. Wedding, Basic, template id `ivory`. A contemporary design inspired by palm-leaf letters; it makes no claim about historical manuscripts. Rumduol, which once shared `palm-scroll` with it, has its own design too.
 
 ## Scenes
 

@@ -1,0 +1,50 @@
+"use client";
+
+import { useContext, type ReactNode } from "react";
+import { GuestPageContext } from "@/modules/guest/components/reveal";
+import { openGuestSheet } from "@/modules/guest/lib/open-sheet";
+import { EnvelopeInk, ParcelInk } from "./icons";
+
+type Line = { km: string; en: string };
+
+const REPLY: Line[] = [
+  { km: "សូមប្រាប់យើងថាតើអ្នកអាចចូលរួមបានឬអត់។", en: "Please let us know whether you can attend." },
+  { km: "អ្នកអាចឆ្លើយថាមក ឬមិនបានមក បញ្ជាក់ចំនួនអ្នកចូលរួម និងសរសេរពាក្យជូនពរ។", en: "You can accept or decline, say how many of you are coming, and leave a wish." },
+];
+const CLOSED: Line[] = [{ km: "ការឆ្លើយតបតាមអនឡាញបានបិទហើយ។ សូមទាក់ទងកូនកំលោះ កូនក្រមុំដោយផ្ទាល់។", en: "Online replies are closed. Please contact the couple directly." }];
+const GIFT: Line[] = [
+  { km: "ប្រសិនបើអ្នកចង់ផ្ញើចំណងដៃ អ្នកអាចស្កេន KHQR បាន។", en: "If you would like to send a gift, you can scan the KHQR." },
+  { km: "បើប្រើទូរសព្ទតែមួយ សូមរក្សាទុករូប KHQR រួចជ្រើសរើសរូបនោះក្នុងកម្មវិធីធនាគារ ដែលអាចស្កេនពីរូបភាព។", en: "On this same phone? Save the KHQR image, then choose it in a banking app that can scan from photos." },
+];
+
+function Entry({ id, ink, km, en, lines, children }: { id: string; ink: ReactNode; km: string; en: string; lines: Line[]; children?: ReactNode }) {
+  return (
+    <div id={id} className="rd-entry">
+      {ink}
+      <h3><span lang="km">{km}</span><span lang="en" className="font-serif italic">{en}</span></h3>
+      {lines.map((l) => <p key={l.en}><span lang="km">{l.km}</span><span lang="en">{l.en}</span></p>)}
+      {children}
+    </div>
+  );
+}
+
+/**
+ * How to reply and how to send a gift, each with the button that opens the same sheet as the bar
+ * below. Without the host's KHQR nothing here speaks of a gift; once replies are closed the text
+ * says so and its button goes. It never depends on the photographs.
+ */
+export function Know({ gift }: { gift: boolean }) {
+  const { rsvpsOpen } = useContext(GuestPageContext);
+  return (
+    <div className="rd-know" data-two={gift || undefined}>
+      <Entry id="rd-reply" ink={<EnvelopeInk />} km="ការឆ្លើយតប" en="Your reply" lines={rsvpsOpen ? REPLY : CLOSED}>
+        {rsvpsOpen && <button type="button" onClick={() => openGuestSheet("rsvp")} className="rd-btn rd-btn-full"><span lang="km">ឆ្លើយតបឥឡូវនេះ</span><span lang="en">Reply now</span></button>}
+      </Entry>
+      {gift && (
+        <Entry id="rd-gift" ink={<ParcelInk />} km="ចំណងដៃ" en="Engagement gift" lines={GIFT}>
+          <button type="button" onClick={() => openGuestSheet("gift")} className="rd-btn"><span lang="km">មើល KHQR</span><span lang="en">View KHQR</span></button>
+        </Entry>
+      )}
+    </div>
+  );
+}

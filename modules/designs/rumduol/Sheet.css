@@ -1,0 +1,32 @@
+/* Rumduol's reply and gift sheets: the shared light sheet on the letter's palm paper (the panel carries data-design="rumduol"). Errors stay red. */
+[data-design="rumduol"] {
+  --color-maroon: #7A4A12;
+  --color-maroon-dark: #5C360B;
+  --color-rose-soft: #f6e9cd;
+  --color-jade: #7A4A12;
+  --color-jade-soft: #f6e9cd;
+  --color-jade-ink: #5C360B;
+  --color-gold: #7A4A12;
+  --color-gold-light: #8f6026;
+  --color-gold-soft: #f6e9cd;
+  --color-gold-ink: #5C360B;
+  --color-ivory: #f9efd9;
+  isolation: isolate;
+  padding-bottom: max(38px, calc(env(safe-area-inset-bottom) + 30px)) !important; /* room for the woven hem, over the shared sheet's own class */
+  background: #fdf7e9;
+
+  & [data-sheet-handle] { background: #cdb48a; }
+  & [data-sheet-close] { border: 1px solid #c9a869; background: #fffdf8; color: #7A4A12; }
+  & :is(input, textarea) { font-size: 16px; }
+  & :is(input, textarea)[aria-invalid="true"] { border-color: #c62828; }
+  & [id$="-name-err"], & [role="alert"] { color: #b3261e; }
+  & [role="alert"] { border: 1px solid #e3a7a2; background: #fdf0ef; }
+  /* "Send a gift" after a reply: white on brown, beside the quiet button. */
+  & .bg-gold { color: #fff; }
+  & [data-gift-details] { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 10px; }
+
+  /* The reply has been taken: one ylang-ylang, and nothing falling. */
+  & [role="status"] > svg { display: none; }
+  & [role="status"] > .size-\[84px\] { width: 132px; height: 125px; border-radius: 0; background: url("/templates/rumduol/bloom.webp") 50% / contain no-repeat; filter: drop-shadow(3px 6px 6px rgb(92 64 30 / 34%)); & > svg { display: none; } }
+}
+.rd-sheet-hem { position: absolute; inset: auto 0 0; z-index: -1; height: 16px; background-size: 40px; box-shadow: inset 0 2px 0 rgb(92 52 14 / 60%); }

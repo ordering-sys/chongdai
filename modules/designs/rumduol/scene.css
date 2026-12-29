@@ -1,0 +1,226 @@
+/*
+ * Rumduol: one letter on palm paper, bound with woven palm leaf, on the boards of a veranda.
+ * Everything stands in its settled place here (the blinds up, the light at rest); the films only
+ * move it (film.ts). `--wide` is how wide the letter gets on tablets and computers: set it to 480px
+ * to keep the guest column's width everywhere.
+ */
+.rd-page, .rd-cover, .rd-cover-card, .rd-thumb, .rd-bar, [data-design="rumduol"] {
+  --rd-paper: color-mix(in srgb, var(--rd-bg, #F3E3C3) 88%, #fff8ea); --rd-pale: color-mix(in srgb, var(--rd-bg, #F3E3C3) 28%, #fffdf7); --rd-soft: #5c4a37;
+  --rd-deep: color-mix(in srgb, var(--rd-accent, #7A4A12) 78%, black);
+  --timber: #3f2410 url("/templates/rumduol/timber.webp") 50% 0 / 620px;
+}
+.rd-page { --wide: 980px; position: relative; min-height: 100%; padding: 64px 0 104px; background: var(--timber); color: var(--rd-fg); }
+/* On a real page the veranda stands still behind the letter and fills the window. */
+.guest-page .rd-page { background: none; }
+.guest-page .rd-page::before { content: ""; position: fixed; inset: 0 0 auto; height: 100lvh; background: linear-gradient(105deg, rgb(255 206 130 / 22%), transparent 42%, rgb(16 6 0 / 34%)), var(--timber); }
+/* The shared blocks inside use the app's names for its colours. */
+.rd-page { --color-maroon: var(--rd-accent); --color-maroon-dark: var(--rd-deep); --color-muted: var(--rd-soft); --color-ink-soft: #3b2d1f; --color-ivory: transparent; }
+.rd-page :focus-visible, .rd-viewer :focus-visible { outline: 2px solid var(--rd-accent, #7A4A12); outline-offset: 3px; }
+.rd-page > :last-child :focus-visible { outline-color: #ffe9c0; }
+.rd-letter { position: relative; width: calc(100% - 14px); margin-inline: auto; container-type: inline-size; }
+/* On a real page wider than a phone the letter opens past the 480 px guest column, evenly on both sides. */
+@media (min-width: 600px) { .guest-page .rd-letter { --w: min(var(--wide), 100vw - 88px); width: var(--w); margin-inline: calc(50% - var(--w) / 2); } }
+
+.rd-sheet, .rd-cover-paper, .rd-thumb-paper { background: var(--rd-paper) url("/templates/rumduol/paper.webp") 50% 0 / 460px; background-blend-mode: multiply; }
+.rd-sheet { --edge: 10px; --side: 28px; position: relative; overflow: clip; box-shadow: 0 0 0 0.5px rgb(90 54 16 / 40%), 0 14px 30px -8px rgb(14 5 0 / 70%); text-align: center; }
+
+/* --- Rods --- */
+.rd-rod { --high: 36px; --end: 1.8; --rod: "roller"; position: relative; z-index: 4; display: flex; height: var(--high); filter: drop-shadow(0 4px 4px rgb(50 26 6 / 42%)); }
+.rd-rail { --high: 17px; --end: 1.417; filter: drop-shadow(0 2px 2px rgb(50 26 6 / 40%)); }
+/* The ends lie over the shaft and fade into it, so no joint shows. */
+.rd-rod > i { --fade: to right; position: relative; z-index: 1; flex: none; width: calc(var(--high) * var(--end)); background: url("/templates/rumduol/roller-left.webp") 0 50% / 100% 100% no-repeat; mask: linear-gradient(var(--fade), #000 74%, transparent 99%); }
+.rd-rod > i:nth-child(2) { z-index: 0; flex: 1; width: auto; margin-inline: calc(var(--high) * var(--end) * -0.3); mask: none; background: url("/templates/rumduol/roller-shaft.webp") 0 50% / auto 100% repeat-x; }
+.rd-rod > i:nth-child(3) { --fade: to left; background-image: url("/templates/rumduol/roller-right.webp"); }
+.rd-rail > i { background-image: url("/templates/rumduol/rail-left.webp"); }
+.rd-rail > i:nth-child(2) { background-image: url("/templates/rumduol/rail-shaft.webp"); }
+.rd-rail > i:nth-child(3) { background-image: url("/templates/rumduol/rail-right.webp"); }
+.rd-roller-top { margin: 0 -5px -14px; }
+.rd-roller-end { margin: -17px -5px 0; }
+
+/* --- Woven palm: the head's band, the margins, the rules --- */
+.rd-band, .rd-margins > i, .rd-rule > b, .rd-frame, .rd-sheet-hem { background: #a87434 url("/templates/rumduol/weave.webp") 50% 0 / 64px; }
+.rd-margins { position: absolute; inset: 0; pointer-events: none; & > i { position: absolute; inset-block: 0; left: 0; width: var(--edge); background-size: 40px; box-shadow: inset -1.5px 0 0 rgb(92 52 14 / 72%), 3px 0 6px -1px rgb(80 44 10 / 38%); } & > i + i { left: auto; right: 0; box-shadow: inset 1.5px 0 0 rgb(92 52 14 / 72%), -3px 0 6px -1px rgb(80 44 10 / 38%); } & b { position: sticky; top: 24vh; display: block; height: 46vh; background: linear-gradient(transparent, rgb(255 240 196 / 62%) 45%, rgb(255 240 196 / 62%) 55%, transparent); } & > i + i > b { top: 38vh; } }
+.rd-head { position: relative; z-index: 3; display: block; & > .rd-rod { margin: 0 -4px -14px; } }
+.rd-valance { position: relative; display: block; height: 42px; background: url("/templates/rumduol/blind.webp") 50% 100% / 240px; filter: brightness(0.93); &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(44 20 2 / 62%), transparent 78%); } }
+.rd-band { position: relative; display: block; height: 34px; overflow: hidden; background-position: 50% 4px; box-shadow: inset 0 2px 0 rgb(92 52 14 / 66%), inset 0 -2px 0 rgb(92 52 14 / 66%), 0 1px 0 rgb(255 240 205 / 55%), 0 7px 12px -2px rgb(74 40 8 / 46%); }
+.rd-glint { position: absolute; inset-block: 0; left: 0; width: 22%; opacity: 0; background: linear-gradient(100deg, transparent, rgb(255 248 220 / 88%) 45% 58%, transparent); }
+.rd-passing { position: absolute; inset: 0 -20%; opacity: 0; background: linear-gradient(100deg, transparent, rgb(38 16 0 / 62%) 9%, rgb(38 16 0 / 56%) 94%, transparent); }
+.rd-dawn { position: absolute; inset: 0 0 auto; height: 40px; background: linear-gradient(rgb(255 226 150 / 95%), rgb(255 238 190)); }
+.rd-rule { position: relative; display: flex; width: min(100%, 250px); height: 26px; align-items: center; margin: 0 auto 24px; & > b { width: 100%; height: 10px; background-size: 40px; box-shadow: 0 0 0 1px rgb(92 52 14 / 55%), 0 3px 4px -1px rgb(74 40 8 / 36%); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); } & > i { position: absolute; left: 50%; width: 28px; height: 28px; margin-left: -14px; background: url("/templates/rumduol/knot.webp") 50% / contain no-repeat; filter: drop-shadow(0 2px 2px rgb(74 40 8 / 45%)); transform: rotate(45deg); } & > .rd-rod { width: 100%; } }
+
+/* --- The head of the letter --- */
+.rd-hero { position: relative; padding-bottom: 34px; }
+/* Sun between the slats, lying on the paper under the woven head. */
+.rd-hero-in { position: relative; padding: 22px var(--side) 0; &::before { content: ""; position: absolute; inset: 0 var(--edge) auto; height: 210px; background: repeating-linear-gradient(172deg, rgb(120 72 20 / 15%) 0 9px, rgb(255 246 214 / 40%) 13px 19px, rgb(120 72 20 / 15%) 23px); mask: linear-gradient(105deg, #000 8%, transparent 62%), linear-gradient(#000, transparent 92%); mask-composite: intersect; pointer-events: none; } & > * { position: relative; } }
+.rd-heading { color: var(--rd-accent); & > span { display: block; } & > [lang="km"] { font-size: 21px; line-height: 1.95; } & > [lang="en"] { font-size: 25px; line-height: 1.4; } }
+.rd-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.rd-portrait { position: relative; width: fit-content; max-width: 100%; margin: 16px auto 0; }
+.rd-print { position: relative; display: block; width: min(100%, var(--view, 62svh) * var(--r)); aspect-ratio: var(--r); margin-inline: auto; overflow: hidden; background: #e2cfa9; & > img { display: block; width: 100%; height: 100%; object-fit: cover; } }
+.rd-missing { display: flex; width: 100%; height: 100%; min-height: 120px; align-items: center; justify-content: center; color: #8a6d45; background: #ecdcb9; }
+.rd-frame { --band: 15px; position: relative; display: block; width: fit-content; max-width: 100%; padding: var(--band); background-size: 48px; box-shadow: inset 0 0 0 1.5px rgb(82 44 10 / 75%), inset 0 0 9px rgb(66 34 4 / 45%), 0 2px 3px rgb(66 34 4 / 34%), 0 18px 26px -14px rgb(56 28 4 / 72%); & > .rd-rod { position: absolute; inset: -5px -9px auto; } & > i { position: absolute; bottom: -9px; width: 34px; height: 34px; background: url("/templates/rumduol/knot.webp") 50% / contain no-repeat; filter: drop-shadow(0 2px 2px rgb(66 34 4 / 50%)); } & > [data-at="bl"] { left: -9px; } & > [data-at="br"] { right: -9px; } }
+.rd-mat { position: relative; display: block; padding: 7px; background: var(--rd-pale); box-shadow: 0 0 0 1px rgb(82 44 10 / 55%), inset 0 3px 5px -1px rgb(66 34 4 / 38%); & > .rd-print { --view: 42svh; width: min(100cqw - var(--side) * 2 - var(--band) * 2 - 14px, var(--view) * var(--r)); } }
+.rd-gleam { position: absolute; inset: 0; overflow: hidden; & > i { position: absolute; inset: 0; background: linear-gradient(112deg, transparent 32%, rgb(255 244 205 / 70%) 47% 53%, transparent 68%); } }
+.rd-sprig { position: absolute; bottom: -50px; left: -24px; width: 134px; max-width: none; height: auto; transform: scaleX(-1) rotate(-8deg); filter: drop-shadow(-3px 6px 4px rgb(66 34 4 / 42%)); pointer-events: none; }
+.rd-couple { padding-top: 18px; & > * { position: relative; } & > .rd-ray { position: absolute; inset: -30px -6% -46px 30%; background: linear-gradient(112deg, transparent 24%, rgb(255 251 232 / 78%) 33% 45%, transparent 50% 54%, rgb(255 251 232 / 52%) 59% 64%, transparent 72%); mask: linear-gradient(transparent, #000 34% 66%, transparent); } }
+.rd-names { --name-km: 34px; --name-en: 50px; display: block; color: var(--rd-fg); overflow-wrap: anywhere; & > span { display: block; } & > span > span { display: block; } & > [lang="km"] { line-height: 1.85; } & > [lang="en"] { line-height: 1.16; } & i { display: block; color: var(--rd-accent); font-family: var(--font-serif); font-size: 0.72em; line-height: 1.15; } }
+.rd-hero-day { margin-top: 12px; color: var(--rd-accent); font-size: 17px; font-weight: 600; line-height: 1.8; }
+
+/* --- Words --- */
+.rd-part { position: relative; padding: 0 var(--side) 42px; }
+.rd-label { margin-bottom: 18px; color: var(--rd-accent); scroll-margin-top: 84px; overflow-wrap: anywhere; & [lang] { display: block; } & [lang="km"] { font-size: 21px; line-height: 1.95; } & [lang="en"] { font-size: 29px; line-height: 1.35; } }
+.rd-invite [lang="km"].text-sm { margin-top: 0; font-size: 16.5px; line-height: 2.05; text-wrap: pretty; }
+.rd-invite [lang="en"].text-sm { font-size: 18px; line-height: 1.7; }
+.rd-invite .text-xs { font-size: 14px; line-height: 1.85; }
+.rd-invite .text-\[11px\] { font-size: 13.5px; line-height: 1.8; }
+.rd-invite :is(.font-moul, .font-serif) { min-width: 0; overflow-wrap: anywhere; }
+.rd-invite .bg-ivory { padding-inline: 0; }
+.rd-invite .rounded-card { margin-bottom: 18px; }
+.rd-btn { display: flex; width: fit-content; min-height: 50px; align-items: center; justify-content: center; gap: 9px; margin: 20px auto 0; padding: 6px 24px; border: 1.5px solid var(--rd-accent); border-radius: 8px; background: var(--rd-pale); color: var(--rd-accent); font-size: 15.5px; font-weight: 600; line-height: 1.7; text-align: center; text-decoration: none; cursor: pointer; transition: background-color 0.18s; }
+.rd-btn:hover { background: #fff3d8; }
+.rd-btn-full { background: var(--rd-accent); color: var(--rd-cta, #fff); }
+.rd-btn-full:hover { background: var(--rd-deep); }
+
+/* --- The day, between two palm strips --- */
+.rd-strip { display: block; width: min(100%, 420px); height: auto; margin-inline: auto; filter: drop-shadow(0 3px 2px rgb(74 40 8 / 36%)); }
+.rd-strip-low { transform: scaleX(-1); }
+/* One small flower at the right end of the upper strip, clear of the words. */
+.rd-day-bloom { position: absolute; top: -34px; left: min(100% - 50px, 50% + 150px); width: 50px; height: auto; transform: rotate(24deg); filter: drop-shadow(2px 4px 3px rgb(66 34 4 / 38%)); }
+.rd-date { padding: 13px 0 12px; color: var(--rd-accent); & > span { display: block; } & > [lang="km"] { font-size: 21px; font-weight: 600; line-height: 1.85; } & > [lang="km"] + [lang="km"], & > span:not(.font-serif)[lang="en"] { color: var(--rd-fg); font-size: 17px; font-weight: 500; line-height: 1.8; } & > .font-serif { font-size: 25px; line-height: 1.45; } }
+
+/* --- The programme --- */
+.rd-programme { position: relative; width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; & li { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; padding-bottom: 24px; } & li:last-child { padding-bottom: 4px; } & time { display: block; color: var(--rd-accent); font-weight: 700; & [lang="km"] { font-size: 16px; line-height: 1.75; } & [lang="en"] { font-size: 20px; line-height: 1.4; font-variant-numeric: lining-nums; } } & p { font-size: 17px; overflow-wrap: anywhere; & [lang="km"] { line-height: 1.85; } & [lang="en"] { line-height: 1.55; } } }
+.rd-knot { position: relative; display: block; height: 30px; background: url("/templates/rumduol/knot.webp") 50% / contain no-repeat; filter: drop-shadow(0 2px 2px rgb(74 40 8 / 40%)); }
+/* The cord from one knot to the next. */
+.rd-programme li:not(:last-child)::before { content: ""; position: absolute; top: 26px; bottom: -4px; left: 13.5px; width: 3px; background: repeating-linear-gradient(150deg, #a9793e 0 3px, #7f5423 3px 5px); border-radius: 2px; }
+.rd-light { position: absolute; top: -16px; left: -17px; width: 64px; height: 62px; background: radial-gradient(closest-side, rgb(255 190 70 / 92%), rgb(255 214 130 / 50%) 55%, transparent); pointer-events: none; }
+
+/* --- "The Bamboo Blinds" --- */
+.rd-gallery { --side: 22px; padding-bottom: 48px; }
+.rd-veranda { display: flex; flex-wrap: wrap; justify-content: center; gap: 44px 0; padding-top: 4px; }
+/* The head of a window holds the roller, the gathered blind and its rail, so an open blind never lies over the picture. */
+.rd-window { --roll: 27px; --gather: 17px; --mat: 9px; --head: 56px; --w: min(100cqw - 48px, (var(--view) - 0px) * var(--r) + var(--mat) * 2); --view: 66svh; position: relative; width: var(--w); background: var(--rd-pale); box-shadow: 0 0 0 1px rgb(82 44 10 / 42%), 0 3px 5px -1px rgb(66 34 4 / 30%), 0 20px 28px -16px rgb(56 28 4 / 70%); & > .rd-rod { --high: var(--roll); position: absolute; inset: -7px -7px auto; z-index: 3; } }
+.rd-view { padding: var(--head) var(--mat) var(--mat); & .rd-print { width: 100%; box-shadow: 0 0 0 1px rgb(82 44 10 / 34%); } }
+.rd-window::after { content: ""; position: absolute; inset: 14px 0 auto; height: 34px; background: linear-gradient(rgb(56 28 4 / 46%), transparent); pointer-events: none; }
+/* Only its top is cut, behind the roller: the rail's knots stand out at the sides. */
+.rd-blind { position: absolute; inset: 8px 3px 0; z-index: 2; clip-path: inset(0 -20px); pointer-events: none; }
+.rd-fall { position: absolute; inset: var(--gather) 0 calc(9% + var(--mat)); transform: translate3d(0, -100%, 0); & > .rd-rod { position: absolute; inset: calc(100% - 3px) -8px auto; } }
+.rd-slats { position: absolute; inset: calc(var(--gather) * -1) 0 0; overflow: hidden; background: url("/templates/rumduol/blind.webp") 50% 100% / 240px; & > i { position: absolute; inset: 0 -40%; background: linear-gradient(104deg, rgb(60 28 2 / 26%) 18%, rgb(255 232 170 / 30%) 42% 58%, rgb(60 28 2 / 26%) 84%); } }
+.rd-cast { position: absolute; inset: 100% 0 auto; height: 58px; background: linear-gradient(rgb(40 18 0 / 62%), rgb(40 18 0 / 18%) 48%, transparent); transform: scaleY(0.28); transform-origin: 50% 0; opacity: 0.55; }
+.rd-gather { position: absolute; inset: 0 0 auto; height: calc(var(--gather) + 3px); background: linear-gradient(rgb(40 18 0 / 60%), rgb(255 226 160 / 10%) 42%, rgb(40 18 0 / 58%)), #b98242 url("/templates/rumduol/blind.webp") 50% 0 / 240px; border-radius: 0 0 7px 7px; box-shadow: 0 2px 3px rgb(40 18 0 / 45%); }
+.rd-beam { display: none; }
+
+/* --- The venue --- */
+.rd-pin { margin: -6px auto 8px; color: var(--rd-accent); }
+.rd-place { overflow-wrap: anywhere; & > [lang="km"] { font-size: 20px; font-weight: 600; line-height: 1.85; } & > [lang="en"] { font-size: 26px; line-height: 1.35; } }
+.rd-address { margin-top: 6px; color: #3b2d1f; font-size: 16px; overflow-wrap: anywhere; text-wrap: balance; & > [lang="km"] { line-height: 1.95; } & > [lang="en"] { line-height: 1.65; } }
+/* Paper on both sides of the map, so a thumb can always scroll past it. */
+.rd-map { position: relative; z-index: 0; overflow: hidden; margin: 22px 4px 0; border: 6px solid var(--rd-pale); box-shadow: 0 0 0 1px rgb(82 44 10 / 42%), 0 14px 22px -14px rgb(56 28 4 / 65%); }
+
+/* --- Good to Know --- */
+.rd-ink { width: 112px; height: 78px; margin: 0 auto 10px; color: var(--rd-accent); }
+.rd-entry { max-width: 420px; margin-inline: auto; scroll-margin-top: 84px; & h3 { color: var(--rd-accent); font-weight: 600; & [lang="km"] { font-size: 19px; line-height: 1.8; } & [lang="en"] { font-size: 25px; font-weight: 400; line-height: 1.4; } } & p { margin-top: 8px; font-size: 16px; text-wrap: balance; & [lang="km"] { line-height: 1.95; } & [lang="en"] { line-height: 1.65; } } }
+.rd-entry + .rd-entry { margin-top: 40px; }
+
+/* --- "The Last Strip of Sunlight" --- */
+.rd-closing { --end-km: 24px; --end-en: 36px; position: relative; padding: 4px var(--side) 128px; & h2 { color: var(--rd-accent); & > span { display: block; } & > [lang="km"] { font-size: 27px; line-height: 1.95; } & > [lang="en"] { font-size: 42px; line-height: 1.25; } } & .rd-names { margin-top: 6px; } }
+.rd-last-light { position: absolute; right: 6%; bottom: 0; width: 46%; height: 96px; background: linear-gradient(transparent, rgb(255 243 196 / 95%) 78%); mask: linear-gradient(90deg, transparent, #000 30% 70%, transparent); transform-origin: 60% 100%; }
+.rd-last-bloom { position: absolute; right: 13%; bottom: 8px; width: 112px; height: auto; filter: drop-shadow(3px 6px 4px rgb(66 34 4 / 42%)); }
+
+/* --- A wider sheet: the words keep a letter's measure, the photographs use the margins --- */
+@container (min-width: 560px) {
+  .rd-sheet { --edge: 20px; --side: 72px; }
+  .rd-margins > i { background-size: 64px; }
+  .rd-rod:not(.rd-rail) { --high: 50px; }
+  .rd-roller-top { margin: 0 -10px -20px; }
+  .rd-roller-end { margin: -24px -10px 0; }
+  .rd-valance { height: 62px; background-size: 330px; }
+  .rd-dawn { height: 60px; }
+  .rd-band { height: 50px; background-size: 96px; }
+  .rd-hero { padding-bottom: 56px; }
+  .rd-hero-in { padding-top: 40px; &::before { height: 380px; } }
+  .rd-heading { & > [lang="km"] { font-size: 29px; } & > [lang="en"] { font-size: 36px; } }
+  .rd-portrait { margin-top: 28px; }
+  .rd-frame { --band: 26px; background-size: 80px; & > .rd-rod { --high: 26px; inset: -7px -15px auto; } & > i { bottom: -14px; width: 54px; height: 54px; } & > [data-at="bl"] { left: -14px; } & > [data-at="br"] { right: -14px; } }
+  .rd-mat { padding: 11px; & > .rd-print { --view: clamp(300px, 100svh - 480px, 48svh); } }
+  .rd-sprig { bottom: -92px; left: -74px; width: 270px; }
+  .rd-couple { padding-top: 34px; }
+  .rd-names { --name-km: 46px; --name-en: 70px; }
+  .rd-part { padding-bottom: 64px; & [data-rise] { max-width: 560px; margin-inline: auto; } }
+  .rd-rule { width: 380px; height: 36px; margin-bottom: 36px; & > b { height: 14px; background-size: 56px; } & > i { width: 38px; height: 38px; margin-left: -19px; } & > .rd-rod { --high: 24px; } }
+  .rd-label { margin-bottom: 26px; & [lang="km"] { font-size: 25px; } & [lang="en"] { font-size: 36px; } }
+  .rd-invite [lang="km"].text-sm { font-size: 18px; }
+  .rd-invite [lang="en"].text-sm { font-size: 20px; }
+  .rd-date { & > [lang="km"] { font-size: 26px; } & > .font-serif { font-size: 32px; } }
+  .rd-programme { & li { gap: 22px; padding-bottom: 30px; } & li > div { display: grid; grid-template-columns: 150px fit-content(340px); align-items: baseline; } }
+  .rd-gallery { --side: 52px; }
+  .rd-veranda { --gap: 30px; gap: 64px 0; }
+  /* Windows of one row are as tall as each other: each takes the share of the width its picture's shape asks for. Their beams meet over the gaps. */
+  .rd-window { --roll: 36px; --gather: 22px; --mat: 13px; --head: 80px; --row: calc(100cqw - 104px - var(--n) * (var(--mat) * 2 + var(--gap))); --w: calc(min(var(--row) / var(--sum), var(--view)) * var(--r) + var(--mat) * 2); --view: 70svh; margin-inline: calc(var(--gap) / 2); & > .rd-rod { inset-inline: -9px; } & .rd-rail { --high: 21px; } }
+  .rd-beam { position: absolute; inset: -9px calc(var(--gap) / -2 - 1px) auto; z-index: 1; display: block; height: 20px; background: #4a2a10 url("/templates/rumduol/timber.webp") 50% 4px / 420px; box-shadow: inset 0 1px 0 rgb(255 214 150 / 34%), 0 4px 7px -1px rgb(56 28 4 / 60%); }
+  .rd-slats, .rd-gather { background-size: auto, 290px; }
+  .rd-slats { background-size: 290px; }
+  .rd-ink { width: 140px; height: 98px; }
+  .rd-closing { --end-km: 32px; --end-en: 48px; padding-bottom: 150px; }
+  .rd-last-light { right: 24%; width: 26%; height: 130px; }
+  .rd-last-bloom { right: 27%; width: 168px; }
+}
+@container (min-width: 700px) {
+  .rd-know[data-two] { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; & .rd-entry + .rd-entry { margin-top: 0; } }
+}
+/* The narrowest phones keep the width of the words first. */
+@container (max-width: 330px) {
+  .rd-sheet { --edge: 7px; --side: 20px; }
+  .rd-frame { --band: 11px; }
+  .rd-names { --name-km: 29px; --name-en: 43px; }
+  .rd-heading { & > [lang="km"] { font-size: 19px; } & > [lang="en"] { font-size: 22px; } }
+  .rd-sprig { width: 92px; bottom: -24px; }
+}
+@media (max-height: 480px) and (min-width: 480px) { .rd-page { padding-top: 58px; } .rd-page .rd-sprig { bottom: -34px; width: 150px; } .rd-valance { height: 34px; } .rd-band { height: 26px; } .rd-mat > .rd-print { --view: calc(100svh - 150px); } .rd-window { --view: calc(100svh - 150px); } .rd-label, .rd-entry { scroll-margin-top: 62px; } }
+
+/* --- The still cover, its card in previews, and the thumbnail --- */
+.rd-cover-ground { position: fixed; inset: 0; background: linear-gradient(105deg, rgb(255 206 130 / 24%), transparent 46%, rgb(16 6 0 / 38%)), #3f2410 url("/templates/rumduol/timber.webp") 50% 0 / 620px; }
+.rd-cover { position: fixed; inset: 0; display: flex; overflow: hidden auto; padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)); color: var(--rd-fg); }
+.rd-cover-card { position: relative; display: flex; height: 100%; overflow: hidden; padding: 10px 8px; background: var(--timber); color: var(--rd-fg); }
+.rd-cover-letter { display: flex; width: min(100%, 460px); min-height: min(100%, 780px); flex: none; flex-direction: column; margin: auto; text-align: center; container-type: inline-size; filter: drop-shadow(0 16px 20px rgb(14 5 0 / 55%)); & > .rd-rail { --high: 22px; margin: -9px -4px 0; } }
+.rd-cover-paper { position: relative; display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: 22px 22px 34px; & > img { flex: none; width: min(66cqw, 34svh); height: auto; margin: 0 0 18px; filter: drop-shadow(3px 7px 5px rgb(66 34 4 / 38%)); } & .rd-names { margin-top: 8px; } }
+.rd-cover-words { display: block; width: 100%; }
+.rd-cover-tap { margin-top: 24px; padding-inline: 26px; }
+.rd-cover-card { & .rd-rod:not(.rd-rail) { --high: 24px; } & .rd-head > .rd-rod { margin-bottom: -9px; } & .rd-valance { height: 26px; background-size: 150px; } & .rd-band { height: 20px; background-size: 40px; } & .rd-names { --name-km: 9cqw; --name-en: 13cqw; } & .rd-heading > [lang="km"] { font-size: max(11px, 5.4cqw); } & .rd-heading > [lang="en"] { font-size: 6.6cqw; } & .rd-cover-paper { padding: 4cqw 4cqw 7cqw; & > img { width: 56cqw; margin-bottom: 3cqw; } } }
+@media (max-height: 480px) and (min-width: 480px) { .rd-cover-letter { width: min(100%, 620px); } .rd-cover .rd-valance { height: 32px; } .rd-cover .rd-cover-paper { flex-direction: row; gap: 26px; padding: 12px 26px 20px; & > img { width: min(38cqw, 52svh); margin: 0; } & .rd-names { --name-km: 22px; --name-en: 32px; margin-top: 0; } & .rd-cover-tap { margin-top: 10px; } & .rd-heading > [lang="km"] { font-size: 17px; } } }
+.rd-thumb { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 8px; background: var(--rd-bg); color: var(--rd-fg); container-type: size; text-align: center; & .rd-rod { --high: clamp(7px, 8cqw, 24px); margin: 2cqh 2cqw calc(var(--high) * -0.4); } & .rd-valance { height: clamp(6px, 8cqh, 34px); margin: 0 4cqw; background-size: 58cqw; } & .rd-band { height: clamp(6px, 6cqh, 24px); margin-inline: 4cqw; background-size: clamp(16px, 16cqw, 48px); } }
+.rd-thumb-paper { position: relative; display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; margin: 0 4cqw; & > img { position: relative; width: min(62cqw, 44cqh); height: auto; filter: drop-shadow(1px 3px 2px rgb(66 34 4 / 40%)); } }
+.rd-thumb-sun { position: absolute; inset: -10%; background: linear-gradient(112deg, transparent 40%, rgb(255 250 224 / 92%) 46% 53%, transparent 59%); }
+.rd-thumb-words { position: relative; display: block; padding: 2cqh 2cqw 3cqh; }
+.rd-thumb-head { display: block; color: var(--rd-accent); font-size: clamp(8px, min(7cqw, 5cqh), 20px); line-height: 1.85; }
+.rd-thumb-names { display: block; font-size: clamp(10px, min(9cqw, 6.2cqh), 27px); line-height: 1.7; & > i { margin: 0 0.3em; color: var(--rd-accent); font-family: var(--font-serif); font-size: 0.8em; } }
+.rd-thumb-date { display: block; margin-top: 1cqh; color: var(--rd-soft); font-size: clamp(7.5px, min(4.8cqw, 3.5cqh), 13px); line-height: 1.7; }
+.rd-thumb[data-small] .rd-thumb-paper > img { width: 78cqw; }
+
+/* --- The tab bar --- */
+.rd-bar { position: relative; display: flex; margin: 0 clamp(6px, 2.5vw, 14px) max(12px, env(safe-area-inset-bottom)); padding: 4px; border: 1px solid #c9a869; border-radius: 14px; background: #fdf6e6; box-shadow: 0 12px 28px -8px rgb(14 5 0 / 65%); }
+.rd-tab { position: relative; isolation: isolate; display: flex; flex: 1 1 0; min-width: 0; min-height: 54px; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px 0 2px; border: 0; border-radius: 10px; background: none; color: #54422f; font-size: clamp(11px, 3vw, 12.5px); font-weight: 500; line-height: 1.65; white-space: nowrap; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: background-color 0.18s, color 0.18s; & > svg { color: var(--rd-accent); } }
+.rd-tab:is([aria-current], [data-here]):not(.rd-tab-reply) { color: var(--rd-deep); font-weight: 600; }
+.rd-tab-plate { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--tabs)); transform: translateX(calc(var(--at) * 100%)); transition: transform 0.38s cubic-bezier(0.22, 0.8, 0.28, 1); border-radius: 10px; background: #f2dcae; & > img { position: absolute; top: -12px; left: 50%; width: 19px; height: auto; margin-left: -9.5px; transform: rotate(45deg); filter: drop-shadow(1px 2px 1px rgb(60 30 4 / 50%)); } }
+.rd-tab-plate.rd-tab-tie { background: none; pointer-events: none; }
+.rd-tab-reply { background: var(--rd-accent); color: var(--rd-cta, #fff); font-weight: 600; & > svg { color: inherit; } }
+.rd-tab-reply[data-here] { box-shadow: 0 0 0 2px #fdf6e6, 0 0 0 3.5px #c08a3c; }
+@media (hover: hover) { .rd-tab:not([aria-current], [data-here], .rd-tab-reply):hover { background: #f8ebcd; } .rd-tab-reply:hover { background: var(--rd-deep); } }
+.rd-tab:active { background: #ecd29c; }
+.rd-tab-reply:active { background: var(--rd-deep); }
+.rd-tab:focus-visible { outline: 2px solid var(--rd-deep); outline-offset: 2px; }
+@media (max-height: 480px) and (min-width: 480px) { .rd-bar { margin-bottom: 6px; } .rd-tab { min-height: 44px; flex-direction: row; gap: 4px; padding: 0; font-size: 11px; & > svg { width: 16px; } } }
+
+/* --- The viewer --- */
+.rd-knob { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border: 1px solid #c9a869; border-radius: 50%; background: #fffaf0; color: #7a4a12; cursor: pointer; }
+.rd-knob[aria-disabled="true"] { opacity: 0.35; }
+@media (prefers-reduced-motion: reduce) { .rd-tab-plate, .rd-btn, .rd-tab { transition: none; } .rd-margins b { display: none; } }
+
+/* A phone at 200 % zoom: about 195 px across. The tabs keep their icons (the words stay for screen readers), the flower keeps off the faces. */
+@media (max-width: 300px) {
+  .rd-page .rd-sprig { bottom: -20px; width: 60px; }
+  .rd-page .rd-portrait .rd-print { --view: 60svh; }
+  .rd-cover .rd-cover-paper > img { width: 84px; }
+  .rd-tab { min-width: 0; padding-inline: 0; }
+  .rd-tab > span[lang] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rd-tab-tie { display: none; }
+}

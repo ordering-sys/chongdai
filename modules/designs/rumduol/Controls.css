@@ -1,0 +1,15 @@
+/* Rumduol's language and music controls: palm paper and brown, in place of the shared grey pills. The shell draws and runs them. */
+[data-guest-controls="rumduol"] {
+  & > [role="group"], & > button { border: 1px solid #c9a869; background: rgb(253 246 230 / 97%); color: #7A4A12; backdrop-filter: none; box-shadow: 0 5px 16px -8px rgb(70 40 14 / 40%); }
+  & > [role="group"] { align-items: center; padding: 5px; border-radius: 999px; }
+  /* A palm leaflet marks the languages. */
+  & > [role="group"]::before { content: ""; width: 20px; height: 13px; margin: 0 3px 0 6px; background: #7A4A12; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 26'%3E%3Cpath fill-rule='evenodd' d='M1 21C8 5 22 0 39 3 35 19 22 27 8 23L4 26zM8 20C16 14 24 9 33 6 23 11 15 16 9 21z'/%3E%3C/svg%3E") 50% / contain no-repeat; }
+  & [role="group"] button { border-radius: 999px; color: #7A4A12; }
+  & [role="group"] button[aria-pressed="true"] { background: #7A4A12; color: #fff; }
+  & button:focus-visible { outline: 2px solid #7A4A12; outline-offset: 2px; }
+}
+/* Small phones need the room: no leaf, and the sample's link leaves out its badge. */
+@media (max-width: 389px) { [data-guest-controls="rumduol"] > [role="group"]::before { content: none; } }
+@media (max-width: 359px) { a:has(+ [data-guest-controls="rumduol"]) { padding-left: 14px; & > span { display: none; } } }
+/* Beside the open letter on computers, not over it. The shell places both with classes of its own. */
+@media (min-width: 1240px) { [data-guest-controls="rumduol"][data-guest-controls] { right: calc(50vw - 600px); } a:has(+ [data-guest-controls="rumduol"]):not(#_) { left: calc(50vw - 600px); } }

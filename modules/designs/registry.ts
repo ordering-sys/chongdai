@@ -26,6 +26,7 @@ import { goldenHarvest } from "./golden-harvest";
 import { neangNeak } from "./neang-neak";
 import { goldenLotus } from "./golden-lotus";
 import { khmerKite } from "./khmer-kite";
+import { rumduol } from "./rumduol";
 import { silkAndStone } from "./silk-and-stone";
 
 /**
@@ -61,6 +62,7 @@ export const DESIGNS = {
   "khmer-kite": khmerKite,
   "golden-lotus": goldenLotus,
   "classic-ivory": classicIvory,
+  rumduol,
 } satisfies Record<TemplateLayout, DesignManifest>;
 
 export function getDesign(id: TemplateLayout): DesignManifest {
