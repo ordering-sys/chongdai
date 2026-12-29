@@ -66,7 +66,7 @@ export type NewGiftEntry = Omit<GiftEntry, "id" | "invitationId" | "createdAt">;
 /** `name` is the one the host saved on `/app/profile`, else the Google profile's; `createdAt` (ISO) is set in the browser only. */
 export type Session = { userId: string; email?: string; name?: string; provider: "email" | "google"; createdAt?: string };
 
-export type UploadError = "type" | "size" | "read" | "limit" | "premium" | "auth" | "network";
+export type UploadError = "type" | "size" | "read" | "limit" | "premium" | "auth" | "missing" | "server" | "network";
 export type UploadResult<T> = ({ ok: true } & T) | { ok: false; error: UploadError };
 
 export type PaymentCurrency = "USD" | "KHR";

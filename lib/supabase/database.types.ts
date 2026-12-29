@@ -248,6 +248,7 @@ export type Database = {
         Args: { p_provider_ref: string; p_amount: number; p_currency: PaymentCurrency; p_raw?: Json };
         Returns: { payment_id: string; invitation_id: string | null; slug: string | null; already_paid: boolean }[];
       };
+      template_tier: { Args: { p_template_id: string }; Returns: Tier | null };
       owns_invitation: { Args: { p_invitation_id: string }; Returns: boolean };
       is_live_invitation: { Args: { p_invitation_id: string }; Returns: boolean };
       invitation_allows_custom_music: { Args: { p_invitation_id: string }; Returns: boolean };

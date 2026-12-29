@@ -11,6 +11,7 @@ import { BackIcon, ChevronRightIcon, CloseIcon } from "@/components/ui/Icons";
 import { InvitationBody } from "@/modules/guest/components/InvitationBody";
 import { useCloseOnHide } from "@/components/ui/use-close-on-hide";
 import { DisplayControls } from "@/components/ui/DisplayControls";
+import { LoadingBlock } from "@/components/ui/Spinner";
 import { Lotus } from "@/components/invitation/Lotus";
 import { OpeningThumb } from "@/modules/designs/shared/OpeningThumb";
 import { isSameDesign, oneDesignEach } from "@/modules/templates/lib/one-design-each";
@@ -18,33 +19,52 @@ import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
 import Link from "next/link";
 import { sampleInvitation as sample, samplePhotos, templates, type EventType, type Template } from "@/lib/mock-data";
-import { changeTemplate, createDraft, getDraft, type Session } from "@/lib/store";
+import { changeTemplate, createDraft, getDraft, listPickableTemplateIds, type Session } from "@/lib/store";
 import { HostShell } from "@/modules/dashboard/components/HostShell";
 import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
 
 type Draft = NonNullable<Awaited<ReturnType<typeof getDraft>>>;
 
 const content = {
-  en: { device: "Preview on", phone: "Phone", tablet: "Tablet", desktop: "Computer", title: "Pick a template", subtitle: "Tap a design to preview it with sample details. You can change it before you publish.", count: (n: number) => `${n} templates`, all: "All", eventType: "Event type", prevTemplate: "Previous template", nextTemplate: "Next template", preview: "Preview", sample: "Sample details", yours: "Your details", use: "Use this template", closePreview: "Close preview", creating: "Creating…", failed: "Couldn't create the invitation. Check your connection and try again.", slow: "This is taking longer than usual. Check your connection and try again.", cantChange: "This invitation can't change template any more. Your details are unchanged.", backToIt: "Back to the invitation", draftLimit: "You can keep up to 5 drafts. Delete or publish one to start a new invitation." },
-  km: { device: "មើលលើ", phone: "ទូរសព្ទ", tablet: "ថេប្លេត", desktop: "កុំព្យូទ័រ", title: "ជ្រើសរើសគំរូ", subtitle: "ចុចលើគំរូ ដើម្បីមើលជាមុនជាមួយព័ត៌មានគំរូ។ អ្នកអាចប្ដូរបានមុនពេលបោះពុម្ព។", count: (n: number) => `គំរូ ${n}`, all: "ទាំងអស់", eventType: "ប្រភេទកម្មវិធី", prevTemplate: "គំរូមុន", nextTemplate: "គំរូបន្ទាប់", preview: "មើលជាមុន", sample: "ព័ត៌មានគំរូ", yours: "ព័ត៌មានរបស់អ្នក", use: "ប្រើគំរូនេះ", closePreview: "បិទការមើលជាមុន", creating: "កំពុងបង្កើត…", failed: "មិនអាចបង្កើតលិខិតអញ្ជើញបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។", slow: "ចំណាយពេលយូរជាងធម្មតា។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។", cantChange: "លិខិតអញ្ជើញនេះមិនអាចប្ដូរគំរូបានទៀតទេ។ ព័ត៌មានរបស់អ្នកនៅដដែល។", backToIt: "ត្រឡប់ទៅលិខិតអញ្ជើញវិញ", draftLimit: "អ្នកអាចរក្សាទុកសេចក្ដីព្រាងបានត្រឹម ៥ ប៉ុណ្ណោះ។ សូមលុប ឬបោះពុម្ពមួយ ដើម្បីបង្កើតលិខិតអញ្ជើញថ្មី។" },
+  en: { device: "Preview on", phone: "Phone", tablet: "Tablet", desktop: "Computer", title: "Pick a template", subtitle: "Tap a design to preview it with sample details. You can change it before you publish.", count: (n: number) => `${n} templates`, all: "All", eventType: "Event type", prevTemplate: "Previous template", nextTemplate: "Next template", preview: "Preview", sample: "Sample details", yours: "Your details", use: "Use this template", closePreview: "Close preview", creating: "Creating…", unavailable: "That design is no longer available. Please pick another one.", failed: "Couldn't create the invitation. Check your connection and try again.", slow: "This is taking longer than usual. Check your connection and try again.", cantChange: "This invitation can't change template any more. Your details are unchanged.", backToIt: "Back to the invitation", draftLimit: "You can keep up to 5 drafts. Delete or publish one to start a new invitation." },
+  km: { device: "មើលលើ", phone: "ទូរសព្ទ", tablet: "ថេប្លេត", desktop: "កុំព្យូទ័រ", title: "ជ្រើសរើសគំរូ", subtitle: "ចុចលើគំរូ ដើម្បីមើលជាមុនជាមួយព័ត៌មានគំរូ។ អ្នកអាចប្ដូរបានមុនពេលបោះពុម្ព។", count: (n: number) => `គំរូ ${n}`, all: "ទាំងអស់", eventType: "ប្រភេទកម្មវិធី", prevTemplate: "គំរូមុន", nextTemplate: "គំរូបន្ទាប់", preview: "មើលជាមុន", sample: "ព័ត៌មានគំរូ", yours: "ព័ត៌មានរបស់អ្នក", use: "ប្រើគំរូនេះ", closePreview: "បិទការមើលជាមុន", creating: "កំពុងបង្កើត…", unavailable: "គំរូនេះមិនអាចជ្រើសបានទៀតទេ។ សូមជ្រើសគំរូផ្សេង។", failed: "មិនអាចបង្កើតលិខិតអញ្ជើញបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។", slow: "ចំណាយពេលយូរជាងធម្មតា។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។", cantChange: "លិខិតអញ្ជើញនេះមិនអាចប្ដូរគំរូបានទៀតទេ។ ព័ត៌មានរបស់អ្នកនៅដដែល។", backToIt: "ត្រឡប់ទៅលិខិតអញ្ជើញវិញ", draftLimit: "អ្នកអាចរក្សាទុកសេចក្ដីព្រាងបានត្រឹម ៥ ប៉ុណ្ណោះ។ សូមលុប ឬបោះពុម្ពមួយ ដើម្បីបង្កើតលិខិតអញ្ជើញថ្មី។" },
 };
 
-const designs = oneDesignEach(templates);
-const variantsOf = (design: Template) => templates.filter((tpl) => isSameDesign(tpl, design));
+/**
+ * The templates hosts may pick: ours, without the ones staff hid. Undefined while loading; all of
+ * them when the list can't be read. Hidden ones keep working for the invitations already using them.
+ */
+function usePickableTemplates(): Template[] | undefined {
+  const [open, setOpen] = useState<Template[]>();
+  useEffect(() => {
+    let gone = false;
+    listPickableTemplateIds().catch(() => null).then((ids) => {
+      if (!gone) setOpen(ids ? templates.filter((tpl) => ids.includes(tpl.id)) : templates);
+    });
+    return () => { gone = true; };
+  }, []);
+  return open;
+}
 
 export function TemplatePicker({ session }: { session: Session }) {
   const c = useContent(content);
   const { lang, t } = useLanguage();
   const plan = usePlanPrices();
   const [filter, setFilter] = useState<"all" | EventType>("all");
+  const pickable = usePickableTemplates();
+  const variantsOf = (design: Template) => (pickable ?? []).filter((tpl) => isSameDesign(tpl, design));
 
   // ?template=<id> (from the landing page): create the draft straight away and open the
   // editor, skipping the picker. Not when switching template for an existing draft (?from=).
   const router = useRouter();
   const params = useSearchParams();
   // ?preview=<id> (a template card on the landing page): open that template's preview first.
-  const [selected, setSelected] = useState<Template | null>(() => templates.find((tpl) => tpl.id === params.get("preview")) ?? null);
-  const autoTemplate = params.get("from") ? undefined : templates.find((tpl) => tpl.id === params.get("template"));
+  const [asked, setSelected] = useState<Template | null>(() => templates.find((tpl) => tpl.id === params.get("preview")) ?? null);
+  const selected = asked && pickable?.includes(asked) ? asked : null;
+  const linked = params.get("from") ? undefined : templates.find((tpl) => tpl.id === params.get("template"));
+  const autoTemplate = linked && pickable?.includes(linked) ? linked : undefined;
+  // A link to a design staff have hidden since: say so, and show the others.
+  const unavailable = !!pickable && [asked, linked].some((tpl) => tpl && !pickable.includes(tpl));
   const [autoFailed, setAutoFailed] = useState<false | "failed" | "slow" | "draftLimit">(false);
   const autoStarted = useRef(false);
   useEffect(() => {
@@ -62,18 +82,18 @@ export function TemplatePicker({ session }: { session: Session }) {
     );
   }, [autoTemplate, router]);
 
-  if (autoTemplate && !autoFailed) {
+  if (linked && (!pickable || autoTemplate) && !autoFailed) {
     return (
       <main className="flex min-h-dvh flex-col items-center justify-center gap-3 px-6 text-center">
         <span className="motion-safe:animate-pulse">
           <Lotus size={44} color="var(--color-gold)" strokeWidth={1.2} />
         </span>
         <p role="status" className="font-semibold">{c.creating}</p>
-        <p className="text-sm text-muted">{lang === "km" ? autoTemplate.nameKm : autoTemplate.nameEn}</p>
+        <p className="text-sm text-muted">{lang === "km" ? linked.nameKm : linked.nameEn}</p>
       </main>
     );
   }
-  const shown = filter === "all" ? designs : templates.filter((tpl) => tpl.eventType === filter);
+  const shown = filter === "all" ? oneDesignEach(pickable ?? []) : (pickable ?? []).filter((tpl) => tpl.eventType === filter);
   const filters: ReadonlyArray<readonly ["all" | EventType, string]> = [
     ["all", c.all],
     ...EVENT_TYPE_IDS.map((id) => [id, lang === "km" ? eventType(id).km : eventType(id).en] as const),
@@ -109,7 +129,10 @@ export function TemplatePicker({ session }: { session: Session }) {
             ))}
           </div>
         </div>
-        <p className="mt-4 text-[13px] text-muted lg:mt-6">{c.count(shown.length)}</p>
+        <p className="mt-4 text-[13px] text-muted lg:mt-6">{pickable && c.count(shown.length)}</p>
+      {!pickable && <LoadingBlock className="h-64" />}
+
+      {unavailable && <p role="status" className="mt-3 rounded-card bg-gold-soft px-3.5 py-2.5 text-sm text-gold-ink">{c.unavailable}</p>}
 
       {autoFailed && (
         <p role="alert" className="mt-3 rounded-card bg-alert-soft px-3.5 py-2.5 text-sm text-alert">{autoFailed === "slow" ? c.slow : autoFailed === "draftLimit" ? c.draftLimit : c.failed}</p>

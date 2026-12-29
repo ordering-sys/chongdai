@@ -170,6 +170,11 @@ export async function uploadGiftQr(invitationId: string, file: File): Promise<Up
 }
 
 /** Built-in songs from the music_tracks table: each url is a direct link to an audio file. */
+/** Ids of the templates staff haven't hidden; null when they can't be read. */
+export async function listPickableTemplateIds(): Promise<string[] | null> {
+  return real.listPickableTemplateIds();
+}
+
 export async function listMusicTracks(): Promise<MusicTrack[]> {
   return real.listMusicTracks();
 }

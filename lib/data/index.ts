@@ -459,7 +459,11 @@ function mapError(message: string | undefined): UploadError {
   if (m.includes("row-level security") || m.includes("Unauthorized") || m.includes("JWT")) return "auth";
   if (m.toLowerCase().includes("mime") || m.includes("invalid_mime_type")) return "type";
   if (m.toLowerCase().includes("size") || m.includes("Payload too large")) return "size";
-  return "network";
+  if (m.includes("invitation_not_found")) return "missing";
+  // Only a request that never got an answer is the host's connection (Chrome, Firefox, Safari).
+  if (!navigator.onLine || /failed to fetch|networkerror|load failed|network request failed|timed? ?out/i.test(m)) return "network";
+  console.error("[upload] refused:", m || "no message");
+  return "server";
 }
 
 async function putObject(
@@ -609,6 +613,16 @@ export async function listTemplates(): Promise<Template[]> {
     db().from("plans").select("*"),
   ]);
   return (rows ?? []).map((r) => rowToTemplate(r, plans ?? []));
+}
+
+/**
+ * Ids of the templates hosts may pick: the ones staff haven't hidden. Null when they can't be
+ * read in time, so the picker can fall back on its own list.
+ */
+export async function listPickableTemplateIds(): Promise<string[] | null> {
+  const { data, error } = await db().from("templates").select("id").eq("active", true).abortSignal(AbortSignal.timeout(6_000));
+  if (error || !data?.length) return null;
+  return data.map((r) => r.id);
 }
 
 export async function listMusicTracks(): Promise<MusicTrack[]> {
