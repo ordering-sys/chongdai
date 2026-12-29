@@ -214,7 +214,7 @@ export const samplePhotos: Photo[] = [1, 2, 3, 4, 5, 6].map((n) => ({
 export const sampleInvitation: Invitation = {
   id: "inv_dara_sophea",
   userId: "user_dara",
-  templateId: "royal",
+  templateId: "kite",
   slug: "dara-sophea",
   status: "live",
   groomKm: "សុខ ដារ៉ា",
