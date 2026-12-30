@@ -32,6 +32,9 @@ export const DirectionsIcon = (p: IconProps) => <Engraved {...p}><path d="m20.4 
 export const CloseIcon = (p: IconProps) => <Engraved {...p}><path d="m6 6 12 12M18 6 6 18" /></Engraved>;
 export const ZoomIcon = ({ out, ...p }: IconProps & { out?: boolean }) => <Engraved {...p}><circle cx="10.5" cy="10.5" r="6.3" /><path d="m15.2 15.2 5 5M7.8 10.5h5.4" />{!out && <path d="M10.5 7.8v5.4" />}</Engraved>;
 export const ChevronIcon = ({ dir, ...p }: IconProps & { dir: "left" | "right" }) => <Engraved {...p}><path d={dir === "left" ? "m14.5 5-7 7 7 7" : "m9.5 5 7 7-7 7"} /></Engraved>;
+export const PlayIcon = (p: IconProps) => <Engraved {...p}><path fill="currentColor" d="M8.4 5.6v12.8L18.6 12z" /></Engraved>;
+export const PauseIcon = (p: IconProps) => <Engraved {...p}><path strokeWidth="2.6" d="M8.7 6.2v11.6M15.3 6.2v11.6" /></Engraved>;
+export const ReplayIcon = (p: IconProps) => <Engraved {...p}><path d="M5.2 8.2A8 8 0 1 1 4 12.6M4.6 3.9v4.6h4.6" /></Engraved>;
 /** Every photo at once. */
 export const IndexIcon = (p: IconProps) => <Engraved {...p}><path d="M4.4 4.4h6v6h-6zM13.6 4.4h6v6h-6zM4.4 13.6h6v6h-6z" /><Star x={16.6} y={16.6} r={4} /></Engraved>;
 /** A photo that can't be shown. */

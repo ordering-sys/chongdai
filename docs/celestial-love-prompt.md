@@ -1,6 +1,6 @@
 # Celestial Love — A Wedding Written in the Stars
 
-Two stars trace the couple’s portrait. Guests then choose stars on an illustrated sky chart to open photographs. A comet greets them when they return to the top.
+Two stars trace the couple’s portrait. A bright star then travels an illustrated sky chart by itself, and each star it reaches opens a photograph; guests can take over at any moment. A comet greets them when they return to the top.
 
 **Copy the entire prompt below into Claude Code or Codex.**
 
@@ -243,40 +243,63 @@ direction of travel. Keep the text still while the line moves.
 17. EXCLUSIVE GALLERY — OUR CONSTELLATION
 ============================================================
 
-Make the photograph selector a working celestial chart. Guests
-choose any star to discover its photograph. Keep the chart and
-selected image visible together. No autoplay, pinned slideshow,
-scroll-controlled selection or mandatory sequence.
+Make the photographs a working celestial chart that plays by
+itself. The page holds still on one stage while a bright star
+travels the constellation. Each star it reaches lights, and its
+photograph comes into the window. Keep the chart and photograph
+visible together. (Changed 30 December 2026: the first version
+had no autoplay and changed photographs only by tapping.)
+
+AUTO-SCROLL
+The gallery plays by scrolling the page itself a little in every
+frame of the shared Lenis loop, about 3.8 seconds a photograph.
+It starts after the guest has rested 1.3 seconds, goes the way
+they were going (down or back up), slows before the last one and
+never carries them past the gallery. It waits for a photograph
+to load before moving on to it.
+
+THE GUEST COMES FIRST
+Wheel, touch or a key stops it at once. After a chosen photograph
+it rests 4 seconds. Give a pause button, previous, next, an index
+of every photograph and, at the end, play again. Announce only
+photographs the guest chose. It never plays while a dialog or
+sheet is open, or inside an editor or picker preview.
 
 PHONE
-Place a stable photo window above a compact constellation.
-Arrange up to six numbered star buttons along an asymmetric
-path. Use predefined layouts for each count, with generous
-spacing and at least 44px touch areas. Keep distant decorative
-stars small, dim and noninteractive.
+Give the photograph all the height that is left between a short
+title, a compact constellation, one row of buttons and the tab
+bar. Up to six numbered stars along an asymmetric path, with
+generous spacing and at least 44px touch areas. Sideways swipes
+change the photograph; upright swipes always scroll the page.
 
 DESKTOP
-Set the engraved chart beside a larger photograph. Keep the
-same star order and active image when the layout changes.
+Same layout as the phone, inside the invitation column.
 
-SELECT A STAR
-Trace a short line to the chosen point over about 300ms.
-Crossfade the photograph in place. Give the active star a
-double ring, visible number and accessible selected state.
-Keep focus on the button. Announce the localized photo position
-once. Reduced motion switches instantly.
+PHONES HELD SIDEWAYS
+Set the engraved chart beside the photograph.
+
+BETWEEN TWO PHOTOGRAPHS
+The star waits at its photograph, then travels to the next with
+the line lit behind it. The print drifts out with a small turn,
+the next drifts in from the other side and settles. The scroll
+position alone decides the picture, so it runs backwards too.
+Use only transforms and opacity for the photographs.
+
+REDUCED MOTION
+Nothing is pinned and nothing plays. Stars and buttons change the
+photograph at once.
 
 LONG ALBUMS
-Group photos in source order into sky maps of up to six stars.
-Offer labeled map controls and an index button opening a compact
-thumbnail chooser. Jump directly to any photo and its map.
+Group photos in source order into sky maps of up to six stars;
+the maps follow each other as the album goes by. The index button
+opens a compact thumbnail chooser and jumps to any photo at once.
 Show the overall position, for example 7 / 14 or ៧ / ១៤.
 Never require dragging a sky map to reach an image.
 
 VIEWER
-Tap the selected photograph to enlarge it. Allow swipe, visible
-controls, keyboard navigation, Escape and close. Sync the chart
-to the last viewed image. Restore focus and document position.
+Tap the photograph to enlarge it. Allow swipe, visible controls,
+keyboard navigation, Escape and close. Bring the chart to the last
+viewed image. Restore focus.
 
 EDGE CASES
 With no photos omit empty content but retain the preview anchor.
@@ -354,8 +377,8 @@ failed starts. Preserve customer-selected music. Start audio
 only through permitted guest interaction.
 
 Use a midnight action bar with ivory labels and safe-area padding.
-Changing language or scrolling back up must preserve the selected
-star, sheet state and music position.
+Changing language must preserve the photograph shown, sheet state
+and music position.
 
 ============================================================
 24. KHMER AND ENGLISH
@@ -381,9 +404,10 @@ and wheelMultiplier 0.9. Preserve the Motion frame loop, native
 touch momentum, reduced-motion bypass and modal pause behavior.
 Never start a second Lenis instance or animation loop.
 
-Vertical gestures and wheel input always scroll past the chart
-outside a modal. Do not capture the wheel, force snapping or
-change the selected star on scroll. Preserve pinch zoom.
+Vertical gestures and wheel input always move the page, through
+the held gallery and out of it. Do not capture the wheel or force
+snapping. The auto-scroll runs in the same frame loop and gives
+way to the guest. Preserve pinch zoom.
 
 Inspect components/motion/Motion.tsx. Its shared useShow helper
 currently uses once: true. Create a design-local repeatable
@@ -480,10 +504,11 @@ Capture actual local browser evidence at 390px.
 10  Gift QR and final message
 11  Upward section entry and passing comet
 
-Select photo seven, scroll to the venue and return to the top.
-Repeat twice. Confirm one comet per return, repeatable reveals,
-unchanged music state and photo seven still selected. Test Home,
-short reversals, vertical swipes over the chart and reduced motion.
+Let the gallery play from the first photograph to the last, then
+back up from the venue. Take over with wheel, touch and buttons.
+Return to the top twice. Confirm one comet per return, repeatable
+reveals and unchanged music state. Test Home, short reversals,
+vertical swipes over the chart and reduced motion.
 Verify one shared Lenis instance per active guest surface under
 normal motion. Check desktop and narrow screens. Record the
 journey when available. Fix issues and repeat affected checks.

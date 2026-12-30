@@ -1,6 +1,6 @@
 # Celestial Love (ស្នេហ៍ក្រោមពន្លឺតារា)
 
-Premium, for weddings and engagements (templates `celestial` and `celestial-engagement`). A private observatory at dusk and the star atlas kept in it. Two stars wait on crossing orbits with the couple's names between them; at a tap they pass each other and the orbits settle round the portrait. The photographs are a chart: the guest chooses a star to see its photo.
+Premium, for weddings and engagements (templates `celestial` and `celestial-engagement`). A private observatory at dusk and the star atlas kept in it. Two stars wait on crossing orbits with the couple's names between them; at a tap they pass each other and the orbits settle round the portrait. The photographs are a chart: the page holds still while a bright star travels from photo to photo, by itself or with the scroll.
 
 The star shapes are drawn for this design. They are not a real sky, and nothing on the page may say they are.
 
@@ -15,7 +15,8 @@ The star shapes are drawn for this design. They are not a real sky, and nothing 
 | `Reveal.tsx`, `reveal.css` | Section reveals that replay in both directions |
 | `sections.tsx` | Headings, the letter, the families, the day on its dial, the venue |
 | `Countdown.tsx`, `Schedule.tsx`, `Reply.tsx`, `Closing.tsx` | The countdown, the ceremonies as a path of stars, reply and gift, the terrace (The Last Two Stars) |
-| `constellation.ts`, `Gallery.tsx`, `Gallery.css`, `Viewer.tsx` | The star maps for one to six photos, the chart and its photo window, the index, and the full-screen viewer |
+| `constellation.ts`, `Gallery.tsx`, `Gallery.css`, `Viewer.tsx` | The star maps for one to six photos, the held stage with the chart and its photo window, the index, and the full-screen viewer |
+| `reel.ts` | The gallery's one loop: which photo the scroll is at, and the auto-scroll |
 | `cover.tsx`, `Thumb.tsx` | The still cover (Basic plan, cover cards) and the template card |
 | `Bar.tsx`, `Bar.css` | The midnight tab bar, with a star over the part in view, and the enamel music medallion |
 | `Controls.css`, `sheet.tsx`, `Sheet.css`, `Backdrop.tsx` | The guest page's own controls, sheets and wide-screen dome |
@@ -27,10 +28,13 @@ Notes:
 - Keyframes for the opening are named `cl-open-*`: the second tap (or any key) finishes exactly those, then calls `skipOpening()`. The keyframes last 2.5 s and the doors 2.56 s (`OPENING` in `orbit.ts`). Change both together.
 - The stage is 400 units wide with its middle at 0, 0; `--u` is one unit. If `WAY`, `TILT` or `RING` changes in `orbit.ts`, the star positions `--s1` and `--s2` in `opening.css` must be worked out again.
 - Ring A passes in front of an oval print at its lower left corner only. A cover photo wider than 1.2 to 1 is shown whole in a wide print, with both rings behind it. With no photo, or one that fails to load, the names and one cosmos take its place.
-- Selecting a star is the only thing that changes the photo. Nothing is tied to the scroll, and the chart sets no drag gestures, so a swipe over it scrolls the page. The chosen photo is state in `Gallery.tsx`; the page never remounts it.
-- The window changes only when the new photo has loaded or failed, so it is never blank. Quick taps always end on the last star tapped.
+- The gallery is as tall as its album and its stage is `sticky`, so the scroll position alone says which photo is shown; it runs both ways and nothing about it is stored. `passing` in `Gallery.tsx` is how a print comes and goes. Don't put `overflow: hidden` on anything round it: that ends the hold.
+- The auto-scroll moves the page itself, in the frame loop Lenis runs in. Its pace is `EACH`, `REST` and `CHOSEN` in `reel.ts`. A wheel, touch or key stops it at once; it goes on the way the guest was going, never past the gallery, and never on to a photo that hasn't loaded. It doesn't play in previews, behind an open dialog, or after the guest pressed pause.
+- Moving parts are paused animations set to a moment (`wind` in `reel.ts`), not `style` changes, which would restyle the whole page.
+- With "reduce motion" nothing is pinned or plays: `data-film` is off, and stars and buttons change the photo at once.
+- Numbers drawn on the server must be rounded (`shares` in `Gallery.tsx`), or Node and the browser disagree and React draws the page again.
 - Every star button is 48 px; the closest two stay apart on a 320 px phone. Keep that when changing a path in `constellation.ts`.
-- The chart stands beside the photo from 960 px, and only on the page itself; previews and phones stack them.
+- The chart stands beside the photo only on a phone held sideways, on the page itself. Computers, previews and upright phones all have the same stacked layout, inside the invitation column.
 - The viewer calls `landedRef` when the guest leaves it on another photo, and the chart goes there.
 - The comet is made ready only when the whole first section has left the screen, and plays once on the way back. It never touches the cover, the music, the chart or focus.
 - The page uses the app's Lenis (`scroll: { lerp: 0.085, wheelMultiplier: 0.9 }` in `index.ts`). Never add a second one.

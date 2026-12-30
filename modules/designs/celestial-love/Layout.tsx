@@ -17,8 +17,8 @@ import "./theme.css";
  * for a wedding or an engagement. Two stars wait on crossing orbits; at a tap they pass
  * each other and the orbits settle round the couple (./Hero, ./opening.css). The page
  * then goes from the sky to paper and back: a leaf of the atlas, the day on a brass
- * dial, the ceremonies as a path of stars, the photographs as a chart whose stars are
- * chosen (./Gallery), the venue, the reply, the gift, and the terrace before dawn with
+ * dial, the ceremonies as a path of stars, the photographs as a chart a bright
+ * star travels by itself (./Gallery), the venue, the reply, the gift, and the terrace before dawn with
  * the same two stars (./Closing). Coming back to the top, a comet passes (./useComet).
  */
 export function CelestialLoveLayout({ invitation: inv, photos, template, url, guest }: LayoutProps) {

@@ -1,28 +1,34 @@
 /*
- * "Our Constellation": one photo window and the chart that chooses it. Everything keeps
- * its place while photos change. No `touch-action` here: a swipe always scrolls the page.
+ * "Our Constellation": the page holds still on one stage while the scroll (or the chart
+ * itself, reel.ts) moves a star from photo to photo. A swipe up or down always scrolls.
  */
 .cl-chartroom { position: relative; padding: 64px 24px 72px; background: radial-gradient(120% 60% at 50% 38%, #202c54, #161d40 62%, #10152d); color: #faf6ed; scroll-margin-top: 0; }
-.cl-chart-words { text-align: center; }
+.cl-chart-words, .cl-window-place, .cl-chart-place, .cl-chart-controls { position: relative; }
 
-/* The window, never taller than leaves room for the chart under it. */
+/* The window. */
 .cl-window-place { margin: 26px auto 0; width: min(100%, 54svh * 0.8, 400px); min-width: min(100%, 220px); }
 .cl-window { position: relative; aspect-ratio: 4 / 5; }
 /* The print in it: the whole window, or a wide or tall photo's own shape in the middle. */
-.cl-print-flat { display: block; width: 100%; height: 100%; background: #0d1228; box-shadow: 0 0 0 1.5px #d6b77c, 0 0 0 7px #18204a, 0 0 0 8px rgb(214 183 124 / 50%), 0 22px 34px -14px rgb(5 7 20 / 85%); }
-.cl-shot { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
+.cl-print-flat { display: block; width: 100%; height: 100%; overflow: hidden; background: #0d1228; box-shadow: 0 0 0 1.5px #d6b77c, 0 0 0 7px #18204a, 0 0 0 8px rgb(214 183 124 / 50%), 0 22px 34px -14px rgb(5 7 20 / 85%); }
+.cl-drift { display: block; width: 100%; height: 100%; }
+.cl-shot { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
 .cl-shot[data-on] { opacity: 1; }
 
-.cl-chart-place { margin: 30px auto 0; max-width: 420px; }
+.cl-chart-place { margin: 30px auto 0; width: 100%; max-width: 420px; }
 .cl-chart { position: relative; aspect-ratio: 340 / 200; }
-.cl-trace { stroke-dasharray: 1 1; filter: drop-shadow(0 0 3px rgb(246 227 184 / 60%)); }
+.cl-map-sky { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0.5s; }
+.cl-map-sky[data-on] { opacity: 1; visibility: visible; }
+/* As large as the chart, so its own percentages are the chart's. The star sits in its corner. */
+.cl-traveller { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.cl-traveller > svg { position: absolute; top: -13px; left: -13px; width: 26px; height: 26px; overflow: visible; }
 
 /* A star: 48 px to touch, whatever it looks like. */
-.cl-point { position: absolute; display: flex; width: 48px; height: 48px; translate: -50% -50%; cursor: pointer; align-items: center; justify-content: center; border-radius: 50%; color: #faf6ed; touch-action: manipulation; }
+.cl-point { position: absolute; z-index: 2; display: flex; width: 48px; height: 48px; translate: -50% -50%; cursor: pointer; align-items: center; justify-content: center; border-radius: 50%; color: #faf6ed; touch-action: manipulation; }
 .cl-point-star { fill: #d6b77c; }
 .cl-point-disc { fill: #1b2650; stroke: #d6b77c; }
 .cl-point-rings { stroke: #f0ddb4; opacity: 0; }
 .cl-point:hover .cl-point-disc { fill: #344977; }
+.cl-point[data-past] .cl-point-disc { fill: #344977; stroke: #f0ddb4; }
 .cl-point[aria-pressed="true"] { color: #10152d; }
 .cl-point[aria-pressed="true"] :is(.cl-point-disc, .cl-point-star) { fill: #f0ddb4; stroke: #f0ddb4; }
 .cl-point[aria-pressed="true"] .cl-point-rings { opacity: 1; }
@@ -32,24 +38,55 @@
 .cl-point[data-blush] .cl-point-rings { stroke: #f3ccd9; }
 .cl-point:focus-visible { outline: 2.5px solid #fff; outline-offset: 3px; }
 
-.cl-chart-controls { margin: 22px auto 0; max-width: 420px; }
+.cl-chart-controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 22px auto 0; }
 .cl-chartroom .cl-round:disabled { cursor: default; color: rgb(250 246 237 / 45%); background: transparent; box-shadow: inset 0 0 0 1.5px rgb(185 154 96 / 45%); }
+.cl-round-brass, .cl-round-brass:hover { color: #10152d; background: #f0ddb4; }
 
-/* Wide screens: the chart beside a larger photo, reaching past the column on both sides. */
+/* The held page: words, window (all the height that is left), chart, buttons, and room for the tab bar. */
+.cl-chartroom[data-film] {
+  height: calc(var(--view, 100svh) * (1 + var(--steps)));
+  padding: 0;
+  background: linear-gradient(#202c54, #161d40 30%, #10152d);
+  & .cl-hold { position: sticky; top: 0; display: flex; height: var(--view, 100svh); flex-direction: column; padding: 14px 24px calc(86px + env(safe-area-inset-bottom)); overflow: hidden; background: radial-gradient(120% 60% at 50% 38%, #202c54, #161d40 62%, #10152d); }
+  & .cl-chart-words { flex: none; }
+  /* Small enough to stay clear of the language and music buttons beside it. */
+  & .cl-chart-words h2 > [lang="km"] { font-size: clamp(15px, 4.9cqw, 19px); }
+  & .cl-chart-words h2 > [lang="en"] { font-size: clamp(17px, 5.6cqw, 27px); padding-block: 5px; }
+  & .cl-window-place { display: flex; width: 100%; min-height: 0; flex: 1; align-items: center; justify-content: center; margin: 18px 0 0; container-type: size; }
+  & .cl-window { width: min(100cqw - 16px, (100cqh - 18px) * 0.8, 560px); }
+  & .cl-chart-place { flex: none; width: min(100%, var(--view, 100svh) * 0.36); min-width: 204px; margin-top: 22px; }
+  & .cl-chart-controls { flex: none; margin-top: 16px; }
+}
+/* A preview's box has a camera or a close button over its top, and no tab bar. */
+.cl-chartroom[data-film][data-boxed] .cl-hold { padding: 50px 24px 32px; }
+.cl-chartroom[data-film][data-boxed] .cl-chart-words { text-align: center; }
+/* Far stars that slide past a little as the album goes by. */
+.cl-hold-sky { display: none; }
+.cl-chartroom[data-film] .cl-hold-sky { position: absolute; display: block; top: 0; left: 0; width: 120%; height: 108%; background: radial-gradient(circle at 30px 40px, rgb(233 236 250 / 60%) 0.8px, transparent 1.6px) 0 0 / 190px 230px, radial-gradient(circle at 120px 90px, rgb(214 183 124 / 60%) 1px, transparent 1.9px) 0 0 / 270px 310px, radial-gradient(circle at 70px 150px, rgb(201 208 234 / 40%) 0.7px, transparent 1.4px) 0 0 / 150px 180px; }
+
+/* A phone held sideways: the chart beside the photo, reaching past the column on both sides. */
 .cl-chartroom[data-side] {
   --w: min(100vw - 56px, 1080px);
-  display: grid;
   width: var(--w);
   margin-left: calc(50% - var(--w) / 2);
-  grid-template: "words photo" auto "chart photo" auto "controls photo" 1fr / 1fr minmax(0, 440px);
-  column-gap: 56px;
-  padding: 64px 60px;
   border-radius: 6px;
   box-shadow: 0 30px 70px -24px rgb(5 7 20 / 85%), inset 0 0 0 1px rgb(214 183 124 / 35%);
-  & .cl-chart-words { grid-area: words; text-align: left; }
-  & .cl-window-place { grid-area: photo; width: min(100%, 72svh * 0.8); margin: 0 auto; align-self: center; }
-  & .cl-chart-place { grid-area: chart; width: 100%; max-width: 480px; margin: 34px 0 0; }
-  & .cl-chart-controls { grid-area: controls; width: 100%; max-width: 480px; margin: 26px 0 0; }
+  & .cl-hold { display: grid; grid-template: "words photo" auto "chart photo" auto "controls photo" auto / minmax(0, 1fr) minmax(0, 1.05fr); align-content: center; column-gap: 56px; }
+  & .cl-chart-words { grid-area: words; }
+  & .cl-window-place { grid-area: photo; margin: 0; align-self: center; }
+  & .cl-chart-place { grid-area: chart; justify-self: center; }
+  & .cl-chart-controls { grid-area: controls; }
+}
+.cl-chartroom[data-side][data-film] .cl-hold {
+  column-gap: 20px;
+  padding: 10px 20px 82px;
+  align-content: stretch;
+  /* Chart and buttons stay together in the middle, beside the photo. No title to see: there is no room. */
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  & .cl-window-place { height: calc(var(--view, 100svh) - 92px); }
+  & .cl-chart-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  & .cl-chart-place { width: min(100%, 300px); margin-top: 22px; }
+  & .cl-chart-controls { align-self: start; gap: 6px; margin-top: 10px; }
 }
 
 /* One photo: a print of its own shape, crossed by one orbit that passes outside its edges. */
@@ -64,8 +101,6 @@
 .cl-index-item:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cl-trace { animation: cl-traced 0.3s ease-out both; }
-  .cl-point :is(.cl-point-disc, .cl-point-star, .cl-point-rings) { transition: fill 0.2s ease 0.12s, opacity 0.2s ease 0.12s; }
+  .cl-point :is(.cl-point-disc, .cl-point-star, .cl-point-rings) { transition: fill 0.3s ease, opacity 0.3s ease; }
 }
-@keyframes cl-traced { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { .cl-shot { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cl-map-sky { transition: none; } }
