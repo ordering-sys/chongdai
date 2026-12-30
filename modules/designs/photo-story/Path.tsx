@@ -4,7 +4,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { toKhmerNumerals } from "@/lib/khmer";
-import { drawn, ease, going, mix, sized, viewOf, wind } from "./film";
+import { drawn, ease, going, mix, roomFor, sized, wind } from "./film";
 import { Flight } from "./Flier";
 import { ART } from "./palette";
 import { usePhotographs } from "./Photographs";
@@ -31,7 +31,7 @@ export function Path({ from, children }: { from: number; children: ReactNode }) 
     const el = box.current;
     if (!el || reduced) return;
     // In a preview's box the "screen" is that box.
-    const unsize = scroller(el) ? sized([scroller(el)!], () => { const v = `${viewOf(el)}px`; if (el.style.getPropertyValue("--view") !== v) el.style.setProperty("--view", v); }) : () => {};
+    const unsize = scroller(el) ? sized([scroller(el)!], () => { const v = `${roomFor(el)}px`; if (el.style.getPropertyValue("--view") !== v) el.style.setProperty("--view", v); }) : () => {};
     const walk = wind(el.querySelector(".jg-walk > img"), [{ transform: "scale(1.02)" }, { transform: `scale(${mix(1.35, 1.8, Math.min(1, prints.length / 4))})` }]);
     const ends = [unsize, going(el, { from: 1, to: 0 }, { lag: 110, draw: (q) => walk.to(q) }), walk.end];
     for (const li of el.querySelectorAll<HTMLElement>(".jg-step")) {

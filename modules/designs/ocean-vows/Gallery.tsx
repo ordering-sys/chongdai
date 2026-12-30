@@ -7,7 +7,7 @@ import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { cn } from "@/lib/cn";
 import { useLanguage } from "@/lib/i18n";
 import { toKhmerNumerals } from "@/lib/khmer";
-import { clamp, drawn, ease, going, scroller, wind } from "./film";
+import { clamp, drawn, drawnScale, ease, going, scroller, wind } from "./film";
 import { OvChevronIcon, OvCloseIcon, OvExpandIcon, OvPauseIcon, OvPlayIcon } from "./icons";
 import { ART, TIDE } from "./palette";
 import { playReel, photoAt } from "./reel";
@@ -99,8 +99,8 @@ export function OvGallery({ shots, heading }: { shots: Shot[]; heading: ReactNod
     const stop = going(el, { from: 0, to: 1 }, {
       lag: 80,
       measure: () => {
-        // In a preview the reel is as tall as the preview's own box, which may be zoomed.
-        if (root) el.style.setProperty("--view", `${root.clientHeight / (stage.getBoundingClientRect().width / stage.offsetWidth || 1)}px`);
+        // In a preview the reel is as tall as the preview's own box, which may be zoomed inside, or drawn smaller as a whole.
+        if (root) el.style.setProperty("--view", `${(root.clientHeight * drawnScale(root)) / (stage.getBoundingClientRect().width / stage.offsetWidth || 1)}px`);
       },
       draw: (q) => {
         const p = photoAt(q, n);

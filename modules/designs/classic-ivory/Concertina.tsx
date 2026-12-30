@@ -56,8 +56,9 @@ export function Concertina() {
     const stop = going(el, { from: 1, to: 0 }, {
       lag: 80,
       measure: () => {
-        view = viewOf(el);
         whole = el.offsetHeight;
+        // In the letter's own pixels: a preview may draw it smaller.
+        view = viewOf(el) / (el.getBoundingClientRect().height / (whole || 1) || 1);
         const tall = panels.map((p) => p.offsetHeight), now = [view, ...tall].join();
         if (now === sizes) return;
         sizes = now;

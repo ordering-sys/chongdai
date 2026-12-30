@@ -95,7 +95,8 @@ function scene(el: Element, sized: Element[], where: (root: Element | null) => n
 }
 
 const topOf = (root: Element | null) => (root ? root.getBoundingClientRect().top + root.clientTop : 0);
-const heightOf = (root: Element | null) => (root ? root.clientHeight : window.innerHeight);
+/** As tall as it is drawn, like every place measured here: the template picker shrinks its whole phone. */
+const heightOf = (root: Element | null) => (root ? root.getBoundingClientRect().height : window.innerHeight);
 /** The height of what `el` is seen in: the window, or a preview's box. */
 export const viewOf = (el: Element) => heightOf(scroller(el));
 

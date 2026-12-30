@@ -3,7 +3,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { Leaf } from "./art";
-import { clamp, scene } from "./film";
+import { clamp, heightOf, scene } from "./film";
 import type { LeafKind } from "./palette";
 
 const KINDS: LeafKind[] = ["amber", "copper", "oxblood", "gold", "wine"];
@@ -31,7 +31,7 @@ export function Gust({ seed, leaves = 6, side = 1 }: { seed: number; leaves?: nu
     const parts = [...el.children] as HTMLElement[];
     let w = 390, h = 700, rest = 0;
     const stop = scene(el, (root) => {
-      const view = root ? root.clientHeight : window.innerHeight, box = el.getBoundingClientRect();
+      const view = heightOf(root), box = el.getBoundingClientRect();
       const line = box.top + box.height / 2 - (root ? root.getBoundingClientRect().top : 0);
       return (view * 1.12 - line) / (view * 1.24);
     }, {

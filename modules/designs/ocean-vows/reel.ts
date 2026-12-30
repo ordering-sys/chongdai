@@ -1,5 +1,5 @@
 import { cancelFrame, frame, type FrameData } from "motion/react";
-import { clamp, ease, scroller } from "./film";
+import { clamp, ease, placeIn, scroller } from "./film";
 
 /** How long one photograph has the screen while the reel plays (ms), and how long a guest must rest before it goes on. */
 const EACH = 3600, REST = 1300;
@@ -28,8 +28,8 @@ export function playReel(el: HTMLElement, n: number, paused: () => boolean) {
   };
   const stop = () => { trip = null; speed = 0; rested = 0; };
   const span = () => {
-    const start = page.scrollTop + el.getBoundingClientRect().top - (root ? root.getBoundingClientRect().top + root.clientTop : 0);
-    return { start, end: start + el.offsetHeight - view() };
+    const { top, height } = placeIn(root, el), start = page.scrollTop + top;
+    return { start, end: start + height - view() };
   };
 
   const step = ({ delta }: FrameData) => {

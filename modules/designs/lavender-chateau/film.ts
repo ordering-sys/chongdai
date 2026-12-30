@@ -100,6 +100,8 @@ function follow(el: Element, sized: Element[], read: (root: Element | null) => n
   };
 }
 
+/** As tall as it is drawn, like every place measured here: the template picker shrinks its whole phone. */
+const heightOf = (root: Element | null) => (root ? root.getBoundingClientRect().height : window.innerHeight);
 const topOf = (root: Element | null) => (root ? root.getBoundingClientRect().top + root.clientTop : 0);
 
 /**
@@ -112,7 +114,7 @@ export function pinned(track: HTMLElement, stage: HTMLElement, options: Options 
   const measure = () => {
     const box = stage.getBoundingClientRect(), root = scrollRoot(track);
     const zoom = box.height / (stage.offsetHeight || 1);
-    const seen = (root ? root.clientHeight : window.innerHeight) / (root ? zoom : 1);
+    const seen = heightOf(root) / (root ? zoom : 1);
     const rest = options.content ? Math.max(0, options.content.offsetHeight - seen - 1) : 0;
     stage.style.top = rest ? `${-rest}px` : "";
     over = rest * zoom;
@@ -126,7 +128,7 @@ export function pinned(track: HTMLElement, stage: HTMLElement, options: Options 
 export function passing(el: HTMLElement, line: number, options: Options) {
   return follow(el, [el], (root) => {
     const { top, height } = el.getBoundingClientRect();
-    return clamp((topOf(root) + (root ? root.clientHeight : window.innerHeight) * line - top) / (height || 1));
+    return clamp((topOf(root) + heightOf(root) * line - top) / (height || 1));
   }, options);
 }
 

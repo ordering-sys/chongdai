@@ -13,7 +13,7 @@ import { cancelFrame, frame, type FrameData } from "motion/react";
  */
 
 /** What an element scrolls in: an invitation preview's own box, or null for the page itself. */
-export function scroller(el: Element): Element | null {
+export function scroller(el: Element): HTMLElement | null {
   let box = el.parentElement;
   while (box && box !== document.body) {
     if (/auto|scroll/.test(getComputedStyle(box).overflowY)) return box;
@@ -21,6 +21,17 @@ export function scroller(el: Element): Element | null {
   }
   return null;
 }
+
+/**
+ * How much smaller a preview's box is drawn as a whole (the template picker shrinks its phone to fit).
+ * `getBoundingClientRect` includes this, but `scrollTop` and `clientHeight` do not: divide by it before mixing them.
+ */
+export const drawnScale = (root: HTMLElement | null) => (root && root.getBoundingClientRect().height / root.offsetHeight) || 1;
+/** How far `el`'s top is below the top of what it scrolls in, and its height, both in that box's own pixels. */
+export const placeIn = (root: HTMLElement | null, el: Element) => {
+  const box = el.getBoundingClientRect(), scale = drawnScale(root);
+  return { top: root ? (box.top - root.getBoundingClientRect().top) / scale - root.clientTop : box.top, height: box.height / scale };
+};
 
 export const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -74,7 +85,7 @@ function play() {
   frame.read(step, true);
 }
 
-function scene(el: Element, sized: Element[], where: (root: Element | null) => number, { measure, draw, leave, lag = 45 }: SceneOptions) {
+function scene(el: Element, sized: Element[], where: (root: HTMLElement | null) => number, { measure, draw, leave, lag = 45 }: SceneOptions) {
   const root = scroller(el), over = new AbortController();
   const s: Scene = { draw, lag, size: measure, where: () => where(root), on: false, resized: true, entering: true, at: 0, goal: 0 };
   scenes.add(s);
@@ -98,14 +109,13 @@ function scene(el: Element, sized: Element[], where: (root: Element | null) => n
   return () => { scenes.delete(s); near.disconnect(); sizes.disconnect(); over.abort(); };
 }
 
-const topOf = (root: Element | null) => (root ? root.getBoundingClientRect().top + root.clientTop : 0);
 const heightOf = (root: Element | null) => (root ? root.clientHeight : window.innerHeight);
 
 /** Something that goes by: 0 when its top reaches `from` (a share of the screen's height, from the top), 1 when its `edge` reaches `to`. */
 export function going(el: HTMLElement, { from, to = from, edge = "bottom" }: { from: number; to?: number; edge?: "top" | "bottom" }, options: SceneOptions) {
   return scene(el, [el], (root) => {
-    const box = el.getBoundingClientRect(), view = heightOf(root), top = box.top - topOf(root);
-    const start = view * from, end = view * to - (edge === "bottom" ? box.height : 0);
+    const { top, height } = placeIn(root, el), view = heightOf(root);
+    const start = view * from, end = view * to - (edge === "bottom" ? height : 0);
     return clamp((start - top) / (start - end || 1));
   }, options);
 }

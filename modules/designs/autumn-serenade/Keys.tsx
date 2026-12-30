@@ -3,7 +3,7 @@
 import { useContext, useEffect, useRef, type CSSProperties } from "react";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { DoorsOpenContext } from "@/modules/guest/components/reveal";
-import { clamp, scene } from "./film";
+import { clamp, heightOf, scene } from "./film";
 
 /** A piano's white keys. A phone sees the middle of them. */
 const KEYS = 52;
@@ -25,7 +25,7 @@ export function Keys() {
     const keys = [...el.children] as HTMLElement[], down = new Array<number>(KEYS).fill(0);
     let first = 0, last = KEYS;
     const stop = scene(el, (root) => {
-      const view = root ? root.clientHeight : window.innerHeight, top = el.getBoundingClientRect().top - (root ? root.getBoundingClientRect().top : 0);
+      const view = heightOf(root), top = el.getBoundingClientRect().top - (root ? root.getBoundingClientRect().top : 0);
       return clamp((view * 0.99 - top) / (view * 0.95));
     }, {
       measure: () => {

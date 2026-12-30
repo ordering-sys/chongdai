@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
-import { drawn, ease, going, mix, sized, viewOf, wind } from "./film";
+import { drawn, ease, going, mix, roomFor, sized, wind } from "./film";
 import { Flight } from "./Flier";
 import { ART } from "./palette";
 import { Photo, usePhotographs } from "./Photographs";
@@ -32,7 +32,7 @@ export function Hero({ photo, alt, children }: { photo?: string; alt: string; ch
     let pass: Animation | undefined;
     // A scene taller than the screen is held by its lower edge, so all its words are seen.
     const unsize = sized([whole, scene], () => {
-      const top = `${Math.min(0, Math.round(viewOf(whole) - scene.offsetHeight))}px`;
+      const top = `${Math.min(0, Math.round(roomFor(whole) - scene.offsetHeight))}px`;
       if (whole.style.getPropertyValue("--hold") !== top) whole.style.setProperty("--hold", top);
     });
     let far = 1;

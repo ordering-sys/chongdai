@@ -68,7 +68,8 @@ function wake() {
 
 /** What a scene is measured against: the preview's own box, or the window. */
 const topOf = (root: Element | null) => (root ? root.getBoundingClientRect().top + root.clientTop : 0);
-const heightOf = (root: Element | null) => (root ? root.clientHeight : window.innerHeight);
+/** As tall as it is drawn, like every place measured here: the template picker shrinks its whole phone. */
+export const heightOf = (root: Element | null) => (root ? root.getBoundingClientRect().height : window.innerHeight);
 
 /** Starts a scene on `el`; `read` says which moment the page is at. Returns how to stop it. */
 export function scene(el: Element, read: (root: Element | null) => number, shots: Shots, sized: Element[] = [el], reach = "25% 0px") {

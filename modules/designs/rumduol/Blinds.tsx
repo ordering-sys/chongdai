@@ -34,10 +34,12 @@ function Window({ shot, index, r, row, onShape, enlarge }: { shot: Shot; index: 
     const stop = going(el, { from: 1, to: 0 }, {
       lag: 70,
       measure: () => {
-        const view = viewOf(el), trip = view + el.offsetHeight, root = scroller(el) ?? document.documentElement;
+        const view = viewOf(el), trip = view + el.getBoundingClientRect().height, root = scroller(el) ?? document.documentElement;
         const top = el.getBoundingClientRect().top - (root === document.documentElement ? 0 : root.getBoundingClientRect().top);
         // On a short page the last window may never travel so far: its blind is up before the page ends.
-        const reach = (view - top + (root.scrollHeight - root.clientHeight - root.scrollTop)) / trip;
+        // A preview may be drawn smaller; its scroll distances are not.
+        const shrunk = root === document.documentElement ? 1 : view / root.clientHeight;
+        const reach = (view - top + (root.scrollHeight - root.clientHeight - root.scrollTop) * shrunk) / trip;
         to = Math.min(LIFT.to + LIFT.next * row.at, reach * 0.92);
         from = Math.min(LIFT.from + LIFT.next * row.at, to * 0.45);
       },
