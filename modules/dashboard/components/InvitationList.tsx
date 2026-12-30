@@ -14,6 +14,7 @@ import { deleteDraft, getRsvps, listInvitations, type Draft, type Session } from
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
+import { OpeningThumb } from "@/modules/designs/shared/OpeningThumb";
 import { SOFT_BUTTON } from "./RowMenu";
 import { dashboardContent, type DashboardContent } from "@/modules/dashboard/content";
 import { HostShell } from "./HostShell";
@@ -174,7 +175,8 @@ export function InvitationList({ session }: { session: Session }) {
 
 function InvitationCard({ inv, c, onDelete }: { inv: Row; c: DashboardContent; onDelete: () => void }) {
   const { lang, t } = useLanguage();
-  const tpl = getTemplate(inv.templateId) ?? templates[0];
+  const known = getTemplate(inv.templateId);
+  const tpl = known ?? templates[0];
   const live = inv.status === "live";
   // Paid, then taken offline by an admin: its dashboard explains why, and it can't be deleted.
   const offline = !live && !!inv.paidTier;
@@ -190,19 +192,8 @@ function InvitationCard({ inv, c, onDelete }: { inv: Row; c: DashboardContent; o
       className="group flex h-full flex-col rounded-card bg-white text-charcoal no-underline shadow-card ring-1 ring-transparent transition-shadow hover:shadow-lift hover:ring-line"
     >
       <div className="flex gap-3.5 p-3.5">
-        {/* Mini cover in the template's own palette (data, so inline styles). */}
-        <span aria-hidden className="h-[100px] w-[76px] shrink-0 rounded-lg p-1 shadow-sm" style={{ background: tpl.theme.bg }}>
-          <span
-            lang="en"
-            className="flex h-full flex-col items-center justify-center gap-1 rounded-[5px] border text-center"
-            style={{ borderColor: tpl.theme.accent, color: tpl.theme.fg }}
-          >
-            <span className="font-serif text-[15px] leading-none italic">
-              {short(inv.groomEn).charAt(0)}&amp;{short(inv.brideEn).charAt(0)}
-            </span>
-            <span className="h-px w-6" style={{ background: tpl.theme.accent }} />
-          </span>
-        </span>
+        {/* The template's own opening picture, so hosts recognise it at a glance. */}
+        <OpeningThumb template={tpl} size="sm" sizes="88px" className="h-[118px] w-[88px] shrink-0 shadow-sm" />
 
         <span className={cn("flex min-w-0 grow flex-col", !live && !offline && "pr-8")}>
           <span className="flex flex-wrap items-center gap-1.5">
@@ -218,6 +209,11 @@ function InvitationCard({ inv, c, onDelete }: { inv: Row; c: DashboardContent; o
           <span className="mt-1 block truncate text-xs text-muted">
             {t.eventType[tpl.eventType]} · {inv.eventDate ? formatNumericDate(inv.eventDate, lang) : c.noDate}
           </span>
+          {known && (
+            <span className="mt-0.5 block truncate text-xs leading-[1.7] text-muted">
+              {c.template}: <span className="font-semibold text-gold-ink">{lang === "km" ? known.nameKm : known.nameEn}</span>
+            </span>
+          )}
         </span>
       </div>
 
