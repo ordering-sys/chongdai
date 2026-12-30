@@ -1,6 +1,6 @@
 "use client";
 
-import { EVENT_TYPE_IDS, eventType } from "@/lib/event-types";
+import { EVENT_TYPES, eventType } from "@/lib/event-types";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
@@ -18,7 +18,7 @@ import { isSameDesign, oneDesignEach } from "@/modules/templates/lib/one-design-
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
 import Link from "next/link";
-import { sampleInvitation as sample, samplePhotos, templates, type EventType, type Template } from "@/lib/mock-data";
+import { sampleInvitation as sample, samplePhotos, templates, type Template } from "@/lib/mock-data";
 import { changeTemplate, createDraft, getDraft, listPickableTemplateIds, type Session } from "@/lib/store";
 import { HostShell } from "@/modules/dashboard/components/HostShell";
 import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
@@ -50,7 +50,7 @@ export function TemplatePicker({ session }: { session: Session }) {
   const c = useContent(content);
   const { lang, t } = useLanguage();
   const plan = usePlanPrices();
-  const [filter, setFilter] = useState<"all" | EventType>("all");
+  const [filter, setFilter] = useState<"all" | keyof typeof EVENT_TYPES>("all");
   const pickable = usePickableTemplates();
   const variantsOf = (design: Template) => (pickable ?? []).filter((tpl) => isSameDesign(tpl, design));
 
@@ -94,14 +94,15 @@ export function TemplatePicker({ session }: { session: Session }) {
     );
   }
   const shown = filter === "all" ? oneDesignEach(pickable ?? []) : (pickable ?? []).filter((tpl) => tpl.eventType === filter);
-  const filters: ReadonlyArray<readonly ["all" | EventType, string]> = [
+  const filters: ReadonlyArray<readonly ["all" | keyof typeof EVENT_TYPES, string]> = [
     ["all", c.all],
-    ...EVENT_TYPE_IDS.map((id) => [id, lang === "km" ? eventType(id).km : eventType(id).en] as const),
+    ...(Object.keys(EVENT_TYPES) as Array<keyof typeof EVENT_TYPES>).map((id) => [id, eventType(id)[lang]] as const),
   ];
+  const comingSoon = lang === "km" ? "ឆាប់ៗនេះ" : "Coming Soon";
 
   return (
     <HostShell session={session} active={params.get("from") ? undefined : "new"} title={c.title}>
-      <main className="mx-auto max-w-[1200px] px-4 pt-4 pb-10 lg:px-6 lg:pt-4">
+      <main className="flex min-h-[calc(100dvh-61px)] w-full flex-col px-4 py-4 lg:min-h-dvh lg:px-[clamp(1.5rem,3vw,4rem)]">
         <DisplayControls className="hidden lg:ml-auto lg:flex lg:w-fit" />
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div className="max-lg:hidden">
@@ -109,7 +110,7 @@ export function TemplatePicker({ session }: { session: Session }) {
             <p className="max-w-[560px] text-[15px] leading-[1.7] text-muted">{c.subtitle}</p>
           </div>
           <p className="w-full text-[13px] leading-[1.7] text-muted lg:hidden">{c.subtitle}</p>
-          <div role="group" aria-label={c.eventType} className="-mx-1 flex gap-2 overflow-x-auto px-1 py-0.5">
+          <div role="group" aria-label={c.eventType} className="flex w-full min-w-0 items-center gap-2 overflow-x-auto py-1 lg:flex-wrap lg:overflow-visible">
             {filters.map(([value, label]) => (
               <button
                 key={value}
@@ -129,7 +130,14 @@ export function TemplatePicker({ session }: { session: Session }) {
             ))}
           </div>
         </div>
-        <p className="mt-4 text-[13px] text-muted lg:mt-6">{pickable && c.count(shown.length)}</p>
+        {pickable && (filter !== "all" && shown.length === 0 ? (
+          <div role="status" className="flex grow flex-col items-center justify-center gap-2 py-10 text-center">
+            <p className="text-sm text-muted">{eventType(filter)[lang]}</p>
+            <h3 className="text-2xl leading-relaxed font-bold">{comingSoon}</h3>
+          </div>
+        ) : (
+          <p className="mt-4 text-[13px] text-muted lg:mt-6">{c.count(shown.length)}</p>
+        ))}
       {!pickable && <LoadingBlock className="h-64" />}
 
       {unavailable && <p role="status" className="mt-3 rounded-card bg-gold-soft px-3.5 py-2.5 text-sm text-gold-ink">{c.unavailable}</p>}
@@ -139,7 +147,7 @@ export function TemplatePicker({ session }: { session: Session }) {
       )}
 
       {/* Plain list: filtering swaps the cards at once (the chip's sliding pill marks the choice). */}
-      <ul className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">
+      <ul className="mt-2 grid grid-cols-2 gap-3 pb-6 empty:hidden sm:grid-cols-[repeat(auto-fill,minmax(12rem,1fr))] lg:gap-5 xl:grid-cols-[repeat(auto-fill,minmax(13rem,1fr))]">
         {shown.map((tpl) => {
           const name = lang === "km" ? tpl.nameKm : tpl.nameEn;
           const variants = filter === "all" ? variantsOf(tpl) : [tpl];
