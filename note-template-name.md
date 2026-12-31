@@ -52,9 +52,9 @@ My strongest recommendation: make Orchid Mist your first flagship template. Esta
 20	Neang Neak Legend	ព្រះថោង នាងនាគ	neang-neak	Royal naga love story — [Full prompt](docs/neang-neak-prompt.md). Water parts under a twin Naga arch. Photos rise from their reflections on scroll down and sink back on scroll up. Needs a new migration.	Deep teal, pearl, gold
 21	Sacred Thread	ចងដៃ	sacred-thread	Intimate wrist-tying blessing with many white and red threads — [Full prompt](docs/sacred-thread-prompt.md). Wedding only. Threads wind and tie on scroll down and come undone on scroll up. They wind over and off the photos by themselves both ways. Needs a new migration.	Red, warm ivory, saffron
 22	Royal Phamuong	ផាមួងរាជវាំង	royal-phamuong	Khmer silk woven on the loom	Plum, magenta, gold
-23	Water Moon	បណ្ដែតប្រទីប	water-moon	Wide river filled with floating lanterns	Indigo, amber, silver
+23	Water Moon	បណ្ដែតប្រទីប	water-moon	Premium · Wedding and Engagement — [Full prompt](docs/water-moon-prompt.md). Hinged pavilion doors, floating lanterns, reversible river journey, automatic Moon Ferry gallery and bottom tab bar. Needs a new migration.	Indigo, amber, silver
 24	Shadow Theatre	ល្ខោនស្បែក	shadow-theatre	Leather shadow puppets in firelight	Black, amber, ember orange
-25	Peacock Dance	របាំក្ងោក	peacock-dance	Pailin peacock dance, bright and joyful	Cobalt, copper, leaf green
+25	Peacock Dance	របាំក្ងោក	peacock-dance	Premium · Wedding and Engagement — [Full prompt](docs/peacock-dance-prompt.md). Pailin-inspired peacock display, hinged doors, reversible feather fan, automatic photo gallery and bottom tab bar. Needs a new migration.	Cobalt, copper, leaf green (done)
 26	Golden Sixties	សម័យមាស	golden-sixties	1960s Phnom Penh, vinyl records and modern villas	Mustard, cream, tomato red
 27	Love Express	រថភ្លើងស្នេហា	love-express	Vintage train journey, one stop per part of the day	Mahogany, cream, petrol blue
 28	Deco Soirée	រាត្រីអាតដេកូ	deco-soiree	1920s Art Deco evening party	Black, champagne, ivory
