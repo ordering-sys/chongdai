@@ -104,10 +104,11 @@ export type DesignManifest = {
      * The RSVP and gift sheets in the design's own look: the panel carries
      * `data-design="<id>"` for the design's stylesheet to restyle, `Decor` is drawn
      * inside the panel behind the content, and `CloseIcon` replaces the close cross.
+     * `Thanks` is drawn in place of the small flower when a reply has been taken.
      * `copyQr` adds "Copy image" beside "Save image" in the gift sheet, and puts its words and
      * buttons in one box (`data-gift-details`) that the stylesheet can place beside the QR.
      */
-    sheet?: { Decor?: ComponentType; CloseIcon?: ComponentType; copyQr?: boolean };
+    sheet?: { Decor?: ComponentType; CloseIcon?: ComponentType; Thanks?: ComponentType; copyQr?: boolean };
     /** Keep the language and music buttons on screen while the guest scrolls down (by default they step aside). */
     pinnedControls?: boolean;
   };

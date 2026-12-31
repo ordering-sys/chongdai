@@ -38,7 +38,7 @@ type RsvpProps = { invitation: Invitation; demo: boolean; rsvpsOpen: boolean; gu
 export function RsvpSheet({ open, onClose, look, ...props }: RsvpProps & { open: boolean; onClose: () => void; look?: SheetLook }) {
   const c = useContent(guestContent);
   return (
-    <RsvpForm {...props} active={open} onClose={onClose}>
+    <RsvpForm {...props} Thanks={look?.Thanks} active={open} onClose={onClose}>
       {(title, body, close) => (
         <BottomSheet open={open} onClose={close} dialogOnDesktop tone={props.navy ? "navy" : "light"}
           design={look?.design} decor={look?.Decor && <look.Decor />} closeIcon={look?.CloseIcon && <look.CloseIcon />}
@@ -55,11 +55,12 @@ export function RsvpSheet({ open, onClose, look, ...props }: RsvpProps & { open:
 /**
  * The RSVP form, its thank-you screen and its closed notice. `children` places them:
  * in a sheet (above) or straight in a design's page (`inline`, no back buttons).
+ * `Thanks`: the design's own picture on the thank-you screen, in place of the flower and its petals.
  */
 export function RsvpForm({
-  active = true, onClose, invitation: inv, demo, rsvpsOpen, guest, onGift, navy = false, inline = false, idPrefix = "rsvp", children,
+  active = true, onClose, invitation: inv, demo, rsvpsOpen, guest, onGift, navy = false, inline = false, idPrefix = "rsvp", Thanks, children,
 }: RsvpProps & {
-  active?: boolean; onClose: () => void; inline?: boolean; idPrefix?: string;
+  active?: boolean; onClose: () => void; inline?: boolean; idPrefix?: string; Thanks?: React.ComponentType;
   children: (title: string | undefined, body: React.ReactNode, close: () => void) => React.ReactNode;
 }) {
   const c = useContent(guestContent);
@@ -133,7 +134,7 @@ export function RsvpForm({
     <>
       {sentName ? (
         <div className="relative flex min-h-[420px] flex-col items-center justify-center gap-2 overflow-hidden text-center" role="status">
-          {PETALS.map((p, i) => (
+          {!Thanks && PETALS.map((p, i) => (
             <svg
               key={i}
               width="18"
@@ -146,13 +147,13 @@ export function RsvpForm({
               <path d="M12 2c3 4 3 8 0 12-3-4-3-8 0-12z" fill={p.color} />
             </svg>
           ))}
-          <motion.div variants={popIn} initial="hidden" animate="show" className={cn("flex size-[84px] items-center justify-center rounded-full", t.thanksBadge)}>
+          {Thanks ? <Thanks /> : <motion.div variants={popIn} initial="hidden" animate="show" className={cn("flex size-[84px] items-center justify-center rounded-full", t.thanksBadge)}>
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
               <path d="M12 3c2 3 2 6 0 9-2-3-2-6 0-9z" />
               <path d="M12 12c3-2 6-2 8 0-3 2-6 2-8 0z" />
               <path d="M12 12c-3-2-6-2-8 0 3 2 6 2 8 0z" />
             </svg>
-          </motion.div>
+          </motion.div>}
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.4, ease: EASE }} lang="km" className={cn("font-moul text-xl leading-[1.9]", t.thanksKm)}>សូមអរគុណ</motion.div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.4, ease: EASE }} lang="en" className="font-serif text-xl italic">Thank you, {sentName}!</motion.div>
           <p className={cn("max-w-[280px] text-sm", t.muted)}>{attending ? c.thanksYes : c.thanksNo}</p>
