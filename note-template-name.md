@@ -61,7 +61,7 @@ My strongest recommendation: make Orchid Mist your first flagship template. Esta
 29	Blue Porcelain	ប៉សឺឡែនខៀវ	blue-porcelain	Hand-painted blue and white ceramic	Cobalt, glaze white, soft grey
 30	Butterfly Waltz	របាំមេអំបៅ	butterfly-waltz	Light spring meadow with butterflies	Peach, aqua, butter cream
 31	Olive Grove	ចម្ការអូលីវ	olive-grove	Mediterranean garden dinner in daylight	Olive, terracotta, linen
-32	First Snow	ព្រិលដំបូង	first-snow	Quiet winter forest and a warm cabin	Snow white, pine green, berry red
+32	First Snow	ព្រិលដំបូង	first-snow	Premium · Wedding and Engagement — [Full prompt](docs/first-snow-prompt.md). Hinged cabin doors, winter bird and doe, reversible frost, automatic gallery and bottom tab bar. Needs a new migration.	Snow white, pine green, berry red
 Template	Opening animation	Signature frame	Flower and material
 Angkor Dawn	Sunlight moving down the temple carving	Carved temple lintel	Pink crape myrtle and sandstone
 Apsara Grace	Gold ribbons tracing a dancer's gesture	Apsara crown arch	Red ixora and gold leaf
