@@ -1,0 +1,68 @@
+/*
+ * Peacock Dance: what moves by itself in the breeze, and what arrives with the scroll.
+ * The breeze runs only in a scene that is on screen (`data-live`, Breeze.tsx). The arrivals belong to the
+ * scroll, so they run back the same way; the browser draws them without any script. A browser that
+ * doesn't know scroll timelines shows everything in its settled place.
+ */
+.pd-air { position: absolute; z-index: -1; inset: 0; display: block; overflow: clip; container-type: size; pointer-events: none; }
+.pd-day, .pd-times { isolation: isolate; }
+.pd-hero-stage > .pd-fall, .pd-closing-scene > .pd-fall { z-index: 0; }
+.pd-hero-stage > .pd-fan-move { z-index: 1; }
+.pd-fall > span { position: absolute; top: 0; left: var(--x); width: var(--size); height: var(--size); transform: translate3d(0, -40px, 0); & > img { display: block; width: 100%; height: 100%; } }
+@container (max-width: 759px) { .pd-fall > span:is(:nth-child(2), :nth-child(3), :nth-child(4)) { display: none; } .pd-fall > span:nth-child(5) { left: 101%; } .pd-fall > span:nth-child(6) { left: 106%; } }
+@container (min-width: 760px) { .pd-fall > span > img { scale: 1.7; } }
+.pd-plume { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pd-fall > span { animation: pd-fall var(--time) linear var(--ago) infinite paused; & > img { animation: pd-flutter calc(var(--time) / 3) ease-in-out var(--ago) infinite alternate paused; } }
+  .pd-hero-flower { animation: pd-sway 5.6s ease-in-out infinite alternate paused; }
+  .pd-closing-flower { transform-origin: 0 100%; animation: pd-sway 6.4s ease-in-out infinite alternate paused; }
+  .pd-day-flower { transform-origin: 90% 0; animation: pd-nod 5s ease-in-out infinite alternate paused; }
+  .pd-fan { animation: pd-breathe 4.8s ease-in-out infinite alternate paused; }
+  .pd-haze { animation: pd-air 13s ease-in-out infinite alternate paused; }
+  .pd-front > img { animation: pd-air 9s ease-in-out infinite alternate paused; }
+  [data-live] :is(.pd-fall > span, .pd-fall img, .pd-hero-flower, .pd-closing-flower, .pd-day-flower, .pd-fan, .pd-haze, .pd-front > img) { animation-play-state: running; }
+}
+@keyframes pd-fall { from { transform: translate3d(0, -40px, 0); } to { transform: translate3d(-9cqw, calc(100cqh + 10px), 0); } }
+@keyframes pd-flutter { from { transform: translate3d(-16px, 0, 0) rotate(-60deg) rotateX(20deg); } to { transform: translate3d(22px, 0, 0) rotate(130deg) rotateX(58deg); } }
+@keyframes pd-sway { from { rotate: -2.4deg; } to { rotate: 2.8deg; } }
+@keyframes pd-nod { from { rotate: 8deg; } to { rotate: 16deg; } }
+@keyframes pd-breathe { from { rotate: -0.9deg; scale: 0.99; } to { rotate: 0.9deg; scale: 1.022; } }
+@keyframes pd-air { from { translate: calc(var(--at-rest, 0%) - 1.2%) 0; } to { translate: calc(var(--at-rest, 0%) + 1.2%) 0; } }
+.pd-front > img { --at-rest: -50%; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.pd-letter, .pd-day, .pd-times, .pd-venue, .pd-know) > .pd-label > span,
+    .pd-venue-words > .pd-label > span, .pd-paper > *, .pd-day > :is(div, button):not(.pd-count-box), .pd-programme li > *, .pd-venue-words > :is(.pd-place, .pd-btn), .pd-entry > *, .pd-know-sheet, .pd-map, .pd-count > [aria-hidden], .pd-paper .grid > * { animation: pd-rise linear both; animation-timeline: view(); animation-range: entry 0% cover var(--by, 27%); }
+    .pd-paper > :has(> .grid), .pd-paper > .grid { animation: none; }
+    .pd-paper .grid > :first-child, .pd-programme time { --from-x: -46px; --from-y: 0px; }
+    .pd-paper .grid > :last-child, .pd-programme p { --from-x: 46px; --from-y: 0px; }
+    .pd-count > [aria-hidden] { --from-y: 56px; --by: 22%; & ~ [aria-hidden] { --by: 26%; & ~ [aria-hidden] { --by: 30%; & ~ [aria-hidden] { --by: 34%; } } } }
+    .pd-map { --from-scale: 0.86; --by: 36%; }
+    .pd-know-sheet { --from-scale: 0.93; --by: 24%; }
+    .pd-entry-icon { --from-scale: 0.4; }
+
+    .pd-letter { view-timeline: --pd-letter; }
+    .pd-times { view-timeline: --pd-times; }
+    .pd-plume { display: block; & > img { position: absolute; top: 0; left: 0; width: clamp(58px, 17cqw, 104px); max-width: none; height: auto; transform-origin: 50% 70%; animation: pd-float-a linear both; animation-timeline: --pd-letter; } }
+    .pd-plume[data-way="times"] > img { animation-name: pd-float-b; animation-timeline: --pd-times; }
+  }
+}
+@keyframes pd-rise { from { opacity: 0; translate: var(--from-x, 0px) var(--from-y, 34px); scale: var(--from-scale, 1); } }
+/* It swings from side to side as a feather does, slower at each turn, and keeps to the margin where the lines are long. */
+@keyframes pd-float-a {
+  0% { transform: translate3d(96cqw, -4cqh, 0) rotate(38deg); }
+  25% { transform: translate3d(88cqw, 18cqh, 0) rotate(74deg); }
+  45% { transform: translate3d(97cqw, 34cqh, 0) rotate(30deg); }
+  65% { transform: translate3d(80cqw, 52cqh, 0) rotate(96deg); }
+  82% { transform: translate3d(90cqw, 70cqh, 0) rotate(44deg); }
+  100% { transform: translate3d(76cqw, 96cqh, 0) rotate(88deg); }
+}
+@keyframes pd-float-b {
+  0% { transform: translate3d(72cqw, -8cqh, 0) rotate(-20deg); }
+  30% { transform: translate3d(88cqw, 14cqh, 0) rotate(26deg); }
+  52% { transform: translate3d(76cqw, 36cqh, 0) rotate(-34deg); }
+  74% { transform: translate3d(90cqw, 58cqh, 0) rotate(22deg); }
+  100% { transform: translate3d(78cqw, 92cqh, 0) rotate(-28deg); }
+}
