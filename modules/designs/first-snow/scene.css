@@ -1,0 +1,230 @@
+/*
+ * First Snow. Everything stands in its settled place here; the films only move it (film.ts).
+ * `--ph` is the height of what the page is seen in: the window, or a preview's own frame.
+ */
+.fs-page, .fs-gate, .fs-thumb, .fs-bar, .fs-mailbox { --fs-paper: #fdfaf2; --fs-ink: #26322d; --fs-lamp: #f3c877; --fs-quiet: #5a675f; }
+.fs-page { --ph: max(100cqh / var(--sn-zoom, 1), 460px); --side: 26px; position: relative; min-height: 100%; background: var(--fs-snow); color: var(--fs-ink); overflow-x: clip; }
+/* The shared blocks inside use the app's names for its strong colours. */
+.fs-page { --color-maroon: var(--fs-pine); --color-maroon-dark: #0e2a23; --color-ivory: #f3eee1; --color-sand-light: #f3eee1; --color-muted: var(--fs-quiet); }
+/* On the guest page of a tablet or a computer, and in the previews of those, the scenes are as wide as the window. */
+@media (min-width: 481px) { .guest-page > .guest-one-lang:has(.fs-page) { max-width: none; } }
+.fs-page :focus-visible, .fs-viewer :focus-visible { outline: 2.5px solid var(--fs-berry, #972C3C); outline-offset: 3px; }
+.fs-fill { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #d9dfdc; }
+button.fs-fill { cursor: zoom-in; &:focus-visible { outline: 3px solid var(--fs-lamp); outline-offset: -7px; } }
+.fs-missing { display: flex; width: 100%; height: 100%; min-height: 120px; align-items: center; justify-content: center; color: #6d8378; background: #e4e9e4; }
+.fs-land, .fs-land > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.fs-land > img { max-width: none; object-fit: cover; }
+.fs-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* --- Words --- */
+.fs-label { scroll-margin-top: 70px; margin: 0; color: var(--fs-pine); font-weight: 400; & > span { display: block; } & > [lang="km"] { font-size: 21px; line-height: 1.9; } & > [lang="en"] { font-size: 34px; line-height: 1.25; } }
+.fs-names { display: block; margin: 0; overflow-wrap: anywhere; font-weight: 400; text-wrap: balance; & > span { display: block; } & > [lang="km"] { line-height: 1.9; } & > [lang="en"] { line-height: 1.16; } & em { font-style: italic; font-size: 0.86em; } }
+.fs-name { display: inline-block; max-width: 100%; }
+.fs-heading { display: block; margin: 0; & > span { display: block; } & > [lang="km"] { font-size: 15px; line-height: 1.9; } & > [lang="en"] { font-size: 19px; line-height: 1.4; } }
+.fs-btn { display: flex; width: fit-content; min-height: 50px; align-items: center; justify-content: center; gap: 9px; padding: 6px 26px; border: 1.5px solid var(--fs-pine); border-radius: 12px; background: #fffdf8; color: var(--fs-pine); font-size: 15.5px; font-weight: 600; line-height: 1.7; text-align: center; text-decoration: none; cursor: pointer; transition: background-color 0.18s; &:hover { background: #eef1ec; } }
+.fs-btn-full { border-color: var(--fs-berry); background: var(--fs-berry); color: var(--fs-cta); &:hover { background: #7f2230; } }
+
+/* --- "The Cabin Window" --- */
+/* The wall is dark pine by lamp light. The window's height leaves room for their names and the tab bar. */
+.fs-hero { --bar: calc(74px + max(8px, env(safe-area-inset-bottom))); --wh: calc(var(--ph) * 0.56); --mw: min(100cqw - 84px, var(--wh) * 0.86); position: relative; z-index: 0; }
+.fs-hero[data-film]::after { content: ""; display: block; height: calc(var(--ph) * 0.5); }
+.fs-hero-stage { position: sticky; top: 0; display: flex; box-sizing: border-box; min-height: var(--ph); flex-direction: column; overflow: clip; padding: 64px 0 var(--bar); background: radial-gradient(90% 60% at 50% 34%, rgb(255 200 120 / 26%), transparent 70%), linear-gradient(rgb(22 13 6 / 34%), rgb(22 13 6 / 62%)), #33261a url("/templates/first-snow/planks.webp") 50% 0 / 620px; color: #fbf4e4; }
+.fs-window-move { position: relative; width: calc(100cqw - 16px); max-width: 1500px; margin: 0 auto; transform-origin: 50% 40%; }
+.fs-window { position: relative; height: var(--wh); overflow: hidden; background: #c9d3da; box-shadow: 0 16px 34px -10px rgb(10 5 0 / 70%); }
+.fs-window-land > img { object-position: 50% 62%; }
+.fs-pane-main { position: absolute; top: 0; bottom: 0; left: calc(50% - var(--mw) / 2); width: var(--mw); overflow: hidden; background: #d9dfdc; }
+.fs-cover-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+.fs-curtain { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px 18px; box-sizing: border-box; background: radial-gradient(80% 60% at 50% 42%, #fff3d3, rgb(255 236 196 / 40%) 60%, transparent), repeating-linear-gradient(90deg, #efdfbd 0 11px, #f6e9cd 17px 25px, #e9d6ae 34px 38px); color: var(--fs-pine); text-align: center; & em { color: var(--fs-berry); } }
+.fs-curtain-date { margin: 0; & > span { display: block; } & > [lang="km"] { font-size: 15px; line-height: 1.9; } & > [lang="en"] { font-size: 18px; line-height: 1.4; } }
+/* Frost left along the edges of a pane. */
+.fs-rime { position: absolute; inset: 0; background-size: 100% 100%; pointer-events: none; mask: radial-gradient(farthest-side, transparent 74%, rgb(0 0 0 / 80%) 100%); mask-size: 150% 118%; mask-position: 50% 50%; opacity: 0.8; }
+.fs-window > .fs-rime { background-size: auto 100%; mask: linear-gradient(to top, #000, transparent 34%, transparent 78%, #000); }
+.fs-rime[data-rim] { mask: linear-gradient(90deg, #000, transparent 9%, transparent 91%, #000), linear-gradient(#000, transparent 5%, transparent 92%, #000); opacity: 0.72; }
+/* The timber: a casing round the window, two uprights beside the broad pane. Nothing crosses the photograph. */
+.fs-casing { position: absolute; inset: 0; pointer-events: none; border: 13px solid #28493d; border-image: url("/templates/first-snow/beam-v.webp") 0 34 round; box-shadow: inset 0 0 0 1px rgb(8 24 18 / 60%), inset 0 7px 12px -2px rgb(5 14 10 / 55%), inset 9px 0 12px -5px rgb(5 14 10 / 40%); border-image: none; }
+.fs-casing, .fs-mullion { background-color: transparent; }
+.fs-casing::before, .fs-casing::after { content: ""; position: absolute; right: -13px; left: -13px; height: 13px; background: url("/templates/first-snow/beam-h.webp") 0 0 / auto 100%; box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), 0 2px 5px rgb(5 14 10 / 50%); }
+.fs-casing::before { top: -13px; }
+.fs-casing::after { bottom: -13px; }
+.fs-mullion { position: absolute; top: 0; bottom: 0; left: calc(50% - var(--mw) / 2 - 11px); width: 11px; background: url("/templates/first-snow/beam-v.webp") 0 0 / 100% auto; box-shadow: inset 1px 0 0 rgb(255 255 255 / 18%), inset -1px 0 0 rgb(5 14 10 / 45%), 3px 0 8px rgb(5 14 10 / 35%), -3px 0 8px rgb(5 14 10 / 25%); pointer-events: none; &[data-right] { left: calc(50% + var(--mw) / 2); } }
+.fs-sill { position: absolute; z-index: 2; right: -6px; bottom: -22px; left: -6px; height: 25px; background: url("/templates/first-snow/beam-h.webp") 0 0 / auto 100%; border-radius: 2px; box-shadow: inset 0 2px 0 rgb(255 240 205 / 40%), inset 0 -5px 8px -3px rgb(5 14 10 / 60%), 0 14px 20px -6px rgb(10 5 0 / 75%); }
+/* The amaryllis stands behind the edge of the sill, over the narrow pane and the foot of the photograph's corner. */
+.fs-hero-flower { position: absolute; right: -4px; bottom: -6px; z-index: 1; width: auto; max-width: none; height: calc(var(--wh) * 0.42); transform-origin: 60% 100%; filter: drop-shadow(-5px 8px 7px rgb(20 8 4 / 42%)); pointer-events: none; }
+.fs-bead { position: absolute; bottom: 3px; left: 24%; width: 7px; height: 10px; border-radius: 55% 55% 50% 50% / 70% 70% 40% 40%; background: radial-gradient(circle at 35% 30%, #fff, rgb(214 232 240 / 85%) 45%, rgb(120 150 165 / 75%)); box-shadow: 0 1px 2px rgb(20 40 50 / 45%); opacity: 0; pointer-events: none; }
+.fs-pane-main > .fs-bead { top: 14px; right: 5px; bottom: auto; left: auto; --fs-run: calc(var(--wh) - 46px); }
+.fs-hero-words { position: relative; z-index: 3; display: flex; flex: 1; flex-direction: column; justify-content: center; padding: 34px var(--side) 6px; text-align: center; & .fs-heading { color: #f3dcae; } & .fs-names { margin-top: 2px; text-shadow: 0 2px 10px rgb(16 8 2 / 60%); & em { color: #f3dcae; } } }
+
+/* --- The letter, on a wool blanket --- */
+.fs-letter { position: relative; z-index: 2; padding: 54px 18px 74px; background: #ece2cf url("/templates/first-snow/wool.webp") 0 0 / 300px; box-shadow: 0 -14px 24px -12px rgb(16 8 2 / 60%), inset 0 3px 0 rgb(255 236 190 / 75%); text-align: center; }
+.fs-hero[data-film] + * + .fs-letter { margin-top: calc(var(--ph) * -0.5); }
+.fs-paper { position: relative; max-width: 620px; margin: 0 auto; padding: 44px 19px 48px; background: var(--fs-paper); box-shadow: 0 1px 0 #fff inset, 0 0 0 1px rgb(150 130 95 / 25%), 0 24px 34px -22px rgb(64 46 20 / 70%), 0 5px 10px -5px rgb(64 46 20 / 35%); overflow-wrap: anywhere; }
+/* One row of red wool stitches round the edge of the paper. */
+.fs-hem { position: absolute; inset: 11px; border: 2px dashed var(--fs-berry); border-radius: 3px; opacity: 0.75; pointer-events: none; }
+.fs-paper { & > p { text-wrap: balance; } & > p[lang="km"] { font-size: 16px; line-height: 2; color: var(--fs-ink); } & > p[lang="en"] { font-size: 21px; font-style: normal; line-height: 1.55; color: var(--fs-ink); } & .grid { display: flex; margin-top: 28px; flex-direction: column; align-items: center; gap: 8px; } & .grid .font-moul { font-size: clamp(21px, 6.6cqw, 28px); } & .grid > [aria-hidden] { align-self: center; padding: 0; & > span:first-child { font-size: 34px; line-height: 1.2; } & > .w-px { display: none; } } & .grid .text-muted:first-child { font-size: 13.5px; letter-spacing: 0; } & .grid .font-serif.text-base { font-size: 32px; font-style: normal; line-height: 1.25; color: var(--fs-pine); } & .bg-ivory { margin-top: 8px; padding: 0; border-radius: 0; background: none; font-size: 15px; line-height: 1.85; } }
+.fs-letter-bloom { position: absolute; right: -26px; bottom: 14px; width: 132px; height: auto; rotate: -14deg; filter: drop-shadow(-4px 9px 7px rgb(50 24 10 / 45%)); pointer-events: none; }
+
+/* --- The day, beside the snow globe --- */
+.fs-day { position: relative; display: grid; gap: 34px; padding: 66px var(--side) 0; }
+.fs-day-words { position: relative; padding-left: 40px; & > div[lang="km"] { font-size: 17px; line-height: 1.9; &.text-lg { margin-top: 12px; font-size: 21px; } } & > div[lang="en"] { font-family: var(--font-serif); font-size: clamp(17px, 5.1cqw, 22px); text-wrap: balance; line-height: 1.5; color: var(--fs-pine); } & button { min-height: 48px; margin-inline: 0; border-color: var(--fs-pine); background: #fffdf8; color: var(--fs-pine); font-size: 14.5px; } }
+/* The wool line begins here and goes on beside the programme. */
+.fs-day-words::before { content: ""; position: absolute; top: 12px; bottom: -34px; left: 3px; width: 11px; background: url("/templates/first-snow/yarn.webp") 0 0 / 100% auto repeat-y; }
+.fs-day-bud { position: absolute; top: -38px; right: 2px; width: 36px; height: 88px; object-fit: cover; object-position: 50% 0; rotate: 9deg; filter: drop-shadow(-2px 4px 3px rgb(20 40 30 / 28%)); mask: linear-gradient(#000 78%, transparent); pointer-events: none; }
+.fs-globe { width: min(100%, 330px); margin: 0 auto; }
+.fs-globe-in { position: relative; transform-origin: 50% 96%; & > img:first-child { display: block; width: 100%; height: auto; filter: drop-shadow(0 16px 14px rgb(30 40 40 / 32%)); } }
+.fs-globe-doe { position: absolute; top: 45.5%; left: 17%; width: 13%; height: auto; }
+/* The glass: a whole ball, whose foot goes down behind the brass ring. */
+.fs-globe-glass { position: absolute; top: 2%; left: 50%; width: 86%; padding: 0; aspect-ratio: 1; border: 0; border-radius: 50%; translate: -50% 0; background: radial-gradient(circle at 30% 24%, rgb(255 255 255 / 75%) 0 3%, rgb(255 255 255 / 22%) 9%, transparent 20%), radial-gradient(circle at 74% 78%, rgb(255 225 170 / 26%), transparent 26%), radial-gradient(circle, transparent 60%, rgb(170 195 210 / 26%) 78%, rgb(120 150 168 / 46%) 94%, rgb(240 248 252 / 75%) 100%); clip-path: inset(-4px -4px 7% -4px); cursor: pointer; touch-action: manipulation; & > canvas { display: block; width: 100%; height: 100%; } &:focus-visible { outline: 3px solid var(--fs-berry); outline-offset: -5px; } }
+.fs-count { position: absolute; right: 7.5%; bottom: 7.6%; left: 7.5%; display: grid; margin: 0; grid-template-columns: 1.25fr 1fr 1fr 1fr; color: #f6dfae; text-align: center; text-shadow: 0 1px 0 rgb(30 10 0 / 80%), 0 -1px 0 rgb(255 215 150 / 12%); & > span[data-wait] { opacity: 0; } & b, & i { display: block; font-style: normal; } & b { font-size: 21px; font-weight: 500; line-height: 1.5; font-variant-numeric: tabular-nums lining-nums; } & i { font-size: 12px; line-height: 1.6; } &[data-long] b { font-size: 18px; } }
+.fs-count-past { display: block; bottom: 11%; font-size: 14px; line-height: 1.8; & [lang="en"] { font-size: 19px; } }
+
+/* --- The programme --- */
+.fs-times { position: relative; padding: 58px var(--side) 0; & > .fs-label { padding-left: 40px; } }
+.fs-programme { position: relative; margin-top: 18px; padding-left: 40px; & ol { margin: 0; padding: 0; list-style: none; } & li { position: relative; padding-bottom: 28px; &:last-child { padding-bottom: 0; } &:not(:last-child)::before { content: ""; position: absolute; top: 13px; bottom: -13px; left: -37px; width: 11px; background: url("/templates/first-snow/yarn.webp") 0 0 / 100% auto repeat-y; } &::after { content: ""; position: absolute; top: 7px; left: -39px; width: 15px; height: 15px; box-sizing: border-box; border: 3px solid var(--fs-berry); border-radius: 50%; background: var(--fs-snow); } } & time { font-size: 15.5px; font-weight: 600; color: var(--fs-berry); & > span { display: block; line-height: 1.8; } } & p { margin: 0; font-size: 18px; overflow-wrap: anywhere; & > span { display: block; } & > [lang="km"] { line-height: 1.85; } & > [lang="en"] { line-height: 1.55; } } }
+.fs-warm { position: absolute; top: -17px; left: -23px; z-index: 0; width: 63px; height: 63px; border-radius: 50%; background: radial-gradient(circle, rgb(255 190 90 / 85%), rgb(255 200 115 / 36%) 38%, transparent 68%); pointer-events: none; }
+.fs-programme[data-one] > .fs-warm { display: none; }
+
+/* --- "The Thawing Panes" --- */
+.fs-wall { position: relative; margin-top: 84px; padding: 58px 0 74px; background: linear-gradient(rgb(18 11 5 / 26%), rgb(18 11 5 / 44%)), #33261a url("/templates/first-snow/planks.webp") 50% 0 / 620px; box-shadow: inset 0 14px 22px -12px rgb(0 0 0 / 60%), inset 0 -14px 22px -12px rgb(0 0 0 / 60%); & > .fs-label { padding-inline: var(--side); color: #fbf4e4; text-align: center; } }
+/* Snow on the beam along the top of the wall. */
+.fs-wall::before { content: ""; position: absolute; right: 0; bottom: calc(100% - 3px); left: 0; background: linear-gradient(#dbe4ec 18%, #f3f7fa 62%, #fff); mask: url("/templates/first-snow/sill.webp") 50% 0 / 1000px auto repeat-x; filter: drop-shadow(0 -1px 1px rgb(120 145 165 / 40%)); height: 56px; pointer-events: none; }
+.fs-wall::after { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 17px; background: url("/templates/first-snow/beam-h.webp") 0 0 / auto 100%; box-shadow: inset 0 3px 4px -1px rgb(5 14 10 / 45%), 0 7px 12px -2px rgb(0 0 0 / 70%); pointer-events: none; }
+.fs-panes { display: grid; margin: 26px auto 0; padding: 0 14px; gap: 42px 40px; list-style: none; justify-items: center; }
+.fs-berth { width: 100%; max-width: calc((var(--ph) - 150px) * var(--r)); }
+.fs-timber { position: relative; padding: 13px; background: url("/templates/first-snow/beam-v.webp") 0 0 / 60px auto; border-radius: 3px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%), inset 0 0 0 11px transparent, 0 20px 32px -10px rgb(0 0 0 / 75%); &::before, &::after { content: ""; position: absolute; right: 0; left: 0; height: 13px; background: url("/templates/first-snow/beam-h.webp") 0 0 / auto 100%; box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%); } &::before { top: 0; } &::after { right: -7px; bottom: -8px; left: -7px; height: 21px; border-radius: 2px; box-shadow: inset 0 2px 0 rgb(255 245 220 / 30%), 0 9px 12px -4px rgb(0 0 0 / 70%); } }
+.fs-pane-glass { position: relative; aspect-ratio: var(--r); overflow: hidden; background: #cfd8dc; box-shadow: 0 0 0 1px #0c1f18; &::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 6px 10px -3px rgb(5 14 10 / 55%), inset 5px 0 9px -4px rgb(5 14 10 / 40%); pointer-events: none; } }
+.fs-pane-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* The photographs of the first window lie on one another; the one that shows is on top. */
+.fs-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s linear; &[data-on] { opacity: 1; } }
+.fs-lead .fs-slide .fs-pane-photo { background: #cfd8dc; }
+.fs-ice, .fs-ice > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* The plain picture of the ice only until the real one is drawn. */
+.fs-ice { background-size: 100% 100%; &[data-iced] { background-image: none !important; } }
+/* Lamp light that slides over the glass as the guest goes by. */
+.fs-gleam { position: absolute; inset: 0; background: linear-gradient(108deg, transparent 40%, rgb(255 238 205 / 20%) 47%, rgb(255 238 205 / 7%) 53%, transparent 58%); pointer-events: none; }
+.fs-number { margin: 17px 0 0; color: #f3dcae; font-size: 16px; line-height: 1.6; text-align: center; font-variant-numeric: lining-nums; }
+.fs-reel-controls { position: relative; display: flex; width: fit-content; margin: 20px auto 0; align-items: center; gap: 4px; color: #fbf4e4; & button { display: flex; width: 46px; height: 46px; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; &:hover { background: rgb(255 255 255 / 12%); } &[aria-disabled="true"] { opacity: 0.4; } &:focus-visible { outline-color: var(--fs-lamp); outline-offset: 0; } } & .fs-reel-play { background: var(--fs-paper); color: var(--fs-pine); &:hover { background: #fff; } } & p { min-width: 64px; margin: 0; font-size: 16px; line-height: 1.6; text-align: center; font-variant-numeric: tabular-nums lining-nums; } }
+.fs-ticks { position: absolute; right: 8px; bottom: -9px; left: 8px; display: flex; gap: 4px; & > i { height: 2px; flex: 1; background: rgb(251 244 228 / 28%); &[data-on] { background: var(--fs-lamp); } } }
+
+/* --- The venue --- */
+.fs-venue { position: relative; display: grid; gap: 26px; padding: 66px var(--side) 0; }
+.fs-venue-words > .fs-btn { width: 100%; margin-top: 24px; border-color: var(--fs-pine); background: var(--fs-pine); &:hover { background: #0e2a23; } }
+.fs-place { display: flex; margin-top: 16px; gap: 14px; overflow-wrap: anywhere; & > svg { margin-top: 5px; color: var(--fs-pine); } & > div { min-width: 0; } & p { margin: 0; font-size: 16.5px; & > span { display: block; } & > [lang="km"] { line-height: 1.9; } & > [lang="en"] { line-height: 1.6; } } & .fs-place-name { margin-bottom: 4px; color: var(--fs-pine); & > [lang="km"] { font-size: 20px; font-weight: 600; } & > [lang="en"] { font-size: 27px; line-height: 1.3; } } }
+.fs-map { height: 270px; overflow: hidden; border: 6px solid #28493d; border-radius: 3px; box-shadow: 0 14px 24px -16px rgb(20 40 30 / 70%); }
+
+/* --- Good to Know --- */
+.fs-know { padding: 76px 18px 84px; & > .fs-label { text-align: center; } }
+.fs-know-sheet { position: relative; max-width: 480px; margin: 22px auto 0; background: var(--fs-paper); box-shadow: 0 0 0 1px #e3dac6, 0 24px 34px -26px rgb(64 46 20 / 65%); &[data-both] { max-width: 900px; } }
+.fs-entry { position: relative; scroll-margin-top: 80px; padding: 30px 24px 34px; text-align: center; & h3 { margin: 16px 0 0; color: var(--fs-pine); font-weight: 400; & > span { display: block; } & > [lang="km"] { font-size: 19px; font-weight: 600; line-height: 1.8; } & > [lang="en"] { font-size: 28px; line-height: 1.35; } } & p { margin: 9px 0 0; font-size: 16px; text-wrap: balance; & > span { display: block; } & > [lang="km"] { line-height: 1.9; } & > [lang="en"] { line-height: 1.6; } } & .fs-btn { margin: 20px auto 0; } }
+.fs-entry + .fs-entry::before { content: ""; position: absolute; top: 0; right: 24px; left: 24px; border-top: 2.5px dashed var(--fs-berry); opacity: 0.8; }
+.fs-mailbox { position: relative; display: block; width: 104px; margin: 0 auto; & > img { position: relative; display: block; width: 100%; height: auto; } }
+.fs-mail-door { position: absolute; top: 10.4%; left: 17.4%; width: 65.2%; transform-origin: 50% 100%; & > img { display: block; width: 100%; height: auto; } }
+.fs-mailbox > .fs-mail-flag { position: absolute; top: 0; left: 82%; width: 25%; height: auto; transform-origin: 16% 92%; transform: translateY(9px) rotate(96deg); }
+.fs-present { position: relative; display: block; width: 172px; height: 175px; margin: 0 auto; perspective: 700px; & > img { position: absolute; bottom: 4px; left: 8px; width: 156px; height: auto; filter: drop-shadow(0 9px 8px rgb(64 46 20 / 34%)); } }
+.fs-present-lid { position: absolute; bottom: 92px; left: 0; width: 172px; transform-origin: 100% 100%; transition: transform 0.55s cubic-bezier(0.3, 0, 0.2, 1) 0.28s; & > img:first-child { display: block; width: 100%; height: auto; } & > img + img { position: absolute; bottom: 72%; left: 50%; width: 78px; height: auto; margin-left: -41px; transform-origin: 50% 90%; transition: transform 0.42s ease-in, opacity 0.42s ease-in; } }
+.fs-present-paper { position: absolute; bottom: 34px; left: 38px; width: 96px; height: 74px; background: var(--fs-paper); box-shadow: 0 0 0 1px #d9cdb2; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) 0.42s; }
+.fs-present[data-open] { & > .fs-present-lid { transform: translateY(-9px) rotate(24deg); } & .fs-present-lid > img + img { transform: translateY(16px) scale(1.24, 0.35); opacity: 0; } & > .fs-present-paper { transform: translateY(-36px); } }
+
+/* --- "The Last Warm Window" --- */
+.fs-closing { position: relative; background: #1d2b4a; }
+.fs-closing[data-film] { height: calc(var(--ph) * 2.3); }
+.fs-closing-stage { position: sticky; top: 0; height: var(--ph); overflow: clip; color: #fbf4e4; text-align: center; }
+.fs-closing-scene { position: absolute; inset: 0; overflow: hidden; }
+/* The snow in front goes on into the foot of the page. */
+.fs-closing-stage::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 90px; background: linear-gradient(transparent, #2b4070); pointer-events: none; }
+/* The camera looks at the lit window: it is the one point that never moves. */
+.fs-land-move { --gx: 46%; --gy: 55.4%; position: absolute; top: 0; left: 50%; width: max(100cqw, var(--ph) * 0.6667); height: max(var(--ph), 150cqw); translate: -50% 0; transform-origin: 45.4% 53.8%; }
+.fs-aurora { position: absolute; inset: 0 -10% 52%; background: radial-gradient(60% 50% at 30% 40%, rgb(88 196 160 / 26%), transparent 70%), radial-gradient(50% 44% at 66% 30%, rgb(110 150 214 / 26%), transparent 72%), radial-gradient(34% 60% at 52% 52%, rgb(98 206 170 / 16%), transparent 70%); mix-blend-mode: screen; pointer-events: none; }
+.fs-doe { position: absolute; top: 58%; left: 41%; width: 27%; aspect-ratio: 300 / 246; & > span { position: absolute; inset: 0; background: url("/templates/first-snow/doe.webp") 37.5% 100% / 900% 500%; } &::before { content: ""; position: absolute; bottom: 5%; left: 8%; width: 78%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(8 14 34 / 55%), transparent); } }
+.fs-breath { position: absolute; top: 15%; left: 88%; width: 17%; aspect-ratio: 1.3; border-radius: 50%; background: radial-gradient(closest-side, rgb(230 240 250 / 85%), rgb(225 236 250 / 30%) 55%, transparent); opacity: 0; }
+.fs-closing[data-film] .fs-doe { opacity: 0; }
+.fs-initials { position: absolute; top: 80.5%; right: 0; left: 0; color: rgb(24 38 74 / 72%); font-size: calc(min(100cqw, 520px) * 0.085); font-style: italic; letter-spacing: 0.04em; line-height: 1.2; text-shadow: 0 1.5px 1px rgb(150 172 214 / 55%), 0 -1px 1px rgb(12 20 44 / 60%); transform: perspective(300px) rotateX(38deg); }
+.fs-near { position: absolute; bottom: -4%; left: -16%; width: min(62cqw, 480px); transform-origin: 0 100%; & > img { display: block; width: 100%; height: auto; filter: brightness(0.42) saturate(0.7) sepia(0.2) hue-rotate(175deg) saturate(1.5); } }
+.fs-last-flake { position: absolute; top: 47%; left: 66.5%; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 5px 1px rgb(255 255 255 / 75%); }
+.fs-closing-words { position: relative; padding: clamp(58px, var(--ph) * 0.1, 104px) var(--side) 0; text-shadow: 0 2px 14px rgb(14 22 46 / 75%); & h2 { margin: 0; font-weight: 400; color: #f6dfae; & > span { display: block; } & > [lang="km"] { font-size: 24px; line-height: 1.9; } & > [lang="en"] { font-size: 42px; line-height: 1.25; } } & .fs-names em { color: #f6dfae; } }
+.fs-end { padding-bottom: 104px; background: #2b4070; }
+
+/* --- The still card in the picker --- */
+.fs-thumb { position: relative; overflow: hidden; border-radius: 8px; container-type: size; background: linear-gradient(rgb(20 12 5 / 20%), rgb(20 12 5 / 55%)), #33261a url("/templates/first-snow/planks.webp") 50% 0 / 200cqw; color: #fbf4e4; text-align: center; }
+.fs-thumb-window { position: absolute; top: 6cqh; right: 9cqw; left: 9cqw; height: 62cqh; box-sizing: border-box; overflow: hidden; border: max(3px, 3.4cqw) solid #2c5044; border-bottom-width: max(5px, 5.6cqw); box-shadow: 0 2cqw 4cqw rgb(0 0 0 / 50%); }
+.fs-thumb-photo { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.fs-rime[data-oval] { mask: radial-gradient(farthest-side, transparent 62%, #000 96%); mask-size: 116% 112%; mask-position: 50% 40%; opacity: 0.95; }
+.fs-thumb-flower { position: absolute; right: -1cqw; bottom: 26cqh; width: 38cqw; max-width: none; height: auto; clip-path: inset(0 0 14% 0); filter: drop-shadow(0 1px 2px rgb(20 8 4 / 50%)); }
+.fs-thumb-words { position: absolute; right: 5cqw; bottom: 3.5cqh; left: 5cqw; & > span { display: block; color: #f3dcae; font-size: clamp(8px, min(5.8cqw, 4.2cqh), 17px); line-height: 1.8; } & > b { display: block; font-size: clamp(10px, min(8.6cqw, 6.2cqh), 26px); font-weight: 400; line-height: 1.7; } }
+.fs-thumb[data-small] { & .fs-thumb-window { inset: 8cqh 9cqw; height: auto; } & .fs-thumb-flower { bottom: 8cqh; width: 46cqw; } }
+
+/* --- The viewer --- */
+.fs-knob { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border: 1px solid #cfd6cf; border-radius: 50%; background: #fffdf8; color: #153B32; cursor: pointer; }
+.fs-knob[aria-disabled="true"] { opacity: 0.35; }
+
+/* --- Wider pages --- */
+@container (min-width: 760px) {
+  .fs-label { & > [lang="km"] { font-size: 28px; } & > [lang="en"] { font-size: 48px; } }
+  .fs-hero { --wh: calc(var(--ph) * 0.6); --mw: min(48cqw, var(--wh) * 0.84); }
+  .fs-window-move { width: calc(100cqw - 72px); }
+  .fs-window-land > img { object-position: 50% 78%; }
+  .fs-casing { border-width: 18px; &::before, &::after { right: -18px; left: -18px; height: 18px; } &::before { top: -18px; } &::after { bottom: -18px; } }
+  .fs-mullion { left: calc(50% - var(--mw) / 2 - 15px); width: 15px; }
+  .fs-sill { height: 32px; bottom: -28px; }
+  .fs-hero-flower { right: calc(50% - var(--mw) / 2 - var(--wh) * 0.29); height: calc(var(--wh) * 0.58); }
+  .fs-hero-words { padding-top: 38px; & .fs-heading > [lang="km"] { font-size: 18px; } & .fs-heading > [lang="en"] { font-size: 23px; } }
+  .fs-letter { padding: 92px 40px 116px; }
+  .fs-paper { max-width: 640px; padding: 62px 56px 68px; & > p[lang="km"] { font-size: 18.5px; } & > p[lang="en"] { font-size: 24px; } }
+  .fs-letter-bloom { right: calc(50% - 470px); bottom: 40px; width: 268px; }
+  .fs-day { max-width: 1040px; margin: 0 auto; padding-top: 112px; grid-template-columns: 1fr min(400px, 41cqw); align-items: center; gap: min(60px, 5cqw); }
+  .fs-day-words::before { top: 24px; bottom: -170px; }
+  .fs-day-words { padding-left: 54px; & > div[lang="km"].text-lg { font-size: 27px; } & > div[lang="en"] { font-size: clamp(19px, 2.7cqw, 28px); } }
+  .fs-day-bud { display: none; }
+  .fs-globe { width: 100%; max-width: 400px; }
+  .fs-count { & b { font-size: 26px; } & i { font-size: 13.5px; } }
+  .fs-times { max-width: 1040px; margin: 0 auto; padding-top: 88px; & > .fs-label { padding-left: 54px; } }
+  .fs-programme { max-width: 760px; padding-left: 54px; & li { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding-bottom: 38px; &:not(:last-child)::before { left: -51px; } &::after { left: -53px; } } & time { font-size: 18px; & > span { line-height: 1.7; } } & p { font-size: 21px; } }
+  .fs-warm { left: -23px; }
+  .fs-wall { margin-top: 130px; padding: 90px 0 120px; }
+  .fs-panes { max-width: 1240px; margin-top: 44px; padding: 0 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 72px 56px; }
+  .fs-berth { max-width: min(100%, (var(--ph) - 170px) * var(--r)); }
+  /* The first window is the largest, by itself; so is a wide photograph, and the last of an even row. */
+  .fs-lead, .fs-berth[data-flat], .fs-last { grid-column: 1 / -1; }
+  .fs-panes[data-count="2"] > li { grid-column: auto; }
+  .fs-lead { max-width: min(100%, (var(--ph) - 200px) * var(--r)); }
+  .fs-berth[data-flat] { max-width: min(920px, (var(--ph) - 170px) * var(--r)); }
+  .fs-venue { max-width: 1120px; margin: 0 auto; padding-top: 120px; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 56px; }
+  .fs-venue-words > .fs-btn { width: fit-content; }
+  .fs-venue:not(:has(.fs-map)) { max-width: 640px; grid-template-columns: 1fr; }
+  .fs-map { height: 420px; margin-right: 0; }
+  .fs-know { padding: 130px 40px 140px; }
+  .fs-know-sheet { margin-top: 34px; &[data-both] { display: grid; grid-template-columns: 1fr 1fr; } }
+  .fs-entry { padding: 44px 40px 48px; }
+  .fs-entry + .fs-entry::before { inset: 34px auto 34px 0; border-top: 0; border-left: 2.5px dashed var(--fs-berry); }
+  .fs-closing-words { padding-top: calc(var(--ph) * 0.085); & h2 > [lang="km"] { font-size: 32px; } & h2 > [lang="en"] { font-size: 54px; } }
+  .fs-near { left: -5%; width: min(40cqw, 640px); }
+}
+/* The wide landscape is chosen by the window (its picture is); its measures go with it. */
+@media (min-width: 760px) {
+  .fs-land-move { width: max(100cqw, var(--ph) * 1.7778); height: max(var(--ph), 56.25cqw); transform-origin: 47.2% 74%; }
+  .fs-doe { top: 72.5%; left: 40%; width: 11.5%; }
+  .fs-initials { top: 90%; font-size: 40px; }
+}
+/* Pages too short to hold a scene: each stands by itself in the normal flow. */
+@media (max-height: 480px) {
+  .fs-berth { max-width: 520px; }
+  .fs-label { scroll-margin-top: 58px; }
+}
+
+/* --- The tab bar: a beam of pine with an ivory edge --- */
+.fs-bar { position: relative; display: flex; flex-wrap: wrap; margin: 0 clamp(6px, 2.5vw, 14px) max(10px, env(safe-area-inset-bottom)); padding: 4px; border: 1.5px solid #f1e9d6; border-radius: 16px; background: var(--fs-pine); box-shadow: 0 12px 28px -10px rgb(8 22 16 / 75%); }
+.fs-tab { position: relative; isolation: isolate; display: flex; flex: 1 1 0; min-width: 48px; min-height: 54px; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 5px 0 1px; border: 0; border-radius: 12px; background: none; color: #dce6df; font-size: clamp(11px, 3vw, 12.5px); font-weight: 500; line-height: 1.65; white-space: nowrap; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: color 0.18s; &:hover { color: #fff; } &:is([aria-current], [data-here]) { color: var(--fs-lamp); font-weight: 600; } &:active { background: rgb(255 255 255 / 8%); } &:focus-visible { outline: 2px solid var(--fs-lamp); outline-offset: -2px; } }
+/* The lamp over the part being read. */
+.fs-tab-plate { position: absolute; top: -1.5px; left: 4px; width: calc((100% - 8px) / var(--tabs)); height: 58px; transform: translateX(calc(var(--at) * 100%)); transition: transform 0.42s cubic-bezier(0.22, 0.8, 0.28, 1); pointer-events: none; &::before { content: ""; position: absolute; top: 0; left: calc(50% - 15px); width: 30px; height: 3.5px; border-radius: 0 0 4px 4px; background: var(--fs-lamp); } &::after { content: ""; position: absolute; inset: 0 -6px; background: radial-gradient(60% 80% at 50% 0, rgb(243 200 119 / 26%), transparent); } }
+@media (max-width: 280px) { .fs-tab { flex: 1 1 30%; } .fs-tab-plate { display: none; } }
+@media (max-height: 480px) { .fs-bar { margin-bottom: 6px; } .fs-tab { min-height: 44px; flex-direction: row; gap: 4px; padding: 0; font-size: 11.5px; & > svg { width: 17px; } } .fs-tab-plate { height: 46px; } }
+@media (prefers-reduced-motion: reduce) { .fs-tab-plate, .fs-slide, .fs-present * { transition: none; } }
+
+/* --- A phone on its side: the window at the left, their names at the right of it --- */
+@media (max-height: 480px) and (orientation: landscape) {
+  body:has([data-guest-controls="first-snow"]) .fs-hero { --bar: 58px; --wh: max(170px, 100svh - 142px); --mw: min(32cqw, var(--wh) * 0.9); }
+  body:has([data-guest-controls="first-snow"]) .fs-hero-stage { min-height: 100svh; padding-top: 52px; flex-direction: row; align-items: flex-start; & > .fs-window-move { width: 58cqw; margin: 0 0 0 20px; flex: none; } & > .fs-hero-words { align-self: center; padding: 0 18px; } }
+  body:has([data-guest-controls="first-snow"]) .fs-hero-flower { right: -4px; height: calc(var(--wh) * 0.5); }
+}
+/* A short phone, or very long names: the window gives them its room. */
+@media (max-height: 620px) and (orientation: portrait) { body:has([data-guest-controls="first-snow"]) .fs-hero { --wh: calc(var(--ph) * 0.52); } }
+.fs-hero[data-long] { --wh: calc(var(--ph) * 0.44); & .fs-hero-words { padding-top: 28px; & .fs-names > [lang="km"] { font-size: clamp(15px, 4.6cqw, 26px) !important; } } }

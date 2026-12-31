@@ -27,6 +27,7 @@ import { GoldenHarvestLayout } from "./golden-harvest/Layout";
 import { NeangNeakLayout } from "./neang-neak/Layout";
 import { GoldenLotusLayout } from "./golden-lotus/Layout";
 import { KhmerKiteLayout } from "./khmer-kite/Layout";
+import { FirstSnowLayout } from "./first-snow/Layout";
 import { RumduolLayout } from "./rumduol/Layout";
 import { SilkAndStoneLayout } from "./silk-and-stone/Layout";
 
@@ -61,6 +62,7 @@ const LAYOUTS = {
   "golden-harvest": GoldenHarvestLayout,
   "neang-neak": NeangNeakLayout,
   "khmer-kite": KhmerKiteLayout,
+  "first-snow": FirstSnowLayout,
   "golden-lotus": GoldenLotusLayout,
   "classic-ivory": ClassicIvoryLayout,
   rumduol: RumduolLayout,

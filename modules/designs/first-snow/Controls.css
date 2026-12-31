@@ -1,0 +1,11 @@
+/* First Snow's language and music controls: cream paper and pine, in place of the shared grey pills. The shell draws and runs them. */
+[data-guest-controls="first-snow"] {
+  & > [role="group"], & > button { border: 1px solid #d8d2c0; background: rgb(253 250 242 / 96%); color: #153B32; backdrop-filter: none; box-shadow: 0 5px 16px -8px rgb(20 30 25 / 45%); }
+  & > [role="group"] { padding: 5px; border-radius: 999px; }
+  & [role="group"] button { border-radius: 999px; color: #153B32; }
+  & [role="group"] button[aria-pressed="true"] { background: #153B32; color: #fff; }
+  & button:focus-visible { outline: 2.5px solid #972C3C; outline-offset: 2px; }
+}
+@media (min-width: 481px) { [data-guest-controls="first-snow"] { right: 1.25rem; } a:has(+ [data-guest-controls="first-snow"]) { left: 1.25rem; } }
+/* On the narrowest phones the sample's link leaves out its badge, so it stays clear of these controls. */
+@media (max-width: 359px) { a:has(+ [data-guest-controls="first-snow"]) { padding-left: 14px; & > span { display: none; } } }

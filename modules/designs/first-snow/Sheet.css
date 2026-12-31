@@ -1,0 +1,40 @@
+/* First Snow's reply and gift sheets: the shared light sheet in cream and pine (the panel carries data-design="first-snow"). Errors stay red. */
+[data-design="first-snow"] {
+  --color-maroon: #153B32;
+  --color-maroon-dark: #0e2a23;
+  --color-rose-soft: #f3efe4;
+  --color-jade: #153B32;
+  --color-jade-soft: #e9f0ec;
+  --color-jade-ink: #153B32;
+  --color-gold: #972C3C;
+  --color-gold-light: #b13e50;
+  --color-gold-soft: #f3efe4;
+  --color-gold-ink: #153B32;
+  --color-ivory: #f5f3ea;
+  isolation: isolate;
+  background: #fdfaf2;
+
+  & [data-sheet-handle] { background: #c3ccc4; }
+  & [data-sheet-close] { border: 1px solid #d8d2c0; background: #fff; color: #153B32; }
+  & :is(input, textarea) { font-size: 16px; }
+  & :is(input, textarea)[aria-invalid="true"] { border-color: #b3261e; }
+  & [id$="-name-err"], & [role="alert"] { color: #a3211a; }
+  & [role="alert"] { border: 1px solid #dfa39f; background: #fdf0ef; }
+  & .bg-gold { color: #fff; }
+  & [data-gift-details] { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 10px; }
+}
+/* Behind the title, and faint: the forms are read over plain paper. */
+.fs-sheet-bough { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; & > img { position: absolute; top: -78px; right: -86px; width: 250px; max-width: none; height: auto; scale: -1 1; opacity: 0.5; } }
+
+/* The reply is in: the letter goes into the box, the door shuts, the flag goes up. */
+.fs-mailbox[data-posted] { width: 132px; }
+.fs-mail-letter { position: absolute; top: 19%; left: 24%; width: 52%; & > svg { display: block; width: 100%; } }
+.fs-mailbox[data-posted] {
+  & > .fs-mail-letter { animation: fs-post 0.75s cubic-bezier(0.5, 0, 0.3, 1) 0.25s both; }
+  & > .fs-mail-door { animation: fs-shut 0.45s cubic-bezier(0.5, 0, 0.6, 1) 1s both; }
+  & > .fs-mail-flag { transform: none; animation: fs-flag 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 1.4s both; }
+}
+@keyframes fs-post { from { opacity: 0; transform: translateY(150%) scale(1.5); } 40% { opacity: 1; } 85% { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.72); } }
+@keyframes fs-shut { from { opacity: 0; transform: perspective(300px) rotateX(-100deg); } 20% { opacity: 1; } to { transform: none; } }
+@keyframes fs-flag { from { transform: translateY(9px) rotate(96deg); } }
+@media (prefers-reduced-motion: reduce) { .fs-mailbox[data-posted] > :is(.fs-mail-door, .fs-mail-flag) { animation: none; } .fs-mailbox[data-posted] > .fs-mail-letter { display: none; } }

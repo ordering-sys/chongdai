@@ -1,0 +1,109 @@
+/*
+ * "The First Breath". The time line (3.1 s, OPENING in Doors.tsx): the breath 0–0.85, the latch from
+ * 0.4, the doors 0.85–2.35, the way in to 3.1. Animations called `fs-open-*` are ended by a second tap.
+ * `--dw` × `--dh` is the pair of doors; the broad leaf is 2.76 parts of 3.9, the slim one 1.14.
+ */
+button:has(> .fs-gate) { max-width: none; }
+button:has(> .fs-gate) > span:not(.fs-gate) { background: none; }
+.fs-gate { --top: clamp(112px, 19svh, 164px); --foot: clamp(30px, 6svh, 56px); --vh: 100svh; --vw: 100vw; --dh: max(210px, min(var(--vh) - var(--top) - var(--foot), (var(--vw) - 26px) * 1.7795)); --dw: calc(var(--dh) / 1.7795); --dt: calc(var(--vh) - var(--foot) - var(--dh)); --dl: calc((var(--vw) - var(--dw)) / 2); position: absolute; inset: 0; display: block; overflow: hidden; color: #fbf4e4; }
+.fs-gate[data-guest] { --top: clamp(150px, 26svh, 226px); }
+.fs-gate[data-long] { --top: clamp(150px, 24svh, 210px); &[data-guest] { --top: clamp(206px, 36svh, 270px); } & .fs-names > [lang="km"] { font-size: clamp(13px, 3.9vw, 17px) !important; } & .fs-names > [lang="en"] { font-size: clamp(18px, 6vw, 26px) !important; } & .fs-tag .text-base { font-size: 13px; } }
+.fs-gate-card { --vh: 100cqh; --vw: 100cqw; --top: 19cqh; --foot: 5cqh; --dh: min(76cqh, (100cqw - 20px) * 1.7795); position: relative; height: 100%; }
+/* A card for a preview has no window to measure: its own box is the measure. */
+:has(> .fs-gate-card) { container-type: size; }
+.fs-gate > span { position: absolute; }
+.fs-front { inset: 0; }
+.fs-gate .fs-land > img { object-position: 50% 80%; }
+/* The front of the cabin: as wide as a phone, or a wall with the forest at both sides of it. */
+.fs-cabin { --cw: max(100%, 0px); position: absolute; inset: 0; background: linear-gradient(rgb(18 11 5 / 8%), rgb(18 11 5 / 34%)), #3a2b1c url("/templates/first-snow/planks.webp") 50% 0 / 560px; }
+.fs-eave { position: absolute; top: 0; right: 0; left: 0; height: 13px; background: linear-gradient(#e9eef2, #cdd7e0); box-shadow: 0 9px 14px rgb(10 5 0 / 55%); }
+.fs-step { position: absolute; right: 0; bottom: 0; left: 0; height: calc(var(--foot) + 5px); background: linear-gradient(#f4f7fa, #c9d5e2); border-radius: 45% 55% 0 0 / 14px 11px 0 0; box-shadow: 0 -5px 10px rgb(10 5 0 / 40%); }
+.fs-jamb { position: absolute; top: calc(var(--dt) - 10px); left: calc(var(--dl) - 10px); width: calc(var(--dw) + 20px); height: calc(var(--dh) + 12px); background: #1c382f; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 12%), 0 0 26px rgb(0 0 0 / 50%); }
+.fs-doorway { top: var(--dt); left: var(--dl); width: var(--dw); height: var(--dh); overflow: hidden; background: radial-gradient(80% 50% at 50% 36%, #ffdf9f, #d18c34 80%, #6b3d12); &[data-empty] { background: radial-gradient(80% 50% at 40% 36%, #fff0cd, #e8b765 80%, #8a5520); } }
+.fs-behind { position: absolute; top: 0; left: -30%; width: 130%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 24%; }
+/* The lamp inside, and the flower standing in front of it behind the slim door. */
+.fs-lamp { position: absolute; inset: 0; background: radial-gradient(46% 34% at 82% 38%, rgb(255 196 98 / 96%), rgb(255 178 76 / 55%) 55%, transparent), linear-gradient(90deg, rgb(120 62 10 / 26%), rgb(255 190 98 / 34%) 70%); & > img { position: absolute; right: -7%; bottom: 36%; width: 37%; max-width: none; height: auto; filter: brightness(0.86); } }
+.fs-doors { top: var(--dt); left: var(--dl); width: var(--dw); height: var(--dh); perspective: calc(var(--dw) * 3.6); perspective-origin: 50% 46%; }
+.fs-leaf { position: absolute; top: 0; bottom: 0; transform-style: preserve-3d; &[data-side="left"] { left: 0; width: 70.77%; transform-origin: 0 50%; } &[data-side="right"] { right: 0; width: 29.23%; transform-origin: 100% 50%; } }
+/* The leaf's edge, seen as it swings. */
+.fs-leaf::after { content: ""; position: absolute; top: 0; bottom: 0; width: calc(var(--dw) * 0.045); background: linear-gradient(90deg, #14291f, #37594c); }
+.fs-leaf[data-side="left"]::after { right: 0; transform-origin: 100% 50%; transform: rotateY(-90deg); }
+.fs-leaf[data-side="right"]::after { left: 0; transform-origin: 0 50%; transform: rotateY(90deg); }
+.fs-leaf-wood { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; pointer-events: none; }
+.fs-glass { position: absolute; background-size: 100% 100%; touch-action: none; &[data-iced] { background-image: none !important; } & > canvas { display: block; width: 100%; height: 100%; } }
+.fs-leaf[data-side="left"] > .fs-glass { inset: 4.2% 8.2% 35.6% 8.2%; }
+.fs-leaf[data-side="right"] > .fs-glass { inset: 4.2% 18.6% 35.6% 18.6%; }
+.fs-drop { position: absolute; width: 5px; height: 9px; margin: -4px 0 0 -2px; border-radius: 50% 50% 50% 50% / 70% 70% 40% 40%; background: radial-gradient(circle at 35% 30%, #fff, rgb(205 226 236 / 80%) 50%, rgb(120 150 165 / 60%)); pointer-events: none; }
+.fs-hinge { position: absolute; top: 9%; left: -1.5%; width: 20%; max-width: none; height: auto; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 50%)); pointer-events: none; &[data-low] { top: 86%; } }
+.fs-leaf[data-side="right"] > .fs-hinge { right: -3.5%; left: auto; width: 47%; scale: -1 1; }
+.fs-latch { position: absolute; top: 64.6%; right: -4.6%; width: 25%; aspect-ratio: 1; scale: -1 1; pointer-events: none; & > img { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; } }
+.fs-lever { clip-path: polygon(22% 41%, 36% 41%, 100% 41%, 100% 62%, 36% 58%, 22% 58%); transform-origin: 28.9% 50%; filter: drop-shadow(0 2px 2px rgb(40 20 0 / 45%)); }
+.fs-mist { position: absolute; top: 46%; right: -8%; width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 246 226 / 90%), rgb(255 240 212 / 40%) 50%, transparent); opacity: 0; pointer-events: none; }
+.fs-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(4 12 9 / 75%), rgb(4 12 9 / 20%)); opacity: 0; pointer-events: none; }
+.fs-seam { position: absolute; top: 0; bottom: 0; left: 70.77%; width: 3px; margin-left: -1.5px; background: #0c1d17; &::after { content: ""; position: absolute; inset: 0; background: #ffd488; box-shadow: 0 0 9px 2px #ffbe5e, 0 0 30px 9px rgb(255 172 66 / 60%); opacity: 0; } }
+/* Heading, greeting and names over the doors. */
+.fs-lintel { top: 13px; right: 0; bottom: calc(var(--vh) - var(--dt) + 12px); left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 20px; text-align: center; text-shadow: 0 1px 6px rgb(16 8 2 / 90%); & .fs-heading { color: #f3dcae; } & .fs-names em { color: #f3dcae; } }
+.fs-gate .fs-heading { & > [lang="km"] { font-size: 13.5px; line-height: 1.8; } & > [lang="en"] { font-size: 16px; line-height: 1.35; } }
+.fs-gate .fs-names { & > [lang="km"] { line-height: 1.75; } & > [lang="en"] { line-height: 1.12; } }
+.fs-tag > span { margin: 0; }
+.fs-ask { top: calc(var(--dt) + var(--dh) * 0.785); right: 0; left: 0; display: flex; justify-content: center; }
+.fs-ask-button { display: flex; min-height: 50px; box-sizing: border-box; align-items: center; justify-content: center; padding: 5px 30px; border-radius: 12px; background: var(--fs-berry); box-shadow: 0 0 0 1.5px rgb(255 235 200 / 65%), 0 9px 18px -6px rgb(0 0 0 / 70%); color: var(--fs-cta); font-size: 16px; font-weight: 600; line-height: 1.7; }
+.fs-skip { right: 0; bottom: max(12px, env(safe-area-inset-bottom)); left: 0; color: #24413a; font-size: 13.5px; line-height: 1.7; text-align: center; & > span { padding: 3px 14px; border-radius: 99px; background: rgb(255 255 255 / 88%); } }
+
+/* The bird and its bough, at the upper right. */
+.fs-perch { top: calc(var(--dt) - var(--pw) * 0.31); right: -4px; width: var(--pw); aspect-ratio: 760 / 570; --pw: min(43vw, 25svh); pointer-events: none; }
+.fs-bough { position: absolute; inset: 0; transform-origin: 100% 24%; & > img { display: block; width: 100%; max-width: none; height: 100%; scale: -1 1; filter: drop-shadow(0 7px 6px rgb(10 5 0 / 45%)); } }
+.fs-bird { position: absolute; top: 14.5%; left: 13.5%; width: 41%; aspect-ratio: 260 / 230; & > span { position: absolute; inset: 0; background: url("/templates/first-snow/bird.webp") 0 0 / 800% 100%; filter: drop-shadow(0 2px 2px rgb(10 10 20 / 30%)); } }
+.fs-powder { position: absolute; top: 52%; left: 36%; width: 22%; & > i { position: absolute; border-radius: 50%; background: #fff; opacity: 0; } }
+
+@media (min-width: 760px) {
+  .fs-gate .fs-land > img { object-position: 50% 100%; }
+  .fs-cabin { inset: 0 calc(50% - min(37vw, 54svh)); box-shadow: 0 0 44px rgb(10 5 0 / 65%); }
+  /* The roof hangs over the wall, with its snow. */
+  .fs-eave { right: -26px; left: -26px; height: 15px; background: #2a1d11; box-shadow: 0 12px 18px rgb(10 5 0 / 60%); &::before { content: ""; position: absolute; right: -6px; bottom: 8px; left: -6px; height: 40px; background: url("/templates/first-snow/cap.webp") 0 100% / 100% 100%; } }
+  .fs-gate .fs-eave { top: 26px; }
+  .fs-lintel { top: 42px; }
+  .fs-gate .fs-heading { & > [lang="km"] { font-size: 15px; } & > [lang="en"] { font-size: 19px; } }
+  .fs-step { right: -60px; left: -60px; }
+  .fs-perch { --pw: min(32vw, 52svh); top: 7svh; }
+}
+@media (max-height: 480px) { .fs-gate { --top: 84px; --foot: 16px; } .fs-gate[data-guest] { --top: 96px; } .fs-tag { display: none; } .fs-gate[data-guest] .fs-heading { display: none; } .fs-gate[data-guest] .fs-tag { display: block; } .fs-ask { top: auto; bottom: 18px; right: 20px; left: auto; } }
+
+/* --- The time line --- */
+.fs-gate[data-opening] {
+  & .fs-ask { animation: fs-open-away 0.25s ease-out both; }
+  & .fs-mist { animation: fs-open-mist 0.95s ease-out both; }
+  & .fs-lever { animation: fs-open-lever 1s ease-in-out 0.36s both; }
+  & .fs-seam::after { animation: fs-open-seam 1.1s linear 0.4s both; }
+  & .fs-seam { animation: fs-open-away 0.3s linear 0.95s both; }
+  & .fs-leaf[data-side="left"] { animation: fs-open-left 1.5s cubic-bezier(0.5, 0.04, 0.3, 1) 0.85s both; }
+  & .fs-leaf[data-side="right"] { animation: fs-open-right 1.5s cubic-bezier(0.5, 0.04, 0.3, 1) 0.85s both; }
+  & .fs-shade { animation: fs-open-shade 1.5s ease-in 0.85s both; }
+  & .fs-lamp { animation: fs-open-away 1.05s ease-in-out 0.95s both; }
+  & .fs-behind { animation: fs-open-face 1.75s cubic-bezier(0.5, 0, 0.3, 1) 0.85s both; }
+  & .fs-step::after { animation: fs-open-wedge 1.7s ease-in-out 0.75s both; }
+  & .fs-lintel, & .fs-perch { animation: fs-open-away 0.45s ease-in 2.3s both; }
+  & .fs-front { transform-origin: 50% 56%; animation: fs-open-in 0.75s cubic-bezier(0.45, 0, 0.6, 1) 2.35s both; }
+  & .fs-doors { animation: fs-open-in 0.6s cubic-bezier(0.45, 0, 0.6, 1) 2.35s both; }
+  & .fs-skip { animation: fs-open-hint 0.4s ease-out 0.3s both; }
+}
+/* The wedge of light widens over the snow as the doors part. */
+.fs-step::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(255 190 96 / 85%) 28%, rgb(255 208 130 / 90%) 62%, transparent); opacity: 0; transform-origin: 62% 50%; }
+.fs-gate[data-skip] { opacity: 0; transition: opacity 0.09s linear; }
+@keyframes fs-open-away { to { opacity: 0; visibility: hidden; } }
+@keyframes fs-open-mist { 0% { opacity: 0; transform: scale(0.3); } 35% { opacity: 0.85; } 100% { opacity: 0; transform: scale(1.35); } }
+@keyframes fs-open-lever { 0% { transform: none; } 34% { transform: rotate(27deg); } 62% { transform: rotate(27deg); } 100% { transform: rotate(3deg); } }
+@keyframes fs-open-seam { 0% { opacity: 0; } 40%, 100% { opacity: 1; } }
+@keyframes fs-open-left { from { transform: none; } to { transform: rotateY(-112deg); } }
+@keyframes fs-open-right { from { transform: none; } to { transform: rotateY(114deg); } }
+@keyframes fs-open-shade { from { opacity: 0; } to { opacity: 0.85; } }
+@keyframes fs-open-face { from { left: -30%; width: 130%; } to { left: 0; width: 100%; } }
+@keyframes fs-open-wedge { from { opacity: 0; transform: scaleX(0.02); } to { opacity: 1; transform: none; } }
+@keyframes fs-open-in { 40% { opacity: 1; } to { opacity: 0; transform: scale(1.7); } }
+@keyframes fs-open-hint { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fs-gate[data-opening] :is(*, *::after) { animation: none; } }
+/* A still card is as wide as a phone, whatever the window is. */
+.fs-gate-card .fs-cabin { inset: 0; }
+.fs-gate-card .fs-eave { top: 0; right: 0; left: 0; height: 13px; background: linear-gradient(#e9eef2, #cdd7e0); &::before { display: none; } }
+.fs-gate-card .fs-lintel { top: 13px; }
+.fs-gate-card .fs-heading { & > [lang="km"] { font-size: 13px; } & > [lang="en"] { font-size: 15px; } }
