@@ -437,6 +437,20 @@ const khmerKitePhotoCredits = (uses: [string, string, string]): PhotoCredit[] =>
   { use: uses[2], title: "Ipomee tricolor", href: "https://commons.wikimedia.org/wiki/File:Ipomee_tricolor.JPG", author: "Hugues CREPIN", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
 ];
 
+/** The same for the First Snow design (modules/designs/first-snow/README.md). `uses`: the amaryllis plant and bud, the single bloom, the bird, the doe, the six pieces of window frost. */
+const firstSnowPhotoCredits = (uses: [string, string, string, string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "Roter Ritterstern (Hippeastrum) aus der Familie der Amaryllisgewächse", href: "https://commons.wikimedia.org/wiki/File:Roter_Ritterstern_(Hippeastrum)_aus_der_Familie_der_Amaryllisgew%C3%A4chse.jpg", author: "Reneman", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  { use: uses[1], title: "Red lion amaryllis 1", href: "https://commons.wikimedia.org/wiki/File:Red_lion_amaryllis_1.jpg", author: "Anders Lagerås", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  { use: uses[2], title: "Bird feeder in the mountains of Slovakia", href: "https://commons.wikimedia.org/wiki/File:Bird_feeder_in_the_mountains_of_Slovakia.webm", author: "Lubo Ondrasko", licence: "CC BY 3.0", licenceHref: "https://creativecommons.org/licenses/by/3.0/" },
+  { use: uses[3], title: "Odocoileus-virginianus-borealis", href: "https://commons.wikimedia.org/wiki/File:Odocoileus-virginianus-borealis.ogv", author: "Captain-tucker", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  { use: uses[4], title: "Eisblumenfenster 3", href: "https://commons.wikimedia.org/wiki/File:Eisblumenfenster_3.jpg", author: "Christoph Waghubinger (Lewenstein)", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[4], title: "Eisblumen an Doppelglasscheibe 3", href: "https://commons.wikimedia.org/wiki/File:Eisblumen_an_Doppelglasscheibe_3.JPG", author: "Kritzolina", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  { use: uses[4], title: "Frost on the window 05", href: "https://commons.wikimedia.org/wiki/File:Frost_on_the_window_05.jpg", author: "Alexandr frolov", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[4], title: "Ice crystals at window07", href: "https://commons.wikimedia.org/wiki/File:Ice_crystals_at_window07.jpg", author: "Helen Filatova", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  { use: uses[4], title: "Ice crystals on a window, Newport, Isle of Wight, England", href: "https://commons.wikimedia.org/wiki/File:Ice_crystals_on_a_window,_Newport,_Isle_of_Wight,_England.jpg", author: "ITookSomePhotos", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[4], title: "Baden-Baden-Eisblumen-02-2009-gje", href: "https://commons.wikimedia.org/wiki/File:Baden-Baden-Eisblumen-02-2009-gje.jpg", author: "Gerd Eichmann", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
+
 /** The same for the Golden Lotus design's leaf (modules/designs/golden-lotus/README.md). Its flowers are in the public domain. */
 const goldenLotusPhotoCredits = (use: string): PhotoCredit[] => [
   { use, title: "Nelumbo lutea 262162089", href: "https://commons.wikimedia.org/wiki/File:Nelumbo_lutea_262162089.jpg", author: "Alex Abair", licence: "CC BY 4.0", licenceHref: "https://creativecommons.org/licenses/by/4.0/" },
@@ -636,6 +650,8 @@ const termsEn: LegalDoc = {
         { credits: neangNeakPhotoCredits(["White crinum lily by the arch and beside the closing ring", "Crinum bloom and bud at the edge of the letter"]) },
         "The Khmer Kite design uses these morning glory photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
         { credits: khmerKitePhotoCredits(["Morning glory pressed into the letter", "Morning glory seen from the side, on the bamboo post", "Morning glory buds on the portrait's frame and the bamboo post"]) },
+        "The First Snow design uses these photos and films from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way. Its cabin was made with AI.",
+        { credits: firstSnowPhotoCredits(["Red amaryllis at the portrait, and its bud", "Red amaryllis on the letter", "Bird on the snowy branch", "Doe in the snow", "Frost on the glass"]) },
         "The Golden Lotus design uses this lotus leaf photo from Wikimedia Commons, cut out, retouched and recoloured.",
         { credits: goldenLotusPhotoCredits("Lotus leaf at the opening, beside the portrait and at the end") },
         "The Royal Maroon design uses this orchid photo from Wikimedia Commons, cut out and retouched. Its carved kbach corners were made with AI.",
@@ -786,6 +802,8 @@ const termsKm: LegalDoc = {
         { credits: neangNeakPhotoCredits(["ផ្កាគ្រីនុមពណ៌ស នៅក្បែរក្របនាគ និងនៅឈុតចុងក្រោយ", "ផ្កា និងក្រពុំគ្រីនុម នៅគែមលិខិត"]) },
         "គំរូ «ខ្លែងខ្មែរ» ប្រើរូបថតផ្កាខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមរបៀបដូចគ្នា។",
         { credits: khmerKitePhotoCredits(["ផ្កាម៉នីងគ្លរីសង្កត់លើលិខិត", "ផ្កាម៉នីងគ្លរីមើលពីចំហៀង លើបង្គោលឫស្សី", "ក្រពុំផ្កាម៉នីងគ្លរី លើស៊ុមរូបថត និងបង្គោលឫស្សី"]) },
+        "គំរូ «ព្រិលដំបូង» ប្រើរូបថត និងវីដេអូខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមរបៀបដូចគ្នា។ ផ្ទះឈើក្នុងគំរូនេះធ្វើដោយ AI។",
+        { credits: firstSnowPhotoCredits(["ផ្កាអាម៉ារីលីសក្រហម ក្បែររូបថត និងក្រពុំរបស់វា", "ផ្កាអាម៉ារីលីសក្រហម លើលិខិត", "បក្សីលើមែកឈើមានព្រិល", "ក្តាន់ញីលើព្រិល", "ទឹកកកលើកញ្ចក់"]) },
         "គំរូ «ផ្កាឈូកមាស» ប្រើរូបថតស្លឹកឈូកខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌។",
         { credits: goldenLotusPhotoCredits("ស្លឹកឈូក នៅពេលបើកធៀប ក្បែររូបថត និងនៅចុងបញ្ចប់") },
         "គំរូ «ក្រហមរាជ» ប្រើរូបថតផ្កាអ័រគីដេខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ និងកែសម្រួល។ ក្បាច់នៅជ្រុងទាំងបួនធ្វើដោយ AI។",
