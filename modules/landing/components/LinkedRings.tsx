@@ -13,7 +13,7 @@ const slide: Variants = {
   linked: { opacity: 1, x: 0, transition: { duration: 1.2, delay: 0.15, ease: EASE_EXPO } },
 };
 
-/** The logo's two linked rings, drawn large behind glass so there is something to see through it. They come together once, when first seen. `withHero`: as part of the hero's entrance instead (`.hero-ring`). */
+/** Two linked wedding rings, drawn large behind glass so there is something to see through it. They come together once, when first seen. `withHero`: as part of the hero's entrance instead (`.hero-ring`). */
 export function LinkedRings({ className, withHero = false }: { className: string; withHero?: boolean }) {
   const svg = cn("absolute left-1/2 -z-10 max-w-none -translate-x-1/2 -rotate-12 overflow-visible", className);
   if (withHero) {

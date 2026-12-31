@@ -45,7 +45,7 @@ function Doorway() {
         className="hero-in [--in-delay:0.06s] [--in-rise:12px] [--in-time:0.6s] absolute inset-y-0 left-1/2 -ml-[27%] flex w-[54%] justify-center rounded-[50%_50%_24px_24px/27%_27%_24px_24px] bg-hero-door pt-[8%] shadow-[0_30px_60px_-24px_rgba(4,14,7,0.55)]"
       >
         <span aria-hidden className="door-line" />
-        <Rings />
+        <LogoMark />
       </div>
       <Opening id="emerald" className="w-[27.5%] [--in-delay:0.32s] [--in-rise:16px]" />
       <Opening id="orchid" className="w-[40%] [--in-delay:0.22s] [--in-rise:24px] [--in-time:0.6s]" />
@@ -64,15 +64,10 @@ function Opening({ id, className }: { id: string; className: string }) {
   );
 }
 
-/** The two linked rings of the logo. */
-function Rings() {
-  return (
-    <svg viewBox="20 30 80 72" fill="none" strokeWidth="5" aria-hidden className="h-fit w-[17%] stroke-gold-light">
-      <circle cx="46" cy="76" r="22" />
-      <circle cx="74" cy="76" r="22" />
-      <path d="M60 52C48 33 30 36 34 48c4 9 16 9 26 4zM60 52c12-19 30-16 26-4-4 9-16 9-26 4z" className="fill-gold-light stroke-none" />
-    </svg>
-  );
+/** The logo's tied envelope, at the top of the door. */
+function LogoMark() {
+  // eslint-disable-next-line @next/next/no-img-element -- small decorative SVG
+  return <img src="/brand/mark-gold.svg" alt="" width={64} height={64} className="-mt-[5%] h-fit w-[26%]" />;
 }
 
 /** Each app with its own logo: our drawn brand marks, or the company's app icon in `public/brand/apps/`. */

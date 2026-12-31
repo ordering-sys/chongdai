@@ -7,7 +7,7 @@ import { useStartHref } from "@/modules/landing/hooks/useStartHref";
 import { LandingHeading } from "./LandingHeading";
 import { LinkedRings } from "./LinkedRings";
 
-/** The hero's arched door again, in frosted glass, with the logo's two linked rings showing through it. */
+/** The hero's arched door again, in frosted glass, with two linked wedding rings showing through it. */
 export function FinalCta() {
   const start = useStartHref();
   const c = useContent(landingContent);
