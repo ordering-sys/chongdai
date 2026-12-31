@@ -138,7 +138,7 @@ export function SignIn() {
 
       <Stagger onMount stagger={0.08} className="flex flex-col items-center text-center">
         <StaggerItem variant="popIn" className="size-16 overflow-hidden rounded-[18px]">
-          <Image src="/brand/app-icon-green.svg" alt="" width={64} height={64} unoptimized className="size-16" />
+          <Image src="/brand/app-icon.svg" alt="" width={64} height={64} unoptimized className="size-16" />
         </StaggerItem>
         <StaggerItem as="h1" className="mt-4 mb-1 text-[22px] leading-[1.6] font-bold text-balance sm:text-2xl sm:leading-[1.6]">{c.title}</StaggerItem>
         <StaggerItem as="p" className="text-sm leading-[1.7] text-muted">

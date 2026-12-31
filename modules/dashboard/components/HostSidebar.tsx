@@ -95,7 +95,7 @@ export function HostSidebar({
           className="flex min-h-11 items-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
           {collapsed ? (
-            <Image src="/brand/app-icon-green.svg" alt="" width={40} height={40} unoptimized className="size-10 rounded-[10px]" />
+            <Image src="/brand/app-icon.svg" alt="" width={40} height={40} unoptimized className="size-10 rounded-[10px]" />
           ) : (
             <LogoImage className="h-11 w-auto" />
           )}

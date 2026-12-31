@@ -184,7 +184,7 @@ export function LostEnvelope({ tiltX, tiltY }: { tiltX: MotionValue<number>; til
                 className="absolute top-[100px] left-[194px] flex size-[72px] items-center justify-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_35%_30%,#F0D58E_0%,var(--color-gold)_45%,var(--color-gold-deep)_100%)] shadow-[0_6px_14px_rgba(43,43,43,0.3),inset_0_0_0_3px_rgba(255,255,255,0.18)]"
               >
                 <div className="relative size-[54px] overflow-hidden rounded-full shadow-[inset_0_0_0_1px_rgba(90,20,30,0.45),0_1px_2px_rgba(255,255,255,0.35)]">
-                  <img src="/brand/app-icon-green.svg" alt="" width={54} height={54} className="size-full" />
+                  <img src="/brand/app-icon.svg" alt="" width={54} height={54} className="size-full" />
                 </div>
               </motion.div>
 
