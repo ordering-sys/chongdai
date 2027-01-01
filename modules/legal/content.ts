@@ -486,6 +486,17 @@ const butterflyWaltzPhotoCredits = (uses: [string, string, string, string]): Pho
   { use: uses[3], title: "Great Orange-tip", href: "https://commons.wikimedia.org/wiki/File:Great_Orange-tip_(39565904414).jpg", author: "Charlie Jackson", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
 ];
 
+/** The same for the Love Express design (modules/designs/love-express/README.md). `uses`: the sprig, the pressed specimen, then the landscapes: morning, rice fields, valley, gallery windows, sunset. Its train, bridge, pavilion, carriage and hardware are our own renders. */
+const loveExpressPhotoCredits = (uses: [string, string, string, string, string, string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "Convallaria majalis inflorescence - Keila", href: "https://commons.wikimedia.org/wiki/File:Convallaria_majalis_inflorescence_-_Keila.jpg", author: "Ivar Leidus", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[1], title: "Convallaria majalis 0002", href: "https://commons.wikimedia.org/wiki/File:Convallaria_majalis_0002.JPG", author: "H. Zell", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  { use: uses[2], title: "Green paddy fields with fog, mountains and faint clouds at sunset in Vang Vieng", href: "https://commons.wikimedia.org/wiki/File:Green_paddy_fields_with_fog,_mountains_and_faint_clouds_at_sunset_in_Vang_Vieng.jpg", author: "Basile Morin", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[3], title: "Tortuous dirt road in wet paddy fields and green hills in Vang Vieng, Laos", href: "https://commons.wikimedia.org/wiki/File:Tortuous_dirt_road_in_wet_paddy_fields_and_green_hills_in_Vang_Vieng,_Laos.jpg", author: "Basile Morin", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[4], title: "Karst mountains colorful clouds and mist at sunrise from the top of Mount Nam Xay Vang Vieng Laos", href: "https://commons.wikimedia.org/wiki/File:Karst_mountains_colorful_clouds_and_mist_at_sunrise_from_the_top_of_Mount_Nam_Xay_Vang_Vieng_Laos.jpg", author: "Basile Morin", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[5], title: "Water reflection of karst mountains at golden hour in Vang Vieng Laos (panoramic)", href: "https://commons.wikimedia.org/wiki/File:Water_reflection_of_karst_mountains_at_golden_hour_in_Vang_Vieng_Laos_(panoramic).jpg", author: "Basile Morin", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[6], title: "Wooden walkway leading to a hut with straw roof in front of karst mountains at sunset, Vang Vieng, Laos", href: "https://commons.wikimedia.org/wiki/File:Wooden_walkway_leading_to_a_hut_with_straw_roof_in_front_of_karst_mountains_at_sunset,_Vang_Vieng,_Laos.jpg", author: "Basile Morin", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
+
 /** The same for the Golden Lotus design's leaf (modules/designs/golden-lotus/README.md). Its flowers are in the public domain. */
 const goldenLotusPhotoCredits = (use: string): PhotoCredit[] => [
   { use, title: "Nelumbo lutea 262162089", href: "https://commons.wikimedia.org/wiki/File:Nelumbo_lutea_262162089.jpg", author: "Alex Abair", licence: "CC BY 4.0", licenceHref: "https://creativecommons.org/licenses/by/4.0/" },
@@ -694,6 +705,8 @@ const termsEn: LegalDoc = {
         "The Shadow Theatre design uses these flame-tree photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
         { credits: shadowTheatrePhotoCredits(["Flame-tree flowers on the doors, beside the portrait and at the end", "Open flame-tree blossom beside the date and on the reply and gift sheets, and the falling petals"]) },
         { credits: butterflyWaltzPhotoCredits(["Peach sweet peas on the doors, in the meadow, beside the portrait and at the end, and the drifting petals", "Cream sweet peas on the doors, beside the portrait and at the end", "Sweet pea buds beside the date and the programme", "The folded butterfly beside the portrait"]) },
+        "The Love Express design uses these flower and landscape photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
+        { credits: loveExpressPhotoCredits(["Lily of the valley in the wall vase and on the reply and gift sheets", "Pressed lily of the valley on the ticket at the end, and after a reply", "Misty fields through the doors and behind the portrait", "Rice fields behind the invitation and the schedule", "The valley under the railway bridge", "Mountains in the windows of the gallery, and beside the invitation on computers", "The walkway at sunset and at night, with the wedding pavilion added"]) },
         "The Golden Lotus design uses this lotus leaf photo from Wikimedia Commons, cut out, retouched and recoloured.",
         { credits: goldenLotusPhotoCredits("Lotus leaf at the opening, beside the portrait and at the end") },
         "The Royal Maroon design uses this orchid photo from Wikimedia Commons, cut out and retouched. Its carved kbach corners were made with AI.",
@@ -853,6 +866,8 @@ const termsKm: LegalDoc = {
         "គំរូ «ល្ខោនស្បែក» ប្រើរូបថតផ្កាក្ងោកខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមលក្ខខណ្ឌដូចគ្នា។",
         { credits: shadowTheatrePhotoCredits(["ផ្កាក្ងោក លើទ្វារ ក្បែររូបថត និងនៅចុងបញ្ចប់", "ផ្កាក្ងោករីក ក្បែរកាលបរិច្ឆេទ លើសន្លឹកឆ្លើយតប និងចំណងដៃ និងត្របកដែលជ្រុះ"]) },
         { credits: butterflyWaltzPhotoCredits(["ផ្កាស្វីតភីពណ៌ផ្លែប៉ែស លើទ្វារ ក្នុងវាលស្មៅ ក្បែររូបថត និងនៅចុងបញ្ចប់ និងត្របកដែលរសាត់", "ផ្កាស្វីតភីពណ៌ក្រែម លើទ្វារ ក្បែររូបថត និងនៅចុងបញ្ចប់", "ក្រពុំផ្កាស្វីតភី ក្បែរកាលបរិច្ឆេទ និងកម្មវិធី", "មេអំបៅបិទស្លាប ក្បែររូបថត"]) },
+        "គំរូ «រថភ្លើងស្នេហា» ប្រើរូបថតផ្កា និងទេសភាពខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមលក្ខខណ្ឌដូចគ្នា។",
+        { credits: loveExpressPhotoCredits(["ផ្កាលីលីជ្រលងភ្នំ ក្នុងថូជាប់ជញ្ជាំង លើសន្លឹកឆ្លើយតប និងចំណងដៃ", "ផ្កាលីលីជ្រលងភ្នំស្ងួត លើសំបុត្រនៅចុងបញ្ចប់ និងក្រោយពេលឆ្លើយតប", "វាលស្រែមានអ័ព្ទ តាមកញ្ចក់ទ្វារ និងខាងក្រោយរូបថត", "វាលស្រែ ខាងក្រោយលិខិតអញ្ជើញ និងកម្មវិធី", "ជ្រលងភ្នំ ក្រោមស្ពានរថភ្លើង", "ភ្នំ តាមបង្អួចក្នុងកម្រងរូបថត និងនៅសងខាងធៀបលើកុំព្យូទ័រ", "ផ្លូវឈើពេលថ្ងៃលិច និងពេលយប់ ដែលបានបន្ថែមរោងការ"]) },
         "គំរូ «ផ្កាឈូកមាស» ប្រើរូបថតស្លឹកឈូកខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌។",
         { credits: goldenLotusPhotoCredits("ស្លឹកឈូក នៅពេលបើកធៀប ក្បែររូបថត និងនៅចុងបញ្ចប់") },
         "គំរូ «ក្រហមរាជ» ប្រើរូបថតផ្កាអ័រគីដេខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ និងកែសម្រួល។ ក្បាច់នៅជ្រុងទាំងបួនធ្វើដោយ AI។",
