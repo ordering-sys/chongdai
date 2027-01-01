@@ -59,7 +59,7 @@ My strongest recommendation: make Orchid Mist your first flagship template. Esta
 27	Love Express	រថភ្លើងស្នេហា	love-express	Vintage train journey, one stop per part of the day	Mahogany, cream, petrol blue
 28	Deco Soirée	រាត្រីអាតដេកូ	deco-soiree	1920s Art Deco evening party	Black, champagne, ivory
 29	Blue Porcelain	ប៉សឺឡែនខៀវ	blue-porcelain	Hand-painted blue and white ceramic	Cobalt, glaze white, soft grey
-30	Butterfly Waltz	របាំមេអំបៅ	butterfly-waltz	Light spring meadow with butterflies	Peach, aqua, butter cream
+30	Butterfly Waltz	របាំមេអំបៅ	butterfly-waltz	Premium · Wedding (wedding) and Engagement (engagement) — [Full prompt](docs/butterfly-waltz-prompt.md). A heart of paper butterflies that flies apart to show the names, one meadow from morning to golden afternoon, a butterfly wreath, a sealed letter, and the Butterfly Wing Album that scrolls by itself. Built; migration `20270103120000_template_butterfly_waltz.sql` not applied yet, real phones and Khmer wording still to check.	Peach, aqua, butter cream (done)
 31	Olive Grove	ចម្ការអូលីវ	olive-grove	Mediterranean garden dinner in daylight	Olive, terracotta, linen
 32	First Snow	ព្រិលដំបូង	first-snow	Premium · Wedding and Engagement — [Full prompt](docs/first-snow-prompt.md). Hinged cabin doors, winter bird and doe, reversible frost, automatic gallery and bottom tab bar. Needs a new migration.	Snow white, pine green, berry red
 Template	Opening animation	Signature frame	Flower and material
