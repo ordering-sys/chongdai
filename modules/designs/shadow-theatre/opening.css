@@ -1,0 +1,122 @@
+/*
+ * "The First Flame". The time line (3.8 s, OPENING in Doors.tsx): the lamp grows behind the boards 0–0.45, its light
+ * comes through every cut and the blossom lock turns 0.45–0.95, the doors turn 0.95–2.1 with their shadows on the
+ * sill, and the birds of the page itself come in, touch and raise their wings until 3.8 (motion.css, data-phase="arrive").
+ * `--dw` × `--dh` is the pair of doors, `--dl` its left edge.
+ */
+/* The doors fill the column, like the page behind them; on a phone on its side they stand between walls. */
+button:has(> .st-gate) { background: transparent; }
+@media (min-width: 481px) and (max-height: 480px) { button:has(> .st-gate) { max-width: none; } }
+.st-gate, button:has(> .st-gate) { --vh: 100svh; --vw: min(100vw, 480px); --dh: var(--vh); --dw: min(var(--vw), max(var(--dh) * 0.6, 420px)); --dl: calc((var(--vw) - var(--dw)) / 2); }
+.st-gate { position: absolute; inset: 0; display: block; color: var(--st-ivory); }
+.st-gate-card { --vh: 100cqh; --vw: 100cqw; --dw: min(100cqw, 60cqh); position: relative; z-index: 0; height: 100%; overflow: hidden; background: var(--st-night); }
+/* A card for a preview has no window to measure: its own box is the measure. */
+:has(> .st-gate-card) { container-type: size; }
+.st-card-cloth { position: absolute; inset: 0; display: block; width: 100%; max-width: none; height: 100%; object-fit: cover; }
+
+/* The shell's two hinged panels, put where the leaves hang between the walls. */
+button:has(> .st-gate) > span:not(.st-gate):has(> .st-leaf), .st-panel { position: absolute; z-index: 2; top: 0; bottom: auto; width: calc(var(--dw) / 2); height: var(--dh); border: 0; }
+button:has(> .st-gate) > span:has(> .st-leaf[data-side="left"]), .st-panel[data-side="left"] { right: auto; left: var(--dl); }
+button:has(> .st-gate) > span:has(> .st-leaf[data-side="right"]), .st-panel[data-side="right"] { right: auto; left: calc(var(--dl) + var(--dw) / 2); }
+/* The shared focus ring is not a door. */
+button:has(> .st-gate) > span:not(.st-gate):not(:has(> .st-leaf)) { z-index: 9; }
+.st-leaf { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
+.st-leaf-wood { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; }
+/* The same light in the air before the boards: faint while they wait, strong when the lamp has been lit. */
+.st-leaf-glow { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; mix-blend-mode: screen; opacity: 0.42; pointer-events: none; }
+.st-leaf::before { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; width: 15px; background: linear-gradient(90deg, transparent, rgb(244 160 70 / 16%) 45%, rgb(250 190 100 / 55%) 88%, #ffdf9e 93%); mask: linear-gradient(#000 30%, rgb(0 0 0 / 30%) 38% 62%, #000 72%); opacity: 0.75; }
+.st-leaf[data-side="left"]::before { right: 0; }
+.st-leaf[data-side="right"]::before { left: 0; scale: -1 1; }
+/* The leaf's edge, seen as it swings. */
+.st-leaf-edge { position: absolute; top: 0; bottom: 0; width: calc(var(--dw) * 0.028); background: linear-gradient(90deg, #140a05, #5f3820 60%, #22120a); }
+.st-leaf[data-side="left"] > .st-leaf-edge { right: 0; transform-origin: 100% 50%; transform: rotateY(-90deg); }
+.st-leaf[data-side="right"] > .st-leaf-edge { left: 0; transform-origin: 0 50%; transform: rotateY(90deg); }
+.st-leaf-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(12 5 2 / 82%), rgb(12 5 2 / 22%)); opacity: 0; }
+.st-leaf[data-side="right"] > .st-leaf-shade { scale: -1 1; }
+/* The blossom lock, 14.5% of the door's height, on the seam: whole over the closed doors (.st-lock), and as one half on each leaf once it has turned. */
+.st-latch, .st-lock { position: absolute; top: calc(var(--dh) * 0.74 - var(--dh) * 0.0725); width: calc(var(--dh) * 0.145); height: calc(var(--dh) * 0.145); filter: drop-shadow(1px 6px 6px rgb(10 4 2 / 75%)); & > img { position: absolute; inset: 0; display: block; width: 100%; max-width: none; height: 100%; } }
+.st-latch { z-index: 2; }
+.st-leaf[data-side="left"] > .st-latch { right: calc(var(--dh) * -0.0725); & > img { clip-path: inset(0 50% 0 0); } }
+.st-leaf[data-side="right"] > .st-latch { left: calc(var(--dh) * -0.0725); & > img { clip-path: inset(0 0 0 50%); } }
+button:has(> .st-gate:not([data-opening])) .st-latch, .st-gate-card .st-latch { /* Painted already, so that it is there at once. */ opacity: 0.01; }
+.st-lock { z-index: 5; left: calc(50% - var(--dh) * 0.0725); & > i { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 196 104 / 80%), rgb(255 140 50 / 26%) 45%, transparent); opacity: 0.55; } }
+/* A ring pull on its boss; the hole in its picture is where the boss's head holds it. */
+.st-pull { --pw: calc(var(--dh) * 0.064); position: absolute; top: calc(var(--dh) * 0.7343 - var(--pw) * 0.104); width: var(--pw); max-width: none; height: auto; transform-origin: 50% 9.5%; mask: radial-gradient(circle at 50% 9.5%, transparent calc(var(--pw) * 0.11), #000 calc(var(--pw) * 0.13)); filter: drop-shadow(2px 5px 3px rgb(10 4 2 / 70%)); }
+.st-leaf[data-side="left"] > .st-pull { left: calc(45% - var(--pw) / 2); }
+.st-leaf[data-side="right"] > .st-pull { right: calc(45% - var(--pw) / 2); }
+
+/* The screen waits in the dark; the lamp burns low behind the lower boards. */
+.st-dusk { position: absolute; z-index: 0; inset: 0; background: linear-gradient(rgb(20 9 4 / 62%), rgb(20 9 4 / 72%) 50%, rgb(20 9 4 / 46%)); pointer-events: none; }
+.st-flame { position: absolute; z-index: 0; bottom: calc(var(--dh) * -0.05); left: 50%; width: calc(var(--dw) * 1.3); height: calc(var(--dh) * 0.52); translate: -50% 0; background: radial-gradient(closest-side, #fff0c0, rgb(255 190 92 / 88%) 24%, rgb(232 122 38 / 48%) 56%, transparent); transform-origin: 50% 82%; opacity: 0.88; pointer-events: none; }
+/* Now and then a wing goes by behind the carving. */
+.st-passing { position: absolute; z-index: 0; top: calc(var(--dh) * 0.05); left: calc(var(--dl) - var(--dw) * 0.2); width: calc(var(--dw) * 0.86); opacity: 0; pointer-events: none; & > img { display: block; width: 100%; max-width: none; height: auto; rotate: -28deg; } }
+/* Timber at both sides of a wide window, and the sill. */
+.st-wall { position: absolute; z-index: 1; inset: 0; pointer-events: none; & > i { position: absolute; top: 0; bottom: 0; width: var(--dl); background: linear-gradient(90deg, rgb(10 4 2 / 55%), transparent 30%, transparent 70%, rgb(10 4 2 / 62%)), url("/templates/shadow-theatre/timber.webp") 0 0 / 420px; &[data-side="left"] { left: 0; border-right: 2px solid #8a5c24; } &[data-side="right"] { right: 0; border-left: 2px solid #8a5c24; } } & > b { position: absolute; right: 0; bottom: 0; left: 0; height: clamp(8px, 2.4svh, 24px); background: linear-gradient(90deg, rgb(10 4 2 / 85%), rgb(255 190 100 / 22%) 50%, rgb(10 4 2 / 85%)) 50% 0 / 100% 100%, linear-gradient(#5a3a24, #1c100a); } }
+.st-gate-flower { position: absolute; z-index: 4; bottom: calc(var(--dh) * -0.02); left: calc(var(--dl) - var(--dw) * 0.15); width: calc(var(--dw) * 0.46); max-width: none; height: auto; rotate: 17deg; transform-origin: 20% 100%; filter: drop-shadow(5px 9px 7px rgb(10 4 2 / 70%)) brightness(0.94); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .st-gate[data-live] { & > .st-gate-flower { animation: st-door-sway 5.2s ease-in-out infinite alternate; } & > .st-flame { animation: st-door-burn 3.3s ease-in-out infinite; } & > .st-lock > i { animation: st-door-stone 2.8s ease-in-out infinite alternate; } & > .st-passing { animation: st-door-pass 11s ease-in-out 1.5s infinite; } }
+  button > span > .st-leaf > .st-leaf-glow { animation: st-door-glow 3.3s ease-in-out infinite; }
+}
+@keyframes st-door-sway { from { rotate: 15.6deg; } to { rotate: 18.2deg; } }
+@keyframes st-door-burn { 0%, 100% { opacity: 0.80; transform: none; } 18% { opacity: 0.92; transform: scale(1.02, 1.04); } 31% { opacity: 0.84; transform: scale(1, 0.99); } 52% { opacity: 0.97; transform: scale(1.03, 1.05); } 70% { opacity: 0.86; } 84% { opacity: 0.93; } }
+@keyframes st-door-glow { 0%, 100% { opacity: 0.36; } 18% { opacity: 0.48; } 31% { opacity: 0.40; } 52% { opacity: 0.54; } 70% { opacity: 0.42; } 84% { opacity: 0.49; } }
+@keyframes st-door-pass { 0% { opacity: 0; transform: translateX(-60%) rotate(-10deg); } 14% { opacity: 0.85; } 46% { opacity: 0.85; } 62%, 100% { opacity: 0; transform: translateX(86%) rotate(12deg); } }
+@keyframes st-door-stone { from { opacity: 0.25; } to { opacity: 0.8; } }
+
+/* Greeting, heading and names on the doors' calm middle, over the latch. */
+.st-field { position: absolute; z-index: 5; top: calc(var(--dh) * 0.372); left: calc(var(--dl) + var(--dw) * 0.075); display: flex; box-sizing: border-box; width: calc(var(--dw) * 0.85); height: calc(var(--dh) * 0.292); flex-direction: column; align-items: center; justify-content: center; text-align: center; text-shadow: 0 1px 5px rgb(10 4 2 / 90%); & .st-heading { color: #ffd596; } & > .st-tag { max-width: 80%; text-wrap: balance; } }
+.st-gate .st-heading { & > [lang="km"] { font-size: 14px; line-height: 1.8; } & > [lang="en"] { font-size: 18px; line-height: 1.35; } }
+.st-gate .st-names { & > [lang="km"] { line-height: 1.8; } & > [lang="en"] { line-height: 1.12; } }
+.st-gate[data-long] { & .st-names > [lang="km"] { font-size: clamp(13px, 3.9vw, 18px) !important; } & .st-names > [lang="en"] { font-size: clamp(18px, 6vw, 28px) !important; } & .st-tag .text-base { font-size: 13px; } }
+.st-tag > span { margin: 0; }
+.st-ask { position: absolute; z-index: 5; top: calc(var(--dh) * 0.83); right: 0; left: 0; display: flex; justify-content: center; }
+.st-ask-button { display: flex; min-height: 52px; box-sizing: border-box; align-items: center; justify-content: center; padding: 5px 30px; border-radius: 12px; background: var(--st-ivory); box-shadow: 0 0 0 1.5px #f1cf8c, 0 0 0 3.5px #8a5c24, 0 10px 20px -6px rgb(10 4 2 / 85%); color: var(--st-ink); font-size: 16.5px; font-weight: 700; line-height: 1.7; }
+.st-skip { position: absolute; z-index: 7; right: 0; bottom: max(30px, env(safe-area-inset-bottom)); left: 0; color: var(--st-ivory); font-size: 13.5px; line-height: 1.7; text-align: center; & > span { padding: 3px 14px; border-radius: 99px; background: rgb(23 12 8 / 86%); } }
+
+@media (min-width: 481px) and (max-height: 480px) { .st-gate:not(.st-gate-card), button:has(> .st-gate:not(.st-gate-card)) { --vw: 100vw; } }
+@media (max-height: 480px) {
+  .st-gate:not(.st-gate-card) > .st-gate-flower { left: calc(var(--dl) - var(--dw) * 0.16); width: calc(var(--dw) * 0.26); }
+  .st-gate:not(.st-gate-card) { & > .st-field { height: calc(var(--dh) * 0.31); } &[data-guest] .st-heading { display: none; } & .st-names { & > [lang="km"] { font-size: 18px !important; } & > [lang="en"] { font-size: 27px !important; } } & > .st-ask { top: auto; bottom: 10px; } & .st-ask-button { min-height: 46px; } }
+}
+
+/* --- The time line --- */
+.st-gate[data-opening] {
+  & .st-ask { animation: st-open-away 0.25s ease-out both; }
+  & > .st-flame { animation: st-open-flare 1.5s cubic-bezier(0.3, 0, 0.3, 1) both, st-open-away 0.7s linear 1.9s forwards; }
+  & .st-field { animation: st-open-away 0.4s ease-in 0.72s both; }
+  & .st-dusk { animation: st-open-away 1.5s ease-in-out 0.35s both; }
+  & .st-wall > b { animation: st-open-sill 1.4s ease-in 0.8s both; }
+  & .st-wall { animation: st-open-wall 1s cubic-bezier(0.5, 0, 0.7, 0.6) 1.25s both; }
+  & > .st-gate-flower { animation: st-open-flower 1s cubic-bezier(0.5, 0, 0.8, 0.5) 1.15s both; }
+  & > .st-passing { animation: none; }
+  /* The flower draws back a little, turns by one petal and lets go. */
+  & > .st-lock { animation: st-open-gone 0.02s linear 0.95s both; & > img { animation: st-open-turn 0.5s cubic-bezier(0.45, 0, 0.2, 1) 0.43s both; } & > i { animation: st-open-stone 0.55s ease-out 0.38s both; } }
+  & .st-skip { animation: st-open-hint 0.4s ease-out 0.3s both, st-open-away 0.25s linear 2.9s forwards; }
+}
+button:has(> .st-gate[data-opening]) .st-leaf {
+  &::before { animation: st-open-seam 0.5s ease-in 0.45s both; }
+  & > .st-leaf-glow { animation: st-open-blaze 2s ease-out both; }
+  & > .st-latch { animation: st-open-come 0.01s linear 0.93s both; }
+  & > .st-pull { animation: st-open-knock 2s ease-out 0.55s both; }
+  &[data-side="right"] > .st-pull { animation-delay: 0.61s; }
+  & > .st-leaf-shade { animation: st-open-shade 1.05s ease-in 1s both; }
+}
+button:has(> .st-gate[data-skip]) > span { opacity: 0 !important; }
+@keyframes st-open-away { to { opacity: 0; visibility: hidden; } }
+@keyframes st-open-hint { from { opacity: 0; } }
+@keyframes st-open-flare { from { opacity: 0.88; transform: none; } 30% { opacity: 1; transform: scale(1.1, 1.5); } to { opacity: 1; transform: scale(1.5, 2.3); } }
+@keyframes st-open-blaze { from { opacity: 0.45; } 24% { opacity: 0.62; } 46% { opacity: 0.85; } to { opacity: 0.4; } }
+@keyframes st-open-seam { to { opacity: 1; width: 32px; } }
+@keyframes st-open-turn { 22% { transform: rotate(-7deg); } 100% { transform: rotate(72deg); } }
+@keyframes st-open-stone { 45% { opacity: 1; transform: scale(2.8); } to { opacity: 0; transform: scale(1.5); } }
+@keyframes st-open-gone { to { opacity: 0; } }
+@keyframes st-open-come { from { opacity: 0.01; } }
+@keyframes st-open-knock { 12% { transform: rotate(9deg); } 26% { transform: rotate(-7deg); } 42% { transform: rotate(13deg); } 60% { transform: rotate(-8deg); } 78% { transform: rotate(4deg); } to { transform: none; } }
+@keyframes st-open-shade { to { opacity: 0.9; } }
+/* Two shadows part over the sill as the doors turn. */
+@keyframes st-open-sill { to { background-size: 420% 100%, 100% 100%; } }
+@keyframes st-open-wall { 55% { opacity: 1; } to { opacity: 0; visibility: hidden; transform: scale(1.5); } }
+@keyframes st-open-flower { 55% { opacity: 1; } to { opacity: 0; visibility: hidden; transform: translate(-60%, 24%) scale(1.6); } }
+@media (prefers-reduced-motion: reduce) { .st-gate[data-opening] :is(*, *::after), button:has(> .st-gate[data-opening]) .st-leaf :is(*, *::before) { animation: none; } }
+/* The still card: letters follow its own width, so a small phone frame shows the same cover. */
+.st-gate-card { & .st-heading { & > [lang="km"] { font-size: min(14px, 3.6cqw); } & > [lang="en"] { font-size: min(18px, 4.5cqw); } } & .st-names { & > [lang="km"] { font-size: min(22px, 5.6cqw) !important; } & > [lang="en"] { font-size: min(35px, 8.8cqw) !important; } } &[data-long] .st-names { & > [lang="km"] { font-size: min(18px, 4.4cqw) !important; } & > [lang="en"] { font-size: min(26px, 6.4cqw) !important; } } & > .st-gate-flower { bottom: -4%; } & > .st-wall > b { height: 2.4cqh; } }

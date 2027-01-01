@@ -1,0 +1,167 @@
+/*
+ * Shadow Theatre. Everything stands in its settled place here; the films only move it (film.ts).
+ * `--ph` is the height of what the page is seen in: the window, or a preview's own frame. `--u` is half the
+ * portrait's width, and the carved arch round it is measured in it; `--b` is the puppets' unit (rig.css).
+ */
+.st-page, .st-gate, .st-thumb, .st-bar, .st-know-sheet { --st-paper: #fff6e3; --st-text: #3b2417; --st-leather: #60351f; --st-brass: #d9a552; --st-old: #8a3c12; --st-quiet: #6b5040; --st-ember: #c64a24; }
+.st-page { --ph: max(100cqh / var(--sn-zoom, 1), 460px); --side: 24px; --u: min(22cqw, var(--ph) * 0.102); --page: #faebcb; position: relative; min-height: 100%; background: var(--page); color: var(--st-text); overflow-x: clip; }
+/* The shared blocks inside use the app's names for its strong colours. */
+.st-page { --color-maroon: var(--st-ink); --color-maroon-dark: #17110f; --color-ivory: #f3dfb6; --color-sand-light: #f3dfb6; --color-muted: var(--st-quiet); }
+
+/* Tablets and computers keep the shared column (480px), with the theatre's dark timber round it (Backdrop.tsx). Only a phone on its side, or a very low window, has its whole width. */
+@media (min-width: 481px) and (max-height: 480px) { .guest-page > .guest-one-lang:has(.st-page) { max-width: none; } }
+.st-page :focus-visible, .st-viewer :focus-visible { outline: 2.5px solid #9c3d12; outline-offset: 3px; }
+:is(.st-hero, .st-day, .st-photos) :focus-visible { outline-color: #fff; }
+.st-fill { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #2b1a11; }
+button.st-fill { cursor: zoom-in; border-radius: inherit; &:focus-visible { outline: 3px solid var(--st-amber); outline-offset: -8px; } }
+.st-missing { display: flex; width: 100%; height: 100%; min-height: 40px; align-items: center; justify-content: center; color: #7c5a3c; background: #f0dcb4; }
+/* Night text stands on charcoal, day text on paper. */
+.st-cloth { position: absolute; inset: 0; display: block; transform-origin: 50% 40%; & > img { display: block; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 40%; } }
+/* The lamp itself, low behind the cloth: the one thing that flickers, and only a little. */
+.st-wick { position: absolute; top: calc(var(--ph) * 0.4); left: 50%; width: min(92cqw, var(--ph) * 0.52); aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, rgb(255 240 190 / 46%), rgb(255 206 120 / 14%) 55%, transparent); pointer-events: none; }
+
+/* --- Words --- */
+.st-label { scroll-margin-top: 70px; margin: 0; color: var(--st-night); font-weight: 400; & > span { display: block; } & > [lang="km"] { font-size: 21px; line-height: 1.9; } & > [lang="en"] { font-size: 35px; line-height: 1.25; } }
+.st-names { display: block; margin: 0; overflow-wrap: anywhere; font-weight: 400; text-wrap: balance; & > span { display: block; } & > [lang="km"] { line-height: 1.9; } & > [lang="en"] { line-height: 1.16; } & em { color: var(--st-amber); font-style: italic; font-size: 0.86em; } }
+.st-name { display: inline-block; max-width: 100%; }
+.st-heading { display: block; margin: 0; & > span { display: block; } & > [lang="km"] { font-size: 15px; line-height: 1.9; } & > [lang="en"] { font-size: 19px; line-height: 1.4; } }
+.st-btn { display: flex; width: fit-content; min-height: 50px; align-items: center; justify-content: center; gap: 9px; padding: 6px 26px; border: 1.5px solid var(--st-night); border-radius: 12px; background: transparent; color: var(--st-night); font-size: 15.5px; font-weight: 600; line-height: 1.7; text-align: center; text-decoration: none; cursor: pointer; transition: background-color 0.18s; &:hover { background: #f0dcb4; } }
+.st-btn-full { background: var(--st-night); color: var(--st-ivory); &:hover { background: #3a281d; } }
+
+/* --- "The Carved Screen" --- */
+.st-hero { --bar: calc(74px + max(8px, env(safe-area-inset-bottom))); --mid: 32%; position: relative; z-index: 0; }
+.st-hero[data-film]::after { content: ""; display: block; height: calc(var(--ph) * 0.42); }
+.st-hero-stage { --b: calc(var(--u) * 1.13); position: sticky; top: 0; height: var(--ph); overflow: clip; background: var(--st-night); color: var(--st-ivory); }
+.st-night { position: absolute; inset: 0; background: #0d0706; opacity: 0; pointer-events: none; }
+.st-set-move { position: absolute; top: var(--mid); left: 50%; width: 0; height: 0; }
+.st-set { position: absolute; width: 0; height: 0; & > * { position: absolute; } }
+.st-portrait { top: calc(var(--u) * -1.25); left: calc(var(--u) * -1); width: calc(var(--u) * 2); height: calc(var(--u) * 2.5); overflow: hidden; border-radius: 999px 999px 0 0; background: #2b1a11; }
+.st-cover-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+/* The lamp behind the surround: seen only through its cuts. */
+.st-arch-light { top: calc(var(--u) * -1.53); left: calc(var(--u) * -1.28); width: calc(var(--u) * 2.56); height: calc(var(--u) * 2.8); border-radius: 999px 999px 0 0; background: radial-gradient(70% 60% at 50% 62%, #ffe6a8, #f4a640 62%, #b55a1a); }
+.st-arch { top: calc(var(--u) * -1.69); left: calc(var(--u) * -1.5); width: calc(var(--u) * 3); max-width: none; height: calc(var(--u) * 3.1); pointer-events: none; }
+.st-meet { top: calc(var(--u) * 1.86); left: 0; }
+.st-set .st-bird { --wg: 1.56; }
+/* What the lamp throws: the same wing, larger and soft, a little way off. */
+.st-throw { --g: calc(var(--b) * 1.56); top: calc(var(--u) * 2.4); left: calc(var(--b) * -1.3); width: 0; height: 0; opacity: 0.42; rotate: 100deg; & > i { position: absolute; top: calc(var(--g) * -0.5); left: calc(var(--g) * -2.35); width: calc(var(--g) * 2.6); aspect-ratio: 444 / 276; transform-origin: 80% 30%; & > img { display: block; width: 100%; height: 100%; scale: -1 1; } } &[data-side="right"] { left: calc(var(--b) * 1.3); scale: -1 1; rotate: -100deg; } }
+.st-plate { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 22% 7% 8%; box-sizing: border-box; background: url("/templates/shadow-theatre/cloth-tall.webp") 50% 40% / 190% auto; color: var(--st-ink); text-align: center; & em { color: #7a2f0c !important; } }
+.st-plate-date { margin: 0; color: #4a2410; & > span { display: block; } & > [lang="km"] { font-size: 12.5px; line-height: 1.8; } & > [lang="en"] { font-size: 14px; line-height: 1.4; } }
+.st-mono { top: calc(var(--u) * 1.235); left: 0; display: flex; min-width: calc(var(--u) * 0.8); height: calc(var(--u) * 0.36); box-sizing: border-box; align-items: center; justify-content: center; padding: 0 calc(var(--u) * 0.14); border-radius: 99px; translate: -50% 0; background: var(--st-night); box-shadow: 0 0 0 1.5px #f1cf8c, 0 0 0 3px #8a5c24, 0 4px 8px rgb(10 4 2 / 65%); color: var(--st-ivory); font-size: calc(var(--u) * 0.215); line-height: 1; white-space: nowrap; }
+/* A line of light that runs along both wings, after a whole trip only (Hero.tsx). */
+.st-line { position: absolute; top: calc(var(--b) * 0.55); left: calc(var(--b) * -1.014); width: calc(var(--b) * 2.95); height: calc(var(--b) * 0.32); opacity: 0; transform: rotate(-89deg); transform-origin: 0 50%; translate: 0 -50%; background: radial-gradient(closest-side, #fff6d8, #ffc766 45%, transparent) -70% 0 / 46% 100% no-repeat; mix-blend-mode: screen; pointer-events: none; &[data-side="right"] { left: calc(var(--b) * 1.014); transform: rotate(-91deg); } }
+.st-shade { position: absolute; inset: 0; background: linear-gradient(transparent 52%, rgb(18 9 6 / 74%) 68%, rgb(18 9 6 / 92%)); pointer-events: none; }
+.st-lintel, .st-beam, .st-frame::before, .st-frame::after { background: url("/templates/shadow-theatre/rail.webp") 50% 50% / auto 100% repeat-x; }
+.st-lintel { position: absolute; top: -4px; right: 0; left: 0; height: 30px; box-shadow: 0 8px 14px rgb(12 5 2 / 60%); }
+.st-hero-words { position: absolute; right: 0; bottom: 0; left: 0; display: flex; box-sizing: border-box; height: calc(100% - var(--ph) * 0.32 - var(--u) * 2.86); flex-direction: column; align-items: center; justify-content: center; padding: 0 var(--side) var(--bar); text-align: center; text-shadow: 0 1px 10px rgb(14 6 3 / 90%), 0 0 3px rgb(14 6 3 / 70%); & .st-heading { color: #ffd596; } & .st-names { margin-top: 1px; } }
+.st-hero-spray { position: absolute; bottom: calc(var(--bar) - 26px); left: -52px; width: min(39cqw, var(--ph) * 0.2); max-width: none; height: auto; rotate: 16deg; transform-origin: 0 100%; filter: drop-shadow(4px 8px 7px rgb(10 4 2 / 65%)) brightness(0.9); pointer-events: none; }
+.st-petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; & > i { position: absolute; top: -5%; left: var(--x); width: var(--z); height: var(--z); background: url("/templates/shadow-theatre/petal.webp") 50% 50% / contain no-repeat; opacity: 0; } }
+
+/* --- The letter. The stage's lower beam is its upper edge; the branch that crosses it casts its shadow on the paper --- */
+.st-letter { position: relative; z-index: 2; padding: 34px var(--side) 84px; background: linear-gradient(#f3dcae, #fbeed2 190px, var(--page)); text-align: center; }
+.st-hero[data-film] + * + .st-letter { margin-top: calc(var(--ph) * -0.24); }
+.st-beam { position: absolute; z-index: 2; bottom: calc(100% - 4px); right: 0; left: 0; height: 34px; box-shadow: 0 7px 14px rgb(60 26 8 / 50%); }
+.st-bough { position: absolute; z-index: 3; bottom: calc(100% - 74px); left: 50%; width: max(112cqw, 520px); max-width: none; height: auto; translate: -50% 0; transform-origin: 50% 60%; pointer-events: none; }
+.st-cast { position: absolute; z-index: 1; top: 0; right: 0; left: 0; height: 210px; overflow: hidden; opacity: 0.34; mask: linear-gradient(#000 55%, transparent); pointer-events: none; & > img { position: absolute; top: -66px; left: 50%; width: max(118cqw, 548px); max-width: none; height: auto; translate: -46% 0; } }
+.st-paper { position: relative; max-width: 620px; margin: 0 auto; padding: 108px 0 0; overflow-wrap: anywhere; & > p { text-wrap: balance; } & > p[lang="km"] { font-size: 16.5px; line-height: 2; color: var(--st-text); } & > p[lang="en"] { font-size: 21px; font-style: normal; line-height: 1.55; color: var(--st-text); } & .grid { display: flex; margin-top: 30px; flex-direction: column; align-items: center; gap: 8px; } & .grid .font-moul { font-size: clamp(21px, 6.6cqw, 28px); } & .grid > [aria-hidden] { align-self: center; padding: 0; & > span:first-child { font-size: 34px; line-height: 1.2; } & > .w-px { display: none; } } & .grid .text-muted:first-child { font-size: 13.5px; letter-spacing: 0; } & .grid .font-serif.text-base { font-size: 32px; font-style: normal; line-height: 1.25; color: var(--st-ink); } & .bg-ivory { margin-top: 8px; padding: 0; border-radius: 0; background: none; font-size: 15px; line-height: 1.85; } }
+
+/* --- The day, under a pierced arc --- */
+.st-day { position: relative; isolation: isolate; padding: 210px var(--side) 92px; overflow: clip; background: radial-gradient(90% 300px at 50% 190px, #43230f, transparent), var(--st-night); color: #f6e4c3; text-align: center; & > .st-label { color: var(--st-ivory); } & > div[lang="km"] { font-size: 17px; line-height: 1.9; color: #f6e4c3; &.text-lg { margin-top: 10px; font-size: 21px; color: #fff; } } & > div[lang="en"] { font-family: var(--font-serif); font-size: clamp(18px, 5.2cqw, 24px); line-height: 1.5; color: #f6e4c3; text-wrap: balance; } & > button { min-height: 48px; margin-top: 18px; border-color: var(--st-brass); background: rgb(23 17 15 / 72%); color: #fff; font-size: 14.5px; &:hover { background: rgb(255 255 255 / 10%); } } }
+.st-arc { position: absolute; z-index: -1; top: 84px; left: calc(50% - min(47cqw, 330px)); display: block; width: min(94cqw, 660px); aspect-ratio: 1000 / 243; pointer-events: none; & > img { position: absolute; display: block; max-width: none; height: auto; } }
+.st-arc-lamp { position: absolute; top: -42%; left: 0; width: 100%; height: 220%; background: radial-gradient(closest-side, #ffedb8, rgb(250 178 84 / 88%) 26%, rgb(214 112 36 / 34%) 58%, transparent); }
+.st-arc > .st-arc-branch { top: 20%; left: -12%; width: 124%; opacity: 0.55; mix-blend-mode: multiply; }
+.st-arc > .st-arc-wood { inset: 0; width: 100%; filter: drop-shadow(0 7px 7px rgb(8 3 1 / 60%)); }
+.st-arc > .st-arc-bloom { top: 46%; right: -4%; width: 24%; rotate: 14deg; filter: drop-shadow(0 6px 6px rgb(8 3 1 / 65%)); }
+.st-count-box { width: min(100%, 460px); margin: 30px auto 0; padding-top: 22px; }
+.st-count { display: flex; flex-wrap: wrap; gap: 6px 14px; & > span { flex: 1 1 52px; min-width: min-content; } & > span[data-wait] { opacity: 0; } & b, & i { display: block; font-style: normal; } & b { color: var(--st-amber); font-size: 33px; font-weight: 400; line-height: 1.5; font-variant-numeric: tabular-nums lining-nums; } & i { color: #ecd3a6; font-size: 13px; line-height: 1.7; } &[data-long] b { font-size: 26px; } }
+.st-count-past { margin: 0; color: var(--st-amber); & > span { display: block; } & > [lang="km"] { font-size: 17px; line-height: 1.9; } & > [lang="en"] { font-size: 25px; line-height: 1.4; } }
+
+/* --- The programme: a strip of punched leather, and one light that follows the guest --- */
+.st-times { position: relative; padding: 84px 0 78px; & > .st-label, & > .st-programme { box-sizing: border-box; max-width: 760px; margin-inline: auto; padding-inline: var(--side); } }
+.st-programme { position: relative; margin-top: 24px; & > ol { position: relative; margin: 0; padding: 0 0 0 50px; list-style: none; } & li { position: relative; padding-bottom: 32px; &:last-child { padding-bottom: 0; } &:not(:last-child)::before { content: ""; position: absolute; top: 14px; bottom: -14px; left: -34px; width: 13px; margin-left: -6px; background: radial-gradient(circle at 50% 50%, var(--page) 2.1px, transparent 2.9px) 50% 0 / 13px 15px, linear-gradient(90deg, #3a1d10, #7c4826 45%, #43210f); } &::after { content: ""; position: absolute; top: 4px; left: -46px; box-sizing: border-box; width: 26px; height: 26px; border: 6px solid #60351f; border-radius: 50%; background: var(--page); box-shadow: 0 0 0 1.5px #c98f45, 0 3px 5px rgb(60 26 8 / 40%); } } & time { font-size: 15.5px; font-weight: 600; color: var(--st-old); & > span { display: block; line-height: 1.8; } } & p { margin: 0; font-size: 18px; color: var(--st-text); overflow-wrap: anywhere; & > span { display: block; } & > [lang="km"] { line-height: 1.85; } & > [lang="en"] { line-height: 1.55; } } }
+.st-here { position: absolute; z-index: 1; top: 8px; left: calc(var(--side) + 6px); width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, #fffbe9 14%, #ffc96b 30%, rgb(245 168 70 / 62%) 52%, transparent 72%); box-shadow: 0 0 14px 5px rgb(245 176 82 / 55%); pointer-events: none; }
+.st-programme[data-one] > .st-here { display: none; }
+
+/* --- "The Shadow Play" --- */
+.st-photos { position: relative; background: var(--st-night); color: var(--st-ivory); &[data-film] { height: calc(var(--ph) * (1 + var(--steps))); } &::before { content: ""; position: absolute; z-index: 4; top: -6px; right: 0; left: 0; height: 30px; background: url("/templates/shadow-theatre/rail.webp") 50% 50% / auto 100% repeat-x; box-shadow: 0 9px 16px rgb(10 4 2 / 65%); } }
+/* `--top`: over the heading; `--perch`: the small birds' height over the beam; `--foot`: everything under the screen. */
+.st-stage { --top: clamp(34px, (var(--ph) - 600px) * 0.3, 74px); --foot: 214px; --lab: 76px; --w: min(82cqw, 430px); --h: min(calc(var(--ph) - var(--top) - var(--lab) - var(--foot)), calc(var(--w) * 1.42)); position: sticky; top: 0; height: var(--ph); overflow: clip; & > .st-label { position: relative; z-index: 3; box-sizing: border-box; height: calc(var(--top) + var(--lab)); padding: var(--top) var(--side) 0; color: var(--st-ivory); text-align: center; text-shadow: 0 1px 12px rgb(14 6 3 / 95%), 0 0 4px rgb(14 6 3 / 80%); & > [lang="km"] { line-height: 1.7; } } & > .st-wick { width: min(120cqw, var(--ph) * 0.8); } }
+.st-photos[data-one] .st-stage { --foot: 130px; }
+.st-dim { position: absolute; inset: 0; background: linear-gradient(rgb(18 9 6 / 78%), rgb(18 9 6 / 30%) 30%, rgb(18 9 6 / 34%) 60%, rgb(18 9 6 / 90%) 82%); pointer-events: none; }
+.st-play { position: absolute; z-index: 1; top: calc(var(--top) + var(--lab) + 14px); left: calc(50% - var(--w) / 2); width: var(--w); height: var(--h); transform-origin: 50% 46%; }
+.st-screen { position: absolute; inset: 0; overflow: hidden; background: #2b1a11; }
+.st-open { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; &:focus-visible { outline: 3px solid #fff; outline-offset: -6px; } }
+.st-scene { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; visibility: hidden; background: radial-gradient(75% 60% at 50% 46%, #fff0c8, #f6d18c 58%, #d98e3c); &[data-state] { visibility: visible; } }
+/* Each print in its own shape, whole, with the lit cloth round it. */
+.st-print { display: block; width: min(100% - 22px, (var(--h) - 22px) * var(--r)); aspect-ratio: var(--r); overflow: hidden; background: #e7cf9f; box-shadow: 0 0 0 4px #fffaf0, 0 0 0 5px rgb(96 53 31 / 45%), 0 9px 16px rgb(70 30 8 / 45%); & > img { display: block; width: 100%; height: 100%; object-fit: contain; } }
+/* The wing: it turns about a pin at the screen's lower corner, and is seen no lower than the beam. */
+.st-sweep { --g: calc(hypot(var(--w), var(--h)) * 0.56); position: absolute; top: calc(var(--h) * -1); right: calc((100cqw - var(--w)) / -2); bottom: 0; left: calc((100cqw - var(--w)) / -2); overflow: hidden; pointer-events: none; & > span { position: absolute; bottom: calc(var(--h) * -0.03); left: calc((100cqw - var(--w)) / 2 - var(--w) * 0.02); width: 0; height: 0; transform: rotate(9deg); & > img { position: absolute; top: calc(var(--g) * -0.24); left: calc(var(--g) * -0.2); display: block; width: calc(var(--g) * 2.24); max-width: none; height: calc(var(--g) * 1.3); } & > .st-sweep-shade { top: calc(var(--g) * -0.40); left: calc(var(--g) * -0.30); width: calc(var(--g) * 2.5); height: calc(var(--g) * 1.55); opacity: 0.5; } } &[data-side="right"] { scale: -1 1; } }
+/* Two beams and two posts of pierced timber, lit from behind. */
+.st-frame { position: absolute; inset: -9px; border: solid #5a311b; border-width: 0 9px; border-image: linear-gradient(90deg, #2a150b, #7d4a29 1.2%, #3a1d10 2.4%, transparent 2.5% 97.5%, #3a1d10 97.6%, #7d4a29 98.8%, #2a150b) 0 9; pointer-events: none; &::before, &::after { content: ""; position: absolute; right: -24px; left: -24px; height: 27px; background-color: #e08f38; box-shadow: 0 6px 11px rgb(12 5 2 / 60%); } &::before { top: -18px; } &::after { bottom: -18px; } }
+.st-perch { position: absolute; top: -27px; right: -10px; left: -10px; height: 0; & > span { --b: min(8.6cqw, 40px); position: absolute; width: 0; height: 0; &:first-child { left: calc(var(--b) * 2.1); } &:last-child { right: calc(var(--b) * 2.1); } } & .st-bird { --wing: -16deg; --neck: -4deg; --tail: 4deg; top: calc(var(--b) * -0.6); left: 0; } & .st-rod { display: none; } }
+.st-play > .st-play-branch { position: absolute; z-index: -1; top: calc(100% - 6px); left: -22%; width: 144%; max-width: none; height: auto; pointer-events: none; opacity: 0.6; }
+.st-helm { position: absolute; z-index: 3; right: 0; bottom: 84px; left: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.st-reel-controls { display: flex; align-items: center; gap: 4px; padding: 3px; border-radius: 99px; background: rgb(23 17 15 / 92%); box-shadow: 0 0 0 1px rgb(217 165 82 / 55%); color: #ffeccb; & button { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; touch-action: manipulation; &:hover { background: rgb(255 255 255 / 12%); } &[aria-disabled="true"] { opacity: 0.38; } &:focus-visible { outline-offset: 0; } } & .st-reel-play { background: var(--st-amber); color: var(--st-ink); &:hover { background: #ffcf80; } } & p { min-width: 52px; margin: 0; padding-right: 12px; font-size: 16px; line-height: 1.6; text-align: center; font-variant-numeric: tabular-nums lining-nums; } }
+.st-scenes { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; list-style: none; & button { position: relative; isolation: isolate; display: flex; width: 46px; height: 44px; align-items: center; justify-content: center; border: 0; background: none; color: #ffe7bd; font-size: 15.5px; line-height: 1.6; font-variant-numeric: tabular-nums lining-nums; cursor: pointer; touch-action: manipulation; &::before { content: ""; position: absolute; z-index: -1; inset: 5px 4px; border-radius: 9px; background: linear-gradient(#6a3c20, #3c1e10); box-shadow: inset 0 0 0 1px rgb(217 165 82 / 45%), 0 2px 4px rgb(10 4 2 / 60%); transition: background-color 0.3s; } &:hover::before { box-shadow: inset 0 0 0 1px #f1cf8c; } &[aria-current] { color: var(--st-ink); font-weight: 700; &::before { inset: 2px 3px 6px; background: linear-gradient(#ffdc96, #f0a63e); box-shadow: inset 0 0 0 1.5px #fff0cb, 0 4px 0 #7a4316, 0 0 14px 1px rgb(244 180 86 / 55%); } } &:focus-visible { outline-offset: -2px; border-radius: 10px; } } }
+.st-grid { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 900px; margin: 0 auto; padding: 26px var(--side) 40px; list-style: none; & button { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 4px solid #fffaf0; background: #e7cf9f; cursor: zoom-in; } & img { display: block; width: 100%; height: 100%; object-fit: contain; } }
+.st-photos:has(.st-grid) { height: auto; & .st-stage { position: relative; } }
+
+/* --- The venue. The screen's lower beam has become the rule under its heading --- */
+.st-venue { position: relative; display: grid; gap: 28px; padding: 80px var(--side) 0; }
+.st-venue-words > .st-btn { width: 100%; margin-top: 24px; }
+.st-rule { display: block; height: 7px; margin: 12px 0 20px; background: radial-gradient(circle at 50% 50%, #7a4316 1.5px, transparent 2.1px) 0 0 / 15px 7px repeat-x; box-shadow: 0 -1.5px 0 #b98236, 0 1.5px 0 #b98236; transform-origin: 0 50%; }
+.st-place { display: flex; margin-top: 14px; gap: 14px; overflow-wrap: anywhere; & > svg { margin-top: 3px; } & > div { min-width: 0; } & p { margin: 0; font-size: 16.5px; & > span { display: block; } & > [lang="km"] { line-height: 1.9; } & > [lang="en"] { line-height: 1.6; } } & .st-place-name { margin-bottom: 4px; color: var(--st-night); & > [lang="km"] { font-size: 20px; font-weight: 600; } & > [lang="en"] { font-size: 27px; line-height: 1.3; } } }
+.st-map { height: 270px; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px #fff, 0 0 0 3px #a8742e, 0 16px 26px -16px rgb(60 26 8 / 60%); }
+
+/* --- Good to Know --- */
+.st-know { padding: 88px 18px 100px; & > .st-label { text-align: center; } }
+.st-know-sheet { position: relative; max-width: 480px; margin: 22px auto 0; border-radius: 3px; background: var(--st-paper); box-shadow: 0 0 0 1px #e0c48f, 0 24px 34px -26px rgb(60 26 8 / 55%); &[data-both] { max-width: 900px; } }
+.st-entry { position: relative; scroll-margin-top: 80px; padding: 34px 24px 38px; text-align: center; & h3 { margin: 10px 0 0; color: var(--st-night); font-weight: 400; & > span { display: block; } & > [lang="km"] { font-size: 19px; font-weight: 600; line-height: 1.8; } & > [lang="en"] { font-size: 28px; line-height: 1.35; } } & p { margin: 9px 0 0; font-size: 16px; text-wrap: balance; & > span { display: block; } & > [lang="km"] { line-height: 1.9; } & > [lang="en"] { line-height: 1.6; } } & .st-btn { margin: 20px auto 0; } }
+.st-entry-icon { display: inline-flex; color: var(--st-old); }
+.st-entry + .st-entry::before { content: ""; position: absolute; top: 0; left: calc(50% - 38px); width: 76px; height: 5px; background: radial-gradient(circle, #8a5c24 1.5px, transparent 2.1px) 50% 50% / 11px 5px repeat-x; }
+
+/* --- "One Branch, Two Birds" --- */
+.st-closing { position: relative; background: var(--st-night); }
+.st-closing[data-film] { height: calc(var(--ph) * 2); }
+.st-closing-stage { position: sticky; top: 0; height: var(--ph); overflow: clip; color: var(--st-ivory); text-align: center; }
+.st-closing-set { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 60%; & > .st-cloth > img { object-position: 50% 20%; } & > .st-wick { top: 60%; } & > .st-frame { inset: 34px 9px 96px; } }
+/* Behind the thanks: the names keep their contrast while the whole screen is still bright. */
+.st-closing-set > .st-cloth::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(30 12 5 / 84%), rgb(30 12 5 / 62%) 24%, transparent 44%); }
+.st-closing-dusk { position: absolute; inset: 0; background: radial-gradient(62% 34% at 50% 61%, transparent, rgb(18 8 4 / 50%) 72%, rgb(18 8 4 / 84%)); }
+.st-closing-veil { position: absolute; z-index: 1; inset: 0; background: var(--page); opacity: 0; pointer-events: none; }
+.st-closing-branch { --bw: min(104cqw, var(--ph) * 0.64); position: absolute; top: 59%; left: calc(50% - var(--bw) / 2); display: block; width: var(--bw); aspect-ratio: 1400 / 606; & > img { position: absolute; inset: 0; display: block; width: 100%; max-width: none; height: 100%; } & > .st-closing-shade { inset: -4% -9% auto auto; width: 112%; height: auto; opacity: 0.36; } & > .st-meet { --b: calc(var(--bw) * 0.136); top: 9%; left: 49%; } & .st-bird { --wing: -16deg; --neck: 6deg; --tail: 10deg; &[data-side="left"] { left: calc(var(--b) * -1.16); } &[data-side="right"] { left: calc(var(--b) * 1.16); } } & .st-rod { display: none; } }
+.st-closing-spray { position: absolute; bottom: 70px; left: -34px; width: min(40cqw, var(--ph) * 0.22); max-width: none; height: auto; rotate: 10deg; filter: drop-shadow(4px 8px 7px rgb(10 4 2 / 65%)); pointer-events: none; }
+.st-closing-words { position: relative; z-index: 2; padding: clamp(66px, var(--ph) * 0.125, 130px) calc(var(--side) + 8px) 0; text-shadow: 0 1px 10px rgb(14 6 3 / 95%), 0 0 4px rgb(14 6 3 / 80%); & h2 { margin: 0; font-weight: 400; color: #ffd596; & > span { display: block; } & > [lang="km"] { font-size: 24px; line-height: 1.9; } & > [lang="en"] { font-size: 42px; line-height: 1.25; } } }
+/* Over the foot of the stage, not under it: at the very bottom of the page the last scene still holds. */
+.st-end { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; padding-bottom: 88px; background: linear-gradient(transparent, rgb(18 9 6 / 88%) 40%); }
+
+/* --- The still card in the picker --- */
+.st-thumb { --u: min(20cqw, 11.4cqh); --b: calc(var(--u) * 1.13); position: relative; overflow: hidden; border-radius: 8px; container-type: size; background: var(--st-night); color: var(--st-ivory); text-align: center; &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 60%, rgb(18 9 6 / 86%) 80%, rgb(18 9 6 / 95%)); } & > .st-set { top: 37%; left: 50%; } }
+.st-thumb-cloth { position: absolute; inset: 0; display: block; width: 100%; max-width: none; height: 100%; object-fit: cover; }
+.st-thumb-words { position: absolute; z-index: 2; right: 5cqw; bottom: 4cqh; left: 5cqw; & > span { display: block; color: #ffd596; font-size: clamp(8px, min(5.8cqw, 4.2cqh), 17px); line-height: 1.8; } & > b { display: block; font-size: clamp(10px, min(8.6cqw, 6.2cqh), 26px); font-weight: 400; line-height: 1.7; } }
+.st-thumb[data-small] { --u: min(20.5cqw, 15cqh); & > .st-thumb-float { top: 50%; } &::after { display: none; } }
+.st-thumb[data-small] { --u: min(23cqw, 15cqh); & > .st-set { top: 46%; } }
+
+/* --- The tab bar: charcoal with ivory lines --- */
+.st-bar { position: relative; display: flex; flex-wrap: wrap; margin: 0 clamp(6px, 2.5vw, 14px) max(10px, env(safe-area-inset-bottom)); padding: 4px; border-radius: 16px; background: linear-gradient(rgb(255 255 255 / 8%), transparent 40%), var(--st-night); box-shadow: 0 0 0 1px rgb(217 165 82 / 60%), 0 12px 28px -10px rgb(12 5 2 / 80%); }
+.st-tab { position: relative; isolation: isolate; display: flex; flex: 1 1 0; min-width: 48px; min-height: 54px; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 6px 0 1px; border: 0; border-radius: 12px; background: none; color: #f0dbb6; font-size: clamp(11px, 3vw, 12.5px); font-weight: 500; line-height: 1.65; white-space: nowrap; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: color 0.18s; &:hover { color: #fff; } &:is([aria-current], [data-here]) { color: #fff; font-weight: 700; } &:active { background: rgb(255 255 255 / 10%); } &:focus-visible { outline: 2px solid #fff; outline-offset: -2px; } }
+/* The amber marker over the part being read: a small lamp. */
+.st-tab-plate { position: absolute; top: 0; left: 4px; width: calc((100% - 8px) / var(--tabs)); height: 58px; transform: translateX(calc(var(--at) * 100%)); transition: transform 0.42s cubic-bezier(0.22, 0.8, 0.28, 1); pointer-events: none; &::before { content: ""; position: absolute; top: -2px; left: calc(50% - 13px); width: 26px; height: 4px; border-radius: 4px; background: var(--st-amber); box-shadow: 0 0 10px 1px rgb(245 188 98 / 75%); } &::after { content: ""; position: absolute; inset: 3px 3px 5px; border-radius: 12px; background: rgb(255 255 255 / 10%); } }
+@media (max-width: 280px) { .st-tab { flex: 1 1 30%; } .st-tab-plate { display: none; } }
+@media (max-height: 480px) { .st-bar { margin-bottom: 6px; } .st-tab { min-height: 44px; flex-direction: row; gap: 4px; padding: 0; font-size: 11.5px; & > svg { width: 17px; } } .st-tab-plate { height: 50px; } .st-label { scroll-margin-top: 58px; } }
+@media (prefers-reduced-motion: reduce) { .st-tab-plate { transition: none; } }
+
+/* --- A phone on its side: the stage at the left, their names at the right of it --- */
+@media (max-height: 480px) and (orientation: landscape) {
+  body:has([data-guest-controls="shadow-theatre"]) .st-hero { --bar: 58px; --mid: 39%; & .st-hero-stage { --u: min(11cqw, var(--ph) * 0.112); } & .st-set-move { left: 29%; } & .st-hero-words { left: auto; width: 46%; height: 100%; padding: 60px 18px var(--bar); } & .st-shade { background: linear-gradient(90deg, transparent 40%, rgb(18 9 6 / 80%) 60%); } & .st-wick { left: 29%; } & .st-hero-spray { display: none; } & .st-cloth { left: -42%; } }
+}
+/* Very long names: the stage gives them its room. */
+.st-hero[data-long] { --mid: 27%; & .st-hero-stage { --u: min(17cqw, var(--ph) * 0.082); } & .st-hero-words { height: calc(100% - var(--ph) * 0.27 - var(--u) * 2.9); & .st-names > [lang="km"] { font-size: clamp(15px, 4.6cqw, 26px) !important; } & .st-names > [lang="en"] { font-size: clamp(22px, 7cqw, 46px) !important; } } }
+@media (max-height: 480px) and (orientation: landscape) { body:has([data-guest-controls="shadow-theatre"]) .st-hero[data-long] { --mid: 42%; & .st-hero-words { height: 100%; } & .st-names { & > [lang="km"] { font-size: clamp(14px, 2.6cqw, 20px) !important; } & > [lang="en"] { font-size: clamp(18px, 3.9cqw, 32px) !important; } } } }
+/* A window that is wide but not tall: the screen has the height, and what steers it lies beside it. */
+@media (min-width: 560px) and (max-height: 480px) and (orientation: landscape) {
+  body:has([data-guest-controls="shadow-theatre"]) :is(.st-photos, .st-closing) { --ph: max(100cqh, 340px); }
+  body:has([data-guest-controls="shadow-theatre"]) .st-closing { & .st-closing-words { padding-top: 46px; & h2 > [lang="km"] { font-size: 20px; } & h2 > [lang="en"] { font-size: 30px; } & .st-names { & > [lang="km"] { font-size: 18px !important; } & > [lang="en"] { font-size: 26px !important; } } } & .st-closing-spray { display: none; } & .st-frame { inset: 24px 9px 70px; } }
+  body:has([data-guest-controls="shadow-theatre"]) .st-stage { --top: 34px; --foot: 96px; --lab: 0px; --w: min(50cqw, 420px); & > .st-label { width: 36cqw; height: auto; margin-left: auto; padding: 62px 14px 0; } & .st-play { left: 4cqw; top: 40px; } & .st-sweep { right: -40cqw; left: -4cqw; & > span { left: calc(4cqw - var(--w) * 0.02); } &[data-side="right"] { right: -4cqw; left: -40cqw; transform: translateX(0); } } & .st-perch, & .st-play-branch { display: none; } & .st-helm { left: auto; width: 38cqw; bottom: 66px; } & .st-scenes { max-width: 200px; } }
+}
+/* A phone on its side: the "Made with" line stands beside the two birds, not on them. */
+@media (min-width: 560px) and (max-height: 480px) and (orientation: landscape) { body:has([data-guest-controls="shadow-theatre"]) .st-page .st-end { left: auto; width: 32%; background: none; } }

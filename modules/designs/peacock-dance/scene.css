@@ -1,0 +1,218 @@
+/*
+ * Peacock Dance. Everything stands in its settled place here; the films only move it (film.ts).
+ * `--ph` is the height of what the page is seen in: the window, or a preview's own frame.
+ */
+.pd-page, .pd-gate, .pd-thumb, .pd-bar, .pd-know-sheet { --pd-paper: #fffdf6; --pd-text: #26333f; --pd-leaf: #26704b; --pd-copper: #a9532c; --pd-glow: #e79a68; --pd-shine: #65cdb4; --pd-quiet: #56636f; }
+.pd-page { --ph: max(100cqh / var(--sn-zoom, 1), 460px); --side: 24px; position: relative; min-height: 100%; background: var(--pd-ivory); color: var(--pd-text); overflow-x: clip; }
+/* The shared blocks inside use the app's names for its strong colours. */
+.pd-page { --color-maroon: var(--pd-ink); --color-maroon-dark: #0b2140; --color-ivory: #f4efdf; --color-sand-light: #f4efdf; --color-muted: var(--pd-quiet); }
+/* On the guest page of a tablet or a computer, and in the previews of those, the scenes are as wide as the window. */
+@media (min-width: 481px) { .guest-page > .guest-one-lang:has(.pd-page) { max-width: none; } }
+.pd-page :focus-visible, .pd-viewer :focus-visible { outline: 2.5px solid var(--pd-cobalt, #15499b); outline-offset: 3px; }
+.pd-fill { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #dfe3e2; }
+button.pd-fill { cursor: zoom-in; border-radius: 50%; &:focus-visible { outline: 3px solid #fff; outline-offset: -9px; box-shadow: inset 0 0 0 6px var(--pd-cobalt); } }
+.pd-missing { display: flex; width: 100%; height: 100%; min-height: 40px; align-items: center; justify-content: center; color: #5f7186; background: #e4e8ea; }
+
+/* --- Words --- */
+.pd-label { scroll-margin-top: 70px; margin: 0; color: var(--pd-ink); font-weight: 400; & > span { display: block; } & > [lang="km"] { font-size: 21px; line-height: 1.9; } & > [lang="en"] { font-size: 35px; line-height: 1.25; } }
+.pd-names { display: block; margin: 0; overflow-wrap: anywhere; font-weight: 400; text-wrap: balance; & > span { display: block; } & > [lang="km"] { line-height: 1.9; } & > [lang="en"] { line-height: 1.16; } & em { font-style: italic; font-size: 0.86em; } }
+.pd-name { display: inline-block; max-width: 100%; }
+.pd-heading { display: block; margin: 0; & > span { display: block; } & > [lang="km"] { font-size: 15px; line-height: 1.9; } & > [lang="en"] { font-size: 19px; line-height: 1.4; } }
+.pd-btn { display: flex; width: fit-content; min-height: 50px; align-items: center; justify-content: center; gap: 9px; padding: 6px 26px; border: 1.5px solid var(--pd-cobalt); border-radius: 12px; background: var(--pd-paper); color: var(--pd-cobalt); font-size: 15.5px; font-weight: 600; line-height: 1.7; text-align: center; text-decoration: none; cursor: pointer; transition: background-color 0.18s; &:hover { background: #ecf1fa; } }
+.pd-btn-full { background: var(--pd-cobalt); color: var(--pd-cta); &:hover { background: #103a7d; } }
+
+/* --- "The Peacock Fan" --- */
+/* `--R` is the fan's reach; the portrait's middle stands where the living bird's train did, 40% down the screen. */
+.pd-hero { --bar: calc(74px + max(8px, env(safe-area-inset-bottom))); --R: min(58cqw, var(--ph) * 0.372); --mid: 40%; position: relative; z-index: 0; }
+.pd-hero[data-film]::after { content: ""; display: block; height: calc(var(--ph) * 0.5); }
+.pd-hero-stage { position: sticky; top: 0; display: flex; height: var(--ph); box-sizing: border-box; flex-direction: column; overflow: clip; background: #e8ecd9; }
+.pd-haze { position: absolute; inset: 0; transform-origin: 50% 40%; & > img { display: block; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 30%; } }
+.pd-mist { position: absolute; inset: 0; background: radial-gradient(70% 34% at 50% 40%, rgb(255 251 236 / 62%), transparent), linear-gradient(rgb(251 248 238 / 20%), rgb(251 248 238 / 22%) 46%, rgb(251 248 238 / 92%) 63%, var(--pd-ivory) 72%); }
+.pd-fan-move { position: absolute; top: var(--mid); left: 50%; width: 0; height: 0; }
+.pd-fan, .pd-portrait, .pd-ring, .pd-mono, .pd-hero-flower { position: absolute; }
+.pd-fan { top: calc(var(--R) * -1.15); left: calc(var(--R) * -1.15); width: calc(var(--R) * 2.3); height: calc(var(--R) * 2.3); filter: drop-shadow(0 5px 7px rgb(10 30 24 / 28%)); & > :is(img, canvas) { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; } & > canvas { visibility: hidden; } & > canvas[data-ready] { visibility: visible; } &:has(> canvas[data-ready]) > img { visibility: hidden; } }
+.pd-portrait { top: calc(var(--R) * -0.505); left: calc(var(--R) * -0.408); width: calc(var(--R) * 0.816); height: calc(var(--R) * 1.01); overflow: hidden; border-radius: 50%; background: var(--pd-ivory); }
+.pd-cover-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+/* The ring's opening is .75 of the picture's width and .795 of its height. */
+.pd-ring { top: calc(var(--R) * -0.635); left: calc(var(--R) * -0.521); width: calc(var(--R) * 1.042); max-width: none; height: calc(var(--R) * 1.27); filter: drop-shadow(0 6px 7px rgb(18 20 10 / 45%)); pointer-events: none; }
+.pd-plate { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12% 9%; box-sizing: border-box; background: var(--pd-paper); color: var(--pd-ink); text-align: center; & em { color: var(--pd-copper); } }
+.pd-plate-date { margin: 0; & > span { display: block; } & > [lang="km"] { font-size: 12.5px; line-height: 1.8; } & > [lang="en"] { font-size: 14px; line-height: 1.4; } }
+.pd-mono { top: calc(var(--R) * 0.5); left: 0; display: flex; min-width: calc(var(--R) * 0.34); height: calc(var(--R) * 0.17); box-sizing: border-box; align-items: center; justify-content: center; padding: 0 calc(var(--R) * 0.06); border-radius: 99px; translate: -50% 0; background: var(--pd-cobalt); box-shadow: 0 0 0 1.5px #f0c3a2, 0 0 0 4px #a9532c, 0 6px 9px rgb(18 20 10 / 45%); color: #fffaf0; font-size: calc(var(--R) * 0.098); line-height: 1; white-space: nowrap; }
+.pd-hero-flower { top: calc(var(--R) * -0.02); left: calc(var(--R) * -0.94); width: calc(var(--R) * 0.6); max-width: none; height: auto; transform-origin: 20% 90%; mask: linear-gradient(#000 80%, transparent 97%); filter: drop-shadow(3px 6px 5px rgb(18 26 50 / 34%)); pointer-events: none; }
+.pd-hero-words { position: relative; z-index: 2; display: flex; box-sizing: border-box; height: calc(100% - var(--ph) * 0.4 - var(--R) * 0.76); margin-top: auto; flex-direction: column; align-items: center; justify-content: center; padding: 8px var(--side) var(--bar); text-align: center; & .pd-heading { color: #8a4120; } & .pd-names { margin-top: 2px; color: var(--pd-ink); & em { color: var(--pd-copper); } } }
+
+/* --- The copper line: an arc that lies down into a rule --- */
+.pd-arc { position: relative; display: block; height: 70px; pointer-events: none; & > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; } & path { fill: none; stroke: var(--pd-copper); stroke-width: 2px; transform-box: view-box; transform-origin: 50% 100%; transform: scaleY(0.012); } }
+
+/* --- The letter --- */
+.pd-letter { position: relative; z-index: 2; padding: 26px var(--side) 78px; background: var(--pd-ivory); text-align: center; &::before { content: ""; position: absolute; right: 0; bottom: 100%; left: 0; height: 90px; background: linear-gradient(transparent, var(--pd-ivory)); pointer-events: none; } }
+.pd-hero[data-film] + * + .pd-letter { margin-top: calc(var(--ph) * -0.36); }
+.pd-letter-arc { max-width: 620px; margin: 0 auto; }
+.pd-paper { position: relative; max-width: 620px; margin: 0 auto; padding: 38px 0 0; overflow-wrap: anywhere; & > p { text-wrap: balance; } & > p[lang="km"] { font-size: 16.5px; line-height: 2; color: var(--pd-text); } & > p[lang="en"] { font-size: 21px; font-style: normal; line-height: 1.55; color: var(--pd-text); } & .grid { display: flex; margin-top: 30px; flex-direction: column; align-items: center; gap: 8px; } & .grid .font-moul { font-size: clamp(21px, 6.6cqw, 28px); } & .grid > [aria-hidden] { align-self: center; padding: 0; & > span:first-child { font-size: 34px; line-height: 1.2; } & > .w-px { display: none; } } & .grid .text-muted:first-child { font-size: 13.5px; letter-spacing: 0; } & .grid .font-serif.text-base { font-size: 32px; font-style: normal; line-height: 1.25; color: var(--pd-ink); } & .bg-ivory { margin-top: 8px; padding: 0; border-radius: 0; background: none; font-size: 15px; line-height: 1.85; } }
+
+/* --- The day, on cobalt --- */
+.pd-day { position: relative; padding: 96px var(--side) 62px; background: radial-gradient(90% 60% at 24% 0, rgb(110 160 235 / 34%), transparent), linear-gradient(rgb(4 22 62 / 4%), rgb(4 22 62 / 44%)), var(--pd-cobalt); color: #f6f1e2; text-align: center; & > .pd-label { color: #fffaf0; } & > div[lang="km"] { font-size: 17px; line-height: 1.9; color: #f6f1e2; &.text-lg { margin-top: 10px; font-size: 21px; color: #fff; } } & > div[lang="en"] { font-family: var(--font-serif); font-size: clamp(18px, 5.2cqw, 24px); line-height: 1.5; color: #f6f1e2; text-wrap: balance; } & > button { min-height: 48px; margin-top: 18px; border-color: #f0c3a2; background: transparent; color: #fff; font-size: 14.5px; &:hover { background: rgb(255 255 255 / 10%); } &:focus-visible { outline-color: #fff; } } }
+.pd-day-arc { position: absolute; top: 30px; left: calc(50% - min(44cqw, 300px)); display: block; width: min(88cqw, 600px); overflow: visible; & > path { fill: none; stroke: #d98a58; stroke-width: 1.8; stroke-linecap: round; } & > .pd-day-light { stroke: var(--pd-shine); stroke-width: 3.6; stroke-dashoffset: -43; } }
+.pd-day-flower { position: absolute; top: 34px; right: max(-26px, calc(50% - 390px)); width: 122px; height: auto; rotate: 12deg; filter: drop-shadow(-4px 9px 8px rgb(2 12 40 / 50%)); pointer-events: none; }
+.pd-count-box { width: min(100%, 460px); margin: 34px auto 0; padding-top: 24px; border-top: 1px solid rgb(240 195 162 / 45%); }
+.pd-count { display: flex; flex-wrap: wrap; gap: 6px 14px; & > span { flex: 1 1 52px; min-width: min-content; } & > span[data-wait] { opacity: 0; } & b, & i { display: block; font-style: normal; } & b { color: #fff; font-size: 33px; font-weight: 400; line-height: 1.5; font-variant-numeric: tabular-nums lining-nums; } & i { color: #dfe6f5; font-size: 13px; line-height: 1.7; } &[data-long] b { font-size: 26px; } }
+.pd-count-past { margin: 0; & > span { display: block; } & > [lang="km"] { font-size: 17px; line-height: 1.9; } & > [lang="en"] { font-size: 25px; line-height: 1.4; } }
+
+/* --- The programme, each time beside the tip of a feather --- */
+.pd-times { position: relative; max-width: 760px; margin: 0 auto; padding: 74px var(--side) 0; }
+.pd-programme { position: relative; margin-top: 24px; padding-left: 50px; & ol { margin: 0; padding: 0; list-style: none; } & li { position: relative; padding-bottom: 32px; &:last-child { padding-bottom: 0; } &:not(:last-child)::before { content: ""; position: absolute; top: 34px; bottom: 6px; left: -33px; border-left: 1.5px solid rgb(169 83 44 / 45%); } &::after { content: ""; position: absolute; top: -7px; left: -50px; width: 35px; height: 42px; background: url("/templates/peacock-dance/tip.webp") 50% 50% / cover no-repeat; mask: radial-gradient(farthest-side, #000 72%, transparent); } } & time { font-size: 15.5px; font-weight: 600; color: var(--pd-copper); & > span { display: block; line-height: 1.8; } } & p { margin: 0; font-size: 18px; color: var(--pd-text); overflow-wrap: anywhere; & > span { display: block; } & > [lang="km"] { line-height: 1.85; } & > [lang="en"] { line-height: 1.55; } } }
+.pd-here { position: absolute; z-index: 1; top: -10px; left: -4px; width: 43px; height: 48px; box-sizing: border-box; border: 2px solid var(--pd-copper); border-radius: 50%; box-shadow: 0 0 0 3px rgb(231 154 104 / 24%); pointer-events: none; }
+.pd-programme[data-one] > .pd-here { display: none; }
+
+/* --- "Eyes of the Feather" --- */
+.pd-photos { position: relative; padding: 88px 0 20px; overflow: clip; & .pd-label { padding-inline: var(--side); text-align: center; } }
+.pd-photos { --gw: min(100cqw - 32px, 900px); --gh: min(var(--ph) * 0.56, var(--gw) * 1.02, (var(--gw) - 18px) / var(--least, 0.8) + 18px); --turn: 7.6deg; --reach: min(110cqw, 430px); --eye: min(12.3cqw, 48px); }
+.pd-hold > .pd-stage-print { margin-top: 20px; }
+.pd-stage-print { position: relative; z-index: 2; width: var(--gw); height: var(--gh); margin: 0 auto; }
+.pd-print-button { position: absolute; inset: 0; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; &:focus-visible { outline: none; } &:focus-visible .pd-slide[data-state="on"] .pd-print { outline: 3px solid var(--pd-cobalt); outline-offset: 3px; } }
+.pd-slide { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; opacity: 0; &[data-state="on"] { z-index: 1; opacity: 1; } }
+.pd-frame, .pd-drift { display: block; width: 100%; height: 100%; }
+.pd-frame { overflow: hidden; }
+.pd-print { position: relative; box-sizing: content-box; width: min(var(--gw) - 18px, (var(--gh) - 18px) * var(--r)); aspect-ratio: var(--r); border: 9px solid #fff; background: #e4e8ea; box-shadow: 0 0 0 1px rgb(16 45 78 / 12%), 0 22px 30px -18px rgb(16 45 78 / 60%), 0 5px 10px -4px rgb(16 45 78 / 28%); & .pd-drift > img { display: block; width: 100%; height: 100%; object-fit: contain; } }
+/* The iridescent light that goes once round the outside of a new print. */
+.pd-sheen { position: absolute; inset: -12px; padding: 3px; border-radius: 2px; background: linear-gradient(100deg, transparent 40%, #65cdb4 46%, #4f8fe0 50%, #e79a68 55%, transparent 61%) 100% 0 / 320% 100% no-repeat; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; pointer-events: none; }
+/* The feathers turn about one point far below; each eye sits on its own shaft. */
+.pd-fan-row { position: relative; height: calc(var(--eye) * 1.36 + 116px); margin-top: 26px; transform-origin: 50% var(--reach); }
+:is(.pd-shafts > span, .pd-eyes > li) { transition: opacity 0.4s; &[data-away] { visibility: hidden; opacity: 0; } }
+.pd-shafts { position: absolute; inset: calc(var(--eye) * -2.7) 0 0; overflow: clip; mask: linear-gradient(transparent, #000 14%, #000 70%, transparent 98%); & > span { position: absolute; top: calc(var(--eye) * 2.7); left: 50%; width: 0; height: 0; transform-origin: 0 var(--reach); transform: rotate(calc(var(--k) * var(--turn))); } & img { position: absolute; top: calc(var(--eye) * -2.64); left: calc(var(--eye) * -1.95); width: calc(var(--eye) * 3.9); max-width: none; height: auto; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1); } & > [data-on] > img { transform: translateY(-11px); } }
+.pd-eyes { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; & > li { position: absolute; top: 0; left: 50%; width: 0; height: 0; transform-origin: 0 var(--reach); transform: rotate(calc(var(--k) * var(--turn))); } }
+/* The eye itself again, over its neighbours' barbs, so that each preview sits in a whole one. */
+.pd-eyes > li::before { content: ""; position: absolute; top: calc(var(--eye) * -1.28); left: calc(var(--eye) * -1.7); width: calc(var(--eye) * 3.4); height: calc(var(--eye) * 4.11); background: url("/templates/peacock-dance/tip.webp") 0 0 / 100% 100%; mask: radial-gradient(ellipse 22% 24% at 50% 48.6%, #000 80%, transparent); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1); pointer-events: none; }
+.pd-eyes > li:has([aria-current])::before { transform: translateY(-11px); }
+.pd-eye { position: absolute; top: 0; left: calc(max(var(--eye), 44px) / -2); display: flex; width: max(var(--eye), 44px); height: calc(var(--eye) * 1.36); align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1); touch-action: manipulation; & > span { display: block; width: calc(var(--eye) - 5px); height: calc(var(--eye) * 1.36 - 5px); overflow: hidden; border-radius: 50%; background: #dfe3e2; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgb(16 45 78 / 35%), 0 4px 7px rgb(10 26 40 / 40%); & > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; } & > .pd-missing { min-height: 0; & > svg { width: 18px; } } }
+  /* The chosen one: lifted on a longer copper shaft, inside a copper ring. */
+  &::before { content: ""; position: absolute; z-index: -1; top: calc(100% - 2px); left: calc(50% - 1.5px); width: 3px; height: 0; border-radius: 2px; background: linear-gradient(90deg, #e79a68, #8a4120); transition: height 0.45s cubic-bezier(0.2, 0.8, 0.3, 1); }
+  &[aria-current] { transform: translateY(-11px); & > span { box-shadow: 0 0 0 2px #fff, 0 0 0 5.5px var(--pd-copper), 0 9px 13px rgb(10 26 40 / 45%); } &::before { height: 34px; } }
+  &:focus-visible { outline: 3px solid var(--pd-cobalt); outline-offset: 6px; } }
+.pd-reel-controls { position: relative; z-index: 2; display: flex; width: fit-content; margin: -58px auto 0; align-items: center; gap: 4px; padding: 4px; border-radius: 99px; background: var(--pd-paper); box-shadow: 0 0 0 1px rgb(16 45 78 / 16%), 0 9px 18px -9px rgb(16 45 78 / 50%); color: var(--pd-ink); & button { display: flex; width: 46px; height: 46px; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; &:hover { background: #ecf1fa; } &[aria-disabled="true"] { opacity: 0.38; } &:focus-visible { outline-offset: 0; } } & .pd-reel-play { background: var(--pd-cobalt); color: var(--pd-cta); &:hover { background: #103a7d; } } & p { min-width: 58px; margin: 0; padding-right: 14px; font-size: 16px; line-height: 1.6; text-align: center; font-variant-numeric: tabular-nums lining-nums; } }
+
+/* Held on the screen while the scroll goes through the photographs: everything has to fit between the page's buttons and the tab bar. */
+.pd-photos[data-film] { --hold: calc(100cqh / var(--sn-zoom, 1)); --top: clamp(12px, (var(--hold) - 560px) * 0.24, 62px); --foot: 88px; --rest: 262px; --gh: max(130px, min(var(--gw) * 1.02, (var(--gw) - 18px) / var(--least, 0.8) + 18px, var(--hold) - var(--top) - var(--foot) - var(--rest) - var(--eye))); height: calc(var(--hold) * (1 + var(--steps))); padding: 0; margin-top: 70px; }
+.pd-photos[data-film] > .pd-hold { position: sticky; top: 0; display: flex; height: var(--hold); box-sizing: border-box; flex-direction: column; justify-content: center; padding: var(--top) 0 var(--foot); overflow: clip; isolation: isolate; & > * { flex: none; } & .pd-slide { z-index: auto; } & > .pd-stage-print { margin-top: 12px; } & > .pd-reel-controls { margin-top: -62px; } }
+/* The light over the eye being shown. */
+.pd-light { position: absolute; inset: 0; pointer-events: none; & > i { position: absolute; top: 0; left: 50%; width: 0; height: 0; transform-origin: 0 var(--reach); &::before { content: ""; position: absolute; top: -27px; left: -13px; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle, #fffbe8 12%, #f3b483 24%, rgb(231 154 104 / 45%) 42%, transparent 68%); } } }
+
+/* --- The venue --- */
+.pd-venue { position: relative; display: grid; gap: 28px; padding: 74px var(--side) 0; }
+.pd-venue-words > .pd-btn { width: 100%; margin-top: 24px; }
+.pd-place { display: flex; margin-top: 14px; gap: 14px; overflow-wrap: anywhere; & > svg { margin-top: 3px; } & > div { min-width: 0; } & p { margin: 0; font-size: 16.5px; & > span { display: block; } & > [lang="km"] { line-height: 1.9; } & > [lang="en"] { line-height: 1.6; } } & .pd-place-name { margin-bottom: 4px; color: var(--pd-ink); & > [lang="km"] { font-size: 20px; font-weight: 600; } & > [lang="en"] { font-size: 27px; line-height: 1.3; } } }
+.pd-map { height: 270px; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--pd-copper), 0 16px 26px -16px rgb(16 45 78 / 70%); }
+
+/* --- Good to Know --- */
+.pd-know { padding: 88px 18px 96px; & > .pd-label { text-align: center; } }
+.pd-know-sheet { position: relative; max-width: 480px; margin: 22px auto 0; background: var(--pd-paper); box-shadow: 0 0 0 1px #e6dfcc, 0 24px 34px -26px rgb(16 45 78 / 60%); &[data-both] { max-width: 900px; } }
+.pd-entry { position: relative; scroll-margin-top: 80px; padding: 34px 24px 38px; text-align: center; & h3 { margin: 10px 0 0; color: var(--pd-ink); font-weight: 400; & > span { display: block; } & > [lang="km"] { font-size: 19px; font-weight: 600; line-height: 1.8; } & > [lang="en"] { font-size: 28px; line-height: 1.35; } } & p { margin: 9px 0 0; font-size: 16px; text-wrap: balance; & > span { display: block; } & > [lang="km"] { line-height: 1.9; } & > [lang="en"] { line-height: 1.6; } } & .pd-btn { margin: 20px auto 0; } }
+.pd-entry-icon { display: inline-flex; color: var(--pd-copper); }
+.pd-entry + .pd-entry::before { content: ""; position: absolute; top: 0; left: calc(50% - 38px); width: 76px; border-top: 2px solid var(--pd-copper); }
+
+/* --- "Across the Clearing" --- */
+.pd-closing { position: relative; background: var(--pd-ivory); }
+.pd-closing[data-film] { height: calc(var(--ph) * 2.1); }
+.pd-closing-stage { position: sticky; top: 0; height: var(--ph); overflow: clip; color: var(--pd-ink); text-align: center; }
+.pd-closing-scene { position: absolute; inset: 0; overflow: hidden; }
+/* The tall garden: the film's picture between leaves close by, laid so that its ground is in the lower half. */
+.pd-land-move { --sw: max(100cqw, var(--ph) * 0.5); position: absolute; top: calc(var(--ph) - 84px - var(--sw) * 1.36); left: calc(50% - var(--sw) / 2); width: var(--sw); height: calc(var(--sw) * 1.36); transform-origin: 52% 78%; }
+.pd-clearing { position: absolute; bottom: 0; left: 0; width: 100%; aspect-ratio: 960 / 1050; mask: linear-gradient(transparent 2%, #000 40%); & > img { display: block; width: 100%; max-width: none; height: 100%; } }
+/* Leaves close by, out of focus: the ground the tab bar lies on, and the page's own foot after it. */
+.pd-front { position: absolute; right: 0; bottom: 0; left: 0; height: 176px; overflow: hidden; background: linear-gradient(transparent 60%, #23351f); mask: linear-gradient(transparent, #000 46%); & > img { position: absolute; top: calc(max(100cqw, 700px) * -1.32); left: 50%; width: max(100cqw, 700px); max-width: none; height: auto; translate: -50% 0; } &::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, #23351f); } }
+/* Sun of the later morning, and a pale sky for the words. */
+.pd-closing-light { position: absolute; inset: 0; background: linear-gradient(var(--pd-ivory) 26%, rgb(251 248 238 / 86%) 40%, rgb(255 240 208 / 30%) 58%, rgb(255 206 130 / 14%) 74%, transparent), radial-gradient(80% 60% at 20% 30%, rgb(255 214 140 / 30%), transparent); pointer-events: none; }
+.pd-closing-veil { position: absolute; inset: 0; background: var(--pd-ivory); opacity: 0; pointer-events: none; }
+.pd-hen, .pd-cock { position: absolute; & > span { position: absolute; inset: 0; } &::before { content: ""; position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgb(52 28 8 / 58%), transparent); } }
+.pd-hen { bottom: 13.2%; left: 3%; width: 47%; aspect-ratio: 510 / 255; & > span { background: 100% 100% / 500% 400% no-repeat; background-position: 75% 100%; } &::before { right: 12%; bottom: 0; width: 34%; height: 11%; } }
+.pd-cock { bottom: 9.5%; left: 46%; width: 55%; aspect-ratio: 530 / 305; & > span { background: 0 0 / 500% 300% no-repeat; background-position: 100% 100%; filter: brightness(1.08) sepia(0.12); } &::before { bottom: 1%; left: 12%; width: 78%; height: 12%; } }
+.pd-closing[data-birds] { & .pd-hen > span { background-image: url("/templates/peacock-dance/hen.webp"); } & .pd-cock > span { background-image: url("/templates/peacock-dance/cock.webp"); } }
+.pd-bush { position: absolute; bottom: 0; left: 0; width: 62.5%; max-width: none; height: auto; }
+.pd-closing-flower { position: absolute; bottom: 66px; left: -50px; width: min(40cqw, 300px); max-width: none; height: auto; filter: drop-shadow(5px 9px 8px rgb(20 20 40 / 45%)); }
+.pd-closing-words { position: relative; padding: clamp(56px, var(--ph) * 0.1, 104px) var(--side) 0; & h2 { margin: 0; font-weight: 400; color: #8a4120; & > span { display: block; } & > [lang="km"] { font-size: 24px; line-height: 1.9; } & > [lang="en"] { font-size: 42px; line-height: 1.25; } } & .pd-names em { color: var(--pd-copper); } }
+.pd-end { padding-bottom: 104px; background: #23351f; }
+
+/* --- The still card in the picker --- */
+.pd-thumb { --R: min(60cqw, 34cqh); position: relative; overflow: hidden; border-radius: 8px; container-type: size; background: var(--pd-ivory); color: var(--pd-ink); text-align: center; &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 46%, rgb(251 248 238 / 92%) 66%, var(--pd-ivory) 76%); } }
+.pd-thumb-haze { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; opacity: 0.75; }
+.pd-thumb-fan { position: absolute; z-index: 1; top: 38%; left: 50%; width: 0; height: 0; & > img:first-child { position: absolute; top: calc(var(--R) * -1.15); left: calc(var(--R) * -1.15); width: calc(var(--R) * 2.3); max-width: none; height: calc(var(--R) * 2.3); } }
+.pd-thumb-flower { position: absolute; z-index: 2; top: 47%; left: -7%; width: min(38cqw, 23cqh); max-width: none; height: auto; }
+.pd-thumb-words { position: absolute; z-index: 2; right: 5cqw; bottom: 4cqh; left: 5cqw; & > span { display: block; color: #8a4120; font-size: clamp(8px, min(5.8cqw, 4.2cqh), 17px); line-height: 1.8; } & > b { display: block; font-size: clamp(10px, min(8.6cqw, 6.2cqh), 26px); font-weight: 400; line-height: 1.7; } }
+.pd-thumb[data-small] { --R: min(50cqw, 44cqh); & > .pd-thumb-fan { top: 52%; } &::after { display: none; } }
+
+/* --- The viewer --- */
+.pd-knob { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border: 1px solid #ccd3dc; border-radius: 50%; background: #fffdf6; color: #102d4e; cursor: pointer; }
+.pd-knob[aria-disabled="true"] { opacity: 0.35; }
+
+/* --- Wider pages --- */
+@container (min-width: 760px) {
+  .pd-label { & > [lang="km"] { font-size: 28px; } & > [lang="en"] { font-size: 50px; } }
+  .pd-hero-words { & .pd-heading > [lang="km"] { font-size: 18px; } & .pd-heading > [lang="en"] { font-size: 23px; } }
+  .pd-hero-flower { left: calc(var(--R) * -1.2); width: calc(var(--R) * 0.72); }
+  .pd-plate-date { & > [lang="km"] { font-size: 16px; } & > [lang="en"] { font-size: 19px; } }
+  .pd-arc { height: 110px; }
+  .pd-letter { padding: 60px 40px 120px; }
+  .pd-letter-arc { max-width: 860px; }
+  .pd-paper { max-width: 660px; padding-top: 56px; & > p[lang="km"] { font-size: 18.5px; } & > p[lang="en"] { font-size: 25px; } }
+  .pd-day { padding: 150px 40px 96px; & > div[lang="km"].text-lg { font-size: 28px; } & > div[lang="en"] { font-size: 28px; } }
+  .pd-day-arc { top: 44px; left: calc(50% - 380px); width: 760px; }
+  .pd-day-flower { top: 70px; right: calc(50% - 480px); width: 210px; }
+  .pd-count-box { width: 560px; }
+  .pd-count { & b { font-size: 46px; } & i { font-size: 15px; } }
+  .pd-times { padding-top: 124px; }
+  .pd-programme { padding-left: 74px; & li { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding-bottom: 42px; &:not(:last-child)::before { left: -50px; } &::after { left: -67px; } } & time { font-size: 18px; & > span { line-height: 1.7; } } & p { font-size: 21px; } }
+  .pd-here { left: 3px; }
+  .pd-photos { padding-top: 110px; }
+  .pd-photos { --gw: min(100cqw - 80px, 1080px); --gh: min(var(--ph) * 0.52, (var(--gw) - 18px) / var(--least, 0.8) + 18px); --turn: 5deg; --reach: 1080px; --eye: 72px; }
+  .pd-photos[data-film] { --rest: 276px; }
+  .pd-fan-row { margin-top: 34px; }
+  .pd-reel-controls { margin-top: -66px; }
+  .pd-venue { max-width: 1120px; margin: 0 auto; padding-top: 120px; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 56px; & > .pd-venue-arc { grid-column: 1 / -1; } }
+  .pd-venue-words > .pd-btn { width: fit-content; }
+  .pd-venue:not(:has(.pd-map)) { max-width: 640px; grid-template-columns: 1fr; }
+  .pd-map { height: 420px; }
+  .pd-know { padding: 140px 40px 150px; }
+  .pd-know-sheet { margin-top: 34px; &[data-both] { display: grid; grid-template-columns: 1fr 1fr; } }
+  .pd-entry { padding: 48px 40px 52px; }
+  .pd-entry + .pd-entry::before { top: calc(50% - 38px); left: 0; width: 0; height: 76px; border-top: 0; border-left: 2px solid var(--pd-copper); }
+  .pd-closing-words { padding-top: calc(var(--ph) * 0.07); & h2 > [lang="km"] { font-size: 30px; } & h2 > [lang="en"] { font-size: 54px; } }
+  .pd-closing-flower { bottom: 60px; left: -40px; width: min(26cqw, 400px); }
+}
+/* The wide garden is chosen by the window (its picture is); its measures go with it. */
+@media (min-width: 760px) {
+  .pd-land-move { --sw: max(100cqw, var(--ph) * 1.78); top: calc(var(--ph) - 84px - var(--sw) * 0.5618); height: calc(var(--sw) * 0.5618); transform-origin: 54% 80%; }
+  .pd-clearing { aspect-ratio: 1602 / 900; mask: none; }
+  .pd-hen { bottom: 13.5%; left: 21%; width: 27%; }
+  .pd-cock { bottom: 9.5%; left: 47%; width: 32%; }
+  .pd-bush { width: 37.45%; }
+  .pd-closing-light { background: radial-gradient(56% 58% at 50% 12%, var(--pd-ivory) 40%, rgb(251 248 238 / 80%) 64%, transparent), linear-gradient(rgb(251 248 238 / 92%), rgb(255 240 208 / 38%) 46%, rgb(255 206 130 / 12%) 74%, transparent); }
+}
+
+/* --- The tab bar: cobalt with ivory lines --- */
+.pd-bar { position: relative; display: flex; flex-wrap: wrap; margin: 0 clamp(6px, 2.5vw, 14px) max(10px, env(safe-area-inset-bottom)); padding: 4px; border-radius: 16px; background: linear-gradient(rgb(255 255 255 / 9%), transparent 40%), var(--pd-cobalt); box-shadow: 0 0 0 1px rgb(255 250 240 / 55%), 0 12px 28px -10px rgb(4 16 44 / 80%); }
+.pd-tab { position: relative; isolation: isolate; display: flex; flex: 1 1 0; min-width: 48px; min-height: 54px; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 6px 0 1px; border: 0; border-radius: 12px; background: none; color: #e6ecf8; font-size: clamp(11px, 3vw, 12.5px); font-weight: 500; line-height: 1.65; white-space: nowrap; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: color 0.18s; &:hover { color: #fff; } &:is([aria-current], [data-here]) { color: #fff; font-weight: 700; } &:active { background: rgb(255 255 255 / 10%); } &:focus-visible { outline: 2px solid #fff; outline-offset: -2px; } }
+/* The copper marker over the part being read: the tip of a feather. */
+.pd-tab-plate { position: absolute; top: 0; left: 4px; width: calc((100% - 8px) / var(--tabs)); height: 58px; transform: translateX(calc(var(--at) * 100%)); transition: transform 0.42s cubic-bezier(0.22, 0.8, 0.28, 1); pointer-events: none; &::before { content: ""; position: absolute; top: -3px; left: calc(50% - 16px); width: 32px; height: 5px; border-radius: 3px 3px 9px 9px; background: linear-gradient(#f6bf98, #c4693a); box-shadow: 0 2px 5px rgb(2 10 34 / 60%); } &::after { content: ""; position: absolute; inset: 3px 3px 5px; border-radius: 12px; background: rgb(255 255 255 / 11%); } }
+@media (max-width: 280px) { .pd-tab { flex: 1 1 30%; } .pd-tab-plate { display: none; } }
+@media (max-height: 480px) { .pd-bar { margin-bottom: 6px; } .pd-tab { min-height: 44px; flex-direction: row; gap: 4px; padding: 0; font-size: 11.5px; & > svg { width: 17px; } } .pd-tab-plate { height: 50px; } .pd-label { scroll-margin-top: 58px; } }
+@media (prefers-reduced-motion: reduce) { .pd-tab-plate, .pd-eye, .pd-eye::before, .pd-shafts img { transition: none; } }
+
+/* --- A phone on its side: the fan at the left, their names at the right of it --- */
+@media (max-height: 480px) and (orientation: landscape) {
+  body:has([data-guest-controls="peacock-dance"]) .pd-hero { --bar: 58px; --R: min(25cqw, var(--ph) * 0.4); --mid: 44%; }
+  body:has([data-guest-controls="peacock-dance"]) .pd-fan-move { left: 29%; }
+  body:has([data-guest-controls="peacock-dance"]) .pd-hero-words { width: 46%; height: 100%; margin: 0 0 0 auto; padding: 60px 18px var(--bar); }
+  body:has([data-guest-controls="peacock-dance"]) .pd-mist { background: linear-gradient(90deg, transparent 40%, rgb(251 248 238 / 94%) 62%), linear-gradient(transparent 70%, var(--pd-ivory)); }
+}
+/* Very long names: the fan gives them its room. */
+.pd-hero[data-long] { --R: min(50cqw, var(--ph) * 0.29); --mid: 33%; & .pd-hero-words { height: calc(100% - var(--ph) * 0.33 - var(--R) * 0.8); & .pd-names > [lang="km"] { font-size: clamp(15px, 4.6cqw, 26px) !important; } & .pd-names > [lang="en"] { font-size: clamp(22px, 7cqw, 46px) !important; } } }
+/* Long names beside the portrait, on a phone held sideways or a zoomed window: whole, in the half they have. */
+@media (max-height: 480px) and (orientation: landscape) { body:has([data-guest-controls="peacock-dance"]) .pd-hero[data-long] .pd-hero-words { height: 100%; }
+  body:has([data-guest-controls="peacock-dance"]) .pd-hero[data-long] .pd-names { & > [lang="km"] { font-size: clamp(14px, 2.6cqw, 20px) !important; } & > [lang="en"] { font-size: clamp(18px, 3.9cqw, 32px) !important; } }
+}
+/* A window that is wide but not tall (a phone on its side, a small laptop): the print at the left, its feathers at the right. */
+@media (min-width: 560px) and (max-height: 720px) and (orientation: landscape) {
+  body:has([data-guest-controls="peacock-dance"]) .pd-photos[data-film] { --gw: min(50cqw - 24px, 720px); --top: 62px; --foot: 78px; --gh: min(var(--hold) - var(--top) - var(--foot), (var(--gw) - 18px) / var(--least, 0.8) + 18px); --eye: min(5.4cqw, 60px); --turn: 6.6deg; --reach: 46cqw;
+    & > .pd-hold { display: grid; grid-template-columns: 50cqw 1fr; grid-template-rows: auto auto auto; align-content: center; align-items: center; & > .pd-stage-print { grid-area: 1 / 1 / 4 / 2; margin-top: 0; } & > .pd-label { z-index: 1; grid-area: 1 / 2; } & .pd-shafts { mask: linear-gradient(transparent 26%, #000 46%, #000 70%, transparent 98%); } & > .pd-fan-row { grid-area: 2 / 2; margin-top: clamp(18px, var(--hold) * 0.06, 44px); } & > .pd-reel-controls { grid-area: 3 / 2; } }
+  }
+}

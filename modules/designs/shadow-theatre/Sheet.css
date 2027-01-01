@@ -1,0 +1,35 @@
+/* Shadow Theatre's reply and gift sheets: the shared light sheet on letter paper, in ink, amber and leather brown (the panel carries data-design="shadow-theatre"). Errors stay red. */
+[data-design="shadow-theatre"] {
+  --color-maroon: #3A2417;
+  --color-maroon-dark: #21140E;
+  --color-rose-soft: #F9ECD2;
+  --color-jade: #6A4A12;
+  --color-jade-soft: #F6EACB;
+  --color-jade-ink: #4E360B;
+  --color-gold: #8A3C12;
+  --color-gold-light: #C98F45;
+  --color-gold-soft: #FBE8C8;
+  --color-gold-ink: #7A330E;
+  --color-ivory: #F8E8C8;
+  isolation: isolate;
+  background: #FFF9EC;
+
+  & [data-sheet-handle] { background: #D8BC8C; }
+  & [data-sheet-close] { border: 1px solid #DCC59C; background: #fff; color: #21140E; }
+  & :is(input, textarea) { font-size: 16px; }
+  & :is(input, textarea)[aria-invalid="true"] { border-color: #b3261e; }
+  & [id$="-name-err"], & [role="alert"] { color: #a3211a; }
+  & [role="alert"] { border: 1px solid #dfa39f; background: #fdf0ef; }
+  & .bg-gold { color: #fff; }
+  /* The QR keeps its own white ground and is always still; the brass line and the leather stand outside it. */
+  & img:not([alt=""]) { border: 0; border-radius: 4px; background: #fff; box-shadow: 0 0 0 6px #fff, 0 0 0 8px #D9A552, 0 0 0 15px #6A4A12, 0 0 0 16px #A8742E, 0 14px 22px -4px rgb(60 26 8 / 40%); margin: 16px 0 22px; }
+  & [data-gift-details] { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 10px; }
+}
+/* Behind the title, and faint: the forms are read over plain paper. */
+.st-sheet-flower { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; & > img { position: absolute; top: -34px; right: -46px; width: 142px; max-width: none; height: auto; rotate: 24deg; opacity: 0.9; filter: drop-shadow(0 4px 6px rgb(60 26 8 / 30%)); } }
+
+/* The two birds on a small lit screen: they bow to each other once, and stay. */
+.st-thanks { position: relative; display: block; width: min(100%, 300px); height: 128px; margin: 0 auto; overflow: hidden; border-radius: 12px; background: url("/templates/shadow-theatre/cloth-wide.webp") 50% 46% / cover; box-shadow: inset 0 0 0 1px #8a5c24; & > span { --b: 42px; position: absolute; top: 56px; left: 50%; width: 0; height: 0; } & .st-bird { --wing: -16deg; --neck: 0deg; --tail: 4deg; } & .st-rod { height: 90px; } & .st-wing-rod { display: none; } & .st-neck { animation: st-bow 2.4s cubic-bezier(0.4, 0, 0.3, 1) 0.25s both; } & .st-wing { animation: st-greet 2.4s cubic-bezier(0.4, 0, 0.3, 1) 0.25s both; } }
+@keyframes st-bow { from { transform: rotate(-16deg); } 45% { transform: rotate(26deg); } 68% { transform: rotate(24deg); } to { transform: rotate(0deg); } }
+@keyframes st-greet { from { transform: rotate(-16deg); } 45%, 62% { transform: rotate(34deg); } to { transform: rotate(-16deg); } }
+@media (prefers-reduced-motion: reduce) { .st-thanks :is(.st-neck, .st-wing) { animation: none; } }
