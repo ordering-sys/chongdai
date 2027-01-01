@@ -7,7 +7,7 @@ export const COMPANY = {
   name: "[COMPANY NAME] Co., Ltd.",
   cityEn: "Phnom Penh",
   cityKm: "ភ្នំពេញ",
-  email: "chongdai@joubknea.com",
+  email: "support@chongdai.online",
   phone: "[PHONE]",
   /** Full links, e.g. "https://t.me/…" and "https://www.facebook.com/…". Used by "Contact admin" and the footer. */
   telegram: "https://t.me/VathanakSol",
