@@ -57,7 +57,7 @@ button:has(> .lx-gate) > span:not(.lx-gate):has(> .lx-door) { border: 0; }
 
 /* A low phone, and one on its side: the ticket lies across, with the watch beside it. */
 @media (max-height: 600px) { .lx-gate:not(.lx-gate-card) { & .lx-pass { top: 66px; } & .lx-emblem { display: none; } & .lx-band { margin-top: auto; } } }
-@media (min-width: 560px) and (max-height: 480px) and (orientation: landscape) { .lx-gate:not(.lx-gate-card) { --dw: 100vw; & .lx-pass { top: 52px; left: 22vw; width: 52vw; } & .lx-pass-stock { min-height: calc(var(--dh) - 110px); } & .lx-watch { bottom: 12%; left: 5vw; width: 110px; } & .lx-chain { height: 60vh; } & .lx-punch { display: none; } & .lx-disc { display: none; } } }
+@media (min-width: 560px) and (max-height: 480px) and (orientation: landscape) { .lx-gate:not(.lx-gate-card) { --dw: 100vw; & .lx-pass { top: 52px; left: 22vw; width: 52vw; } & .lx-pass-stock { min-height: calc(var(--dh) - 110px); } & .lx-watch { --near: 2.5; --rise: -0.22; --fall: 1.1; bottom: 12%; left: 5vw; width: 110px; } & .lx-chain { height: 60vh; } & .lx-punch { display: none; } & .lx-disc { display: none; } } }
 
 @media (prefers-reduced-motion: no-preference) {
   .lx-gate:not(.lx-gate-card) { & .lx-watch { animation: lx-swing 3.4s ease-in-out infinite alternate; } & .lx-hand-s { animation: lx-second 60s steps(60) infinite; } & .lx-hand-m { animation: lx-second 3600s linear infinite; } & .lx-clip { animation: none; } & .lx-ask > span { animation: lx-ask 2.6s ease-in-out infinite; } }
@@ -84,7 +84,7 @@ button:has(> .lx-gate) > span:not(.lx-gate):has(> .lx-door) { border: 0; }
 @keyframes lx-second { to { transform: rotate(360deg); } }
 @keyframes lx-wind { to { transform: rotate(360deg); } }
 @keyframes lx-ask { 0%, 60%, 100% { border-color: #8a3f22; } 78% { border-color: #e0a85a; } }
-@keyframes lx-close-up { 0% { transform: none; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); } 48% { transform: translate3d(calc(var(--dw) * 0.37 - var(--dh) * 0.0625), calc(var(--dh) * -0.4), 0) scale(3.9); animation-timing-function: cubic-bezier(0.3, 0, 0.7, 1); } 70% { transform: translate3d(calc(var(--dw) * 0.37 - var(--dh) * 0.0625), calc(var(--dh) * -0.405), 0) scale(4); animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.5); } 100% { transform: translate3d(calc(var(--dw) * 0.3 - var(--dh) * 0.0625), calc(var(--dh) * 0.9), 0) scale(3.9) rotate(-14deg); } }
+@keyframes lx-close-up { 0% { transform: none; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); } 48% { transform: translate3d(calc(var(--dw) * 0.37 - var(--dh) * 0.0625), calc(var(--dh) * var(--rise, -0.4)), 0) scale(var(--near, 3.9)); animation-timing-function: cubic-bezier(0.3, 0, 0.7, 1); } 70% { transform: translate3d(calc(var(--dw) * 0.37 - var(--dh) * 0.0625), calc(var(--dh) * var(--rise, -0.4) - 4px), 0) scale(calc(var(--near, 3.9) + 0.1)); animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.5); } 100% { transform: translate3d(calc(var(--dw) * 0.3 - var(--dh) * 0.0625), calc(var(--dh) * var(--fall, 0.9)), 0) scale(var(--near, 3.9)) rotate(-14deg); } }
 @keyframes lx-gone { to { opacity: 0; } }
 @keyframes lx-show { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lx-front { to { z-index: 8; } }
