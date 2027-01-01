@@ -16,9 +16,13 @@ export function FinalCta() {
       <LinkedRings className="top-1/2 w-[560px] -translate-y-[62%] md:w-[920px] md:-translate-y-1/2" />
       <div className="glass-pane relative mx-auto flex max-w-[720px] flex-col items-center rounded-t-[175px] rounded-b-3xl px-6 pt-28 pb-12 text-center md:rounded-t-[360px] md:px-20 md:pt-44 md:pb-20">
         <span aria-hidden className="door-line" />
-        <LandingHeading size="closing" className="text-heading">{c.cta.title}</LandingHeading>
-        <p className="mt-4 mb-8 max-w-[480px] leading-[1.75] text-ink-soft lg:text-lg">{c.cta.sub}</p>
-        <ButtonLink href={start} variant="gold" className="relative min-h-[54px] px-8">{c.create}</ButtonLink>
+        <div data-reveal="">
+          <LandingHeading size="closing" className="text-heading">{c.cta.title}</LandingHeading>
+        </div>
+        <p data-reveal="" className="[--in-delay:0.1s] mt-4 mb-8 max-w-[480px] leading-[1.75] text-ink-soft lg:text-lg">{c.cta.sub}</p>
+        <div data-reveal="" className="[--in-delay:0.2s]">
+          <ButtonLink href={start} variant="gold" className="relative min-h-[54px] px-8">{c.create}</ButtonLink>
+        </div>
       </div>
     </section>
   );

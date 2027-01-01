@@ -146,7 +146,7 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
   if (!access.enabled) {
     return (
       <Shell inv={inv} session={session}>
-        <div className="mx-auto flex max-w-[480px] flex-col items-center gap-2 rounded-card bg-white px-6 py-10 text-center shadow-card">
+        <div className="mx-auto flex max-w-[480px] flex-col items-center gap-2 rounded-3xl bg-white px-6 py-10 text-center shadow-card">
           <GiftIcon size={28} className="text-gold-ink" />
           {access.canUpgrade ? (
             <>
@@ -271,10 +271,10 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
   return (
     <Shell inv={inv} session={session}>
       {/* ── Cover ─────────────────────────────────────────────── */}
-      <section aria-labelledby="book-title" className="relative overflow-hidden rounded-card bg-maroon night:bg-band px-5 pt-7 pb-5 text-center text-white shadow-lift lg:px-10 lg:pt-9">
+      <section aria-labelledby="book-title" className="relative overflow-hidden rounded-3xl bg-maroon night:bg-band px-5 pt-7 pb-5 text-center text-white shadow-lift lg:px-10 lg:pt-9">
         {/* Gold frame and kbach corners, as printed on the cover of a gift book. */}
-        <span aria-hidden className="pointer-events-none absolute inset-2.5 rounded-[9px] border border-gold/70" />
-        <span aria-hidden className="pointer-events-none absolute inset-4 rounded-[6px] border border-gold/30" />
+        <span aria-hidden className="pointer-events-none absolute inset-2.5 rounded-[14px] border border-gold/70" />
+        <span aria-hidden className="pointer-events-none absolute inset-4 rounded-[9px] border border-gold/30" />
         <KbachCorners />
         <div className="relative">
           <h1 id="book-title" className="flex flex-col items-center gap-1">
@@ -321,7 +321,7 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
       )}
 
       {/* ── Search, side filter and actions ──────────────────── */}
-      <div className="flex flex-col gap-2.5 rounded-card bg-white p-3 shadow-card lg:flex-row lg:items-center lg:px-4">
+      <div className="flex flex-col gap-2.5 rounded-3xl bg-white p-3 shadow-card lg:flex-row lg:items-center lg:px-4">
         <div className="relative w-full lg:w-72">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted">
             <circle cx="11" cy="11" r="7" />
@@ -336,10 +336,10 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
             }}
             placeholder={g.search}
             aria-label={g.searchLabel}
-            className={cn(inputClass, "min-h-11 bg-white pr-3 pl-10 text-[15px]")}
+            className={cn(inputClass, "glass-field min-h-11 pr-3 pl-10 text-[15px]")}
           />
         </div>
-        <div role="group" aria-label={g.side} className="flex rounded-card bg-sand-light p-1">
+        <div role="group" aria-label={g.side} className="flex rounded-2xl bg-sand p-1">
           {sideOptions.map(([value, label]) => {
             const on = side === value;
             return (
@@ -352,7 +352,7 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
                   setPageReq(0);
                 }}
                 className={cn(
-                  "flex min-h-10 flex-1 cursor-pointer items-center justify-center rounded-[9px] px-3 text-[13px] leading-[1.6] font-semibold whitespace-nowrap transition-colors lg:flex-none",
+                  "flex min-h-10 flex-1 cursor-pointer items-center justify-center rounded-xl px-3 text-[13px] leading-[1.6] font-semibold whitespace-nowrap transition-colors lg:flex-none",
                   on ? "bg-white text-charcoal shadow-card" : "text-muted hover:text-charcoal",
                 )}
               >
@@ -387,7 +387,7 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
       {entries === null && !loadError ? (
         <LoadingBlock className="h-[520px] rounded-card bg-ivory shadow-card" />
       ) : loadError ? (
-        <div role="alert" className="flex flex-col items-center gap-3 rounded-card bg-white px-6 py-10 text-center shadow-card">
+        <div role="alert" className="flex flex-col items-center gap-3 rounded-3xl bg-white px-6 py-10 text-center shadow-card">
           <p className="max-w-90 text-sm leading-[1.7] text-muted">{g.loadFailed}</p>
           <button type="button" onClick={() => setReload((n) => n + 1)} className={SOFT_BUTTON}>{g.retry}</button>
         </div>

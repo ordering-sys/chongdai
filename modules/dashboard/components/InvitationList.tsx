@@ -102,7 +102,7 @@ export function InvitationList({ session }: { session: Session }) {
           </div>
         </Reveal>
         {atDraftLimit && (
-          <p id="draft-limit" role="status" className="mt-4 rounded-card bg-ivory px-3.5 py-2.5 text-[13px] leading-[1.6] text-charcoal lg:text-sm">
+          <p id="draft-limit" role="status" className="mt-4 glass-tile rounded-2xl px-3.5 py-2.5 text-[13px] leading-[1.6] text-charcoal lg:text-sm">
             {c.draftLimit}
           </p>
         )}
@@ -124,7 +124,7 @@ export function InvitationList({ session }: { session: Session }) {
                   <div
                     aria-disabled="true"
                     aria-describedby="draft-limit"
-                    className="flex h-full min-h-16 cursor-not-allowed items-center justify-center gap-3 rounded-card border-[1.5px] border-dashed border-gold p-4 font-semibold text-maroon opacity-50 md:min-h-[188px] md:flex-col"
+                    className="flex h-full min-h-16 cursor-not-allowed items-center justify-center gap-3 rounded-3xl border-[1.5px] border-dashed border-gold p-4 font-semibold text-maroon opacity-50 md:min-h-[188px] md:flex-col"
                   >
                     <PlusIcon size={22} />
                     {c.newInv}
@@ -134,7 +134,7 @@ export function InvitationList({ session }: { session: Session }) {
               <StaggerItem as="li" whileTap={{ scale: 0.98 }}>
                 <Link
                   href="/app/new"
-                  className="group flex h-full min-h-16 items-center justify-center gap-3 rounded-card border-[1.5px] border-dashed border-gold bg-white/60 p-4 font-semibold text-maroon no-underline transition-colors hover:bg-white md:min-h-[188px] md:flex-col"
+                  className="group flex h-full min-h-16 items-center justify-center gap-3 rounded-3xl border-[1.5px] border-dashed border-gold bg-white p-4 font-semibold text-maroon no-underline transition-colors hover:bg-gold-soft md:min-h-[188px] md:flex-col"
                 >
                   <PlusIcon size={22} />
                   {c.newInv}
@@ -186,10 +186,10 @@ function InvitationCard({ inv, c, onDelete }: { inv: Row; c: DashboardContent; o
     days === null ? null : days < 0 ? c.past : days === 0 ? c.today : days === 1 ? c.tomorrow : c.daysLeft(formatNumber(days, lang));
 
   return (
-    <div className="relative h-full">
+    <div className="relative h-full transition-transform duration-200 motion-safe:hover:-translate-y-1">
     <Link
       href={href}
-      className="group flex h-full flex-col rounded-card bg-white text-charcoal no-underline shadow-card ring-1 ring-transparent transition-shadow hover:shadow-lift hover:ring-line"
+      className="group flex h-full flex-col rounded-3xl bg-white text-charcoal no-underline shadow-card"
     >
       <div className="flex gap-3.5 p-3.5">
         {/* The template's own opening picture, so hosts recognise it at a glance. */}
@@ -262,7 +262,7 @@ function InvitationCard({ inv, c, onDelete }: { inv: Row; c: DashboardContent; o
 function EmptyState() {
   const c = useContent(dashboardContent).empty;
   return (
-    <Stagger onMount stagger={0.08} className="mx-auto mt-6 flex max-w-[460px] flex-col items-center gap-2.5 rounded-card bg-white px-6 py-10 text-center shadow-card lg:mt-10 lg:py-14">
+    <Stagger onMount stagger={0.08} className="mx-auto mt-6 flex max-w-[460px] flex-col items-center gap-2.5 rounded-3xl bg-white px-6 py-10 text-center shadow-card lg:mt-10 lg:py-14">
       <StaggerItem className="text-maroon">
         <MailIcon size={48} strokeWidth={1.3} />
       </StaggerItem>

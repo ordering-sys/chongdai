@@ -105,6 +105,15 @@ The KHQR code is built by the app; payment is confirmed by asking the Bakong API
 
 You only need the variables for the provider you choose.
 
+### AI sales chat
+
+| Variable | Needed | Secret? | What it is |
+|---|---|---|---|
+| `DASHSCOPE_API_KEY` | For AI answers | **Yes** | API key from Alibaba Cloud Model Studio, **Singapore** region, for the chat on the landing page. Without it the chat gives its ready-made answers. The landing page reads it at build time, so redeploy after adding it. The database also needs `20270101100000_assistant_limits.sql`. |
+| `ASSISTANT_MODEL` | No | No | Which Model Studio chat model answers (default `qwen3.7-plus`; a DeepSeek one works too). It must allow thinking to be turned off. |
+| `ASSISTANT_API_URL` | No | No | The provider's OpenAI-compatible address (default `https://dashscope-intl.aliyuncs.com/compatible-mode/v1`). Alibaba recommends moving to `https://<WorkspaceId>.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1`; the default still works. |
+| `ASSISTANT_DAILY_LIMIT` | No | No | Most AI answers per day for the whole site (default 300). Each visitor also gets at most 30 an hour. |
+
 ### Data retention
 
 | Variable | Needed | Secret? | What it is |
@@ -122,7 +131,7 @@ You only need the variables for the provider you choose.
 ## Rules for keeping keys safe
 
 - Anything starting with `NEXT_PUBLIC_` is sent to every visitor's browser. Only public values go there.
-- **Secret values:** `SUPABASE_SERVICE_ROLE_KEY`, `GOOGLE_CLIENT_SECRET`, `PAYMENT_WEBHOOK_SECRET`, `BAKONG_API_TOKEN`, `CRON_SECRET` and `ADMIN_REVALIDATE_SECRET`. Keep them server-side only.
+- **Secret values:** `SUPABASE_SERVICE_ROLE_KEY`, `GOOGLE_CLIENT_SECRET`, `PAYMENT_WEBHOOK_SECRET`, `BAKONG_API_TOKEN`, `CRON_SECRET`, `ADMIN_REVALIDATE_SECRET` and `DASHSCOPE_API_KEY`. Keep them server-side only.
 - If a secret leaks (committed, pasted, screenshotted), rotate it in the Supabase or provider dashboard right away.
 - **Each environment gets its own keys.** Use test keys locally and production keys only in Vercel's production environment.
 

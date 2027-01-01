@@ -72,13 +72,13 @@ export function ListCards() {
 
 function TemplateCards() {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">
-      {Array.from({ length: 10 }, (_, i) => (
-        <Panel key={i} className="p-2.5">
-          <Bar className="aspect-[3/4] w-full" />
+    <div className="grid grid-cols-3 gap-x-2.5 gap-y-5 sm:grid-cols-[repeat(auto-fill,minmax(8.875rem,1fr))] sm:gap-x-4.5 sm:gap-y-6.5">
+      {Array.from({ length: 16 }, (_, i) => (
+        <div key={i}>
+          <Bar className="aspect-[13/24] w-full" />
           <Bar className="mt-3 h-4 w-3/4" />
-          <Bar className="mt-2.5 mb-1 h-3 w-1/2" />
-        </Panel>
+          <Bar className="mt-2.5 h-3 w-1/2" />
+        </div>
       ))}
     </div>
   );
@@ -197,7 +197,7 @@ export function SidebarSkeleton({ collapsed }: { collapsed: boolean }) {
 }
 
 function Panel({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn("bg-white shadow-card", className, !className?.includes("rounded-") && "rounded-card")}>{children}</div>;
+  return <div className={cn("bg-white shadow-card", className, !className?.includes("rounded-") && "rounded-3xl")}>{children}</div>;
 }
 
 /** One grey-green block with a light passing over it (`.skeleton` in globals.css). */

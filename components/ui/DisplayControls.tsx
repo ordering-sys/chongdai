@@ -6,7 +6,7 @@ import { ThemeToggle } from "./ThemeToggle";
 export function DisplayControls({ className }: { className?: string }) {
   return (
     <div className={cn("relative z-20 shrink-0 items-center", className ?? "flex")}>
-      <LanguageMenu />
+      <div data-guide="language"><LanguageMenu /></div>
       <ThemeToggle />
     </div>
   );

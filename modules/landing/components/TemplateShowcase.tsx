@@ -35,17 +35,23 @@ export function TemplateShowcase({ home, onPreview }: { home: HomeTemplate[] | n
 
   return (
     <section ref={section} id="templates" className="mx-auto max-w-[1240px] scroll-mt-6 px-5 pt-20 lg:scroll-mt-0 lg:pt-[110px]">
-      <div className="mb-7 max-w-[700px] lg:mb-10">
+      <div data-reveal="" className="mb-7 max-w-[700px] lg:mb-10">
         <LandingHeading className="text-heading">{c.heading}</LandingHeading>
         <p className="mt-3 max-w-[560px] leading-[1.75] text-ink-soft">{c.lead}</p>
       </div>
 
-      <ul id="template-list" className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-6 lg:gap-y-9">
+      <ul id="template-list" data-guide="templates" className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-6 lg:gap-y-9">
         {(all ? designs : designs.slice(0, lead)).map((tpl, i) => {
           const price = plan.priceOf(tpl.tier, lang);
           const name = lang === "km" ? tpl.nameKm : tpl.nameEn;
           return (
-            <li key={tpl.id} className={cn("min-w-0", !all && i >= PHONE_LEAD && "max-sm:hidden")}>
+            <li
+              key={tpl.id}
+              data-reveal=""
+              // Across a row of six one after another; designs added by "Show all" come in the same way.
+              style={{ "--in-delay": `${(i % 6) * 0.07}s`, "--in-rise": "24px" } as React.CSSProperties}
+              className={cn("min-w-0", i >= lead && "hero-in", !all && i >= PHONE_LEAD && "max-sm:hidden")}
+            >
               {/* Opens the template's preview right here: no sign-in needed just to look. */}
               <button
                 type="button"
@@ -53,7 +59,7 @@ export function TemplateShowcase({ home, onPreview }: { home: HomeTemplate[] | n
                 aria-label={`${c.preview}: ${name} · ${t.tier[tpl.tier]} · ${price.both}`}
                 className="group w-full cursor-pointer rounded-card text-left transition-[scale] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:active:scale-[0.98] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-gold"
               >
-                <OpeningThumb template={tpl} size="md" sizes="(min-width: 1024px) 184px, (min-width: 640px) 32vw, 46vw" className="aspect-[13/24] shadow-card" />
+                <OpeningThumb template={tpl} size="md" sizes="(min-width: 1024px) 184px, (min-width: 640px) 32vw, 46vw" className="aspect-[13/24] shadow-card transition-[translate,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:shadow-lift motion-safe:group-hover:-translate-y-1.5" />
                 <span className="mt-3 block truncate text-[15px] leading-[1.7] font-semibold text-heading">{name}</span>
                 <span className="block truncate text-[13px] leading-[1.7] text-muted">{t.tier[tpl.tier]} · {price.usd} · {price.riel}</span>
                 <span className="mt-0.5 flex items-center gap-1 text-sm leading-[1.7] font-semibold text-heading transition-colors group-hover:text-gold-deep">
