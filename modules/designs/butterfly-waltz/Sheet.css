@@ -1,0 +1,35 @@
+/* Butterfly Waltz's reply and gift sheets: the shared light sheet on butter cream, in leaf ink, teal and peach (the panel carries data-design="butterfly-waltz"). Errors stay red. */
+[data-design="butterfly-waltz"] {
+  --color-maroon: #23665F;
+  --color-maroon-dark: #17463F;
+  --color-rose-soft: #FDEEE4;
+  --color-jade: #3E6F35;
+  --color-jade-soft: #E6F2E0;
+  --color-jade-ink: #2C5226;
+  --color-gold: #23665F;
+  --color-gold-light: #F6B596;
+  --color-gold-soft: #E2F1EA;
+  --color-gold-ink: #8A3F21;
+  --color-ivory: #FDF3E0;
+  isolation: isolate;
+  background: #FFFBF0;
+
+  & [data-sheet-handle] { background: #B9D6CB; }
+  & [data-sheet-close] { border: 1px solid #B9D6CB; background: #fff; color: #23483F; }
+  & :is(input, textarea) { font-size: 16px; }
+  & :is(input, textarea)[aria-invalid="true"] { border-color: #b3261e; }
+  & [id$="-name-err"], & [role="alert"] { color: #a3211a; }
+  & [role="alert"] { border: 1px solid #dfa39f; background: #fdf0ef; }
+  & .bg-gold { color: #fff; }
+  /* The QR keeps its own white ground and is always still; the peach line and the green stand outside it. */
+  & img:not([alt=""]) { border: 0; border-radius: 4px; background: #fff; box-shadow: 0 0 0 6px #fff, 0 0 0 8px #F6B596, 0 0 0 15px #FFF8E3, 0 0 0 16px #8FBFAF, 0 14px 22px -4px rgb(35 72 63 / 36%); margin: 16px 0 22px; }
+  & [data-gift-details] { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 10px; }
+}
+/* Behind the title, and faint: the forms are read over plain paper. */
+.bw-sheet-flower { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; & > img { position: absolute; top: -46px; right: -50px; width: 138px; max-width: none; height: auto; rotate: 206deg; opacity: 0.92; filter: drop-shadow(0 -4px 5px rgb(35 72 63 / 24%)); } }
+
+/* Two butterflies come up out of the morning meadow side by side, head first, and stay. */
+.bw-thanks { position: relative; display: block; width: min(100%, 300px); height: 128px; margin: 0 auto; overflow: hidden; border-radius: 12px; background: url("/templates/butterfly-waltz/morning-wide.webp") 50% 78% / 130% auto; box-shadow: inset 0 0 0 1px #8fbfaf; & > span { position: absolute; top: 40px; left: calc(50% - 82px); width: 88px; rotate: 14deg; animation: bw-land-l 1.5s cubic-bezier(0.25, 0.6, 0.3, 1) 0.2s both; & + span { top: 50px; left: calc(50% + 4px); width: 72px; rotate: -16deg; animation-name: bw-land-r; animation-delay: 0.34s; } & > .bw-fly { width: 100%; filter: drop-shadow(1px 4px 3px rgb(35 72 63 / 38%)); } } }
+@keyframes bw-land-l { from { opacity: 0; transform: translate(-70px, 96px) rotate(48deg); } 30% { opacity: 1; } 62% { transform: translate(-14px, 26px) rotate(26deg); } to { opacity: 1; transform: none; } }
+@keyframes bw-land-r { from { opacity: 0; transform: translate(70px, 96px) rotate(-48deg); } 30% { opacity: 1; } 62% { transform: translate(14px, 26px) rotate(-26deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bw-thanks > span { animation: none !important; } }

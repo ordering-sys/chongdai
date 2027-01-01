@@ -1,0 +1,54 @@
+/*
+ * Butterfly Waltz: what moves by itself, and what arrives with the scroll. Dew, stems, rays of light and a few petals
+ * run only in a scene that is on screen (`data-live`). The arrivals belong to the scroll, so they run back the same
+ * way; the browser draws them without any script. A browser that doesn't know scroll timelines shows everything in
+ * its settled place.
+ */
+
+/* The way in, behind the doors (Hero.tsx). The portrait stands at 2.7; the nine come in from 2.3 and the wreath is closed at 4.5. */
+.bw-hero:is([data-phase="wait"], [data-phase="arrive"]) { & :is(.bw-hero-words, .bw-ring-flower, .bw-curl, .bw-portrait) { opacity: 0; } & .bw-come { opacity: 0; } }
+.bw-hero[data-phase="arrive"] {
+  & .bw-portrait { animation: bw-print 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) 2s both; }
+  & .bw-ring-flower { animation: bw-grow 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) 2.35s both; &[data-side="right"] { animation-delay: 2.5s; } }
+  & .bw-curl { animation: bw-show 0.7s ease-out 3.1s both; }
+  & .bw-hero-words { animation: bw-settle 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) 2.7s both; }
+  /* The flights themselves are in Hero.tsx. The one with closed wings is simply there, with its flower. */
+  & .bw-spot[data-kind="folded"] .bw-come { animation: bw-show 0.7s ease-out 2.6s both; }
+  & .bw-spot .bw-wing { animation: bw-beat-l 0.66s ease-in-out infinite; &[data-side="right"] { animation-name: bw-beat-r; } }
+}
+@keyframes bw-print { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes bw-grow { from { opacity: 0; transform: scale(0.5) rotate(14deg); } to { opacity: 1; transform: none; } }
+@keyframes bw-show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bw-settle { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bw-hero[data-phase="rest"] .bw-ring-flower { animation: bw-sway 5.8s ease-in-out infinite alternate paused; &[data-side="right"] { animation-duration: 6.9s; animation-delay: -2.4s; } }
+  .bw-rays { animation: bw-breathe 7s ease-in-out infinite paused; }
+  .bw-dew > i { animation: bw-glint 3.6s ease-in-out infinite paused; &:nth-child(2n) { animation-duration: 4.9s; animation-delay: -2.1s; } &:nth-child(3n) { animation-delay: -3.2s; } }
+  .bw-petals > i { animation: bw-drift var(--t) linear var(--w) infinite paused; }
+  .bw-spot:nth-of-type(2n) .bw-fly .bw-wing { animation-delay: -2.3s; }
+  .bw-spot:nth-of-type(3n) .bw-fly .bw-wing { animation-delay: -3.9s; animation-duration: 6.6s; }
+  [data-live] :is(.bw-ring-flower, .bw-rays, .bw-dew > i, .bw-petals > i), .bw-hero[data-phase="arrive"] * { animation-play-state: running; }
+}
+@keyframes bw-sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.9deg); } }
+@keyframes bw-breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes bw-glint { 0%, 58%, 100% { opacity: 0.25; transform: scale(0.6); } 74% { opacity: 1; transform: scale(1.5) rotate(20deg); } }
+@keyframes bw-drift { 0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) rotateY(0deg); } 7% { opacity: 0.95; } 30% { transform: translate3d(calc(var(--y) * 1.6), calc(var(--ph) * 0.3), 0) rotate(80deg) rotateY(64deg); } 62% { transform: translate3d(calc(var(--y) * -0.5), calc(var(--ph) * 0.64), 0) rotate(190deg) rotateY(-50deg); } 92% { opacity: 0.95; } 100% { opacity: 0; transform: translate3d(calc(var(--y) * 1.2), calc(var(--ph) * 1.07), 0) rotate(300deg) rotateY(60deg); } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bw-paper > *, .bw-day > .bw-sheet > :is(h2, div, button):not(.bw-count-box), .bw-times .bw-label, .bw-programme li > :is(time, p), .bw-venue-words > *, .bw-entry > *, .bw-map, .bw-know > .bw-label, .bw-count > [aria-hidden], .bw-paper .grid > * { animation: bw-rise linear both; animation-timeline: view(); animation-range: entry 0% cover var(--by, 25%); }
+    .bw-paper > :has(> .grid), .bw-paper > .grid { animation: none; }
+    :is(.bw-day, .bw-times, .bw-venue) > .bw-sheet, .bw-know-sheet { animation: bw-laid linear both; animation-timeline: view(); animation-range: entry 0px entry 380px; transform-origin: 50% 0; }
+    .bw-times > .bw-sheet { --tilt: -2.4deg; }
+    .bw-programme time { --from-x: 30px; --from-y: 0px; }
+    .bw-programme p { --from-x: 40px; --from-y: 0px; }
+    .bw-count > [aria-hidden] { --from-y: 40px; --by: 19%; & ~ [aria-hidden] { --by: 22%; & ~ [aria-hidden] { --by: 25%; & ~ [aria-hidden] { --by: 28%; } } } }
+    .bw-map { --from-scale: 0.92; --by: 32%; }
+    /* A bud turns to the light as its time comes up. */
+    .bw-li-bud { animation: bw-bud linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+  }
+}
+@keyframes bw-rise { from { opacity: 0; translate: var(--from-x, 0px) var(--from-y, 28px); scale: var(--from-scale, 1); } }
+@keyframes bw-laid { from { transform: rotate(var(--tilt, 2.2deg)) translateY(8px); } }
+@keyframes bw-bud { from { transform: rotate(-58deg) scale(0.5); } }
