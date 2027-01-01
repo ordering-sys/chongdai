@@ -13,7 +13,7 @@ import { TemplateThumb } from "./TemplateThumb";
  */
 const PICTURES = new Set([
   "royal", "lotus", "angkor", "jade", "pavilion", "gilded", "sapphire", "ocean", "heritage", "orchid", "parisian", "moonlit",
-  "crystal", "autumn", "celestial", "silk-stone", "lavender", "pearl", "emerald", "scarlet", "harvest", "neang-neak", "kite", "first-snow", "peacock-dance", "water-moon", "shadow-theatre", "butterfly-waltz", "love-express",
+  "crystal", "autumn", "celestial", "silk-stone", "lavender", "pearl", "emerald", "scarlet", "harvest", "neang-neak", "kite", "first-snow", "peacock-dance", "water-moon", "shadow-theatre", "butterfly-waltz", "love-express", "deco-soiree",
 ]);
 
 /**

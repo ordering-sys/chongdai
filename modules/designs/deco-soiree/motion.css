@@ -1,0 +1,29 @@
+/* Deco Soirée in motion: the arrival behind the lift, the small living things, and words that come up with the scroll. */
+@media (prefers-reduced-motion: no-preference) {
+  .ds-hero[data-phase="wait"] :is(.ds-arch, .ds-couple, .ds-heading) { opacity: 0; }
+  .ds-hero[data-phase="arrive"] {
+    & .ds-arch { animation: ds-stand 1.1s cubic-bezier(0.2, 0.7, 0.25, 1) 0.95s both; }
+    & .ds-heading { animation: ds-rise-in 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) 1.55s both; }
+    & .ds-couple { animation: ds-rise-in 0.65s cubic-bezier(0.2, 0.7, 0.3, 1) 1.7s both; }
+    & .ds-descend { animation: ds-drop-in 0.5s ease-out 2.3s both; }
+  }
+  .ds-hero[data-phase="rest"] .ds-stem { animation: ds-sway 6s ease-in-out infinite alternate paused; &[data-side="right"] { animation-duration: 7.4s; animation-delay: -3s; } }
+  .ds-hero[data-live] .ds-stem { animation-play-state: running; }
+  .ds-set img[data-src] { transition: opacity 0.35s; }
+  .ds-closing .ds-spark { animation: ds-burst 7.2s cubic-bezier(0.1, 0.7, 0.3, 1) var(--d) infinite paused; }
+  .ds-closing[data-live][data-open] .ds-spark { animation-play-state: running; }
+  .ds-count u { animation: ds-drum 0.3s cubic-bezier(0.3, 0, 0.3, 1); }
+}
+@media (prefers-reduced-motion: reduce) { .ds-spark { display: none; } .ds-card-gleam { display: none; } }
+@keyframes ds-stand { from { opacity: 0.2; transform: scale(0.9); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes ds-rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes ds-drop-in { from { transform: scaleY(0); transform-origin: 50% 0; } to { transform: none; transform-origin: 50% 0; } }
+@keyframes ds-sway { from { transform: rotate(-0.5deg); } to { transform: rotate(0.7deg); } }
+@keyframes ds-burst { 0% { opacity: 0; transform: scale(0.08); } 3% { opacity: 0.95; } 14% { opacity: 0.85; transform: scale(1); } 30%, 100% { opacity: 0; transform: scale(1.12) translateY(10px); } }
+@keyframes ds-drum { from { transform: translateY(-85%); } to { transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-folio > :not(.grid), .ds-folio .grid > *, .ds-day > *, .ds-programme li, .ds-entry > *, .ds-directory > *, .ds-shelf > img { animation: ds-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 20%; }
+  }
+}
+@keyframes ds-rise { from { opacity: 0; translate: 0 24px; } }

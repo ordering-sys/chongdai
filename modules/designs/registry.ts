@@ -32,6 +32,7 @@ import { waterMoon } from "./water-moon";
 import { shadowTheatre } from "./shadow-theatre";
 import { butterflyWaltz } from "./butterfly-waltz";
 import { loveExpress } from "./love-express";
+import { decoSoiree } from "./deco-soiree";
 import { rumduol } from "./rumduol";
 import { silkAndStone } from "./silk-and-stone";
 
@@ -72,6 +73,7 @@ export const DESIGNS = {
   "shadow-theatre": shadowTheatre,
   "butterfly-waltz": butterflyWaltz,
   "love-express": loveExpress,
+  "deco-soiree": decoSoiree,
   "golden-lotus": goldenLotus,
   "classic-ivory": classicIvory,
   rumduol,

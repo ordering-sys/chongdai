@@ -1,0 +1,12 @@
+/* Deco Soirée's language and music controls: lacquer and ivory with a brass hairline. The shell draws and runs them. */
+[data-guest-controls="deco-soiree"] {
+  & > [role="group"], & > button { border: 1px solid #b8935a; background: rgb(17 18 21 / 94%); color: #FFF7E7; backdrop-filter: none; box-shadow: 0 5px 16px -8px rgb(0 0 0 / 70%); }
+  & > [role="group"] { padding: 5px; border-radius: 6px; }
+  & > button { border-radius: 6px; }
+  & [role="group"] button { border-radius: 3px; color: #FFF7E7; }
+  & [role="group"] button[aria-pressed="true"] { background: #DDC18C; color: #111215; }
+  & button:focus-visible { outline: 2.5px solid #FFF7E7; outline-offset: 2px; }
+}
+@media (min-width: 481px) and (max-height: 480px) { [data-guest-controls="deco-soiree"] { right: 1.25rem; } a:has(+ [data-guest-controls="deco-soiree"]) { left: 1.25rem; } }
+/* On the narrowest phones the sample's link leaves out its badge, so it stays clear of these controls. */
+@media (max-width: 359px) { a:has(+ [data-guest-controls="deco-soiree"]) { padding-left: 14px; & > span { display: none; } } }
