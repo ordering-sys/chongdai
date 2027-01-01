@@ -194,7 +194,7 @@ export function ChatWidget({ ai }: { ai: boolean }) {
       </a>
     );
 
-  const chip = cn("flex min-h-11 items-center rounded-xl border border-line-strong bg-raised px-3.5 text-sm leading-[1.7] font-semibold text-heading transition-colors hover:border-gold", focusRing);
+  const chip = cn("flex min-h-11 items-center rounded-2xl chat-glass-tile chat-glass-press px-3.5 text-sm leading-[1.7] font-semibold text-heading", focusRing);
   const showButton = (tour: TourId, label: string) => (
     <button type="button" onClick={() => show(tour)} className={cn(chip, "cursor-pointer gap-2")}>
       <PlayIcon size={14} className="shrink-0 text-gold-deep" />
@@ -226,9 +226,9 @@ export function ChatWidget({ ai }: { ai: boolean }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: 8, transition: { duration: 0.12 } }}
             transition={{ duration: 0.2, ease: EASE }}
-            className="fixed right-3 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-3 z-20 flex h-[540px] max-h-[calc(100dvh-12rem)] origin-bottom-right flex-col overflow-hidden rounded-[22px] bg-raised text-body shadow-lift outline-hidden sm:left-auto sm:w-[384px] lg:right-6 lg:bottom-[6.25rem]"
+            className="fixed right-3 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-3 z-20 flex h-[540px] max-h-[calc(100dvh-12rem)] origin-bottom-right flex-col overflow-hidden rounded-[28px] chat-glass text-body outline-hidden sm:left-auto sm:w-[384px] lg:right-6 lg:bottom-[6.25rem]"
           >
-            <div className="flex shrink-0 items-center gap-3 bg-band py-2.5 pr-2.5 pl-4 text-white">
+            <div className="flex shrink-0 items-center gap-3 chat-glass-head py-2.5 pr-2.5 pl-4 text-white">
               <div className="min-w-0 flex-1">
                 <p className="truncate leading-[1.7] font-semibold">{ai ? c.ai.title : c.title}</p>
                 <p className="truncate text-[13px] leading-[1.6] text-white/80">{ai ? c.ai.sub : c.sub}</p>
@@ -238,13 +238,13 @@ export function ChatWidget({ ai }: { ai: boolean }) {
               </button>
             </div>
 
-            <div ref={log} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-3.5 py-4">
+            <div ref={log} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-3.5 py-4 [scrollbar-color:var(--chat-thumb)_transparent] [scrollbar-width:thin]">
               <div role="log" aria-label={c.log} className="flex flex-col gap-2.5">
-                <p className={cn(bubble, "rounded-bl-md bg-sand-light")}>{ai ? c.ai.hello : c.hello}</p>
+                <p className={cn(bubble, "rounded-bl-md chat-glass-tile")}>{ai ? c.ai.hello : c.hello}</p>
                 {messages.map((m, i) => {
                   if (m.from === "visitor")
                     return (
-                      <p key={i} data-asked className={cn(bubble, "ml-auto rounded-br-md bg-maroon text-white")}>
+                      <p key={i} data-asked className={cn(bubble, "ml-auto rounded-br-md chat-glass-mine text-white")}>
                         <span className="sr-only">{c.you}: </span>
                         {"text" in m ? m.text : entry(m.topic).q}
                       </p>
@@ -252,7 +252,7 @@ export function ChatWidget({ ai }: { ai: boolean }) {
                   if ("raw" in m) {
                     const reply = readAnswer(m.raw);
                     return (
-                      <div key={i} aria-busy={!m.done} className={cn(bubble, "rounded-bl-md bg-sand-light")}>
+                      <div key={i} aria-busy={!m.done} className={cn(bubble, "rounded-bl-md chat-glass-tile")}>
                         {reply.text || reply.tour ? (
                           <p className="whitespace-pre-line">{reply.text || c.tour.starting}</p>
                         ) : (
@@ -278,7 +278,7 @@ export function ChatWidget({ ai }: { ai: boolean }) {
                   const link = m.limited ? { href: team, label: c.ai.actions.contact } : m.topic ? links[m.topic] : mail;
                   const look = cn("mt-1 flex min-h-11 w-fit items-center font-semibold text-heading underline decoration-gold underline-offset-4", focusRing);
                   return (
-                    <div key={i} className={cn(bubble, "rounded-bl-md bg-sand-light")}>
+                    <div key={i} className={cn(bubble, "rounded-bl-md chat-glass-tile")}>
                       {m.limited && <p className="mb-2 text-sm leading-[1.7] text-muted">{c.ai.limit}</p>}
                       <p>{m.topic ? answer(m.topic) : c.unknown}</p>
                       {link && linkTo(link.href, link.label, look)}
@@ -295,7 +295,7 @@ export function ChatWidget({ ai }: { ai: boolean }) {
                       <button
                         type="button"
                         onClick={() => ask(id)}
-                        className={cn("min-h-11 cursor-pointer rounded-2xl border border-line-strong px-3.5 py-2 text-left text-sm leading-[1.7] font-medium text-heading transition-colors hover:bg-sand-light", focusRing)}
+                        className={cn("min-h-11 cursor-pointer rounded-2xl chat-glass-tile chat-glass-press px-3.5 py-2 text-left text-sm leading-[1.7] font-medium text-heading", focusRing)}
                       >
                         {entry(id).q}
                       </button>
@@ -305,7 +305,7 @@ export function ChatWidget({ ai }: { ai: boolean }) {
               )}
             </div>
 
-            <form onSubmit={submit} className="flex shrink-0 items-center gap-2 border-t border-line p-2.5">
+            <form onSubmit={submit} className="flex shrink-0 items-center gap-2 border-t border-heading/10 p-2.5">
               {/* 16 px text: iPhones zoom the page in on anything smaller. */}
               <input
                 ref={input}
@@ -316,9 +316,9 @@ export function ChatWidget({ ai }: { ai: boolean }) {
                 placeholder={ai ? c.ai.placeholder : c.placeholder}
                 autoComplete="off"
                 enterKeyHint="send"
-                className="min-h-12 min-w-0 flex-1 rounded-card border border-line-strong bg-transparent px-3.5 text-base leading-[1.7] placeholder:text-muted focus-visible:outline-2 focus-visible:outline-gold"
+                className="min-h-12 min-w-0 flex-1 rounded-2xl chat-glass-field px-3.5 text-base leading-[1.7] placeholder:text-muted focus-visible:outline-2 focus-visible:outline-gold"
               />
-              <button type="submit" disabled={busy || !draft.trim()} aria-label={c.send} className={cn("flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-card bg-maroon text-white transition-colors hover:bg-maroon-dark disabled:cursor-not-allowed disabled:opacity-50", focusRing)}>
+              <button type="submit" disabled={busy || !draft.trim()} aria-label={c.send} className={cn("flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-2xl bg-maroon text-white transition-colors hover:bg-maroon-dark disabled:cursor-not-allowed disabled:opacity-50", focusRing)}>
                 <SendIcon size={20} />
               </button>
             </form>
