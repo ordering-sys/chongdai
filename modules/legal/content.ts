@@ -474,6 +474,14 @@ const shadowTheatrePhotoCredits = (uses: [string, string]): PhotoCredit[] => [
   { use: uses[1], title: "Royal Poinciana 2", href: "https://commons.wikimedia.org/wiki/File:Royal_Poinciana_2.jpg", author: "Danish971", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
 ];
 
+/** The same for the Butterfly Waltz design (modules/designs/butterfly-waltz/README.md). `uses`: the peach spray, the cream flower, the bud, the folded butterfly. Its meadow, paper and other butterflies are free of conditions. */
+const butterflyWaltzPhotoCredits = (uses: [string, string, string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "DP2M7801 Sweet Pea Flowers from the Dacha Garden", href: "https://www.flickr.com/photos/12535240@N05/15102667795", author: "carlfbagge", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
+  { use: uses[1], title: "sweet pea flower", href: "https://www.flickr.com/photos/130942787@N03/48618026173", author: "Guy&natural", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
+  { use: uses[2], title: "Edelwicke (Lathyrus odoratus) Blüte focus stack-20200628-RM-175552", href: "https://commons.wikimedia.org/wiki/File:Edelwicke_(Lathyrus_odoratus)_Bl%C3%BCte_focus_stack-20200628-RM-175552.jpg", author: "Ermell", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[3], title: "Great Orange-tip", href: "https://commons.wikimedia.org/wiki/File:Great_Orange-tip_(39565904414).jpg", author: "Charlie Jackson", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
+];
+
 /** The same for the Golden Lotus design's leaf (modules/designs/golden-lotus/README.md). Its flowers are in the public domain. */
 const goldenLotusPhotoCredits = (use: string): PhotoCredit[] => [
   { use, title: "Nelumbo lutea 262162089", href: "https://commons.wikimedia.org/wiki/File:Nelumbo_lutea_262162089.jpg", author: "Alex Abair", licence: "CC BY 4.0", licenceHref: "https://creativecommons.org/licenses/by/4.0/" },
@@ -681,6 +689,7 @@ const termsEn: LegalDoc = {
         { credits: waterMoonPhotoCredits(["White tuberose beside the doors", "Banana leaf over the letter, on the lanterns and beside the programme", "Egret on the far bank at the end"]) },
         "The Shadow Theatre design uses these flame-tree photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
         { credits: shadowTheatrePhotoCredits(["Flame-tree flowers on the doors, beside the portrait and at the end", "Open flame-tree blossom beside the date and on the reply and gift sheets, and the falling petals"]) },
+        { credits: butterflyWaltzPhotoCredits(["Peach sweet peas on the doors, in the meadow, beside the portrait and at the end, and the drifting petals", "Cream sweet peas on the doors, beside the portrait and at the end", "Sweet pea buds beside the date and the programme", "The folded butterfly beside the portrait"]) },
         "The Golden Lotus design uses this lotus leaf photo from Wikimedia Commons, cut out, retouched and recoloured.",
         { credits: goldenLotusPhotoCredits("Lotus leaf at the opening, beside the portrait and at the end") },
         "The Royal Maroon design uses this orchid photo from Wikimedia Commons, cut out and retouched. Its carved kbach corners were made with AI.",
@@ -839,6 +848,7 @@ const termsKm: LegalDoc = {
         { credits: waterMoonPhotoCredits(["ផ្កាធូបឺរ៉ូសពណ៌ស ក្បែរទ្វារ", "ស្លឹកចេក លើលិខិត លើប្រទីប និងក្បែរកម្មវិធី", "កុកស នៅច្រាំងម្ខាង នៅចុងបញ្ចប់"]) },
         "គំរូ «ល្ខោនស្បែក» ប្រើរូបថតផ្កាក្ងោកខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមលក្ខខណ្ឌដូចគ្នា។",
         { credits: shadowTheatrePhotoCredits(["ផ្កាក្ងោក លើទ្វារ ក្បែររូបថត និងនៅចុងបញ្ចប់", "ផ្កាក្ងោករីក ក្បែរកាលបរិច្ឆេទ លើសន្លឹកឆ្លើយតប និងចំណងដៃ និងត្របកដែលជ្រុះ"]) },
+        { credits: butterflyWaltzPhotoCredits(["ផ្កាស្វីតភីពណ៌ផ្លែប៉ែស លើទ្វារ ក្នុងវាលស្មៅ ក្បែររូបថត និងនៅចុងបញ្ចប់ និងត្របកដែលរសាត់", "ផ្កាស្វីតភីពណ៌ក្រែម លើទ្វារ ក្បែររូបថត និងនៅចុងបញ្ចប់", "ក្រពុំផ្កាស្វីតភី ក្បែរកាលបរិច្ឆេទ និងកម្មវិធី", "មេអំបៅបិទស្លាប ក្បែររូបថត"]) },
         "គំរូ «ផ្កាឈូកមាស» ប្រើរូបថតស្លឹកឈូកខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌។",
         { credits: goldenLotusPhotoCredits("ស្លឹកឈូក នៅពេលបើកធៀប ក្បែររូបថត និងនៅចុងបញ្ចប់") },
         "គំរូ «ក្រហមរាជ» ប្រើរូបថតផ្កាអ័រគីដេខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ និងកែសម្រួល។ ក្បាច់នៅជ្រុងទាំងបួនធ្វើដោយ AI។",
