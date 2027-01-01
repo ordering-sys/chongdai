@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { isAssistantOn } from "@/modules/assistant/server/answer";
 import { Landing } from "@/modules/landing/components/Landing";
 import { getHomeTemplates } from "@/modules/landing/server/home-templates";
 import { getPlanPrices } from "@/modules/plans/server";
@@ -16,7 +17,7 @@ export default async function Home() {
   return (
     <>
       <HomeJsonLd lang="km" prices={prices} />
-      <Landing homeTemplates={homeTemplates} />
+      <Landing homeTemplates={homeTemplates} aiChat={isAssistantOn()} />
     </>
   );
 }

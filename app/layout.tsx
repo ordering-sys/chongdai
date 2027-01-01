@@ -6,6 +6,7 @@ import { RouteProgress } from "@/components/ui/RouteProgress";
 import { SiteGuard } from "@/components/ui/SiteGuard";
 import { ToastProvider } from "@/components/ui/Toast";
 import { MotionProvider } from "@/components/motion/Motion";
+import { Guide } from "@/modules/guide/components/Guide";
 import { PlanPricesProvider } from "@/modules/plans/PlanPricesProvider";
 import { getPlanPrices } from "@/modules/plans/server";
 import { SITE_URL } from "@/lib/site";
@@ -36,7 +37,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Guest text is selected by html[lang]. Set it before the body can paint. */}
         <script>{`try {
-          if (location.pathname === "/en" || localStorage.getItem("chongdai.lang") === "en") document.documentElement.lang = "en";
+          if (/^\\/en(\\/|$)/.test(location.pathname) || localStorage.getItem("chongdai.lang") === "en") document.documentElement.lang = "en";
           if (localStorage.getItem("chongdai.theme") === "dark") document.documentElement.dataset.theme = "dark";
         } catch {}`}</script>
       </head>
@@ -48,6 +49,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <MotionProvider>
             <ToastProvider>
               <PlanPricesProvider prices={prices}>{children}</PlanPricesProvider>
+              {/* Tours started from the chat; they go on from page to page. */}
+              <Suspense><Guide /></Suspense>
             </ToastProvider>
           </MotionProvider>
         </LanguageProvider>

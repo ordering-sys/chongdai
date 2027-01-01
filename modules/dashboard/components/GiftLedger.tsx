@@ -58,7 +58,7 @@ export function GiftLedger({ invitation: inv, access, card = false }: { invitati
   if (!access.enabled && card) {
     // Basic: the same card, locked, with what the book does and the way to get it.
     return (
-      <section aria-labelledby="gift-card-title" className="flex flex-col overflow-hidden rounded-card bg-white shadow-card">
+      <section aria-labelledby="gift-card-title" className="flex flex-col overflow-hidden rounded-3xl bg-white shadow-card">
         <div className="flex items-start gap-4 px-4 py-3.5 lg:px-5">
           <BookCover locked small />
           <div className="min-w-0">
@@ -71,7 +71,7 @@ export function GiftLedger({ invitation: inv, access, card = false }: { invitati
         </div>
         <Link
           href={`/app/${inv.id}/pay`}
-          className="mt-auto flex min-h-12 items-center justify-between gap-2 border-t border-line px-4 text-sm leading-[1.6] font-semibold text-maroon no-underline transition-colors hover:bg-ivory lg:px-5"
+          className="mt-auto flex min-h-12 items-center justify-between gap-2 border-t border-line px-4 text-sm leading-[1.6] font-semibold text-maroon no-underline transition-colors hover:bg-sand-light lg:px-5"
         >
           {c.upgrade}
           <ChevronRightIcon size={16} />
@@ -101,7 +101,7 @@ export function GiftLedger({ invitation: inv, access, card = false }: { invitati
     // Dashboard card: title and the totals toggle on top, the book beside its totals, and the whole
     // foot as one quiet link into the book.
     return (
-      <section aria-labelledby="gift-card-title" className="flex flex-col overflow-hidden rounded-card bg-white shadow-card">
+      <section aria-labelledby="gift-card-title" className="flex flex-col overflow-hidden rounded-3xl bg-white shadow-card">
         <div className="flex items-center justify-between gap-3 px-4 pt-3.5 lg:px-5">
           <div className="min-w-0">
             <h2 id="gift-card-title" className="text-base leading-[1.6] font-bold">{c.book.title}</h2>
@@ -129,17 +129,17 @@ export function GiftLedger({ invitation: inv, access, card = false }: { invitati
           ) : entries === null ? (
             <LoadingBlock className="h-14 grow" />
           ) : (
-            <dl className="grid min-w-0 grow grid-cols-3 divide-x divide-line">
+            <dl className="flex min-w-0 grow flex-col divide-y divide-line">
               {(
                 [
                   [c.totals.khr, <MaskedAmount key="khr" hidden={totalsHidden}>{formatKhr(totals.khr, lang)}</MaskedAmount>, "text-gold-ink"],
                   [c.totals.usd, <MaskedAmount key="usd" hidden={totalsHidden}>{formatUsdCents(totals.usdCents, lang)}</MaskedAmount>, "text-jade-ink"],
                   [c.totals.givers, fmt(totals.givers), "text-charcoal"],
                 ] as const
-              ).map(([label, value, tone], i) => (
-                <div key={label} className={cn("min-w-0", i > 0 && "pl-3", i < 2 && "pr-3")}>
-                  <dt className="line-clamp-2 text-xs leading-[1.6] font-semibold text-muted">{label}</dt>
-                  <dd className={cn("truncate text-xl leading-[1.5] font-bold tabular-nums", tone)}>{value}</dd>
+              ).map(([label, value, tone]) => (
+                <div key={label} className="flex items-center justify-between gap-3 py-1">
+                  <dt className="text-xs leading-[1.6] font-semibold text-muted">{label}</dt>
+                  <dd className={cn("shrink-0 text-lg leading-[1.5] font-bold tabular-nums", tone)}>{value}</dd>
                 </div>
               ))}
             </dl>
@@ -148,7 +148,7 @@ export function GiftLedger({ invitation: inv, access, card = false }: { invitati
 
         <Link
           href={href}
-          className="mt-auto flex min-h-12 items-center justify-between gap-2 border-t border-line px-4 text-sm leading-[1.6] font-semibold text-maroon no-underline transition-colors hover:bg-ivory lg:px-5"
+          className="mt-auto flex min-h-12 items-center justify-between gap-2 border-t border-line px-4 text-sm leading-[1.6] font-semibold text-maroon no-underline transition-colors hover:bg-sand-light lg:px-5"
         >
           <span className="flex items-center gap-2">
             <GiftIcon size={16} />
@@ -161,7 +161,7 @@ export function GiftLedger({ invitation: inv, access, card = false }: { invitati
   }
 
   return (
-    <div className={card ? "overflow-hidden rounded-card bg-white shadow-card" : "border-t border-line"}>
+    <div className={card ? "overflow-hidden rounded-3xl bg-white shadow-card" : "border-t border-line"}>
       {access.readOnly && access.purgeOn && (
         <p role="status" className="flex items-start gap-2 border-b border-line bg-alert-soft/60 px-3.5 py-2.5 text-[13px] leading-[1.7] text-alert lg:px-5">
           <LockIcon size={15} className="mt-1 shrink-0" />
@@ -193,7 +193,7 @@ export function GiftLedger({ invitation: inv, access, card = false }: { invitati
             </div>
           ) : (
             <>
-              <dl className="grid grid-cols-3 gap-2 rounded-card bg-ivory p-3">
+              <dl className="grid grid-cols-3 gap-2 glass-tile rounded-2xl p-3">
                 <div className="min-w-0">
                   <dt className="truncate text-[11.5px] font-semibold text-muted">{c.totals.khr}</dt>
                   <dd className="truncate text-base leading-[1.6] font-bold text-gold-ink lg:text-xl">

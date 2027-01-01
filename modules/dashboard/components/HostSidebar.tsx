@@ -87,7 +87,7 @@ export function HostSidebar({
   const shortcuts = invitations?.slice(0, MAX_SHORTCUTS) ?? [];
 
   return (
-    <aside className="flex h-full flex-col overflow-hidden rounded-[20px] bg-white shadow-card">
+    <aside className="flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-card">
       <div className={cn("flex shrink-0 items-center justify-between gap-1 px-4 pt-4 pb-3", collapsed && "flex-col px-3")}>
         <Link
           href="/"
@@ -170,7 +170,7 @@ export function HostSidebar({
       </nav>
 
       {/* The account, with the way out of it. */}
-      <div className={cn("m-3 mt-0 shrink-0 rounded-2xl border border-line bg-sand-light", collapsed ? "flex flex-col items-center gap-1 py-2" : "p-1.5")}>
+      <div className={cn("m-3 mt-0 shrink-0 glass-tile rounded-2xl", collapsed ? "flex flex-col items-center gap-1 py-2" : "p-1.5")}>
         <div className={cn("flex items-center gap-3", !collapsed && "px-2 py-2")} title={collapsed ? (session.name ?? session.email) : undefined}>
           <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gold text-[15px] font-bold text-charcoal ring-2 ring-gold/30">
             {(session.name || session.email || "?").charAt(0).toUpperCase()}

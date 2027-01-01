@@ -26,7 +26,7 @@ export function Hero() {
           <LandingHeading as="h1" size="hero" className="hero-in text-heading [--in-rise:18px] [--in-time:0.6s]">{c.title}</LandingHeading>
           <p className="hero-in mt-5 [--in-delay:0.09s] [--in-rise:10px] max-w-[520px] leading-[1.75] text-pretty text-ink-soft lg:text-lg">{c.sub}</p>
           <div className="hero-in mt-8 [--in-delay:0.15s] [--in-rise:8px] flex flex-wrap justify-center gap-3 lg:justify-start">
-            <ButtonLink href={start} variant="gold" className="min-h-[52px] px-6 text-center">{create}</ButtonLink>
+            <ButtonLink data-guide="create" href={start} variant="gold" className="min-h-[52px] px-6 text-center">{create}</ButtonLink>
             <ButtonLink href={SAMPLE_INVITE} variant="outline" className="min-h-[52px] px-6 text-center">{c.sample}</ButtonLink>
           </div>
         </div>
@@ -47,9 +47,9 @@ function Doorway() {
         <span aria-hidden className="door-line" />
         <LogoMark />
       </div>
-      <Opening id="emerald" className="w-[27.5%] [--in-delay:0.32s] [--in-rise:16px]" />
-      <Opening id="orchid" className="w-[40%] [--in-delay:0.22s] [--in-rise:24px] [--in-time:0.6s]" />
-      <Opening id="parisian" className="w-[27.5%] [--in-delay:0.32s] [--in-rise:16px]" />
+      <Opening id="emerald" className="[--float-delay:1.6s] w-[27.5%] [--in-delay:0.32s] [--in-rise:16px]" />
+      <Opening id="orchid" className="[--float-delay:1.1s] w-[40%] [--in-delay:0.22s] [--in-rise:24px] [--in-time:0.6s]" />
+      <Opening id="parisian" className="[--float-delay:2.1s] w-[27.5%] [--in-delay:0.32s] [--in-rise:16px]" />
     </div>
   );
 }
@@ -59,7 +59,7 @@ function Opening({ id, className }: { id: string; className: string }) {
   if (!template) return null;
   return (
     <div className={cn("hero-in relative shrink-0", className)}>
-      <OpeningThumb template={template} size="lg" sizes="(min-width: 640px) 256px, 40vw" className="aspect-[13/24] shadow-lift" />
+      <OpeningThumb template={template} size="lg" sizes="(min-width: 640px) 256px, 40vw" className="hero-float aspect-[13/24] shadow-lift" />
     </div>
   );
 }
@@ -88,8 +88,8 @@ export function WorksWith() {
       <div className="glass-pane flex flex-col items-center gap-3 rounded-3xl px-5 py-6 text-center lg:py-7">
         <p className="text-[15px] leading-[1.7] text-muted">{c.title}</p>
         <ul lang="en" className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-[17px] leading-[1.6] font-semibold text-heading lg:gap-x-10 lg:text-xl">
-          {APPS.map(({ name, Icon, src }) => (
-            <li key={name} className="flex items-center gap-2.5">
+          {APPS.map(({ name, Icon, src }, i) => (
+            <li key={name} data-reveal="" style={{ "--in-delay": `${i * 0.06}s` } as React.CSSProperties} className="flex items-center gap-2.5">
               {Icon && <Icon size={32} className="size-7 shrink-0 lg:size-8" />}
               {src && <Image src={src} alt="" width={32} height={32} className="size-7 shrink-0 rounded-[22%] lg:size-8" />}
               {name}

@@ -17,8 +17,6 @@ type HostShellProps = Omit<HostSidebarProps, "collapsed" | "onContact" | "onTogg
   /** Page name in the phone top bar. */
   title: React.ReactNode;
   children: React.ReactNode;
-  /** The clearer, brighter glass of the editor and pay page. */
-  vivid?: boolean;
 };
 
 /**
@@ -26,7 +24,7 @@ type HostShellProps = Omit<HostSidebarProps, "collapsed" | "onContact" | "onTogg
  * and on phones a glass top bar whose menu button slides the same sidebar in.
  * While another host page is opening, the content gives way to that page's placeholder.
  */
-export function HostShell({ title, children, vivid = false, ...nav }: HostShellProps) {
+export function HostShell({ title, children, ...nav }: HostShellProps) {
   const c = useContent(dashboardContent).nav;
   const [collapsed, setCollapsed] = useSidebarCollapsed();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -52,7 +50,7 @@ export function HostShell({ title, children, vivid = false, ...nav }: HostShellP
   };
 
   return (
-    <div className={cn("glass-shell min-h-dvh lg:flex lg:gap-2 lg:pl-4", vivid && "glass-vivid")}>
+    <div className="glass-shell glass-vivid min-h-dvh lg:flex lg:gap-2 lg:pl-4">
       <header className="sticky top-0 z-30 flex items-center justify-between gap-2 glass-bar border-b border-line px-3 py-2 lg:hidden">
         <button
           type="button"

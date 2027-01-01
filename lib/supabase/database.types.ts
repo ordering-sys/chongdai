@@ -257,6 +257,10 @@ export type Database = {
         Returns: { id: string; user_id: string; slug: string }[];
       };
       purge_invitation_content: { Args: { p_invitation_id: string }; Returns: undefined };
+      take_assistant_turn: {
+        Args: { p_visitor: string; p_visitor_limit: number; p_site_limit: number };
+        Returns: "ok" | "visitor" | "site";
+      };
       get_invited_guest: { Args: { p_slug: string; p_code: string }; Returns: Json };
       mark_guest_opened: { Args: { p_slug: string; p_code: string }; Returns: undefined };
     };

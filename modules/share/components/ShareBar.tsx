@@ -81,7 +81,7 @@ export function ShareBar({ slug, title, showView = true, layout = "stack", note,
   const path = cut >= 0 ? display.slice(cut + 3) : display;
 
   return (
-    <div className={cn("rounded-card bg-white p-3 shadow-card lg:p-4", wide && "lg:px-5 lg:py-4", className)}>
+    <div className={cn("bg-white shadow-card", wide ? "rounded-3xl p-4 lg:flex lg:flex-col lg:justify-center lg:p-5" : "rounded-card p-3 lg:p-4", className)}>
       <div className="flex items-center justify-between gap-2">
         <div className="text-xs font-semibold text-muted">{c.link}</div>
         {wide && showView && (
@@ -95,11 +95,11 @@ export function ShareBar({ slug, title, showView = true, layout = "stack", note,
         <div
           className={cn(
             "mt-1 flex items-center gap-2",
-            wide && "rounded-card border-[1.5px] border-line bg-ivory py-1 pr-1 pl-1.5 lg:mt-0 lg:h-13 lg:min-w-0 lg:grow",
+            wide && "glass-field rounded-2xl border-[1.5px] border-line py-1 pr-1 pl-1.5 lg:mt-0 lg:h-13 lg:min-w-0 lg:grow",
           )}
         >
           {wide && (
-            <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-gold-soft text-gold-deep">
+            <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gold-soft text-gold-deep">
               <LinkIcon size={17} />
             </span>
           )}
@@ -111,7 +111,7 @@ export function ShareBar({ slug, title, showView = true, layout = "stack", note,
             type="button"
             onClick={() => copy()}
             className={cn(
-              "flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-[10px] px-3.5 text-[13px] font-semibold text-white transition-colors",
+              "flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3.5 text-[13px] font-semibold text-white transition-colors",
               copied ? "bg-jade" : "bg-maroon hover:bg-maroon-dark",
             )}
           >
@@ -122,7 +122,7 @@ export function ShareBar({ slug, title, showView = true, layout = "stack", note,
         {wide && (
           // Desktop: one menu instead of three tiles.
           <details ref={sendMenu} className="group relative hidden shrink-0 lg:block">
-            <summary className="flex h-13 cursor-pointer list-none items-center gap-2 rounded-card border-[1.5px] border-line bg-white px-4 text-[13px] font-semibold text-charcoal transition-colors hover:border-line-strong hover:bg-sand-light group-open:border-line-strong group-open:bg-sand-light [&::-webkit-details-marker]:hidden">
+            <summary className="flex h-13 cursor-pointer glass-tile list-none items-center gap-2 rounded-2xl px-4 text-[13px] font-semibold text-charcoal transition-colors hover:text-maroon group-open:text-maroon [&::-webkit-details-marker]:hidden">
               <SendIcon size={16} className="text-maroon" />
               {c.send}
               <ChevronRightIcon size={14} className="rotate-90 transition-transform group-open:-rotate-90" />

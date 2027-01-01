@@ -13,9 +13,10 @@ import { PreviewDialog } from "@/modules/designs/shared/PreviewDialog";
 import { ShareBar } from "@/modules/share/components/ShareBar";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { CheckIcon } from "@/components/ui/Icons";
+import { CheckIcon, TelegramIcon } from "@/components/ui/Icons";
 import { TopBar } from "@/components/ui/TopBar";
 import { cn } from "@/lib/cn";
+import { COMPANY, isPlaceholder } from "@/lib/company";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { formatRiel, toKhmerNumerals } from "@/lib/khmer";
 import { PLANS, getTemplate, templates, type Tier } from "@/lib/mock-data";
@@ -34,6 +35,9 @@ const content = {
     basicNote: "3 photos", premNote: "6 photos + own music",
     otherPlan: "Switch by choosing another template",
     template: "Template", link: "Link", total: "Total", onceNote: "Pay once. Editing after publishing is free.",
+    telegram: "Pay through Telegram", telegramNote: "Chat with our team to pay. We publish your invitation after we receive your payment.",
+    telegramMessage: (plan: string, price: string, link: string) => `Hello Chongdai, I would like to pay for my invitation.\nPlan: ${plan}\nTotal: ${price}\nLink: ${link}`,
+    telegramUpgrade: (price: string, link: string) => `Hello Chongdai, I would like to upgrade my invitation to Premium.\nTotal: ${price}\nLink: ${link}`,
     pay: "Pay with KHQR", scanTitle: "Scan to pay", waiting: "Waiting for payment…", expiresIn: "Code expires in",
     scanHint: "Scan with ABA, ACLEDA, Wing or any KHQR app", demoExpire: "Test mode: see an expired payment",
     saveQr: "Save QR image", samePhone: "Paying on this phone? Save the image, then choose it from your banking app's scan screen.",
@@ -56,6 +60,9 @@ const content = {
     basicNote: "រូប ៣", premNote: "រូប ៦ + តន្ត្រីផ្ទាល់",
     otherPlan: "ប្ដូរដោយជ្រើសគំរូផ្សេង",
     template: "គំរូ", link: "តំណ", total: "សរុប", onceNote: "បង់តែម្ដង។ ការកែសម្រួលក្រោយផ្សព្វផ្សាយ ឥតគិតថ្លៃ។",
+    telegram: "បង់ប្រាក់តាម Telegram", telegramNote: "ជជែកជាមួយក្រុមការងារយើង ដើម្បីបង់ប្រាក់។ យើងនឹងផ្សព្វផ្សាយលិខិតអញ្ជើញ បន្ទាប់ពីទទួលបានប្រាក់។",
+    telegramMessage: (plan: string, price: string, link: string) => `សួស្ដី Chongdai ខ្ញុំចង់បង់ប្រាក់សម្រាប់លិខិតអញ្ជើញរបស់ខ្ញុំ។\nកញ្ចប់៖ ${plan}\nសរុប៖ ${price}\nតំណ៖ ${link}`,
+    telegramUpgrade: (price: string, link: string) => `សួស្ដី Chongdai ខ្ញុំចង់ដំឡើងលិខិតអញ្ជើញទៅកញ្ចប់ពិសេស។\nសរុប៖ ${price}\nតំណ៖ ${link}`,
     pay: "បង់តាម KHQR", scanTitle: "ស្កេនដើម្បីបង់ប្រាក់", waiting: "កំពុងរង់ចាំការបង់ប្រាក់…", expiresIn: "លេខកូដផុតកំណត់ក្នុង",
     scanHint: "ស្កេនដោយ ABA, ACLEDA, Wing ឬកម្មវិធី KHQR ណាមួយ", demoExpire: "របៀបសាកល្បង៖ មើលការបង់ប្រាក់ផុតកំណត់",
     saveQr: "រក្សាទុករូប QR", samePhone: "បង់នៅលើទូរសព្ទនេះ? រក្សាទុករូបភាព រួចជ្រើសវាពីផ្ទាំងស្កេនក្នុងកម្មវិធីធនាគាររបស់អ្នក។",
@@ -98,6 +105,7 @@ export function PayScreen({ initial }: { initial: Draft }) {
   const missingRef = useRef<HTMLDivElement>(null);
   const payTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const attempt = useRef(0);
+  const telegramRecorded = useRef(false);
 
   const template = getTemplate(draft.templateId) ?? templates[0];
   const tier: Tier = template.tier;
@@ -185,6 +193,24 @@ export function PayScreen({ initial }: { initial: Draft }) {
     }
   }
 
+  function showMissing() {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    missingRef.current?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+  }
+
+  /**
+   * Paying through Telegram: staff take the money in the chat, then "Mark paid" in the admin console.
+   * That needs a payment record, so make one here unless a KHQR code already did. The chat opens either way.
+   */
+  function recordTelegramPayment() {
+    if (charge || telegramRecorded.current) return;
+    telegramRecorded.current = true;
+    startCharge(draft.id, { upgrade: upgradeMode }).catch((err) => {
+      telegramRecorded.current = false;
+      console.error("Couldn't record the Telegram payment:", err);
+    });
+  }
+
   function expireNow() {
     clearTimeout(payTimer.current);
     attempt.current++;
@@ -203,6 +229,24 @@ export function PayScreen({ initial }: { initial: Draft }) {
   const clock = lang === "km" ? toKhmerNumerals(`${mm}:${ss}`) : `${mm}:${ss}`;
   // The server refuses incomplete invitations too; this explains why and links to the fix.
   const missing = alreadyLive ? [] : missingDetails(draftCheckable(draft));
+  const telegramText = upgradeMode ? c.telegramUpgrade(price.both, inviteUrl(draft.slug)) : c.telegramMessage(t.tier[tier], price.both, inviteUrl(draft.slug));
+  const telegramButton = !isPlaceholder(COMPANY.telegram) && (
+    <ButtonLink
+      href={`${COMPANY.telegram}?text=${encodeURIComponent(telegramText)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      variant="secondary"
+      fullWidth
+      onClick={(e) => {
+        if (missing.length === 0) return recordTelegramPayment();
+        e.preventDefault();
+        showMissing();
+      }}
+    >
+      <TelegramIcon size={22} />
+      {c.telegram}
+    </ButtonLink>
+  );
 
   return (
     <div className="glass-shell glass-vivid flex min-h-dvh flex-col">
@@ -211,7 +255,7 @@ export function PayScreen({ initial }: { initial: Draft }) {
       </header>
 
       {/* Desktop: the invitation on the left; plan, total and Pay in one glass panel on the right. */}
-      <main className="mx-auto flex w-full max-w-[480px] flex-col pt-4 pb-32 lg:grid lg:max-w-[1000px] lg:grid-cols-[minmax(0,1fr)_440px] lg:content-start lg:gap-x-12 lg:px-6 lg:pt-6 lg:pb-8">
+      <main className="mx-auto flex w-full max-w-[480px] flex-col pt-4 pb-48 lg:grid lg:max-w-[1000px] lg:grid-cols-[minmax(0,1fr)_440px] lg:content-start lg:gap-x-12 lg:px-6 lg:pt-6 lg:pb-8">
       <div className="lg:sticky lg:top-24 lg:self-start">
         <div className="flex justify-center pt-1.5 pb-2">
           <motion.div
@@ -342,14 +386,15 @@ export function PayScreen({ initial }: { initial: Draft }) {
             aria-disabled={missing.length > 0 || undefined}
             onClick={() => {
               if (missing.length === 0) return void startPayment();
-              const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-              missingRef.current?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+              showMissing();
             }}
           >
             <span className="rounded bg-khqr px-1.5 py-0.5 text-[11px] font-extrabold text-white">KHQR</span>
             {upgradeMode ? c.upgradePay : c.pay} {price.usd}
           </Button>
-          {!upgradeMode && <p className="mt-2 text-center text-xs leading-[1.7] text-muted">{c.onceNote}</p>}
+          {telegramButton && <div className="mt-2">{telegramButton}</div>}
+          {telegramButton && <p className="mt-2 text-center text-xs leading-[1.7] text-muted max-lg:hidden">{c.telegramNote}</p>}
+          {!upgradeMode && <p className="mt-2 text-center text-xs leading-[1.7] text-muted lg:mt-1">{c.onceNote}</p>}
         </div>
       )}
       </div>
@@ -362,6 +407,7 @@ export function PayScreen({ initial }: { initial: Draft }) {
               {failed === "provider" ? c.providerDown : failed === "incomplete" ? c.incompleteFailed : c.startFailed}
             </p>
             <Button fullWidth onClick={startPayment}>{c.newCode}</Button>
+            {failed !== "incomplete" && telegramButton}
           </div>
         )}
 

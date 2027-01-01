@@ -670,7 +670,7 @@ html[data-theme="dark"] .glass-shell dialog {
   --color-sand: #1b3223;
 }
 /*
- * The stronger glass of the editor, the pay page, the sign-in page and the profile page: clearer panels with a sheen and a bright rim, over richer light
+ * The glass of every host page (HostShell, the editor, the pay page) and the sign-in page: clearer panels with a sheen and a bright rim, over richer light
  * with a few round shapes in it, so there is something to see through the glass.
  */
 .glass-vivid {
@@ -798,6 +798,28 @@ html[data-theme-switching]::view-transition-new(root) {
 @keyframes hero-ring {
   from { opacity: 0; transform: translateX(var(--in-from)); }
 }
+/* After the entrance, the hero's three invitations float gently, each in its own time. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-float { animation: hero-float 3.6s ease-in-out var(--float-delay, 1s) infinite alternate; }
+}
+@keyframes hero-float { from { translate: 0 0; } to { translate: 0 -8px; } }
+/*
+ * The landing page's other sections come in as they are scrolled to (`useScrollReveal` sets "wait", then "in").
+ * `--in-delay` and `--in-rise` work as in the hero. The pieces below play inside a part as it arrives.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal="wait"] { opacity: 0; }
+  [data-reveal="in"] { animation: reveal-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--in-delay, 0s) backwards; }
+  [data-reveal="in"] .reveal-zoom { animation: reveal-zoom 1.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  [data-reveal="in"] .reveal-pop { animation: reveal-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--in-delay, 0s) + 0.35s) backwards; }
+  [data-reveal="in"] .reveal-drop { animation: reveal-drop 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) calc(var(--in-delay, 0s) + 0.35s) backwards; }
+}
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(var(--in-rise, 20px)); }
+}
+@keyframes reveal-zoom { from { transform: scale(1.12); } }
+@keyframes reveal-pop { from { opacity: 0; transform: scale(0.86); } }
+@keyframes reveal-drop { from { opacity: 0; transform: translateY(-36px); } }
 /* Reduced motion: everything fades in together, nothing moves. (Beats the global rule that stops animations.) */
 @media (prefers-reduced-motion: reduce) {
   .hero-in,
@@ -918,4 +940,21 @@ html[data-theme="dark"] .glass-pane.glass-pane-bar {
 @keyframes chat-ring {
   0% { opacity: 0.55; transform: scale(1); }
   35%, 100% { opacity: 0; transform: scale(1.75); }
+}
+
+/* Guided tours (modules/guide): the pointer's tap and the light around the part being explained. */
+@media (prefers-reduced-motion: no-preference) {
+  .guide-tap { animation: guide-tap 0.9s ease-out backwards; }
+  .guide-press { animation: guide-press 0.42s ease-out; transform-origin: 12% 10%; }
+  .guide-glow { animation: guide-glow 2s ease-in-out infinite; }
+}
+.guide-tap { opacity: 0; }
+@keyframes guide-tap {
+  0% { opacity: 0.9; transform: scale(0.2); }
+  100% { opacity: 0; transform: scale(1.7); }
+}
+@keyframes guide-press { 45% { transform: scale(0.76); } }
+@keyframes guide-glow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-gold) 55%, transparent); }
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--color-gold) 18%, transparent); }
 }

@@ -27,8 +27,8 @@ export function Pricing() {
   return (
     <section id="pricing" className="glass-light glass-light-page scroll-mt-6 px-3 pt-20 sm:px-5 lg:scroll-mt-0 lg:pt-[140px]">
       <div className="mx-auto max-w-[1140px]">
-      <div>
-        <div className="glass-pane glass-pane-flat relative rounded-[28px] px-3 pt-8 pb-5 lg:p-10">
+      <div data-reveal="" className="[--in-rise:32px]">
+        <div data-guide="pricing" className="glass-pane glass-pane-flat relative rounded-[28px] px-3 pt-8 pb-5 lg:p-10">
           {/* On wide screens the title fills the table's empty corner. */}
           <div className="px-2 pb-7 max-lg:text-center lg:absolute lg:top-16 lg:left-10 lg:w-[36%] lg:p-0">
             <LandingHeading className="text-heading">{c.title}</LandingHeading>
@@ -81,7 +81,7 @@ export function Pricing() {
         </div>
       </div>
 
-      <div className="glass-pane glass-pane-flat mt-5 grid rounded-[28px] lg:mt-8 lg:grid-cols-[1.3fr_1fr]">
+      <div data-reveal="" className="glass-pane glass-pane-flat mt-5 grid rounded-[28px] lg:mt-8 lg:grid-cols-[1.3fr_1fr]">
         <div className="px-6 py-9 lg:px-13 lg:py-13">
           <h3 className="mb-3 text-[19px] leading-[1.7] font-semibold">{c.compare.both}</h3>
           <ul className="grid gap-x-5 gap-y-2.5 leading-[1.7] sm:grid-cols-2">

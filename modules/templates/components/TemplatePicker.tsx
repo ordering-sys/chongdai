@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { SPRING } from "@/components/motion/Motion";
 import { useSmoothScrollIn } from "@/components/motion/useSmoothScrollIn";
-import { TierBadge } from "@/components/ui/Badge";
 import { BackIcon, ChevronRightIcon, CloseIcon } from "@/components/ui/Icons";
 import { InvitationBody } from "@/modules/guest/components/InvitationBody";
 import { useCloseOnHide } from "@/components/ui/use-close-on-hide";
@@ -26,9 +25,28 @@ import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
 type Draft = NonNullable<Awaited<ReturnType<typeof getDraft>>>;
 
 const content = {
-  en: { device: "Preview on", phone: "Phone", tablet: "Tablet", desktop: "Computer", title: "Pick a template", subtitle: "Tap a design to preview it with sample details. You can change it before you publish.", count: (n: number) => `${n} templates`, all: "All", eventType: "Event type", prevTemplate: "Previous template", nextTemplate: "Next template", preview: "Preview", sample: "Sample details", yours: "Your details", use: "Use this template", closePreview: "Close preview", creating: "Creating…", unavailable: "That design is no longer available. Please pick another one.", failed: "Couldn't create the invitation. Check your connection and try again.", slow: "This is taking longer than usual. Check your connection and try again.", cantChange: "This invitation can't change template any more. Your details are unchanged.", backToIt: "Back to the invitation", draftLimit: "You can keep up to 5 drafts. Delete or publish one to start a new invitation." },
-  km: { device: "មើលលើ", phone: "ទូរសព្ទ", tablet: "ថេប្លេត", desktop: "កុំព្យូទ័រ", title: "ជ្រើសរើសគំរូ", subtitle: "ចុចលើគំរូ ដើម្បីមើលជាមុនជាមួយព័ត៌មានគំរូ។ អ្នកអាចប្ដូរបានមុនពេលបោះពុម្ព។", count: (n: number) => `គំរូ ${n}`, all: "ទាំងអស់", eventType: "ប្រភេទកម្មវិធី", prevTemplate: "គំរូមុន", nextTemplate: "គំរូបន្ទាប់", preview: "មើលជាមុន", sample: "ព័ត៌មានគំរូ", yours: "ព័ត៌មានរបស់អ្នក", use: "ប្រើគំរូនេះ", closePreview: "បិទការមើលជាមុន", creating: "កំពុងបង្កើត…", unavailable: "គំរូនេះមិនអាចជ្រើសបានទៀតទេ។ សូមជ្រើសគំរូផ្សេង។", failed: "មិនអាចបង្កើតលិខិតអញ្ជើញបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។", slow: "ចំណាយពេលយូរជាងធម្មតា។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។", cantChange: "លិខិតអញ្ជើញនេះមិនអាចប្ដូរគំរូបានទៀតទេ។ ព័ត៌មានរបស់អ្នកនៅដដែល។", backToIt: "ត្រឡប់ទៅលិខិតអញ្ជើញវិញ", draftLimit: "អ្នកអាចរក្សាទុកសេចក្ដីព្រាងបានត្រឹម ៥ ប៉ុណ្ណោះ។ សូមលុប ឬបោះពុម្ពមួយ ដើម្បីបង្កើតលិខិតអញ្ជើញថ្មី។" },
+  en: { device: "Preview on", phone: "Phone", tablet: "Tablet", desktop: "Computer", title: "Pick a template", subtitle: "Tap a design to preview it with sample details. You can change it before you publish.", count: (n: number) => `${n} templates`, all: "All", plan: "Plan", allPlans: "All plans", showAll: "Show all templates", eventType: "Event type", prevTemplate: "Previous template", nextTemplate: "Next template", preview: "Preview", sample: "Sample details", yours: "Your details", use: "Use this template", closePreview: "Close preview", creating: "Creating…", unavailable: "That design is no longer available. Please pick another one.", failed: "Couldn't create the invitation. Check your connection and try again.", slow: "This is taking longer than usual. Check your connection and try again.", cantChange: "This invitation can't change template any more. Your details are unchanged.", backToIt: "Back to the invitation", draftLimit: "You can keep up to 5 drafts. Delete or publish one to start a new invitation." },
+  km: { device: "មើលលើ", phone: "ទូរសព្ទ", tablet: "ថេប្លេត", desktop: "កុំព្យូទ័រ", title: "ជ្រើសរើសគំរូ", subtitle: "ចុចលើគំរូ ដើម្បីមើលជាមុនជាមួយព័ត៌មានគំរូ។ អ្នកអាចប្ដូរបានមុនពេលបោះពុម្ព។", count: (n: number) => `គំរូ ${n}`, all: "ទាំងអស់", plan: "គម្រោង", allPlans: "គ្រប់គម្រោង", showAll: "បង្ហាញគំរូទាំងអស់", eventType: "ប្រភេទកម្មវិធី", prevTemplate: "គំរូមុន", nextTemplate: "គំរូបន្ទាប់", preview: "មើលជាមុន", sample: "ព័ត៌មានគំរូ", yours: "ព័ត៌មានរបស់អ្នក", use: "ប្រើគំរូនេះ", closePreview: "បិទការមើលជាមុន", creating: "កំពុងបង្កើត…", unavailable: "គំរូនេះមិនអាចជ្រើសបានទៀតទេ។ សូមជ្រើសគំរូផ្សេង។", failed: "មិនអាចបង្កើតលិខិតអញ្ជើញបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។", slow: "ចំណាយពេលយូរជាងធម្មតា។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។", cantChange: "លិខិតអញ្ជើញនេះមិនអាចប្ដូរគំរូបានទៀតទេ។ ព័ត៌មានរបស់អ្នកនៅដដែល។", backToIt: "ត្រឡប់ទៅលិខិតអញ្ជើញវិញ", draftLimit: "អ្នកអាចរក្សាទុកសេចក្ដីព្រាងបានត្រឹម ៥ ប៉ុណ្ណោះ។ សូមលុប ឬបោះពុម្ពមួយ ដើម្បីបង្កើតលិខិតអញ្ជើញថ្មី។" },
 };
+
+type EventFilter = "all" | keyof typeof EVENT_TYPES;
+type PlanFilter = "all" | Template["tier"];
+const PLAN_FILTERS: PlanFilter[] = ["all", "basic", "premium"];
+
+const chipClass = (on: boolean, empty = false) =>
+  cn(
+    "relative flex min-h-11 shrink-0 cursor-pointer items-center px-3.5 text-sm leading-[1.6] font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
+    on ? "text-white" : empty ? "text-muted hover:bg-maroon/10" : "text-charcoal hover:bg-maroon/10",
+  );
+
+/** Marks a Premium design. Its plan is already in the card's label. */
+function PremiumStar() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden className="fill-[#b87a00] night:fill-gold-light">
+      <path d="m12 1.5 3 7.2 7.5.6-5.7 5 1.8 7.5-6.6-4.1-6.6 4.1 1.8-7.5-5.7-5 7.5-.6z" />
+    </svg>
+  );
+}
 
 /**
  * The templates hosts may pick: ours, without the ones staff hid. Undefined while loading; all of
@@ -50,7 +68,8 @@ export function TemplatePicker({ session }: { session: Session }) {
   const c = useContent(content);
   const { lang, t } = useLanguage();
   const plan = usePlanPrices();
-  const [filter, setFilter] = useState<"all" | keyof typeof EVENT_TYPES>("all");
+  const [filter, setFilter] = useState<EventFilter>("all");
+  const [planFilter, setPlanFilter] = useState<PlanFilter>("all");
   const pickable = usePickableTemplates();
   const variantsOf = (design: Template) => (pickable ?? []).filter((tpl) => isSameDesign(tpl, design));
 
@@ -93,8 +112,10 @@ export function TemplatePicker({ session }: { session: Session }) {
       </main>
     );
   }
-  const shown = filter === "all" ? oneDesignEach(pickable ?? []) : (pickable ?? []).filter((tpl) => tpl.eventType === filter);
-  const filters: ReadonlyArray<readonly ["all" | keyof typeof EVENT_TYPES, string]> = [
+  const inPlan = (pickable ?? []).filter((tpl) => planFilter === "all" || tpl.tier === planFilter);
+  const designsFor = (event: EventFilter) => (event === "all" ? oneDesignEach(inPlan) : inPlan.filter((tpl) => tpl.eventType === event));
+  const shown = designsFor(filter);
+  const filters: ReadonlyArray<readonly [EventFilter, string]> = [
     ["all", c.all],
     ...(Object.keys(EVENT_TYPES) as Array<keyof typeof EVENT_TYPES>).map((id) => [id, eventType(id)[lang]] as const),
   ];
@@ -104,39 +125,47 @@ export function TemplatePicker({ session }: { session: Session }) {
     <HostShell session={session} active={params.get("from") ? undefined : "new"} title={c.title}>
       <main className="flex min-h-[calc(100dvh-61px)] w-full flex-col px-4 py-4 lg:min-h-dvh lg:px-[clamp(1.5rem,3vw,4rem)]">
         <DisplayControls className="hidden lg:ml-auto lg:flex lg:w-fit" />
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-          <div className="max-lg:hidden">
-            <h2 className="text-[30px] leading-[1.6] font-bold">{c.title}</h2>
-            <p className="max-w-[560px] text-[15px] leading-[1.7] text-muted">{c.subtitle}</p>
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+          <div className="min-w-0 lg:flex-1 lg:basis-80">
+            <h2 className="text-[32px] leading-[1.5] font-bold text-maroon max-lg:hidden">{c.title}</h2>
+            <p className="max-w-[560px] text-[13px] leading-[1.7] text-muted lg:text-[15px]">{c.subtitle}</p>
           </div>
-          <p className="w-full text-[13px] leading-[1.7] text-muted lg:hidden">{c.subtitle}</p>
-          <div role="group" aria-label={c.eventType} className="flex w-full min-w-0 items-center gap-2 overflow-x-auto py-1 lg:flex-wrap lg:overflow-visible">
-            {filters.map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={filter === value}
-                onClick={() => setFilter(value)}
-                className={cn(
-                  "relative min-h-11 cursor-pointer rounded-full border-[1.5px] px-4 text-sm leading-[1.6] font-semibold whitespace-nowrap transition-colors",
-                  filter === value ? "border-charcoal text-white night:border-maroon" : "border-line-strong bg-white text-charcoal hover:bg-sand-light",
-                )}
-              >
-                {filter === value && (
-                  <motion.span layoutId="picker-filter" transition={SPRING} aria-hidden className="absolute -inset-[1.5px] rounded-full bg-charcoal night:bg-maroon" />
-                )}
-                <span className="relative">{label}</span>
+          <div role="group" aria-label={c.plan} className="flex max-w-full gap-1 overflow-x-auto rounded-2xl bg-maroon/10 p-1 [scrollbar-width:none]">
+            {PLAN_FILTERS.map((value) => (
+              <button key={value} type="button" aria-pressed={planFilter === value} onClick={() => setPlanFilter(value)} className={cn(chipClass(planFilter === value), "rounded-xl")}>
+                {planFilter === value && <motion.span layoutId="picker-plan" transition={SPRING} aria-hidden className="absolute inset-0 rounded-xl bg-maroon" />}
+                <span className="relative">{value === "all" ? c.allPlans : t.tier[value]}</span>
+                {value !== "all" && <span className="relative ml-1.5 font-bold">{plan.priceOf(value, lang).usd}</span>}
               </button>
             ))}
           </div>
         </div>
-        {pickable && (filter !== "all" && shown.length === 0 ? (
+        <div role="group" aria-label={c.eventType} className="mt-3 flex gap-1 overflow-x-auto border-b border-line-strong pt-1 pb-3 [scrollbar-width:none] max-lg:-mx-4 max-lg:px-4 lg:mt-5 lg:flex-wrap lg:overflow-visible">
+          {filters.map(([value, label]) => {
+            const count = designsFor(value).length;
+            return (
+              <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)} className={cn(chipClass(filter === value, !!pickable && !count), "rounded-full")}>
+                {filter === value && <motion.span layoutId="picker-filter" transition={SPRING} aria-hidden className="absolute inset-0 rounded-full bg-maroon" />}
+                <span className="relative">{label}</span>
+                {count > 0 && <span className="relative ml-1.5 text-xs tabular-nums">{count}</span>}
+              </button>
+            );
+          })}
+        </div>
+        {pickable && (shown.length === 0 ? (
           <div role="status" className="flex grow flex-col items-center justify-center gap-2 py-10 text-center">
-            <p className="text-sm text-muted">{eventType(filter)[lang]}</p>
-            <h3 className="text-2xl leading-relaxed font-bold">{comingSoon}</h3>
+            {filter !== "all" && <p className="text-sm text-muted">{eventType(filter)[lang]}</p>}
+            <h3 className="text-2xl leading-relaxed font-bold text-maroon">{comingSoon}</h3>
+            <button
+              type="button"
+              onClick={() => { setFilter("all"); setPlanFilter("all"); }}
+              className="mt-2 min-h-11 cursor-pointer rounded-xl bg-maroon px-5 text-sm font-semibold text-white transition-colors hover:bg-maroon-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              {c.showAll}
+            </button>
           </div>
         ) : (
-          <p className="mt-4 text-[13px] text-muted lg:mt-6">{c.count(shown.length)}</p>
+          <p role="status" className="sr-only">{c.count(shown.length)}</p>
         ))}
       {!pickable && <LoadingBlock className="h-64" />}
 
@@ -147,7 +176,7 @@ export function TemplatePicker({ session }: { session: Session }) {
       )}
 
       {/* Plain list: filtering swaps the cards at once (the chip's sliding pill marks the choice). */}
-      <ul className="mt-2 grid grid-cols-2 gap-3 pb-6 empty:hidden sm:grid-cols-[repeat(auto-fill,minmax(12rem,1fr))] lg:gap-5 xl:grid-cols-[repeat(auto-fill,minmax(13rem,1fr))]">
+      <ul className="mt-5 grid grid-cols-3 gap-x-2.5 gap-y-5 pb-8 empty:hidden sm:grid-cols-[repeat(auto-fill,minmax(8.875rem,1fr))] sm:gap-x-4.5 sm:gap-y-6.5 lg:mt-6">
         {shown.map((tpl) => {
           const name = lang === "km" ? tpl.nameKm : tpl.nameEn;
           const variants = filter === "all" ? variantsOf(tpl) : [tpl];
@@ -159,20 +188,17 @@ export function TemplatePicker({ session }: { session: Session }) {
                 onClick={() => setSelected(tpl)}
                 aria-label={`${name} · ${event} · ${t.tier[tpl.tier]} · ${plan.priceOf(tpl.tier, lang).both}`}
                 whileTap={{ scale: 0.97 }}
-                className="group flex w-full cursor-pointer flex-col gap-2 rounded-card bg-white p-2 text-left shadow-card transition-[box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="group flex w-full cursor-pointer flex-col rounded-[14px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
               >
-                <div className="overflow-hidden rounded-[8px]">
-                  <OpeningThumb template={tpl} size="md" sizes="(min-width: 640px) 260px, 45vw" className="aspect-[13/24] transition-transform duration-500 group-hover:scale-[1.03]" />
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-x-1 px-0.5">
-                  <span className="min-w-0 truncate text-sm font-semibold">{name}</span>
-                  <span className="text-[13px] font-bold text-maroon">{plan.priceOf(tpl.tier, lang).usd}</span>
-                  {filter === "all" && <span className="w-full text-[13px] leading-[1.6] text-muted">{event}</span>}
-                </div>
-                <div className="flex items-center justify-between gap-1 px-0.5 pb-0.5">
-                  <TierBadge tier={tpl.tier} className="text-[11px]" />
-                  <span className="text-[11px] text-muted">{plan.priceOf(tpl.tier, lang).riel}</span>
-                </div>
+                <span className="block overflow-hidden rounded-[14px] shadow-card transition-[box-shadow,translate] duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_0_0_2px_var(--color-gold),0_18px_28px_-14px_rgba(26,63,34,0.5)]">
+                  <OpeningThumb template={tpl} size="md" sizes="(min-width: 640px) 200px, 32vw" className="aspect-[13/24]" />
+                </span>
+                <span className="mt-2 w-full truncate text-[13px] leading-[1.7] font-semibold sm:text-sm sm:leading-[1.7]">{name}</span>
+                <span className="flex items-center gap-1.5 text-[13px] leading-[1.6] font-bold text-maroon">
+                  {plan.priceOf(tpl.tier, lang).usd}
+                  {tpl.tier === "premium" && <PremiumStar />}
+                </span>
+                {filter === "all" && <span className="w-full truncate text-xs leading-[1.7] text-muted">{event}</span>}
               </motion.button>
             </li>
           );

@@ -45,10 +45,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * Around a page whose address means English (`/en`): English from the server on, whatever was saved.
- * Opening it also picks English for the rest of the site, and picking Khmer goes to the Khmer page.
+ * Around a page whose address means English (`/en…`): English from the server on, whatever was saved.
+ * Opening it also picks English for the rest of the site, and picking Khmer goes to the Khmer page (`khmerPath`).
  */
-export function EnglishPage({ children }: { children: React.ReactNode }) {
+export function EnglishPage({ khmerPath = "/", children }: { khmerPath?: string; children: React.ReactNode }) {
   const { setLang } = useLanguage();
   const router = useRouter();
 
@@ -60,10 +60,10 @@ export function EnglishPage({ children }: { children: React.ReactNode }) {
       t: dictionaries.en,
       setLang: (next) => {
         setLang(next);
-        if (next === "km") router.push("/");
+        if (next === "km") router.push(khmerPath);
       },
     }),
-    [setLang, router],
+    [setLang, router, khmerPath],
   );
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

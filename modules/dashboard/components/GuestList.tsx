@@ -94,7 +94,7 @@ export function GuestList({ invitation: inv, rsvps, enabled, canUpgrade, embedde
 
   if (!enabled) {
     return (
-      <section aria-labelledby="guests-title" className="rounded-card bg-white p-4 shadow-card lg:px-5">
+      <section aria-labelledby="guests-title" className="rounded-3xl bg-white p-4 shadow-card lg:px-5">
         <div className="flex items-center justify-between gap-3">
           <h2 id="guests-title" className="text-base leading-[1.6] font-bold lg:text-lg">{c.title}</h2>
           <Badge tone="gold">{t.tier.premium}</Badge>
@@ -270,7 +270,7 @@ export function GuestList({ invitation: inv, rsvps, enabled, canUpgrade, embedde
   return (
     <Wrapper
       aria-labelledby={embedded ? undefined : "guests-title"}
-      className={cn(!embedded && "overflow-hidden rounded-card bg-white shadow-card")}
+      className={cn(!embedded && "overflow-hidden rounded-3xl bg-white shadow-card")}
     >
       {/* Header: the add button appears here once the list has guests. Embedded, the tab is the title. */}
       <div
@@ -338,7 +338,7 @@ export function GuestList({ invitation: inv, rsvps, enabled, canUpgrade, embedde
             const s = status(g);
             const sent = !!g.sentAt;
             return (
-              <li key={g.id} className="flex items-center gap-3 px-3.5 py-3 transition-colors last:rounded-b-card hover:bg-ivory/60 lg:px-5">
+              <li key={g.id} className="flex items-center gap-3 px-3.5 py-3 transition-colors last:rounded-b-3xl hover:bg-sand-light lg:px-5">
                 {/* Initial avatar */}
                 <span aria-hidden lang="km" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gold-soft text-[15px] font-bold text-gold-ink">
                   {Array.from(g.nameKm.trim())[0] ?? "?"}

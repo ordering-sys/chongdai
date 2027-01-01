@@ -59,9 +59,9 @@ export function RequireSession({
 export function DashboardSkeleton({ variant = "list" }: { variant?: SkeletonPage }) {
   const [collapsed] = useSidebarCollapsed();
   return (
-    <div className={cn("glass-shell min-h-dvh lg:flex lg:gap-2 lg:pl-4", variant === "profile" && "glass-vivid")}>
+    <div className="glass-shell glass-vivid min-h-dvh lg:flex lg:gap-2 lg:pl-4">
       {variant !== "form" && (
-        <div aria-hidden className={cn("sticky top-4 hidden h-[calc(100dvh-2rem)] shrink-0 rounded-[20px] bg-white shadow-card lg:block", collapsed ? "w-20" : "w-70")}>
+        <div aria-hidden className={cn("sticky top-4 hidden h-[calc(100dvh-2rem)] shrink-0 rounded-3xl bg-white shadow-card lg:block", collapsed ? "w-20" : "w-70")}>
           {!collapsed && <LogoImage className="mt-4 ml-4 h-11 w-auto" />}
           <SidebarSkeleton collapsed={collapsed} />
         </div>
