@@ -2,6 +2,15 @@
 
 **Premium · Wedding and Engagement.** Lanterns drift through the opening doors. A moonlit ferry brings each photograph into view automatically, with direct controls for guests. Scrolling back retraces the river journey.
 
+## Changed after the first version (1 January 2027)
+
+These replace what the prompt below says:
+
+- **Screen:** tablets and computers keep the shared 480 px column, with the river at night around it. Only a phone on its side uses the whole window.
+- **Gallery (sections 20 to 22):** it scrolls by itself. The page holds still at the ferries and the scroll moves on from photograph to photograph, down and back up. A guest's hand always comes first, and Pause holds it.
+- **Lenis (section 14):** a longer glide, lerp 0.065 and wheel 0.85.
+- **Doors (sections 10 and 11):** rosewood with raised silver leaves, ring pulls and a lotus lock with an amber stone that turns before the doors part. Before the tap there is life: moonlight over the silver, a lantern burning on the sill, tuberose that sways, and an egret that flies past behind the posts.
+
 **Copy the entire prompt below into Claude Code or Codex.**
 
 ```text
