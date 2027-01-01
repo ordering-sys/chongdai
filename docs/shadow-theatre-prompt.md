@@ -112,9 +112,8 @@ spectators, generic fantasy palace or baked-in controls.
 
 Separate the timber surround, door leaves, warm screen, foreground
 branch and cast shadows. Prepare true portrait and wide crops.
-At 1920 px extend the wings of the stage, keeping the screen
-large enough to read. Preserve the same hinge positions and
-screen proportions through the opening.
+At 1920 px keep the stage in the centred 480 px column, with dark
+timber and a little lamplight at both sides.
 
 07. SIGNATURE FLOWER — FLAME-TREE BLOSSOM
 
@@ -253,7 +252,7 @@ bounding rectangles with unscaled offsets or scroll heights.
 Derive camera, branch, shadow and trim positions from normalized
 scene progress. Keep the motion deterministic in both directions.
 Reserve timed animation for the opening, small guest-triggered
-gestures and the optional photo reel. Keep reading surfaces still.
+gestures. Keep reading surfaces still.
 
 Use limited, soft brightness variation around the simulated wick.
 Never pulse the full screen. Pause ambient effects offscreen,
@@ -324,40 +323,40 @@ distinct raised edge and an accessible selected state.
 
 21. AUTOMATIC PLAYBACK
 
-With two or more usable photos, start one automatic pass after
-the gallery is at least 75% visible and stationary for 1.2 seconds.
-Measure against the smaller of stage and usable viewport height.
-Disable autoplay in previews and under reduced motion.
+Decided on 1 January 2027: the gallery scrolls by itself, like
+Peacock Dance and Water Moon. The page glides through the photos,
+and its place alone decides the wing, the cut and the number.
 
-Hold each photo fully clear for 4.5 seconds. Allow about 850 ms
-for the wing reveal. Decode the next image before changing. Keep
-the present photo visible while loading. Stop on the last print
-with Replay available. Never move the document or steal focus.
+With two or more usable photos, begin once the gallery is held on
+screen and the guest has rested for about 1.3 seconds. Go the way
+they were going: down to the last print, or back up to the first.
+Give each photo about 5 seconds, most of it fully clear. Wait for
+the next image to load. Stop on the last print with Replay.
+Never start in previews or under reduced motion. Never steal focus.
 
 Provide localized Play, Pause, Previous, Next, Replay, a photo
-counter and direct selection. Pause on touch, hover, focus,
-manual scroll, hidden tab, viewer or sheet opening and leaving
-the stage. Resume after interruption only on explicit Play.
-Honor Play even while its button has focus. Use a single clock
-and avoid repeated automatic screen reader announcements.
+counter and direct selection. Any wheel, touch, key, hidden tab,
+viewer or sheet takes over at once. It goes on when the guest rests
+again, and not at all while Pause is on. Use a single clock and
+avoid repeated automatic screen reader announcements.
 
 22. SCROLL HANDOFF AND VIEWER
 
-Scrolling controls the camera's arrival, the surrounding rods
-and the branch shadow. Playback controls only the selected photo
-and inner wing wipe. Give each transform a single owner.
+One scroll position controls the camera, the branch, the selected
+photo and the wing wipe. Playback only moves the page through the
+shared Lenis loop. Give each transform a single owner.
 
 When interrupted mid-wipe, pause on the current frame. Let the
 guest resume, choose another scene or open the dominant photo.
 Keep the counter, active button and viewer index consistent at
-the midpoint. Do not restart playback on upward scrolling.
+the midpoint. Scrolling up runs the same changes backward.
 
 Use galleryPhotos, photoAlt, stable IDs and host order. Preserve
 full-size viewing, next, previous, Escape, close, focus return
 and exact scroll restoration. Keep vertical drags natural.
 Hide decorative copies from assistive technology.
 
-Make selection deterministic during the 850 ms wipe. Before
+Make selection deterministic during the wipe. Before
 50% progress the outgoing print owns the viewer action. From
 50% onward use the incoming print. Derive the selected button,
 photo number, accessible label and viewer index from that same
@@ -377,7 +376,8 @@ frame without playback controls. Check odd counts, decode errors,
 mixed orientations and wide family shots. Keep a PhotoGrid fallback.
 
 On mobile use one generous print above the bottom controls.
-On desktop extend the stage wings and keep the image large.
+On tablets and desktops keep the shared 480 px column (decided on
+1 January 2027), with dark timber and lamplight at both sides.
 On short landscape screens release unnecessary sticky travel.
 Provide a clear, usable stage in scaled editor previews.
 
