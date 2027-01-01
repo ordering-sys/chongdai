@@ -77,7 +77,21 @@ Use this project note to continue the user's invitation design series across ses
 
 1. Read the relevant rows in `note-template-name.md`, including the second table with the opening, frame and flower. Preserve the Khmer name, palette, numbering, tabs, completion notes and unrelated edits.
 2. Check existing prompts, `modules/designs/README.md`, the manifest and layout, assets and credits, `lib/mock-data.ts`, `lib/event-types.ts`, registry and migrations. Use the current source to resolve discrepancies. A prompt alone does not mean a template is implemented.
-3. For a new Premium design, use [Shadow Theatre](shadow-theatre-prompt.md) or [Water Moon](water-moon-prompt.md) for structure. [First Snow](first-snow-prompt.md) shows the motion and automatic gallery requirements. For improvements see [Ocean Vows](ocean-vows-prompt.md) and [Jasmine](jasmine-prompt.md). Read examples selectively. Give each design its own interaction.
+3. Consult existing prompts for technical coverage and to identify ideas already used. Check the design READMEs and shipped behavior where available, since the finished invitation may differ from its brief. Write a fresh outline for each new design.
+
+## Give every new template its own identity
+
+Apply this to Basic and Premium. Keep the 33 sections, but choose their titles, order and emphasis around the concept. Start with the experience a guest should remember. Describe what the guest sees, what they do and what changes in response. Choose a particular place, material, craft or custom that explains those choices. Follow the planning row and the user's explicit requests.
+
+Before drafting, compare the idea with the two closest designs and one recent prompt. Look beyond the names and palettes. Check the closed silhouette, first gesture, portrait composition, reading order, use of space, motion, photo changes, navigation and last frame. Include a brief comparison above the copyable block naming the closest overlaps and the decisions that make this invitation different. Keep the block standalone.
+
+- Sketch the closed invitation, the reading view and the gallery in words without mentioning colours or flowers. Each should be recognizable at phone size. Specify type hierarchy, alignment, negative space, portrait crop and how the composition changes on a wide screen.
+- Build the journey around a physical action or visual idea particular to this invitation. Vary the pace and where the guest pauses. Choose which moments stay still. Give the date, programme, venue and closing their own compositions. Keep practical information easy to find.
+- Invent a gallery interaction. Describe how a guest finds a picture, how two photographs relate in space, how one gives way to another and what happens when interrupted. Changing the shape of a wipe or replacing one flying animal with another is insufficient. Give one-photo and reduced-motion views the same identity.
+- Design the opening, icons, active navigation state and final gesture as part of this experience. Avoid repeating a heart that disperses, a circular portrait wreath, a sealed letter, a moving mascot, a day-to-sunset transition or a fly-away ending by default. Butterfly Waltz already combines these. Check other designs for their own signature ideas.
+- Keep shared contracts for accessibility, bilingual content, plan limits, guest actions, previews, performance and testing. Choose fresh scene timing, transitions and artwork for each brief. Preserve existing signatures on improvement requests.
+
+Before saving, remove the name, palette and decorative nouns from the proposed scenes in a mental walkthrough. If the result still describes another invitation, rewrite the overlapping composition or behavior. Check that the introduction, numbered sections, art briefs, test scenarios and planning row all describe the same new experience.
 4. Default new Premium work to Wedding and Engagement unless the brief or event category suggests otherwise. Label assumed IDs and event types as proposals. Preserve existing IDs, tier, features, host content, URLs and other designs. Check for shared layouts and legacy database assignments before recommending isolation or a migration.
 
 ## Deliver the master prompt
