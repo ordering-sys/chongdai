@@ -30,6 +30,7 @@ import { KhmerKiteLayout } from "./khmer-kite/Layout";
 import { FirstSnowLayout } from "./first-snow/Layout";
 import { PeacockDanceLayout } from "./peacock-dance/Layout";
 import { WaterMoonLayout } from "./water-moon/Layout";
+import { ShadowTheatreLayout } from "./shadow-theatre/Layout";
 import { RumduolLayout } from "./rumduol/Layout";
 import { SilkAndStoneLayout } from "./silk-and-stone/Layout";
 
@@ -67,6 +68,7 @@ const LAYOUTS = {
   "first-snow": FirstSnowLayout,
   "peacock-dance": PeacockDanceLayout,
   "water-moon": WaterMoonLayout,
+  "shadow-theatre": ShadowTheatreLayout,
   "golden-lotus": GoldenLotusLayout,
   "classic-ivory": ClassicIvoryLayout,
   rumduol: RumduolLayout,
