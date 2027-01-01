@@ -1,0 +1,11 @@
+/* Water Moon's language and music controls: ivory and indigo, in place of the shared grey pills. The shell draws and runs them. */
+[data-guest-controls="water-moon"] {
+  & > [role="group"], & > button { border: 1px solid #d8d2c0; background: rgb(255 250 240 / 96%); color: #101B40; backdrop-filter: none; box-shadow: 0 5px 16px -8px rgb(20 30 25 / 45%); }
+  & > [role="group"] { padding: 5px; border-radius: 999px; }
+  & [role="group"] button { border-radius: 999px; color: #101B40; }
+  & [role="group"] button[aria-pressed="true"] { background: #101B40; color: #fff; }
+  & button:focus-visible { outline: 2.5px solid #F5BC62; outline-offset: 2px; }
+}
+@media (min-width: 481px) and (max-height: 480px) { [data-guest-controls="water-moon"] { right: 1.25rem; } a:has(+ [data-guest-controls="water-moon"]) { left: 1.25rem; } }
+/* On the narrowest phones the sample's link leaves out its badge, so it stays clear of these controls. */
+@media (max-width: 359px) { a:has(+ [data-guest-controls="water-moon"]) { padding-left: 14px; & > span { display: none; } } }

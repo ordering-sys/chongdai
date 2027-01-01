@@ -1,0 +1,34 @@
+/* Water Moon's reply and gift sheets: the shared light sheet on letter paper, in indigo and leaf green (the panel carries data-design="water-moon"). Errors stay red. */
+[data-design="water-moon"] {
+  --color-maroon: #1B2C63;
+  --color-maroon-dark: #101B40;
+  --color-rose-soft: #EEF1F8;
+  --color-jade: #275948;
+  --color-jade-soft: #E6F0EA;
+  --color-jade-ink: #1D4636;
+  --color-gold: #8A5410;
+  --color-gold-light: #B98436;
+  --color-gold-soft: #F8ECD6;
+  --color-gold-ink: #7A490C;
+  --color-ivory: #F4ECDA;
+  isolation: isolate;
+  background: #FFFBF2;
+
+  & [data-sheet-handle] { background: #BCC8D6; }
+  & [data-sheet-close] { border: 1px solid #D3D3D0; background: #fff; color: #101B40; }
+  & :is(input, textarea) { font-size: 16px; }
+  & :is(input, textarea)[aria-invalid="true"] { border-color: #b3261e; }
+  & [id$="-name-err"], & [role="alert"] { color: #a3211a; }
+  & [role="alert"] { border: 1px solid #dfa39f; background: #fdf0ef; }
+  & .bg-gold { color: #fff; }
+  /* The QR keeps its own white ground and is always still; the silver line and the folded leaf stand outside it. */
+  & img:not([alt=""]) { border: 0; border-radius: 4px; background: #fff; box-shadow: 0 0 0 6px #fff, 0 0 0 8px #9DB2C6, 0 0 0 15px #275948, 0 0 0 16px #6E9A80, 0 14px 22px -4px rgb(16 27 64 / 40%); margin: 16px 0 22px; }
+  & [data-gift-details] { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 10px; }
+}
+/* Behind the title, and faint: the forms are read over plain paper. */
+.wm-sheet-flower { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; & > img { position: absolute; top: -34px; right: -46px; width: 170px; max-width: none; height: auto; rotate: 24deg; opacity: 0.8; filter: drop-shadow(0 4px 6px rgb(16 27 64 / 30%)); } }
+
+/* One lantern on a narrow strip of night river. */
+.wm-thanks { position: relative; display: block; width: min(100%, 300px); height: 118px; margin: 0 auto; overflow: hidden; border-radius: 12px; background: linear-gradient(#17224d, #101a40 46%, #1a2756 47%, #0f1838); & > i { position: absolute; right: 0; bottom: 0; left: 0; height: 54%; background: repeating-linear-gradient(rgb(191 212 230 / 16%) 0 1px, transparent 1px 7px); mask: radial-gradient(60% 100% at 50% 0, #000, transparent); } & > span { position: absolute; top: 34px; left: calc(50% - 41px); display: block; width: 82px; animation: wm-drift 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) both; } }
+@keyframes wm-drift { from { transform: translateX(-190px); } }
+@media (prefers-reduced-motion: reduce) { .wm-thanks > span { animation: none; } }

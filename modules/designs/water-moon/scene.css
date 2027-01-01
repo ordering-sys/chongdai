@@ -1,0 +1,210 @@
+/*
+ * Water Moon. Everything stands in its settled place here; the films only move it (film.ts).
+ * `--ph` is the height of what the page is seen in: the window, or a preview's own frame. `--u` is the
+ * portrait's half width, and every part of the leaf lantern is measured in it. `--hy` is where the far bank stands.
+ */
+.wm-page, .wm-gate, .wm-thumb, .wm-bar, .wm-know-sheet { --wm-paper: #f7f0de; --wm-text: #2a3350; --wm-leaf: #275948; --wm-silver: #bfd4e6; --wm-old: #8a5410; --wm-quiet: #5a6078; }
+.wm-page { --ph: max(100cqh / var(--sn-zoom, 1), 460px); --side: 24px; --u: min(21.2cqw, var(--ph) * 0.098); position: relative; min-height: 100%; background: var(--wm-ivory); color: var(--wm-text); overflow-x: clip; }
+/* The shared blocks inside use the app's names for its strong colours. */
+.wm-page { --color-maroon: var(--wm-indigo); --color-maroon-dark: #0a1230; --color-ivory: #f1e9d6; --color-sand-light: #f1e9d6; --color-muted: var(--wm-quiet); }
+
+/* Tablets and computers keep the shared column (480px), with the river round it (Backdrop.tsx). Only a phone on its side, or a very low window, has its whole width. */
+@media (min-width: 481px) and (max-height: 480px) { .guest-page > .guest-one-lang:has(.wm-page) { max-width: none; } }
+.wm-page :focus-visible, .wm-viewer :focus-visible { outline: 2.5px solid #2f4fa0; outline-offset: 3px; }
+:is(.wm-hero, .wm-day, .wm-photos) :focus-visible { outline-color: var(--wm-amber); }
+.wm-fill { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #232e55; }
+button.wm-fill { cursor: zoom-in; border-radius: 50%; &:focus-visible { outline: 3px solid var(--wm-amber); outline-offset: -8px; box-shadow: inset 0 0 0 5px var(--wm-indigo); } }
+.wm-missing { display: flex; width: 100%; height: 100%; min-height: 40px; align-items: center; justify-content: center; color: #56627f; background: #dfe5ec; }
+
+/* --- Words --- */
+.wm-label { scroll-margin-top: 70px; margin: 0; color: var(--wm-indigo); font-weight: 400; & > span { display: block; } & > [lang="km"] { font-size: 21px; line-height: 1.9; } & > [lang="en"] { font-size: 35px; line-height: 1.25; } }
+.wm-names { display: block; margin: 0; overflow-wrap: anywhere; font-weight: 400; text-wrap: balance; & > span { display: block; } & > [lang="km"] { line-height: 1.9; } & > [lang="en"] { line-height: 1.16; } & em { color: var(--wm-amber); font-style: italic; font-size: 0.86em; } }
+.wm-name { display: inline-block; max-width: 100%; }
+.wm-heading { display: block; margin: 0; & > span { display: block; } & > [lang="km"] { font-size: 15px; line-height: 1.9; } & > [lang="en"] { font-size: 19px; line-height: 1.4; } }
+.wm-btn { display: flex; width: fit-content; min-height: 50px; align-items: center; justify-content: center; gap: 9px; padding: 6px 26px; border: 1.5px solid var(--wm-indigo); border-radius: 12px; background: transparent; color: var(--wm-indigo); font-size: 15.5px; font-weight: 600; line-height: 1.7; text-align: center; text-decoration: none; cursor: pointer; transition: background-color 0.18s; &:hover { background: #ece5d5; } }
+.wm-btn-full { background: var(--wm-indigo); color: var(--wm-ivory); &:hover { background: #1b2c63; } }
+
+/* --- The river: one picture, laid so that its far bank stands at `--hy` of the scene --- */
+.wm-river { position: absolute; inset: 0; display: block; overflow: hidden; background: #171e3a; }
+.wm-river-set { --own: 0.315; --rw: calc(max(100cqw, var(--ph) * 0.4621) * var(--zoom, 1)); --rh: calc(var(--rw) / 0.4621); position: absolute; top: calc(var(--ph) * var(--hy, 0.315) - var(--rh) * var(--own)); left: calc(50% - var(--rw) / 2); display: block; width: var(--rw); height: var(--rh); & img, & video { position: absolute; inset: 0; display: block; width: 100%; max-width: none; height: 100%; } & video { opacity: 0; transition: opacity 0.6s; } }
+.wm-river[data-film] video { opacity: 1; }
+.wm-river[data-scene="rise"] .wm-river-set { --own: 0.47; --hy: 0.47; }
+@container (min-width: 760px) { .wm-river-set { --own: 0.36; --rw: calc(max(100cqw, var(--ph) * 1.778) * var(--zoom, 1)); --rh: calc(var(--rw) * 0.5625); --hy: 0.36; } }
+.wm-cam { position: absolute; inset: 0; transform-origin: 50% calc(var(--ph) * var(--far, 0.315)); }
+@container (min-width: 760px) { .wm-hero .wm-cam { --far: 0.36; } }
+
+/* --- A flame, its light on the water, and a small lantern --- */
+.wm-flame { position: absolute; display: block; transform-origin: 50% 96%; &::before { content: ""; position: absolute; inset: -120% -330% -70%; background: radial-gradient(closest-side, rgb(255 190 96 / 46%), rgb(255 160 60 / 13%) 52%, transparent); } & > img { position: relative; display: block; width: 100%; max-width: none; height: auto; transform-origin: 50% 96%; } }
+.wm-glint { position: absolute; display: block; background: url("/templates/water-moon/glow.webp") 0 0 / 500% 300% no-repeat; mix-blend-mode: screen; pointer-events: none; }
+.wm-contact { position: absolute; display: block; border-radius: 50%; background: radial-gradient(closest-side, rgb(5 8 22 / 82%), rgb(5 8 22 / 40%) 62%, transparent); pointer-events: none; }
+.wm-lantern { position: relative; display: block; width: 100%; aspect-ratio: 760 / 547; & > img { position: absolute; inset: 0; display: block; width: 100%; max-width: none; height: 100%; } & > .wm-flame { bottom: 72%; left: 42%; width: 16%; } & > .wm-contact { top: 72%; left: -3%; width: 106%; height: 27%; } & > .wm-glint { top: 78%; left: 12%; width: 76%; aspect-ratio: 150 / 190; } }
+
+/* --- "The Floating Leaf Lantern" --- */
+.wm-hero { --bar: calc(74px + max(8px, env(safe-area-inset-bottom))); --mid: 45%; position: relative; z-index: 0; }
+.wm-hero[data-film]::after { content: ""; display: block; height: calc(var(--ph) * 0.4); }
+.wm-hero-stage { position: sticky; top: 0; height: var(--ph); overflow: clip; background: #171e3a; color: var(--wm-ivory); }
+.wm-float-move { position: absolute; top: var(--mid); left: 50%; width: 0; height: 0; transform-origin: 0 calc(var(--ph) * -0.135); }
+.wm-float { position: absolute; width: 0; height: 0; transform-origin: 0 calc(var(--ph) * -0.135); }
+@container (min-width: 760px) { .wm-float-move, .wm-float { transform-origin: 0 calc(var(--ph) * -0.09); } }
+.wm-bob { position: absolute; width: 0; height: 0; & > * { position: absolute; } }
+.wm-bob > .wm-glint { top: calc(var(--u) * 1.75); left: calc(var(--u) * -2.35); width: calc(var(--u) * 2.5); height: calc(var(--u) * 3.1); opacity: 0.9; }
+.wm-bob > .wm-contact { top: calc(var(--u) * 1.66); left: calc(var(--u) * -2.6); width: calc(var(--u) * 5.2); height: calc(var(--u) * 0.92); }
+.wm-ring { top: calc(var(--u) * 1.5); left: calc(var(--u) * -3); width: calc(var(--u) * 6); height: calc(var(--u) * 1.3); border: 2px solid var(--wm-silver); border-radius: 50%; opacity: 0; }
+.wm-portrait { top: calc(var(--u) * -1.29); left: calc(var(--u) * -1.03); width: calc(var(--u) * 2.06); height: calc(var(--u) * 2.58); overflow: hidden; border-radius: 50%; background: var(--wm-indigo); }
+.wm-cover-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+.wm-crown { top: calc(var(--u) * -2.68); left: calc(var(--u) * -2.35); width: calc(var(--u) * 4.7); max-width: none; height: calc(var(--u) * 4.9); pointer-events: none; }
+.wm-candle { top: calc(var(--u) * 0.62); left: calc(var(--u) * -1.62); width: calc(var(--u) * 0.56); pointer-events: none; & > img { display: block; width: 100%; height: auto; } & > .wm-flame { bottom: 92%; left: 31%; width: 38%; } }
+.wm-tucked { top: calc(var(--u) * 0.98); left: calc(var(--u) * 0.72); width: calc(var(--u) * 1.24); max-width: none; height: auto; rotate: -8deg; filter: drop-shadow(0 3px 4px rgb(4 10 20 / 55%)) brightness(0.9); pointer-events: none; }
+.wm-rim { top: calc(var(--u) * 0.86); left: calc(var(--u) * -2.5); width: calc(var(--u) * 5); max-width: none; height: calc(var(--u) * 1.5); pointer-events: none; }
+.wm-plate { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 12% 8% 20%; box-sizing: border-box; background: radial-gradient(90% 70% at 50% 24%, #24346f, var(--wm-indigo)); color: var(--wm-ivory); text-align: center; }
+.wm-plate-date { margin: 0; color: #dbe6f0; & > span { display: block; } & > [lang="km"] { font-size: 12.5px; line-height: 1.8; } & > [lang="en"] { font-size: 14px; line-height: 1.4; } }
+.wm-mono { top: calc(var(--u) * 1.5); left: 0; display: flex; min-width: calc(var(--u) * 0.86); height: calc(var(--u) * 0.44); box-sizing: border-box; align-items: center; justify-content: center; padding: 0 calc(var(--u) * 0.16); border-radius: 99px; translate: -50% 0; background: var(--wm-indigo); box-shadow: 0 0 0 1.5px #e9f1f8, 0 0 0 3.5px #8fa6bd, 0 5px 9px rgb(3 8 20 / 65%); color: var(--wm-ivory); font-size: calc(var(--u) * 0.255); line-height: 1; white-space: nowrap; }
+/* A quiet ground for their names: the river itself, darker towards the guest. */
+.wm-shade { position: absolute; inset: 0; background: linear-gradient(transparent 58%, rgb(14 20 46 / 72%) 72%, rgb(14 20 46 / 88%)); pointer-events: none; }
+.wm-hero-words { position: absolute; right: 0; bottom: 0; left: 0; display: flex; box-sizing: border-box; height: calc(100% - var(--ph) * 0.45 - var(--u) * 2.28); flex-direction: column; align-items: center; justify-content: center; padding: 6px var(--side) var(--bar); text-align: center; text-shadow: 0 1px 10px rgb(8 12 32 / 80%); & .wm-heading { color: #f7d7a0; } & .wm-names { margin-top: 1px; } }
+/* The fish keeps to the dark water at the left, under the nearest light and over no words. */
+.wm-fish { position: absolute; top: calc(var(--ph) * 0.545); left: calc(50% - min(54cqw, var(--ph) * 0.46)); display: block; width: min(60cqw, 330px); aspect-ratio: 240 / 193; rotate: x 38deg; pointer-events: none; & > i { position: absolute; inset: 0; background: url("/templates/water-moon/fish.webp") 0 0 / 600% 500% no-repeat; filter: brightness(1.5); opacity: 0; } & > b { position: absolute; top: 38%; left: 34%; width: 36%; aspect-ratio: 1; border: 1.5px solid rgb(191 212 230 / 70%); border-radius: 50%; opacity: 0; } }
+
+/* --- The letter. The leaf that passes close to the guest is its upper edge --- */
+.wm-letter { position: relative; z-index: 2; padding: 30px var(--side) 84px; background: var(--wm-ivory); text-align: center; }
+.wm-hero[data-film] + * + .wm-letter { margin-top: calc(var(--ph) * -0.26); }
+.wm-band { position: absolute; z-index: 3; bottom: calc(100% - 3px); left: 50%; width: max(112cqw, 640px); max-width: none; height: auto; translate: -50% 0; transform-origin: 50% 100%; filter: drop-shadow(0 -8px 14px rgb(5 10 24 / 45%)); pointer-events: none; }
+.wm-letter::before { content: ""; position: absolute; z-index: 1; top: -2px; right: 0; left: 0; height: 3px; background: linear-gradient(90deg, #8fa6bd, #f3f8fc 30%, #a9bdd0 62%, #e6eff6); box-shadow: 0 2px 5px rgb(20 32 63 / 28%); }
+.wm-paper { position: relative; max-width: 620px; margin: 0 auto; padding: 38px 0 0; overflow-wrap: anywhere; & > p { text-wrap: balance; } & > p[lang="km"] { font-size: 16.5px; line-height: 2; color: var(--wm-text); } & > p[lang="en"] { font-size: 21px; font-style: normal; line-height: 1.55; color: var(--wm-text); } & .grid { display: flex; margin-top: 30px; flex-direction: column; align-items: center; gap: 8px; } & .grid .font-moul { font-size: clamp(21px, 6.6cqw, 28px); } & .grid > [aria-hidden] { align-self: center; padding: 0; & > span:first-child { font-size: 34px; line-height: 1.2; } & > .w-px { display: none; } } & .grid .text-muted:first-child { font-size: 13.5px; letter-spacing: 0; } & .grid .font-serif.text-base { font-size: 32px; font-style: normal; line-height: 1.25; color: var(--wm-ink); } & .bg-ivory { margin-top: 8px; padding: 0; border-radius: 0; background: none; font-size: 15px; line-height: 1.85; } }
+
+/* --- The day, inside the curve of a silver moon --- */
+.wm-day { position: relative; isolation: isolate; padding: 104px var(--side) 128px; overflow: clip; background: radial-gradient(80% 46% at 74% 34%, #22316a, transparent), var(--wm-indigo); color: #e7edf6; text-align: center; & > .wm-label { color: var(--wm-ivory); } & > div[lang="km"] { font-size: 17px; line-height: 1.9; color: #e7edf6; &.text-lg { margin-top: 10px; font-size: 21px; color: #fff; } } & > div[lang="en"] { font-family: var(--font-serif); font-size: clamp(18px, 5.2cqw, 24px); line-height: 1.5; color: #e7edf6; text-wrap: balance; } & > button { min-height: 48px; margin-top: 18px; border-color: var(--wm-silver); background: rgb(16 27 64 / 72%); color: #fff; font-size: 14.5px; &:hover { background: rgb(255 255 255 / 10%); } } }
+.wm-crescent { position: absolute; z-index: -1; top: 26px; left: calc(50% - 70cqw); display: block; width: 130cqw; aspect-ratio: 1; opacity: 0.94; pointer-events: none; & > img:first-child { display: block; width: 100%; max-width: none; height: 100%; filter: brightness(0.82); } & > i { position: absolute; inset: 0; background: linear-gradient(transparent 38%, rgb(255 224 166 / 95%) 50%, transparent 62%) 50% 50% / 100% 300% no-repeat; mask: url("/templates/water-moon/crescent.webp") 0 0 / 100% 100%; } }
+.wm-crescent-bud { position: absolute; bottom: 6%; left: 66%; width: 15%; max-width: none; height: auto; rotate: 24deg; filter: drop-shadow(0 5px 6px rgb(3 8 24 / 60%)); }
+.wm-count-box { width: min(100%, 460px); margin: 30px auto 0; padding-top: 22px; }
+.wm-count { display: flex; flex-wrap: wrap; gap: 6px 14px; & > span { flex: 1 1 52px; min-width: min-content; } & > span[data-wait] { opacity: 0; } & b, & i { display: block; font-style: normal; } & b { color: var(--wm-amber); font-size: 33px; font-weight: 400; line-height: 1.5; font-variant-numeric: tabular-nums lining-nums; } & i { color: #dfe7f2; font-size: 13px; line-height: 1.7; } &[data-long] b { font-size: 26px; } }
+.wm-count-past { margin: 0; color: var(--wm-amber); & > span { display: block; } & > [lang="km"] { font-size: 17px; line-height: 1.9; } & > [lang="en"] { font-size: 25px; line-height: 1.4; } }
+
+/* --- The programme: folds of leaf on a silver line, and one light that follows the guest --- */
+.wm-times { position: relative; padding: 84px 0 0; & > .wm-label, & > .wm-programme { box-sizing: border-box; max-width: 760px; margin-inline: auto; padding-inline: var(--side); } }
+.wm-programme { position: relative; margin-top: 24px; & > ol { position: relative; margin: 0; padding: 0 0 0 50px; list-style: none; } & li { position: relative; padding-bottom: 32px; &:last-child { padding-bottom: 0; } &:not(:last-child)::before { content: ""; position: absolute; top: 14px; bottom: -14px; left: -34px; width: 2px; background: linear-gradient(90deg, #8ea3b9, #dfe9f1); } &::after { content: ""; position: absolute; top: 1px; left: -46px; width: 26px; height: 32px; background: url("/templates/water-moon/point.webp") 50% 50% / contain no-repeat; filter: drop-shadow(0 2px 2px rgb(20 32 63 / 35%)); } } & time { font-size: 15.5px; font-weight: 600; color: var(--wm-old); & > span { display: block; line-height: 1.8; } } & p { margin: 0; font-size: 18px; color: var(--wm-text); overflow-wrap: anywhere; & > span { display: block; } & > [lang="km"] { line-height: 1.85; } & > [lang="en"] { line-height: 1.55; } } }
+.wm-here { position: absolute; z-index: 1; top: 8px; left: calc(var(--side) + 6px); width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, #fffbe9 14%, #ffc96b 30%, rgb(245 168 70 / 62%) 52%, transparent 72%); box-shadow: 0 0 14px 5px rgb(245 176 82 / 55%); pointer-events: none; }
+.wm-programme[data-one] > .wm-here { display: none; }
+/* The margin widens into the river. */
+.wm-channel { position: relative; display: block; height: clamp(110px, 33cqw, 300px); margin-top: 34px; background: linear-gradient(200deg, #1d2b5e, var(--wm-indigo) 60%); &::before { content: ""; position: absolute; inset: -4px 5px 0 0; border-bottom-right-radius: 97% 100%; background: var(--wm-ivory); clip-path: inset(2px -12px -40px 0); box-shadow: 0 0 0 2px #dfe9f1, 0 0 0 4px #7f95ad, 0 14px 26px rgb(3 7 22 / 60%); } }
+.wm-times:not(:has(.wm-channel)) { padding-bottom: 10px; }
+
+/* --- "The Moon Ferry" --- */
+.wm-photos { position: relative; background: #151c39; color: var(--wm-ivory); &[data-film] { height: calc(var(--ph) * (1 + var(--steps))); } &::before { content: ""; position: absolute; z-index: 2; top: 0; right: 0; left: 0; height: 90px; background: linear-gradient(var(--wm-indigo), transparent); pointer-events: none; } }
+.wm-stage { --top: clamp(12px, (var(--ph) - 560px) * 0.24, 66px); --foot: 196px; --deck: calc(var(--ph) - var(--foot)); --lab: 48px; --room: calc(var(--ph) - var(--top) - var(--foot) - var(--lab) - 16px); position: sticky; top: 0; height: var(--ph); overflow: clip; & > .wm-cam { --far: 0.44; } & .wm-river-set { --hy: 0.44; --zoom: 1.36; } & > .wm-label { position: relative; z-index: 3; padding: var(--top) var(--side) 0; color: var(--wm-ivory); text-align: center; text-shadow: 0 1px 12px rgb(8 12 32 / 85%); } }
+.wm-photos[data-one] .wm-stage { --foot: 120px; }
+@container (min-width: 760px) { .wm-stage .wm-river-set { --zoom: 1.2; } }
+.wm-dim { position: absolute; inset: 0; background: linear-gradient(rgb(16 24 56 / 55%), rgb(16 24 56 / 8%) 24%, transparent 60%, rgb(12 18 42 / 70%) 84%); pointer-events: none; }
+.wm-berth { position: absolute; z-index: 1; inset: 0; transform-origin: 50% calc(var(--ph) * 0.44); }
+.wm-ferry { position: absolute; inset: 0; transform-origin: 50% calc(var(--ph) * 0.44); visibility: hidden; pointer-events: none; &[data-state] { visibility: visible; } }
+/* `--pw` × `--pr`: the photograph as printed. The hull (1300 × 260) carries it on a ledge between two posts, clear of the rail. */
+.wm-boat { --pw: min(76cqw, 860px, var(--room) / (1 / var(--r) + 0.35)); --pr: calc(var(--pw) / var(--r)); --hw: max(var(--pw) * 1.34, min(100cqw, 600px)); --hh: calc(var(--hw) * 0.2); --rw: calc(var(--pw) * 1.15 + 30px); position: absolute; top: calc(var(--deck) - var(--hh) * 0.86); left: 50%; width: 0; height: 0; & > * { position: absolute; } }
+.wm-hull { top: 0; left: calc(var(--hw) / -2); width: var(--hw); max-width: none; height: var(--hh); }
+.wm-hull-near { clip-path: polygon(0 0, 6% 21%, 14% 40%, 24% 53%, 36% 61%, 50% 63.5%, 64% 61%, 76% 53%, 86% 40%, 94% 21%, 100% 0, 100% 100%, 0 100%); pointer-events: none; }
+.wm-hull-light { top: calc(var(--hh) * 0.62); left: calc(var(--hw) * -0.5); width: var(--hw); height: calc(var(--hh) * 0.72); border-radius: 50%; background: radial-gradient(closest-side, rgb(4 7 20 / 92%), rgb(4 7 20 / 45%) 60%, transparent); }
+.wm-post { bottom: calc(var(--hh) * -0.62); width: 9px; height: calc(var(--pr) + var(--hh) * 0.44 + var(--rw) * 0.1); border-radius: 3px; background: linear-gradient(90deg, #1d1210, #6b4432 38%, #3a241c 70%, #150d0c); &[data-side="left"] { left: calc(var(--pw) / -2 - 15px); } &[data-side="right"] { right: calc(var(--pw) / -2 - 15px); }
+  &[data-side="left"]::after { content: ""; position: absolute; bottom: calc(var(--hh) * 0.44 - 13px); left: 0; width: calc(var(--pw) + 30px); height: 9px; border-radius: 2px; background: linear-gradient(#7a5040, #3b251d 45%, #190f0d); box-shadow: 0 5px 8px rgb(3 5 14 / 65%); } }
+.wm-print { bottom: calc(var(--hh) * -0.18); left: calc(var(--pw) / -2); box-sizing: border-box; width: var(--pw); height: var(--pr); overflow: hidden; padding: 0; border: 0; background: #dfe5ec; box-shadow: 0 0 0 5px #fffdf7, 0 0 0 6px rgb(12 18 42 / 60%), 0 14px 26px rgb(2 5 18 / 55%); cursor: zoom-in; pointer-events: auto; & > .wm-drift, & img { display: block; width: 100%; height: 100%; object-fit: contain; } &:focus-visible { outline: 3px solid var(--wm-amber); outline-offset: 7px; } }
+.wm-ferry[inert] .wm-print { pointer-events: none; }
+.wm-roof { bottom: calc(var(--pr) - var(--hh) * 0.18 - var(--rw) * 0.028); left: calc(var(--rw) / -2); width: var(--rw); max-width: none; height: calc(var(--rw) * 0.2); filter: drop-shadow(0 9px 9px rgb(3 6 18 / 45%)); pointer-events: none; }
+.wm-prow { top: calc(var(--hh) * -0.06); display: block; width: calc(var(--hh) * 0.62); &[data-side="left"] { left: calc(var(--hw) * -0.455); } &[data-side="right"] { right: calc(var(--hw) * -0.455); } & .wm-contact { display: none; } & .wm-glint { top: 150%; opacity: 0.8; } }
+/* The wake between two boats: from the berth away to the far bank. */
+.wm-track { position: absolute; z-index: 0; top: calc(var(--ph) * 0.455); left: 50%; width: min(56cqw, 720px); height: calc(var(--deck) - var(--ph) * 0.455); background: linear-gradient(102deg, transparent 47.6%, rgb(222 235 246 / 85%) 49.4%, rgb(191 212 230 / 28%) 51%, transparent 54%), linear-gradient(97deg, transparent 38%, rgb(222 235 246 / 55%) 39.4%, transparent 42%); opacity: 0; transform-origin: 40% 100%; mask: repeating-linear-gradient(#000 0 5px, rgb(0 0 0 / 45%) 7px 9px); pointer-events: none; }
+.wm-helm { position: absolute; z-index: 3; right: 0; bottom: 84px; left: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.wm-reel-controls { display: flex; align-items: center; gap: 4px; padding: 3px; border-radius: 99px; background: rgb(16 27 64 / 88%); box-shadow: 0 0 0 1px rgb(191 212 230 / 45%); color: #e4edf5; & button { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; touch-action: manipulation; &:hover { background: rgb(255 255 255 / 12%); } &[aria-disabled="true"] { opacity: 0.38; } &:focus-visible { outline-offset: 0; } } & .wm-reel-play { background: var(--wm-amber); color: var(--wm-ink); &:hover { background: #ffd48c; } } & p { min-width: 52px; margin: 0; padding-right: 12px; font-size: 16px; line-height: 1.6; text-align: center; font-variant-numeric: tabular-nums lining-nums; } }
+.wm-berths { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; list-style: none; & button { position: relative; display: flex; width: 46px; height: 44px; align-items: center; justify-content: center; border: 0; background: none; color: #dce6f1; font-size: 16px; line-height: 1.6; font-variant-numeric: tabular-nums lining-nums; cursor: pointer; touch-action: manipulation; &::after { content: ""; position: absolute; bottom: 5px; left: 11px; width: 24px; height: 7px; border-radius: 1px 1px 12px 12px; background: #7f95ad; opacity: 0.55; } &:hover::after { opacity: 1; } &::after { transition: background-color 0.5s, opacity 0.5s; } &[data-lit]::after { background: #c8924a; opacity: 0.95; } &[aria-current] { color: #fff; font-weight: 700; &::after { background: var(--wm-amber); box-shadow: 0 0 9px 1px rgb(245 188 98 / 65%); opacity: 1; } } &:focus-visible { outline-offset: -3px; border-radius: 8px; } } }
+.wm-grid { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 900px; margin: 0 auto; padding: 26px var(--side) 40px; list-style: none; & button { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 4px solid #fffdf7; background: #dfe5ec; cursor: zoom-in; } & img { display: block; width: 100%; height: 100%; object-fit: contain; } }
+.wm-photos:has(.wm-grid) { height: auto; & .wm-stage { position: relative; } }
+
+/* --- The venue. The ferry's wake is the silver rule under its heading --- */
+.wm-venue { position: relative; display: grid; gap: 28px; padding: 80px var(--side) 0; }
+.wm-venue-words > .wm-btn { width: 100%; margin-top: 24px; }
+.wm-wake { display: block; height: 11px; margin: 12px 0 20px; background: linear-gradient(90deg, #8fa6bd, #cfdde9 38%, #9db2c6 74%, transparent) 0 0 / 100% 2.5px no-repeat, linear-gradient(90deg, transparent 6%, #a9bccf 34%, transparent 82%) 0 8px / 100% 1.5px no-repeat; transform-origin: 0 50%; }
+.wm-place { display: flex; margin-top: 14px; gap: 14px; overflow-wrap: anywhere; & > svg { margin-top: 3px; } & > div { min-width: 0; } & p { margin: 0; font-size: 16.5px; & > span { display: block; } & > [lang="km"] { line-height: 1.9; } & > [lang="en"] { line-height: 1.6; } } & .wm-place-name { margin-bottom: 4px; color: var(--wm-indigo); & > [lang="km"] { font-size: 20px; font-weight: 600; } & > [lang="en"] { font-size: 27px; line-height: 1.3; } } }
+.wm-map { height: 270px; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px #fff, 0 0 0 3px #8fa6bd, 0 16px 26px -16px rgb(16 27 64 / 70%); }
+
+/* --- Good to Know --- */
+.wm-know { padding: 88px 18px 100px; & > .wm-label { text-align: center; } }
+.wm-know-sheet { position: relative; max-width: 480px; margin: 22px auto 0; border-radius: 3px; background: var(--wm-paper); box-shadow: 0 0 0 1px #e2d8c0, 0 24px 34px -26px rgb(16 27 64 / 60%); &[data-both] { max-width: 900px; } }
+.wm-entry { position: relative; scroll-margin-top: 80px; padding: 34px 24px 38px; text-align: center; & h3 { margin: 10px 0 0; color: var(--wm-indigo); font-weight: 400; & > span { display: block; } & > [lang="km"] { font-size: 19px; font-weight: 600; line-height: 1.8; } & > [lang="en"] { font-size: 28px; line-height: 1.35; } } & p { margin: 9px 0 0; font-size: 16px; text-wrap: balance; & > span { display: block; } & > [lang="km"] { line-height: 1.9; } & > [lang="en"] { line-height: 1.6; } } & .wm-btn { margin: 20px auto 0; } }
+.wm-entry-icon { display: inline-flex; color: var(--wm-leaf); }
+.wm-entry + .wm-entry::before { content: ""; position: absolute; top: 0; left: calc(50% - 38px); width: 76px; border-top: 2px solid #8fa6bd; }
+
+/* --- "Two Lights Downriver" --- */
+.wm-closing { position: relative; background: #141b38; }
+.wm-closing[data-film] { height: calc(var(--ph) * 2); }
+.wm-closing-stage { position: sticky; top: 0; height: var(--ph); overflow: clip; color: var(--wm-ivory); text-align: center; }
+.wm-closing-scene { position: absolute; inset: 0; overflow: hidden; & > .wm-cam { --far: 0.47; } &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(14 20 46 / 62%), rgb(14 20 46 / 26%) 30%, transparent 44%, transparent 74%, rgb(14 20 46 / 72%)); pointer-events: none; } }
+.wm-closing-veil { position: absolute; z-index: 1; inset: 0; background: linear-gradient(var(--wm-ivory) 45%, rgb(255 247 232 / 82%)); opacity: 0; pointer-events: none; }
+/* Each lantern's box is as wide as the lit part of the river; it scales about its place on the horizon. */
+.wm-twin { --tw: min(100cqw, var(--ph) * 0.95); position: absolute; top: 0; left: calc(50% - var(--tw) / 2); width: var(--tw); height: 100%; transform-origin: 50% 47%; & > .wm-lantern { position: absolute; top: 63%; left: 24%; width: 52%; } &[data-at="a"] { transform: translateX(-3.2%) scale(0.2); } &[data-at="b"] { transform: translateX(3.2%) scale(0.19); } }
+.wm-egret { --e: min(33cqw, var(--ph) * 0.17); position: absolute; top: calc(var(--ph) * 0.474 - var(--e) * 0.83); left: 13cqw; display: block; width: var(--e); height: var(--e); & > i { position: absolute; inset: 0; background: 0 0 / 600% 500% no-repeat; } }
+.wm-closing[data-bird] .wm-egret > i { background-image: url("/templates/water-moon/egret.webp"); }
+.wm-closing-words { position: relative; z-index: 2; padding: clamp(50px, var(--ph) * 0.085, 96px) var(--side) 0; text-shadow: 0 1px 12px rgb(8 12 32 / 80%); & h2 { margin: 0; font-weight: 400; color: #f7d7a0; & > span { display: block; } & > [lang="km"] { font-size: 24px; line-height: 1.9; } & > [lang="en"] { font-size: 42px; line-height: 1.25; } } }
+.wm-closing-bloom { position: absolute; z-index: 1; right: 9%; bottom: 96px; width: min(19cqw, var(--ph) * 0.13, 120px); max-width: none; height: auto; transform: perspective(300px) rotateX(48deg) rotate(20deg); filter: brightness(0.86) drop-shadow(0 4px 5px rgb(3 6 20 / 70%)); pointer-events: none; }
+/* Over the foot of the river, not under it: at the very bottom of the page the last scene still holds, with the names in the sky. */
+.wm-end { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; padding-bottom: 88px; background: linear-gradient(transparent, rgb(14 20 46 / 80%) 40%); }
+
+/* --- The still card in the picker --- */
+.wm-thumb { --u: min(20.5cqw, 10.6cqh); position: relative; overflow: hidden; border-radius: 8px; container-type: size; background: var(--wm-indigo); color: var(--wm-ivory); text-align: center; &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 58%, rgb(14 20 46 / 82%) 78%, rgb(14 20 46 / 94%)); } }
+.wm-thumb-river { position: absolute; top: 0; left: 0; display: block; width: 100%; max-width: none; height: auto; min-height: 100%; object-fit: cover; }
+.wm-thumb-float { position: absolute; z-index: 1; top: 44%; left: 50%; width: 0; height: 0; & > * { position: absolute; } }
+.wm-thumb-words { position: absolute; z-index: 2; right: 5cqw; bottom: 4cqh; left: 5cqw; & > span { display: block; color: #f7d7a0; font-size: clamp(8px, min(5.8cqw, 4.2cqh), 17px); line-height: 1.8; } & > b { display: block; font-size: clamp(10px, min(8.6cqw, 6.2cqh), 26px); font-weight: 400; line-height: 1.7; } }
+.wm-thumb[data-small] { --u: min(20.5cqw, 15cqh); & > .wm-thumb-float { top: 50%; } &::after { display: none; } }
+
+/* --- The viewer --- */
+.wm-knob { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border: 1px solid #c3ccd9; border-radius: 50%; background: #fffdf7; color: #101b40; cursor: pointer; }
+.wm-knob[aria-disabled="true"] { opacity: 0.35; }
+
+/* --- Wider pages --- */
+@container (min-width: 760px) {
+  .wm-label { & > [lang="km"] { font-size: 28px; } & > [lang="en"] { font-size: 50px; } }
+  .wm-hero-words { & .wm-heading > [lang="km"] { font-size: 18px; } & .wm-heading > [lang="en"] { font-size: 23px; } }
+  .wm-plate-date { & > [lang="km"] { font-size: 16px; } & > [lang="en"] { font-size: 19px; } }
+  .wm-letter { padding: 60px 40px 130px; }
+  .wm-paper { max-width: 660px; padding-top: 56px; & > p[lang="km"] { font-size: 18.5px; } & > p[lang="en"] { font-size: 25px; } }
+  .wm-day { padding: 150px 40px 130px; & > div[lang="km"].text-lg { font-size: 28px; } & > div[lang="en"] { font-size: 28px; } }
+  .wm-crescent { top: 20px; left: calc(50% - 400px); width: 700px; }
+  .wm-count-box { width: 560px; }
+  .wm-count { & b { font-size: 46px; } & i { font-size: 15px; } }
+  .wm-times { padding-top: 124px; }
+  .wm-programme { & > ol { padding-left: 74px; } & li { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding-bottom: 42px; &:not(:last-child)::before { left: -50px; } &::after { left: -62px; } } & time { font-size: 18px; & > span { line-height: 1.7; } } & p { font-size: 21px; } }
+  .wm-here { left: calc(var(--side) + 14px); }
+  .wm-channel { height: 240px; }
+  .wm-stage { --lab: 68px; }
+  .wm-venue { max-width: 1120px; margin: 0 auto; padding-top: 130px; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 56px; }
+  .wm-venue-words > .wm-btn { width: fit-content; }
+  .wm-venue:not(:has(.wm-map)) { max-width: 640px; grid-template-columns: 1fr; }
+  .wm-map { height: 420px; }
+  .wm-know { padding: 140px 40px 150px; }
+  .wm-know-sheet { margin-top: 34px; &[data-both] { display: grid; grid-template-columns: 1fr 1fr; } }
+  .wm-entry { padding: 48px 40px 52px; }
+  .wm-entry + .wm-entry::before { top: calc(50% - 38px); left: 0; width: 0; height: 76px; border-top: 0; border-left: 2px solid #8fa6bd; }
+  .wm-closing-words { padding-top: calc(var(--ph) * 0.06); & h2 > [lang="km"] { font-size: 30px; } & h2 > [lang="en"] { font-size: 54px; } }
+  .wm-grid { grid-template-columns: repeat(3, 1fr); }
+}
+/* Wide windows see the wide river, with its bank lower; the lantern is a little larger there. */
+@container (min-width: 760px) { .wm-hero-stage { --u: min(21.2cqw, var(--ph) * 0.105); } }
+
+/* --- The tab bar: indigo with silver lines --- */
+.wm-bar { position: relative; display: flex; flex-wrap: wrap; margin: 0 clamp(6px, 2.5vw, 14px) max(10px, env(safe-area-inset-bottom)); padding: 4px; border-radius: 16px; background: linear-gradient(rgb(255 255 255 / 8%), transparent 40%), var(--wm-indigo); box-shadow: 0 0 0 1px rgb(191 212 230 / 55%), 0 12px 28px -10px rgb(4 8 26 / 80%); }
+.wm-tab { position: relative; isolation: isolate; display: flex; flex: 1 1 0; min-width: 48px; min-height: 54px; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 6px 0 1px; border: 0; border-radius: 12px; background: none; color: #d3e0ec; font-size: clamp(11px, 3vw, 12.5px); font-weight: 500; line-height: 1.65; white-space: nowrap; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: color 0.18s; &:hover { color: #fff; } &:is([aria-current], [data-here]) { color: #fff; font-weight: 700; } &:active { background: rgb(255 255 255 / 10%); } &:focus-visible { outline: 2px solid #fff; outline-offset: -2px; } }
+/* The amber marker over the part being read: a small flame's light. */
+.wm-tab-plate { position: absolute; top: 0; left: 4px; width: calc((100% - 8px) / var(--tabs)); height: 58px; transform: translateX(calc(var(--at) * 100%)); transition: transform 0.42s cubic-bezier(0.22, 0.8, 0.28, 1); pointer-events: none; &::before { content: ""; position: absolute; top: -2px; left: calc(50% - 13px); width: 26px; height: 4px; border-radius: 4px; background: var(--wm-amber); box-shadow: 0 0 10px 1px rgb(245 188 98 / 75%); } &::after { content: ""; position: absolute; inset: 3px 3px 5px; border-radius: 12px; background: rgb(255 255 255 / 10%); } }
+@media (max-width: 280px) { .wm-tab { flex: 1 1 30%; } .wm-tab-plate { display: none; } }
+@media (max-height: 480px) { .wm-bar { margin-bottom: 6px; } .wm-tab { min-height: 44px; flex-direction: row; gap: 4px; padding: 0; font-size: 11.5px; & > svg { width: 17px; } } .wm-tab-plate { height: 50px; } .wm-label { scroll-margin-top: 58px; } }
+@media (prefers-reduced-motion: reduce) { .wm-tab-plate { transition: none; } }
+
+/* --- A phone on its side: the lantern at the left, their names at the right of it --- */
+@media (max-height: 480px) and (orientation: landscape) {
+  body:has([data-guest-controls="water-moon"]) .wm-hero { --bar: 58px; --mid: 41%; & .wm-hero-stage { --u: min(11cqw, var(--ph) * 0.12); } & .wm-float-move { left: 28%; } & .wm-hero-words { left: auto; width: 46%; height: 100%; padding: 60px 18px var(--bar); } & .wm-shade { background: linear-gradient(90deg, transparent 44%, rgb(14 20 46 / 78%) 62%); } & .wm-fish { left: 1cqw; } }
+}
+/* Very long names: the lantern gives them its room. */
+.wm-hero[data-long] { --mid: 38%; & .wm-hero-stage { --u: min(17cqw, var(--ph) * 0.078); } & .wm-hero-words { height: calc(100% - var(--ph) * 0.38 - var(--u) * 2.28); & .wm-names > [lang="km"] { font-size: clamp(15px, 4.6cqw, 26px) !important; } & .wm-names > [lang="en"] { font-size: clamp(22px, 7cqw, 46px) !important; } } }
+@media (max-height: 480px) and (orientation: landscape) { body:has([data-guest-controls="water-moon"]) .wm-hero[data-long] { --mid: 45%; & .wm-hero-words { height: 100%; } & .wm-names { & > [lang="km"] { font-size: clamp(14px, 2.6cqw, 20px) !important; } & > [lang="en"] { font-size: clamp(18px, 3.9cqw, 32px) !important; } } } }
+/* A window that is wide but not tall: the boat has the height, and what steers it lies beside it. */
+@media (min-width: 560px) and (max-height: 480px) and (orientation: landscape) {
+  body:has([data-guest-controls="water-moon"]) :is(.wm-photos, .wm-closing) { --ph: max(100cqh, 340px); }
+  body:has([data-guest-controls="water-moon"]) .wm-closing-words { padding-top: 12px; & h2 > [lang="km"] { font-size: 21px; } & h2 > [lang="en"] { font-size: 32px; } & .wm-names { & > [lang="km"] { font-size: 19px !important; } & > [lang="en"] { font-size: 27px !important; } } }
+  body:has([data-guest-controls="water-moon"]) .wm-stage { --top: 10px; --foot: 82px; --lab: 0px; & > .wm-label { width: 34cqw; margin-left: auto; padding: 66px 16px 0; } & .wm-boat { --pw: min(44cqw, var(--room) / (1 / var(--r) + 0.35)); --hw: max(var(--pw) * 1.34, 46cqw); left: 32%; } & .wm-helm { left: auto; width: 34cqw; bottom: 86px; } & .wm-berths { max-width: 150px; } }
+}

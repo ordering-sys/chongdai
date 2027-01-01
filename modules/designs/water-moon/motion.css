@@ -1,0 +1,80 @@
+/*
+ * Water Moon: what moves by itself, and what arrives with the scroll. Flames, light on the water and the
+ * lantern's slow rise and fall run only in a scene that is on screen (`data-live`). The arrivals belong to
+ * the scroll, so they run back the same way; the browser draws them without any script. A browser that
+ * doesn't know scroll timelines shows everything in its settled place.
+ */
+
+/* The way in, behind the doors (Hero.tsx): far downstream, then up the moon's path to its place at 3.4 s. */
+.wm-hero:is([data-phase="wait"], [data-phase="arrive"]) { & .wm-float { transform: scale(0.06); } & .wm-portrait::after { content: ""; position: absolute; inset: 0; background: #0b1128; } & .wm-hero-words > *, & .wm-shade { opacity: 0; } }
+.wm-hero[data-phase="arrive"] {
+  & .wm-float { animation: wm-arrive 2.2s linear(0.000, 0.001, 0.005, 0.011, 0.020, 0.033, 0.050, 0.074, 0.105, 0.145, 0.197, 0.261, 0.339, 0.430, 0.532, 0.641, 0.749, 0.849, 0.929, 0.982, 1.000) 1.2s both; }
+  & .wm-portrait::after { animation: wm-lift 0.9s ease-out 2.3s both; }
+  & .wm-shade { animation: wm-show 0.9s ease-out 2.6s both; }
+  & .wm-hero-words > * { animation: wm-settle 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) 2.95s both; }
+  & .wm-fish > b { animation: wm-ripple 1.7s ease-out 2.9s both; }
+  & .wm-ring { animation: wm-ripple 1.1s ease-out 3.3s both; }
+}
+@keyframes wm-arrive { from { transform: scale(0.06); } to { transform: none; } }
+@keyframes wm-lift { from { opacity: 1; } to { opacity: 0; } }
+@keyframes wm-show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wm-settle { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes wm-ripple { from { opacity: 0; transform: scale(0.15); } 25% { opacity: 0.8; } to { opacity: 0; transform: scale(1.3); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wm-bob { animation: wm-bob 5.2s ease-in-out infinite alternate paused; }
+  .wm-flame { animation: wm-lean 2.9s ease-in-out var(--beat) infinite alternate paused; &::before { animation: wm-breathe 2.3s ease-in-out var(--beat) infinite alternate paused; } & > img { animation: wm-tip 1.7s ease-in-out var(--beat) infinite alternate paused; } }
+  .wm-glint { animation: wm-water 1.5s steps(1, end) infinite paused; }
+  .wm-boat { animation: wm-ride 4.6s ease-in-out infinite alternate paused; }
+  .wm-twin > .wm-lantern { animation: wm-ride 3.8s ease-in-out infinite alternate paused; }
+  .wm-ferry:not([data-state]) * { animation: none; }
+  [data-live] :is(.wm-bob, .wm-flame, .wm-flame::before, .wm-flame > img, .wm-glint, .wm-boat, .wm-twin > .wm-lantern), .wm-thanks * { animation-play-state: running; }
+}
+@media (prefers-reduced-motion: reduce) { .wm-thanks * { animation: none; } }
+@keyframes wm-bob { from { transform: translateY(-1.5px) rotate(-0.35deg); } to { transform: translateY(2.5px) rotate(0.35deg); } }
+@keyframes wm-ride { from { transform: translateY(-1.5px); } to { transform: translateY(2.5px); } }
+@keyframes wm-lean { from { rotate: -2.2deg; } to { rotate: 2.6deg; } }
+@keyframes wm-tip { from { transform: scale(1, 0.96); } 40% { transform: scale(0.97, 1.04); } to { transform: scale(1.02, 0.99); } }
+@keyframes wm-breathe { from { opacity: 0.78; } to { opacity: 1; } }
+@keyframes wm-water {
+  0.000% { background-position: 0% 0%; }
+  6.667% { background-position: 25% 0%; }
+  13.333% { background-position: 50% 0%; }
+  20.000% { background-position: 75% 0%; }
+  26.667% { background-position: 100% 0%; }
+  33.333% { background-position: 0% 50%; }
+  40.000% { background-position: 25% 50%; }
+  46.667% { background-position: 50% 50%; }
+  53.333% { background-position: 75% 50%; }
+  60.000% { background-position: 100% 50%; }
+  66.667% { background-position: 0% 100%; }
+  73.333% { background-position: 25% 100%; }
+  80.000% { background-position: 50% 100%; }
+  86.667% { background-position: 75% 100%; }
+  93.333% { background-position: 100% 100%; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.wm-letter, .wm-day, .wm-times, .wm-know) > .wm-label > span,
+    .wm-venue-words > .wm-label > span, .wm-paper > *, .wm-day > :is(div, button):not(.wm-count-box), .wm-programme li > *, .wm-venue-words > :is(.wm-place, .wm-btn), .wm-entry > *, .wm-know-sheet, .wm-map, .wm-count > [aria-hidden], .wm-paper .grid > * { animation: wm-rise linear both; animation-timeline: view(); animation-range: entry 0% cover var(--by, 26%); }
+    .wm-paper > :has(> .grid), .wm-paper > .grid { animation: none; }
+    /* Along the water, never across the words: from downstream, slowly, with a little drift. */
+    .wm-programme time { --from-x: -30px; --from-y: 0px; }
+    .wm-programme p { --from-x: 34px; --from-y: 0px; }
+    .wm-count > [aria-hidden] { --from-y: 44px; --by: 20%; & ~ [aria-hidden] { --by: 23%; & ~ [aria-hidden] { --by: 26%; & ~ [aria-hidden] { --by: 29%; } } } }
+    .wm-map { --from-scale: 0.9; --by: 34%; }
+    .wm-know-sheet { --from-scale: 0.95; --by: 24%; }
+    .wm-programme li::after { animation: wm-fold linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+    /* The leaf close by: large over the river, then the letter's narrow upper edge. */
+    .wm-letter { view-timeline: --wm-letter; }
+    .wm-band { animation: wm-pass linear both; animation-timeline: --wm-letter; animation-range: entry-crossing 0px entry-crossing 88cqh; }
+    .wm-wake { animation: wm-wake linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    .wm-channel::before { animation: wm-widen linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+  }
+}
+@keyframes wm-rise { from { opacity: 0; translate: var(--from-x, 0px) var(--from-y, 30px); scale: var(--from-scale, 1); } }
+@keyframes wm-fold { from { opacity: 0; transform: rotateX(80deg) scale(0.6); } }
+@keyframes wm-pass { from { transform: translate(-9%, 270%) rotate(-7deg) scale(2.3); } 38% { transform: translate(-6%, 40%) rotate(-5deg) scale(2); } 75% { transform: translate(-1%, 4%) rotate(-1deg) scale(1.2); } to { transform: none; } }
+@keyframes wm-wake { from { transform: scaleX(0.05); opacity: 0; } }
+@keyframes wm-widen { from { border-bottom-right-radius: 20% 100%; } }

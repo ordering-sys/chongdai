@@ -28,6 +28,7 @@ import { goldenLotus } from "./golden-lotus";
 import { khmerKite } from "./khmer-kite";
 import { firstSnow } from "./first-snow";
 import { peacockDance } from "./peacock-dance";
+import { waterMoon } from "./water-moon";
 import { rumduol } from "./rumduol";
 import { silkAndStone } from "./silk-and-stone";
 
@@ -64,6 +65,7 @@ export const DESIGNS = {
   "khmer-kite": khmerKite,
   "first-snow": firstSnow,
   "peacock-dance": peacockDance,
+  "water-moon": waterMoon,
   "golden-lotus": goldenLotus,
   "classic-ivory": classicIvory,
   rumduol,
