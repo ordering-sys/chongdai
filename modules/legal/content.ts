@@ -468,6 +468,12 @@ const waterMoonPhotoCredits = (uses: [string, string, string]): PhotoCredit[] =>
   { use: uses[2], title: "Little Egret-1000781, Dingle Peninsula, Co. Kerry, Ireland", href: "https://commons.wikimedia.org/wiki/File:Little_Egret-1000781,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm", author: "Maoileann", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
 ];
 
+/** The same for the Shadow Theatre design (modules/designs/shadow-theatre/README.md). `uses`: the spray, the open blossom. Its doors, screen and puppets are our own work. */
+const shadowTheatrePhotoCredits = (uses: [string, string]): PhotoCredit[] => [
+  { use: uses[0], title: "Royal poinciana flower", href: "https://commons.wikimedia.org/wiki/File:Royal_poinciana_flower.jpg", author: "Tharani sithuraj.S", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { use: uses[1], title: "Royal Poinciana 2", href: "https://commons.wikimedia.org/wiki/File:Royal_Poinciana_2.jpg", author: "Danish971", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
+
 /** The same for the Golden Lotus design's leaf (modules/designs/golden-lotus/README.md). Its flowers are in the public domain. */
 const goldenLotusPhotoCredits = (use: string): PhotoCredit[] => [
   { use, title: "Nelumbo lutea 262162089", href: "https://commons.wikimedia.org/wiki/File:Nelumbo_lutea_262162089.jpg", author: "Alex Abair", licence: "CC BY 4.0", licenceHref: "https://creativecommons.org/licenses/by/4.0/" },
@@ -673,6 +679,8 @@ const termsEn: LegalDoc = {
         { credits: peacockDancePhotoCredits(["Dancing peacock and the garden around it", "Peahen in the clearing", "Eye of the peacock feather", "Blue plumbago on the doors and beside the portrait", "Blue plumbago beside the date and on the reply and gift sheets", "Blue plumbago at the end"]) },
         "The Water Moon design uses these photos and film from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
         { credits: waterMoonPhotoCredits(["White tuberose beside the doors", "Banana leaf over the letter, on the lanterns and beside the programme", "Egret on the far bank at the end"]) },
+        "The Shadow Theatre design uses these flame-tree photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
+        { credits: shadowTheatrePhotoCredits(["Flame-tree flowers on the doors, beside the portrait and at the end", "Open flame-tree blossom beside the date and on the reply and gift sheets, and the falling petals"]) },
         "The Golden Lotus design uses this lotus leaf photo from Wikimedia Commons, cut out, retouched and recoloured.",
         { credits: goldenLotusPhotoCredits("Lotus leaf at the opening, beside the portrait and at the end") },
         "The Royal Maroon design uses this orchid photo from Wikimedia Commons, cut out and retouched. Its carved kbach corners were made with AI.",
@@ -829,6 +837,8 @@ const termsKm: LegalDoc = {
         { credits: peacockDancePhotoCredits(["ក្ងោករាំ និងសួនជុំវិញ", "ក្ងោកញីនៅក្នុងសួន", "ភ្នែកនៃរោមក្ងោក", "ផ្កាភ្លុមបាហ្គោពណ៌ខៀវ នៅលើទ្វារ និងក្បែររូបថត", "ផ្កាភ្លុមបាហ្គោពណ៌ខៀវ ក្បែរកាលបរិច្ឆេទ និងលើសន្លឹកឆ្លើយតប និងចំណងដៃ", "ផ្កាភ្លុមបាហ្គោពណ៌ខៀវ នៅចុងបញ្ចប់"]) },
         "គំរូ «បណ្ដែតប្រទីប» ប្រើរូបថត និងវីដេអូខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមលក្ខខណ្ឌដូចគ្នា។",
         { credits: waterMoonPhotoCredits(["ផ្កាធូបឺរ៉ូសពណ៌ស ក្បែរទ្វារ", "ស្លឹកចេក លើលិខិត លើប្រទីប និងក្បែរកម្មវិធី", "កុកស នៅច្រាំងម្ខាង នៅចុងបញ្ចប់"]) },
+        "គំរូ «ល្ខោនស្បែក» ប្រើរូបថតផ្កាក្ងោកខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមលក្ខខណ្ឌដូចគ្នា។",
+        { credits: shadowTheatrePhotoCredits(["ផ្កាក្ងោក លើទ្វារ ក្បែររូបថត និងនៅចុងបញ្ចប់", "ផ្កាក្ងោករីក ក្បែរកាលបរិច្ឆេទ លើសន្លឹកឆ្លើយតប និងចំណងដៃ និងត្របកដែលជ្រុះ"]) },
         "គំរូ «ផ្កាឈូកមាស» ប្រើរូបថតស្លឹកឈូកខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌។",
         { credits: goldenLotusPhotoCredits("ស្លឹកឈូក នៅពេលបើកធៀប ក្បែររូបថត និងនៅចុងបញ្ចប់") },
         "គំរូ «ក្រហមរាជ» ប្រើរូបថតផ្កាអ័រគីដេខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ និងកែសម្រួល។ ក្បាច់នៅជ្រុងទាំងបួនធ្វើដោយ AI។",
