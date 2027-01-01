@@ -51,7 +51,7 @@ export function Profile({ session }: { session: Session }) {
   ].filter((f) => !!f);
 
   return (
-    <HostShell session={session} active="profile" vivid title={p.title}>
+    <HostShell session={session} active="profile" title={p.title}>
       <main className="mx-auto max-w-[1200px] px-4 pt-3 pb-10 lg:px-6 lg:pt-6">
         <Reveal onMount className="flex items-center justify-between gap-3">
           <div>

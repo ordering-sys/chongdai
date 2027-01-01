@@ -12,15 +12,17 @@ export function Faq() {
   const c = useContent(landingContent).faq;
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="mx-auto max-w-[1140px] scroll-mt-6 lg:scroll-mt-0 px-5 py-20 lg:py-[140px]">
+    <section id="faq" data-guide="faq" className="mx-auto max-w-[1140px] scroll-mt-6 lg:scroll-mt-0 px-5 py-20 lg:py-[140px]">
       <div className="flex flex-col gap-x-20 gap-y-5 lg:flex-row">
-        <LandingHeading className="text-heading lg:w-[300px] lg:shrink-0">{c.title}</LandingHeading>
+        <div data-reveal="" className="lg:w-[300px] lg:shrink-0">
+          <LandingHeading className="text-heading">{c.title}</LandingHeading>
+        </div>
         <ul className="min-w-0 grow">
           {c.items.map((item, i) => {
             const isOpen = open === i;
             const id = `faq-${i}`;
             return (
-              <li key={item.q} className="border-b border-line-strong">
+              <li key={item.q} data-reveal="" className="border-b border-line-strong">
                 <button
                   type="button"
                   aria-expanded={isOpen}

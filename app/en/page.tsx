@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { EnglishPage } from "@/lib/i18n";
+import { isAssistantOn } from "@/modules/assistant/server/answer";
 import { Landing } from "@/modules/landing/components/Landing";
 import { getHomeTemplates } from "@/modules/landing/server/home-templates";
 import { getPlanPrices } from "@/modules/plans/server";
@@ -18,7 +19,7 @@ export default async function EnglishHome() {
   return (
     <EnglishPage>
       <HomeJsonLd lang="en" prices={prices} />
-      <Landing homeTemplates={homeTemplates} />
+      <Landing homeTemplates={homeTemplates} aiChat={isAssistantOn()} />
     </EnglishPage>
   );
 }
