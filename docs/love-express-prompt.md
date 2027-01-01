@@ -6,6 +6,24 @@ A conductor punches the guest’s ticket. Through the glass, the platform starts
 
 **What makes this journey different.** Water Moon brings pictures to the guest on ferries. Here the photographs stay in their windows and the guest changes seats. Parisian Letters slides a portrait out of an envelope. Here the ticket stays visible as a punched stub that marks the journey. Butterfly Waltz uses wings to reveal the next print. Love Express keeps adjacent windows visible together so guests can see where they’re going.
 
+## Built on 1 January 2027: what differs from the block below
+
+Where this list and the block disagree, this list is right.
+
+| Part | As built |
+| --- | --- |
+| Signature scene | After the schedule the view comes up to the carriage window and goes out through it. The whole steam train crosses a high steel bridge over a misty valley, its steam drifts behind, and the view comes in again at another window, into the gallery. The guest's scrolling winds it, both ways. It replaces the mountain tunnel (08, 28). |
+| Opening | A close-up of an antique pocket watch beside the couple's ticket, then the conductor's punch, then the sliding doors: about 3 seconds in all. The doors open on misty fields; there is no station platform. |
+| Weather | Rain runs down the window over the rice fields, and the sun breaks through while the date is read. |
+| Table | Two engraved wedding rings lie beside the personal ticket. |
+| Gallery | Between photographs the guest walks along the carriage: near seat backs pass faster than the wall, and the country goes by in the clear panes. **The page scrolls by itself** (19 says it must not): our other Premium galleries do, and any touch, wheel, key or open sheet stops it at once. |
+| Farewell | Night falls over the same walkway, the small lit train goes away at the foot of the mountains, and the wedding pavilion stays lit under the stars. |
+| The view outside | Real photographs of Vang Vieng, Laos (misty fields, rice fields, a mountain valley, a walkway at sunset), cut into layers that move with the scroll. Only the train, its bridge and the pavilion are 3D. A first version made wholly in 3D looked drawn and felt slow. |
+| Schedule | One list without day headings: a schedule item has no day in our data. |
+| Large screens | The shared 480 px column with the carriage wall round it, like our other recent designs. |
+| Tab bar | Its marker also rests on RSVP and Gift while those parts are read. |
+| Sound | An extra switch on the cover, off by default, for the three short sounds of the opening. |
+
 Copy the entire block into Claude Code or Codex.
 
 ```text
@@ -18,7 +36,7 @@ PLANNING NUMBER: 27
 PROPOSED TEMPLATE ID AND LAYOUT: love-express
 SIGNATURE FLOWER: Lily of the valley
 MATERIALS: Mahogany, cream ticket stock, petrol blue leather
-STATUS: Proposed. Verify availability. Prepare one new migration and leave it unapplied.
+STATUS: Built (modules/designs/love-express). Its migration is not applied yet.
 
 01. THE VIEW FROM A RESERVED SEAT
 
