@@ -1,0 +1,11 @@
+/* Love Express's language and music controls: cream stock and petrol ink, in place of the shared grey pills. The shell draws and runs them. */
+[data-guest-controls="love-express"] {
+  & > [role="group"], & > button { border: 1px solid #d9b978; background: rgb(255 243 216 / 97%); color: #103F49; backdrop-filter: none; box-shadow: 0 5px 16px -8px rgb(40 20 10 / 45%); }
+  & > [role="group"] { padding: 5px; border-radius: 999px; }
+  & [role="group"] button { border-radius: 999px; color: #103F49; }
+  & [role="group"] button[aria-pressed="true"] { background: #103F49; color: #fff; }
+  & button:focus-visible { outline: 2.5px solid #103F49; outline-offset: 2px; }
+}
+@media (min-width: 481px) and (max-height: 480px) { [data-guest-controls="love-express"] { right: 1.25rem; } a:has(+ [data-guest-controls="love-express"]) { left: 1.25rem; } }
+/* On the narrowest phones the sample's link leaves out its badge, so it stays clear of these controls. */
+@media (max-width: 359px) { a:has(+ [data-guest-controls="love-express"]) { padding-left: 14px; & > span { display: none; } } }
