@@ -1,0 +1,11 @@
+/* Butterfly Waltz's language and music controls: butter cream and leaf ink, in place of the shared grey pills. The shell draws and runs them. */
+[data-guest-controls="butterfly-waltz"] {
+  & > [role="group"], & > button { border: 1px solid #b9d6cb; background: rgb(255 248 227 / 97%); color: #23483F; backdrop-filter: none; box-shadow: 0 5px 16px -8px rgb(20 30 25 / 45%); }
+  & > [role="group"] { padding: 5px; border-radius: 999px; }
+  & [role="group"] button { border-radius: 999px; color: #23483F; }
+  & [role="group"] button[aria-pressed="true"] { background: #23665F; color: #fff; }
+  & button:focus-visible { outline: 2.5px solid #23665F; outline-offset: 2px; }
+}
+@media (min-width: 481px) and (max-height: 480px) { [data-guest-controls="butterfly-waltz"] { right: 1.25rem; } a:has(+ [data-guest-controls="butterfly-waltz"]) { left: 1.25rem; } }
+/* On the narrowest phones the sample's link leaves out its badge, so it stays clear of these controls. */
+@media (max-width: 359px) { a:has(+ [data-guest-controls="butterfly-waltz"]) { padding-left: 14px; & > span { display: none; } } }

@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-24T16:37:50.250Z",
         "reason": "The guest book's cloth spine: a border-image of oxblood cloth with a stitched thread, not an accent bar on a card."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "modules/designs/deco-soiree/scene.css"
+        ],
+        "createdAt": "2027-01-01T14:08:48.522Z",
+        "reason": "Claude's triage: the line under a gallery number marks the photo waiting in the gate (aria-pressed), on a square key, not a decorative card border"
       }
     ]
   }

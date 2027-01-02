@@ -1,0 +1,32 @@
+/* Deco Soirée's reply and gift sheets: the shared light sheet on ivory, in near-black and brass (the panel carries data-design="deco-soiree"). Errors stay red. */
+[data-design="deco-soiree"] {
+  --color-maroon: #1C1B1D;
+  --color-maroon-dark: #111215;
+  --color-rose-soft: #F7E9CB;
+  --color-jade: #3E6F35;
+  --color-jade-soft: #E6F2E0;
+  --color-jade-ink: #2C5226;
+  --color-gold: #1C1B1D;
+  --color-gold-light: #B8935A;
+  --color-gold-soft: #F7E9CB;
+  --color-gold-ink: #75551B;
+  --color-ivory: #FBF0DA;
+  isolation: isolate;
+  background: #FFFAF0;
+
+  & [data-sheet-handle] { background: #B8935A; }
+  & [data-sheet-close] { border: 1px solid #B8935A; border-radius: 6px; background: #fff; color: #1C1B1D; }
+  & :is(input, textarea) { font-size: 16px; }
+  & :is(input, textarea)[aria-invalid="true"] { border-color: #b3261e; }
+  & [id$="-name-err"], & [role="alert"] { color: #a3211a; }
+  & [role="alert"] { border: 1px solid #dfa39f; background: #fdf0ef; }
+  & .bg-gold { color: #fff; }
+  /* The QR keeps its own white ground and is always still; the brass line and the black stand outside it. */
+  & img:not([alt=""]) { border: 0; border-radius: 2px; background: #fff; box-shadow: 0 0 0 6px #fff, 0 0 0 8px #B8935A, 0 0 0 15px #1C1B1D; margin: 16px 0 22px; }
+  & [data-gift-details] { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 10px; }
+}
+/* Behind the title, and out of the way of the forms. */
+.ds-sheet-flower { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; & > img { position: absolute; top: 6px; right: 74px; width: 92px; max-width: none; height: auto; rotate: -8deg; filter: drop-shadow(0 4px 5px rgb(40 30 10 / 26%)); } }
+/* The needle goes round to the last lamp. */
+.ds-thanks { position: relative; display: block; --lw: 260px; width: 260px; max-width: 100%; height: 100px; margin: 0 auto; & .ds-needle { transform: rotate(78deg); } & .ds-mark::before { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { .ds-thanks { & .ds-needle { animation: ds-sweep 0.9s cubic-bezier(0.4, 0, 0.3, 1.2) 0.25s both; } & .ds-mark::before { animation: ds-light 0.12s linear calc(0.28s + var(--i) * 0.12s) both; } } }

@@ -1,0 +1,65 @@
+/*
+ * The lift. Seconds from the tap (OPENING in Doors.tsx): the button goes into its socket 0–0.12; the needle sweeps and
+ * the lamps light 0.12–0.46; the plaque and the button are drawn up into the lintel 0.38–0.8; the seam lights 0.56; the leaves
+ * run into the walls 0.76–1.7; the lintel goes up after them 1.35–2. Only transform and opacity move.
+ * `--dw` × `--dh` is the pair of leaves, `--lw` the lintel (10 × 3.6 units).
+ */
+button:has(> .ds-gate) { background: transparent; }
+button:has(> .ds-gate) > span:not(.ds-gate):has(> .ds-leaf) { border: 0; }
+@media (min-width: 481px) and (max-height: 480px) { button:has(> .ds-gate) { max-width: none; } }
+.ds-gate { --vh: 100svh; --vw: min(100vw, 480px); --dh: var(--vh); --dw: var(--vw); --lw: min(var(--dw) * 0.98, var(--dh) * 0.56); --lh: calc(var(--lw) * 0.36); position: absolute; inset: 0; display: block; color: #1c1b1d; text-align: center; }
+.ds-gate-card { --vh: 100cqh; --vw: 100cqw; position: relative; z-index: 0; height: 100%; overflow: hidden; background: #8a6a35; }
+:has(> .ds-gate-card) { container-type: size; }
+.ds-panel { position: absolute; top: 0; bottom: 0; width: 50%; &[data-side="left"] { left: 0; } &[data-side="right"] { right: 0; } }
+.ds-leaf { position: absolute; inset: 0; display: block; overflow: hidden; background: #8a6a35; & > img { position: absolute; inset: 0; display: block; width: 100%; max-width: none; height: 100%; } &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(20 12 2 / 50%), transparent 34% 70%, rgb(20 12 2 / 42%)); } }
+.ds-seam { position: absolute; top: 0; bottom: 0; left: calc(50% - 2px); display: block; width: 4px; background: #fff0c9; box-shadow: 0 0 22px 7px rgb(255 226 160 / 90%); opacity: 0; }
+
+.ds-lintel { --lw: inherit; position: absolute; z-index: 3; top: 0; left: calc(50% - var(--lw) / 2); display: block; width: var(--lw); height: calc(var(--lw) * 0.36); filter: drop-shadow(0 7px 8px rgb(20 10 0 / 55%)); & > img { position: absolute; inset: 0; display: block; width: 100%; max-width: none; height: 100%; } }
+/* The lamps stand round the needle's own pivot. */
+.ds-mark { position: absolute; top: 80%; left: 50%; display: block; width: 0; height: 0; transform: rotate(calc(var(--a) * -1)) translateX(calc(var(--lw) * 0.199)); &::before { content: ""; position: absolute; inset: calc(var(--lw) * -0.021); border-radius: 50%; background: radial-gradient(circle, #fffbe8 34%, #ffdf92 62%, #e8a93c); box-shadow: 0 0 calc(var(--lw) * 0.03) calc(var(--lw) * 0.01) rgb(255 205 110 / 85%); opacity: 0; } &:nth-of-type(1)::before { opacity: 1; } }
+.ds-needle { position: absolute; top: calc(var(--lw) * 0.101); left: calc(var(--lw) * 0.47); display: block; width: calc(var(--lw) * 0.06); height: calc(var(--lw) * 0.23); transform: rotate(-78deg); transform-origin: 50% 81.3%; & > img { display: block; width: 100%; height: 100%; } }
+
+/* Everything hung from the lintel is cut off at its lower edge, so it can be drawn up behind it. */
+.ds-plaque-run { position: absolute; z-index: 2; top: calc(var(--lh) * 0.96); right: 0; bottom: 0; left: 50%; display: flex; width: var(--dw); flex-direction: column; align-items: center; overflow: clip; translate: -50% 0; }
+.ds-plaque { position: relative; display: block; width: calc(var(--dw) * 0.8); box-sizing: border-box; flex: none; margin-top: clamp(20px, calc(var(--dh) * 0.055), 58px); padding: clamp(18px, calc(var(--dh) * 0.034), 34px) 20px clamp(18px, calc(var(--dh) * 0.032), 30px); isolation: isolate; overflow-wrap: anywhere; filter: drop-shadow(0 9px 9px rgb(30 16 0 / 55%)); &::before, &::after { content: ""; position: absolute; inset: 0; clip-path: polygon(0 24px, 12px 24px, 12px 12px, 24px 12px, 24px 0, calc(100% - 24px) 0, calc(100% - 24px) 12px, calc(100% - 12px) 12px, calc(100% - 12px) 24px, 100% 24px, 100% calc(100% - 24px), calc(100% - 12px) calc(100% - 24px), calc(100% - 12px) calc(100% - 12px), calc(100% - 24px) calc(100% - 12px), calc(100% - 24px) 100%, 24px 100%, 24px calc(100% - 12px), 12px calc(100% - 12px), 12px calc(100% - 24px), 0 calc(100% - 24px)); } &::before { z-index: -2; background: #1c1b1d; } &::after { z-index: -1; inset: 4px; background: linear-gradient(168deg, #fffaf0, #f6e8cc); } & > .ds-names { margin: 8px 0 10px; & .ds-name { display: block; } } }
+/* Two rods that carry it. */
+.ds-plaque-run::before { content: ""; position: absolute; top: 0; left: 24%; width: 52%; height: 64px; box-sizing: border-box; border: solid #6e5630; border-width: 0 5px; box-shadow: inset 0 0 0 1px #f1dcae; }
+.ds-plaque-date { display: block; padding-top: 10px; border-top: 1px solid #b8935a; & > span { display: block; } & > [lang="km"] { font-size: clamp(13px, calc(var(--dw) * 0.037), 16.5px); line-height: 1.9; } & > [lang="en"] { font-size: clamp(15px, calc(var(--dw) * 0.046), 21px); line-height: 1.45; } }
+.ds-tag { display: block; margin-top: 8px; }
+.ds-call { position: relative; display: flex; flex: 1 1 auto; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 0; padding-bottom: 10px; }
+.ds-call-works { position: relative; display: block; width: clamp(74px, calc(var(--dh) * 0.125), 116px); aspect-ratio: 1; filter: drop-shadow(0 6px 7px rgb(30 16 0 / 60%)); & > img { position: absolute; inset: 0; display: block; width: 100%; max-width: none; height: 100%; } }
+.ds-ask { display: block; padding: 2px 16px; background: #1c1b1d; color: #fff7e7; font-size: 15.5px; font-weight: 600; line-height: 1.8; }
+.ds-gate[data-long] .ds-names { & > [lang="km"] { font-size: clamp(14px, calc(var(--dw) * 0.046), 20px) !important; } & > [lang="en"] { font-size: clamp(18px, calc(var(--dw) * 0.064), 29px) !important; } }
+@media (max-height: 600px) { .ds-gate:not(.ds-gate-card) { --lw: min(var(--dw) * 0.9, var(--dh) * 0.48); & .ds-plaque { padding-block: 14px; } & .ds-names > [lang="en"] { font-size: 30px !important; } & .ds-names > [lang="km"] { font-size: 21px !important; } } }
+@media (max-width: 250px) { .ds-gate:not(.ds-gate-card) { & .ds-plaque { width: 88vw; margin-top: 12px; padding-inline: 12px; } & .ds-heading { display: none; } & .ds-names { margin: 0 0 4px; & > [lang="km"] { font-size: 18px !important; } & > [lang="en"] { font-size: 23px !important; } } & .ds-call { gap: 0; } & .ds-call-works { width: 52px; } & .ds-ask { font-size: 13px; } } }
+@media (min-width: 560px) and (max-height: 480px) and (orientation: landscape) { .ds-gate:not(.ds-gate-card) { --dw: 100vw; --lw: min(40vw, 78vh); & .ds-plaque-run { flex-direction: row; justify-content: center; gap: 34px; &::before { display: none; } } & .ds-plaque { width: 46vw; margin-top: 0; } & .ds-call { flex: none; } &[data-guest] .ds-plaque > .ds-heading { display: none; } } }
+@media (max-height: 340px) and (orientation: landscape) { .ds-gate:not(.ds-gate-card) { --lw: 46vh; & .ds-plaque { padding-block: 10px; } & .ds-names { margin-block: 0 6px; } & .ds-names > [lang="km"] { font-size: 19px !important; } } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-gate:not(.ds-gate-card):not([data-opening]) { & .ds-needle { animation: ds-breathe 2.8s ease-in-out infinite alternate; } & .ds-mark:nth-of-type(1)::before { animation: ds-lit 2.8s ease-in-out infinite alternate; } & .ds-seam { animation: ds-under 2.8s ease-in-out infinite alternate; } & .ds-call-key { animation: ds-wait 2.8s ease-in-out infinite; } }
+  .ds-leaf[data-opening] { animation: ds-run-l 0.94s cubic-bezier(0.55, 0, 0.16, 1) 0.76s both; &[data-side="right"] { animation-name: ds-run-r; } }
+  .ds-gate[data-opening] {
+    & .ds-call-key { animation: ds-press 0.3s ease-out both; }
+    & .ds-needle { animation: ds-sweep 0.34s cubic-bezier(0.4, 0, 0.3, 1.25) 0.12s both; }
+    & .ds-mark::before { animation: ds-light 0.09s linear calc(0.13s + var(--i) * 0.046s) both; }
+    & .ds-mark:nth-of-type(1)::before { animation: none; }
+    & .ds-plaque-run > * { animation: ds-draw-up 0.42s cubic-bezier(0.6, 0, 0.7, 0.6) 0.38s both; }
+    & .ds-plaque-run::before { animation: ds-draw-up 0.42s cubic-bezier(0.6, 0, 0.7, 0.6) 0.38s both; }
+    & .ds-seam { animation: ds-seam 0.5s ease-out 0.56s both; }
+    & .ds-lintel { animation: ds-lift-off 0.65s cubic-bezier(0.6, 0, 0.7, 0.5) 1.35s both; }
+  }
+  .ds-gate[data-skip] { opacity: 0; transition: opacity 0.09s; }
+}
+@keyframes ds-breathe { from { transform: rotate(-79deg); } to { transform: rotate(-73deg); } }
+@keyframes ds-lit { from { opacity: 0.72; } to { opacity: 1; } }
+@keyframes ds-under { from { opacity: 0.12; } to { opacity: 0.5; } }
+@keyframes ds-wait { 0%, 62%, 100% { transform: none; } 78% { transform: scale(0.955); } }
+@keyframes ds-press { 0% { transform: none; } 40% { transform: scale(0.9); } 100% { transform: scale(0.93); } }
+@keyframes ds-sweep { from { transform: rotate(-78deg); } to { transform: rotate(78deg); } }
+@keyframes ds-light { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ds-draw-up { to { transform: translate3d(0, calc(var(--dh) * -0.95), 0); } }
+@keyframes ds-seam { 0% { opacity: 0.3; } 40% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ds-run-l { to { transform: translate3d(-101%, 0, 0); } }
+@keyframes ds-run-r { to { transform: translate3d(101%, 0, 0); } }
+@keyframes ds-lift-off { to { transform: translate3d(0, -112%, 0); } }
+@media (prefers-reduced-motion: reduce) { .ds-gate[data-opening] { opacity: 0; } }
