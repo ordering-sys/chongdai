@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "check:designs": "node scripts/check-designs.mjs",
     "bakong:check": "node scripts/check-bakong.mjs"
   },
   "dependencies": {
