@@ -54,7 +54,7 @@ const privacyEn: LegalDoc = {
             "Your email address, used to sign you in.",
             "If you sign in with Google: your name, email address and Google account ID. We don't receive your Google password, contacts, files or any other Google data.",
             "Your language choice (Khmer or English).",
-            "The invitation content you enter: the names of the bride, groom and their parents, the event date, time and schedule, the venue name, address and map location, photos, music you upload, and your gift KHQR image and note.",
+            "The invitation content you enter: the names of the bride, groom and their parents (for a birthday: the name and age of the person whose birthday it is, how they are related to you, and the names of the hosts), the event date, time and schedule, the venue name, address and map location, photos, music you upload, and your gift KHQR image and note.",
             "Payment records: the plan, amount, currency, payment reference and status. You pay by scanning a KHQR code in your own banking app, so we never receive your bank login, card number or account balance.",
             "With Premium, the names and titles of guests you invite by name. Only add people you are actually inviting.",
             "With Premium, the gifts you choose to record in your gift ledger: who gave them, the amount or item, which side they are from, and your notes. This is a record you type in yourself; we don't receive, check or move gift money.",
@@ -140,7 +140,7 @@ const privacyEn: LegalDoc = {
             "Your account stays open until you ask us to delete it.",
             `Published invitations stay online for ${PLANS.basic.onlineMonths} months after the event date with Basic, or ${PLANS.premium.onlineMonths} months with Premium. The period counts from the event date, but from no later than 12 months after you publish.`,
             "With a Custom plan, we agree the online period with you in writing before you pay. Everything else in this section applies the same way once that period ends.",
-            `After that, the link shows only the couple's names, the date and a note that the invitation has ended. ${PURGE_GRACE_DAYS} days later we delete its photos, music, gift KHQR, event details, guest replies, guest list, gift ledger and view counts. We keep the names, date and link so the link can keep saying that the invitation has ended.`,
+            `After that, the link shows only the couple's names (or the name of the person whose birthday it is), the date and a note that the invitation has ended. ${PURGE_GRACE_DAYS} days later we delete its photos, music, gift KHQR, event details, guest replies, guest list, gift ledger and view counts. We keep the names, date and link so the link can keep saying that the invitation has ended.`,
             `Unpaid drafts that you haven't edited for ${DRAFT_IDLE_MONTHS} months are deleted, together with their photos and music.`,
             `We delete unfinished payment attempts after ${PAYMENT_DETAIL_DAYS} days. For completed payments we keep the amount, plan, date and reference for as long as accounting and tax rules require, and delete the other details from the payment provider after ${PAYMENT_DETAIL_DAYS} days.`,
             `We delete activity log entries after ${ACTIVITY_LOG_MONTHS} months, or when you ask us to delete your account.`,
@@ -172,7 +172,7 @@ const privacyEn: LegalDoc = {
     {
       heading: "Children",
       body: [
-        "Chongdai is for adults planning their own events. You must be 18 or older to create an account. We don't knowingly collect information from children under 13.",
+        "You must be 18 or older to create an account. A birthday invitation can be about a child. Only the child's parent or guardian, or an adult with their permission, may add the child's name, age and photos. We ask for the age, never the birth date. Anyone with the link can see the invitation, so share it only with people you trust. A parent or guardian can ask us to remove a child's information at any time.",
       ],
     },
     {
@@ -197,7 +197,7 @@ const privacyKm: LegalDoc = {
             "អាសយដ្ឋានអ៊ីមែលរបស់អ្នក សម្រាប់ចូលគណនី។",
             "ប្រសិនបើអ្នកចូលគណនីតាម Google៖ ឈ្មោះ អាសយដ្ឋានអ៊ីមែល និងលេខសម្គាល់គណនី Google របស់អ្នក។ យើងមិនទទួលបានពាក្យសម្ងាត់ Google បញ្ជីទំនាក់ទំនង ឯកសារ ឬទិន្នន័យ Google ផ្សេងទៀតរបស់អ្នកទេ។",
             "ភាសាដែលអ្នកជ្រើសរើស (ខ្មែរ ឬអង់គ្លេស)។",
-            "ខ្លឹមសារលិខិតអញ្ជើញដែលអ្នកបញ្ចូល៖ ឈ្មោះកូនកំលោះ កូនក្រមុំ និងមាតាបិតា កាលបរិច្ឆេទ ម៉ោង និងកម្មវិធី ឈ្មោះទីកន្លែង អាសយដ្ឋាន និងទីតាំងលើផែនទី រូបថត តន្ត្រីដែលអ្នកបង្ហោះ និងរូប KHQR ព្រមទាំងកំណត់ចំណាំសម្រាប់ចំណងដៃ។",
+            "ខ្លឹមសារលិខិតអញ្ជើញដែលអ្នកបញ្ចូល៖ ឈ្មោះកូនកំលោះ កូនក្រមុំ និងមាតាបិតា (សម្រាប់ខួបកំណើត៖ ឈ្មោះ និងអាយុរបស់ម្ចាស់ខួបកំណើត ត្រូវជាអ្វីនឹងអ្នក និងឈ្មោះអ្នកអញ្ជើញ) កាលបរិច្ឆេទ ម៉ោង និងកម្មវិធី ឈ្មោះទីកន្លែង អាសយដ្ឋាន និងទីតាំងលើផែនទី រូបថត តន្ត្រីដែលអ្នកបង្ហោះ និងរូប KHQR ព្រមទាំងកំណត់ចំណាំសម្រាប់ចំណងដៃ។",
             "កំណត់ត្រាការបង់ប្រាក់៖ កញ្ចប់ ចំនួនទឹកប្រាក់ រូបិយប័ណ្ណ លេខយោង និងស្ថានភាពនៃការបង់ប្រាក់។ អ្នកបង់ប្រាក់ដោយស្កេន KHQR ក្នុងកម្មវិធីធនាគាររបស់អ្នកផ្ទាល់ ដូច្នេះយើងមិនដែលទទួលបានព័ត៌មានចូលគណនីធនាគារ លេខកាត ឬសមតុល្យគណនីរបស់អ្នកទេ។",
             "សម្រាប់កញ្ចប់ពិសេស៖ ឈ្មោះ និងគោរមងាររបស់ភ្ញៀវដែលអ្នកអញ្ជើញតាមឈ្មោះ។ សូមបញ្ចូលតែអ្នកដែលអ្នកពិតជាអញ្ជើញប៉ុណ្ណោះ។",
             "សម្រាប់កញ្ចប់ពិសេស៖ ចំណងដៃដែលអ្នកជ្រើសកត់ត្រាក្នុងបញ្ជីចំណងដៃ៖ អ្នកណាជូន ចំនួនទឹកប្រាក់ ឬអំណោយ ខាងប្រុស ឬខាងស្រី និងកំណត់ចំណាំរបស់អ្នក។ នេះជាកំណត់ត្រាដែលអ្នកវាយបញ្ចូលដោយខ្លួនឯង យើងមិនទទួល មិនពិនិត្យ ឬមិនផ្ទេរប្រាក់ចំណងដៃទេ។",
@@ -283,7 +283,7 @@ const privacyKm: LegalDoc = {
             "គណនីរបស់អ្នកនៅបើក រហូតដល់អ្នកស្នើឱ្យលុប។",
             `លិខិតអញ្ជើញដែលបានផ្សព្វផ្សាយ នៅលើបណ្ដាញរយៈពេល ${toKhmerNumerals(PLANS.basic.onlineMonths)} ខែ បន្ទាប់ពីថ្ងៃកម្មវិធី សម្រាប់កញ្ចប់មូលដ្ឋាន ឬ ${toKhmerNumerals(PLANS.premium.onlineMonths)} ខែ សម្រាប់កញ្ចប់ពិសេស។ រយៈពេលនេះរាប់ចាប់ពីថ្ងៃកម្មវិធី ប៉ុន្តែមិនយឺតជាង ${toKhmerNumerals(12)} ខែ បន្ទាប់ពីថ្ងៃដែលអ្នកផ្សព្វផ្សាយឡើយ។`,
             "សម្រាប់កញ្ចប់ផ្ទាល់ខ្លួន យើងព្រមព្រៀងរយៈពេលនៅលើបណ្ដាញជាមួយអ្នកជាលាយលក្ខណ៍អក្សរ មុនពេលអ្នកបង់ប្រាក់។ ចំណុចផ្សេងទៀតក្នុងផ្នែកនេះ អនុវត្តដូចគ្នា នៅពេលរយៈពេលនោះបញ្ចប់។",
-            `បន្ទាប់មក តំណនឹងបង្ហាញតែឈ្មោះគូស្វាមីភរិយា កាលបរិច្ឆេទ និងសារថាលិខិតអញ្ជើញបានបញ្ចប់។ ${toKhmerNumerals(PURGE_GRACE_DAYS)} ថ្ងៃក្រោយមក យើងលុបរូបថត តន្ត្រី រូប KHQR ចំណងដៃ ព័ត៌មានកម្មវិធី ការឆ្លើយតបរបស់ភ្ញៀវ បញ្ជីភ្ញៀវ បញ្ជីចំណងដៃ និងចំនួនដងដែលបានបើកមើល។ យើងរក្សាទុកតែឈ្មោះ កាលបរិច្ឆេទ និងតំណ ដើម្បីឱ្យតំណនៅតែបង្ហាញថាលិខិតអញ្ជើញបានបញ្ចប់។`,
+            `បន្ទាប់មក តំណនឹងបង្ហាញតែឈ្មោះគូស្វាមីភរិយា (ឬឈ្មោះម្ចាស់ខួបកំណើត) កាលបរិច្ឆេទ និងសារថាលិខិតអញ្ជើញបានបញ្ចប់។ ${toKhmerNumerals(PURGE_GRACE_DAYS)} ថ្ងៃក្រោយមក យើងលុបរូបថត តន្ត្រី រូប KHQR ចំណងដៃ ព័ត៌មានកម្មវិធី ការឆ្លើយតបរបស់ភ្ញៀវ បញ្ជីភ្ញៀវ បញ្ជីចំណងដៃ និងចំនួនដងដែលបានបើកមើល។ យើងរក្សាទុកតែឈ្មោះ កាលបរិច្ឆេទ និងតំណ ដើម្បីឱ្យតំណនៅតែបង្ហាញថាលិខិតអញ្ជើញបានបញ្ចប់។`,
             `លិខិតអញ្ជើញព្រាងដែលមិនទាន់បង់ប្រាក់ ហើយអ្នកមិនបានកែសម្រួលរយៈពេល ${toKhmerNumerals(DRAFT_IDLE_MONTHS)} ខែ នឹងត្រូវលុប រួមទាំងរូបថត និងតន្ត្រីរបស់វា។`,
             `យើងលុបការបង់ប្រាក់ដែលមិនបានបញ្ចប់ បន្ទាប់ពី ${toKhmerNumerals(PAYMENT_DETAIL_DAYS)} ថ្ងៃ។ សម្រាប់ការបង់ប្រាក់ដែលបានបញ្ចប់ យើងរក្សាទុកចំនួនទឹកប្រាក់ កញ្ចប់ កាលបរិច្ឆេទ និងលេខយោង តាមរយៈពេលដែលច្បាប់គណនេយ្យ និងពន្ធដារតម្រូវ ហើយលុបព័ត៌មានលម្អិតផ្សេងទៀតពីអ្នកផ្ដល់សេវាបង់ប្រាក់ បន្ទាប់ពី ${toKhmerNumerals(PAYMENT_DETAIL_DAYS)} ថ្ងៃ។`,
             `យើងលុបកំណត់ត្រាសកម្មភាពបន្ទាប់ពី ${toKhmerNumerals(ACTIVITY_LOG_MONTHS)} ខែ ឬនៅពេលអ្នកស្នើឱ្យលុបគណនី។`,
@@ -315,7 +315,7 @@ const privacyKm: LegalDoc = {
     {
       heading: "កុមារ",
       body: [
-        `Chongdai សម្រាប់មនុស្សពេញវ័យដែលរៀបចំកម្មវិធីផ្ទាល់ខ្លួន។ អ្នកត្រូវមានអាយុយ៉ាងហោចណាស់ ${toKhmerNumerals(18)} ឆ្នាំ ដើម្បីបង្កើតគណនី។ យើងមិនប្រមូលព័ត៌មានពីកុមារអាយុក្រោម ${toKhmerNumerals(13)} ឆ្នាំដោយចេតនាទេ។`,
+        `អ្នកត្រូវមានអាយុយ៉ាងហោចណាស់ ${toKhmerNumerals(18)} ឆ្នាំ ដើម្បីបង្កើតគណនី។ ធៀបខួបកំណើតអាចជារបស់កុមារ។ មានតែឪពុកម្តាយ ឬអាណាព្យាបាល ឬមនុស្សពេញវ័យដែលមានការអនុញ្ញាតពីពួកគេ ទើបអាចបញ្ចូលឈ្មោះ អាយុ និងរូបថតរបស់កុមារបាន។ យើងសួរតែអាយុ មិនសួរថ្ងៃខែឆ្នាំកំណើតទេ។ អ្នកដែលមានតំណអាចមើលធៀបបាន ដូច្នេះសូមផ្ញើទៅតែអ្នកដែលអ្នកទុកចិត្ត។ ឪពុកម្តាយ ឬអាណាព្យាបាលអាចស្នើឱ្យយើងលុបព័ត៌មានរបស់កុមារបានគ្រប់ពេល។`,
       ],
     },
     {
@@ -507,6 +507,11 @@ const decoSoireePhotoCredits = (uses: [string, string, string, string]): PhotoCr
   { use: uses[1], title: "Calla lily (Zantedeschia aethiopica), Parque do Monteiro-Mor, Lisbon, Portugal julesvernex2", href: "https://commons.wikimedia.org/wiki/File:Calla_lily_(Zantedeschia_aethiopica),_Parque_do_Monteiro-Mor,_Lisbon,_Portugal_julesvernex2.jpg", author: "Jules Verne Times Two", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
   { use: uses[2], title: "Alismatales - Zantedeschia aethiopica - 3", href: "https://commons.wikimedia.org/wiki/File:Alismatales_-_Zantedeschia_aethiopica_-_3.jpg", author: "Emőke Dénes", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
   { use: uses[3], title: "Phnom Penh (33497766118)", href: "https://commons.wikimedia.org/wiki/File:Phnom_Penh_(33497766118).jpg", author: "Avec un sac sur le dos", licence: "CC BY 2.0", licenceHref: "https://creativecommons.org/licenses/by/2.0/" },
+];
+
+/** The same for the Balloon Sky design's daisy (modules/designs/birthday-balloon-sky/README.md). Its other photos are in the public domain (CC0); the basket, balloons, cloth and cake are our own renders. */
+const balloonSkyPhotoCredits = (use: string): PhotoCredit[] => [
+  { use, title: "Daisy Gänseblümchen Bellis perennis 01", href: "https://commons.wikimedia.org/wiki/File:Daisy_G%C3%A4nsebl%C3%BCmchen_Bellis_perennis_01.jpg", author: "Norbert Nagel", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
 ];
 
 /** The same for the Golden Lotus design's leaf (modules/designs/golden-lotus/README.md). Its flowers are in the public domain. */
@@ -719,6 +724,8 @@ const termsEn: LegalDoc = {
         { credits: butterflyWaltzPhotoCredits(["Peach sweet peas on the doors, in the meadow, beside the portrait and at the end, and the drifting petals", "Cream sweet peas on the doors, beside the portrait and at the end", "Sweet pea buds beside the date and the programme", "The folded butterfly beside the portrait"]) },
         "The Deco Soirée design uses these flower and city photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
         { credits: decoSoireePhotoCredits(["Calla lily in the vase at the left of the portrait", "Calla lily in the vase at the right of the portrait", "Calla lily behind the last card and on the reply and gift sheets", "The city at night at the end"]) },
+        "The Balloon Sky design uses this flower photo from Wikimedia Commons, cut out, and shared in the same way.",
+        { credits: balloonSkyPhotoCredits("Daisy") },
         "The Love Express design uses these flower and landscape photos from Wikimedia Commons, cut out, retouched and recoloured, and shared in the same way.",
         { credits: loveExpressPhotoCredits(["Lily of the valley in the wall vase and on the reply and gift sheets", "Pressed lily of the valley on the ticket at the end, and after a reply", "Misty fields through the doors and behind the portrait", "Rice fields behind the invitation and the schedule", "The valley under the railway bridge", "Mountains in the windows of the gallery, and beside the invitation on computers", "The walkway at sunset and at night, with the wedding pavilion added"]) },
         "The Golden Lotus design uses this lotus leaf photo from Wikimedia Commons, cut out, retouched and recoloured.",
@@ -882,6 +889,8 @@ const termsKm: LegalDoc = {
         { credits: butterflyWaltzPhotoCredits(["ផ្កាស្វីតភីពណ៌ផ្លែប៉ែស លើទ្វារ ក្នុងវាលស្មៅ ក្បែររូបថត និងនៅចុងបញ្ចប់ និងត្របកដែលរសាត់", "ផ្កាស្វីតភីពណ៌ក្រែម លើទ្វារ ក្បែររូបថត និងនៅចុងបញ្ចប់", "ក្រពុំផ្កាស្វីតភី ក្បែរកាលបរិច្ឆេទ និងកម្មវិធី", "មេអំបៅបិទស្លាប ក្បែររូបថត"]) },
         "គំរូ «រាត្រីអាតដេកូ» ប្រើរូបថតផ្កា និងទីក្រុងខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងប្តូរពណ៌ ហើយចែករំលែកតាមលក្ខខណ្ឌដូចគ្នា។",
         { credits: decoSoireePhotoCredits(["ផ្កាកាឡា ក្នុងថូខាងឆ្វេងរូបថត", "ផ្កាកាឡា ក្នុងថូខាងស្តាំរូបថត", "ផ្កាកាឡា ខាងក្រោយកាតចុងបញ្ចប់ និងលើសន្លឹកឆ្លើយតប និងចំណងដៃ", "ទីក្រុងពេលយប់ នៅចុងបញ្ចប់"]) },
+        "គំរូ «ប៉ោងប៉ោងលើមេឃ» ប្រើរូបថតផ្កាខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ ហើយចែករំលែកតាមលក្ខខណ្ឌដូចគ្នា។",
+        { credits: balloonSkyPhotoCredits("ផ្កាដេស៊ី") },
         "គំរូ «រថភ្លើងស្នេហា» ប្រើរូបថតផ្កា និងទេសភាពខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌ ហើយចែករំលែកតាមលក្ខខណ្ឌដូចគ្នា។",
         { credits: loveExpressPhotoCredits(["ផ្កាលីលីជ្រលងភ្នំ ក្នុងថូជាប់ជញ្ជាំង លើសន្លឹកឆ្លើយតប និងចំណងដៃ", "ផ្កាលីលីជ្រលងភ្នំស្ងួត លើសំបុត្រនៅចុងបញ្ចប់ និងក្រោយពេលឆ្លើយតប", "វាលស្រែមានអ័ព្ទ តាមកញ្ចក់ទ្វារ និងខាងក្រោយរូបថត", "វាលស្រែ ខាងក្រោយលិខិតអញ្ជើញ និងកម្មវិធី", "ជ្រលងភ្នំ ក្រោមស្ពានរថភ្លើង", "ភ្នំ តាមបង្អួចក្នុងកម្រងរូបថត និងនៅសងខាងធៀបលើកុំព្យូទ័រ", "ផ្លូវឈើពេលថ្ងៃលិច និងពេលយប់ ដែលបានបន្ថែមរោងការ"]) },
         "គំរូ «ផ្កាឈូកមាស» ប្រើរូបថតស្លឹកឈូកខាងក្រោមពី Wikimedia Commons ដែលយើងបានកាត់ កែសម្រួល និងកែពណ៌។",
