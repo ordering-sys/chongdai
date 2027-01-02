@@ -1,9 +1,12 @@
+"use client";
 /* eslint-disable @next/next/no-img-element -- user photos are data URLs in the prototype */
+import { Suspense } from "react";
 import { eventType } from "@/lib/event-types";
 import { cn } from "@/lib/cn";
 import { formatEnglishDate, formatKhmerDate, formatTime } from "@/lib/khmer";
 import { getTemplate, templates, type Invitation, type Photo } from "@/lib/mock-data";
-import { getDesign } from "../registry";
+import { useGuestDesign } from "../guest-design";
+import { WithGuestDesign } from "../guest-designs";
 import { Lotus } from "@/components/invitation/Lotus";
 
 type Props = {
@@ -18,13 +21,22 @@ type Props = {
  * The invitation's opening card in its template colours. Always bilingual:
  * Khmer first, English underneath, regardless of the host UI language.
  */
-export function InvitationCover({ invitation: inv, photos = [], compact, className }: Props) {
+export function InvitationCover(props: Props) {
+  const template = getTemplate(props.invitation.templateId) ?? templates[0];
+  return (
+    <Suspense fallback={<div className={cn("h-full", props.className)} style={{ background: template.theme.bg }} />}>
+      <WithGuestDesign id={template.theme.layout}><Cover {...props} /></WithGuestDesign>
+    </Suspense>
+  );
+}
+
+function Cover({ invitation: inv, photos = [], compact, className }: Props) {
   const template = getTemplate(inv.templateId) ?? templates[0];
   const { bg, fg, accent, ctaFg } = template.theme;
   const cover = photos.find((p) => p.id === inv.coverPhotoId) ?? photos[0];
   const groomShort = inv.groomEn.split(" ").at(-1) || inv.groomEn;
   const brideShort = inv.brideEn.split(" ").at(-1) || inv.brideEn;
-  const { CoverCard } = getDesign(template.theme.layout);
+  const { CoverCard } = useGuestDesign().manifest;
   if (CoverCard) return <CoverCard invitation={inv} photos={photos} className={className} />;
 
   return (
