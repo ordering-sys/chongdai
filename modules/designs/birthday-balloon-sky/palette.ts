@@ -38,8 +38,6 @@ export const ART = art(
   "b-white",
   "b-coral",
   "b-mint",
-  "spar",
-  "hub",
   "clamp",
   "pole",
   "sock",

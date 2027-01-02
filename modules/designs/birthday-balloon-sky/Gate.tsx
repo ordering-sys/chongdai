@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { eventType } from "@/lib/event-types";
 import type { Invitation, Template } from "@/lib/mock-data";
 import { BasketBack, BasketFront, Canopy, Loop, Rabbit } from "./Basket";
-import { Balloons, Cords } from "./Party";
+import { Balloons, Cords, Flock } from "./Party";
 import { longName } from "./text";
 
 /**
@@ -52,6 +52,7 @@ export function Gate({
             {greeting}
           </span>
         </span>
+        {opening && <Flock />}
         <BasketFront />
         <span className="bs-before">
           <Cords t={0} rising={opening} />

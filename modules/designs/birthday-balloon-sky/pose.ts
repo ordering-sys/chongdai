@@ -7,8 +7,8 @@ import { clamp, mix } from "@/modules/designs/shared/film";
  */
 export const TALL = 107.14;
 
-/** Milliseconds of the opening: the loop lets go, each bunch rises and is caught, the name is held, one small swing. */
-export const TIMES = { leave: 180, left: 940, right: 1120, still: 1400, end: 1600 } as const;
+/** Milliseconds of the opening: the loop lets go, each bunch rises and is caught, and they swing until they hang still. */
+export const TIMES = { leave: 180, left: 1240, right: 1480, still: 2100, end: 2500 } as const;
 
 export type Side = "left" | "right";
 type Balloon = {
@@ -71,7 +71,7 @@ export function pose(side: Side, t: number): Pose {
     after = clamp((t - b.stop) / (TIMES.end - b.stop)),
     sway = t >= b.stop ? Math.sin(after * Math.PI * 2) * (1 - after) ** 2 : 0;
   const long = mix(b.cord[0], b.cord[1], s),
-    lean = mix(b.lean[0], b.lean[1], s) + sway * 1.5 * out,
+    lean = mix(b.lean[0], b.lean[1], s) + sway * 2.4 * out,
     rad = (lean * Math.PI) / 180;
   const knot: [number, number] = [b.eye[0] + Math.sin(rad) * long, b.eye[1] - Math.cos(rad) * long];
   // The cord bows a little outward while it runs, and is straight once it is caught.

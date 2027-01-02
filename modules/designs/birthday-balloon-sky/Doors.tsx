@@ -11,7 +11,7 @@ import "./scene.css";
 import "./opening.css";
 
 /** Seconds from the tap; at `total` the page is the guest's. The cords and balloons keep their own times (`TIMES` in pose.ts); the first view shows its own, identical ones just before this cover goes (Hero.tsx). */
-const OPENING = { start: 1.6, end: 1.62, total: TIMES.end / 1000 + 0.12 };
+const OPENING = { start: 2.5, end: 2.52, total: TIMES.end / 1000 + 0.12 };
 
 /** Somebody who taps several times in a row only means to open it: just after a skip, a tap presses nothing that lies behind. */
 function swallowTaps(ms: number) {

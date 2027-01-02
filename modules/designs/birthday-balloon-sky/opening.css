@@ -161,7 +161,47 @@ button:has(> .bs-gate) > span:not(.bs-gate) {
 }
 @keyframes bs-drop {
   to {
-    transform: translate3d(0, 190%, 0);
+    transform: translate3d(0, 330%, 0);
+    visibility: hidden;
+  }
+}
+/* The loose balloons come up from inside the basket, over the rail, and past the canopy. */
+.bs-flock {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  & > span {
+    position: absolute;
+    top: 46%;
+    left: calc((var(--x) - var(--w) / 2) * 1%);
+    display: block;
+    width: calc(var(--w) * 1%);
+    animation: bs-away var(--t) cubic-bezier(0.42, 0.02, 0.72, 0.86) var(--d) both;
+  }
+  & img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+  & i {
+    display: block;
+    width: 1.5px;
+    height: calc(var(--R) * 0.2);
+    margin: -2px auto 0;
+    background: #8a6a35;
+  }
+}
+@keyframes bs-away {
+  from {
+    transform: translate3d(0, 0, 0) rotate(calc(var(--r) * -1));
+  }
+  45% {
+    transform: translate3d(calc(var(--k) * 0.25cqw), -52cqh, 0) rotate(var(--r));
+  }
+  to {
+    transform: translate3d(calc(var(--k) * 0.7cqw), -145cqh, 0) rotate(calc(var(--r) * -0.5));
   }
 }
 @keyframes bs-ask-go {
@@ -177,11 +217,11 @@ button:has(> .bs-gate) > span:not(.bs-gate) {
 .bs-gate[data-opening] {
   & .bs-loop {
     animation:
-      bs-unhook 1.6s linear both,
+      bs-unhook 1.7s linear both,
       bs-shade 0.9s linear 0.5s both;
   }
   & .bs-band {
-    animation: bs-drop 0.62s cubic-bezier(0.5, 0, 0.9, 0.6) 0.1s both;
+    animation: bs-drop 0.78s cubic-bezier(0.5, 0, 0.9, 0.6) 0.1s both;
   }
   & .bs-ask {
     animation: bs-ask-go 0.42s ease-in both;
@@ -199,5 +239,8 @@ button:active > .bs-gate .bs-ask {
 @media (prefers-reduced-motion: reduce) {
   .bs-gate[data-opening] * {
     animation: none !important;
+  }
+  .bs-flock {
+    display: none;
   }
 }
