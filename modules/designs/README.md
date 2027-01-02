@@ -99,7 +99,7 @@ All designs stay side by side in `modules/designs/`, never in a folder per categ
 - A design for several categories has just its name: `golden-years`. The designs from before this rule keep their names.
 - Choose the folder name well, because it can't change later. The name customers see (`nameEn`, `nameKm`) is separate.
 
-A category needs its own form only when its fields differ from the couple's. Those forms will go in `modules/event-forms/<form>/` (`birthday`, `home`, `business`, `custom`); create each one when its category is built, not before.
+A category needs its own form only when its fields differ from the couple's. Those forms will go in `modules/event-forms/<form>/` (`birthday` is there; `home`, `business` and `custom` are not yet); create each one when its category is built, not before.
 
 ## Add a design
 
@@ -121,7 +121,7 @@ A category needs its own form only when its fields differ from the couple's. Tho
 | Engagement | `engagement` | Two names (in the editor) | Plain name | Done |
 | Wedding Anniversary | `wedding_anniversary` | Two names, to confirm | Plain name | Not started |
 | Relationship Anniversary | `relationship_anniversary` | Two names, to confirm | Plain name | Not started |
-| Birthday | `birthday` | `birthday` | `birthday-` | Not started |
+| Birthday | `birthday` | `birthday` | `birthday-` | Form built, switched off. Still needs a template, the privacy policy and the public pages |
 | Housewarming | `housewarming` | `home` | `home-` | Not started |
 | Grand Opening | `grand_opening` | `business` | `business-` | Not started |
 | Business Anniversary | `business_anniversary` | `business` | `business-` | Not started |
@@ -137,8 +137,8 @@ Do one category at a time, in this order. Hosts see nothing new until the code i
 2. **Form:** decide which fields it needs. If the two names are enough, keep the editor's form and only change its labels. If not, create `modules/event-forms/<form>/` and show it in the editor's first step (`modules/editor/components/`).
 3. **Database:** if it has new fields, add a migration with optional columns or a default. Add the fields to `lib/supabase/database.types.ts` and `lib/data/`. The data retention purge and the activity log triggers must cover them too.
 4. **Switch it on in the code:** add the type to `EVENT_TYPE_IDS` in `lib/event-types.ts` and to `EventType` in `lib/supabase/database.types.ts`, then fix what TypeScript reports.
-5. **Publish check:** `modules/payments/lib/invitation-checks.ts` asks for the groom's and bride's names. Ask for this category's own fields instead.
-6. **Groom and bride everywhere else:** search `lib/` and `modules/` for `groom` and `bride`. They are in the dashboard, gift book and its Excel file, doors, calendar, greeting, link preview, "ended" page and pay page. TypeScript does not find these.
+5. **Publish check:** `modules/payments/lib/invitation-checks.ts` asks for both of a couple's names, or a birthday's one name. Add this category's own needs.
+6. **Groom and bride everywhere else:** search `lib/` and `modules/` for `groom` and `bride`. They are in the dashboard, gift book and its Excel file, doors, calendar, greeting, link preview, "ended" page and pay page. TypeScript does not find these. An event about one name uses the `main_name` columns and `oneName()` (`lib/event-names.ts`), which those places already handle: list its form in `EVENT_FORMS` (`lib/event-types.ts`).
 7. **First template:** follow "Add a design" above. Use the type in its `eventTypes`, its `lib/mock-data.ts` row and its migration. Add a column for the category to the designs table at the top.
 8. **Public pages:** check the home page, templates page and wording guide, which list event types or speak only of weddings.
 9. **Test:** run `npm run check:designs` and `npm run build`. Create, preview and publish one invitation with the sandbox payment, then open an old wedding and an old engagement.
