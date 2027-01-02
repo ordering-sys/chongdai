@@ -1,8 +1,11 @@
+import { formOfTemplate } from "@/lib/event-names";
+
 /**
  * What an invitation must have before it can be paid for and published: every
  * field in the editor except the parents' names, which are optional (a parent
- * may have passed away, or the couple may leave them out) and the gift step
- * (without a KHQR image, guests see no gift section). Guests always see both
+ * may have passed away, or the couple may leave them out), a birthday's age,
+ * relation and hosts, and the gift step (without a KHQR image, guests see no
+ * gift section). Guests always see both
  * languages, so text is needed in Khmer and English.
  *
  * Shared by the editor (stepper warnings, Publish lock), the pay screen (to
@@ -11,6 +14,7 @@
  */
 export type MissingDetail =
   | "names"
+  | "name"
   | "date"
   | "time"
   | "venue"
@@ -23,6 +27,7 @@ export type MissingDetail =
 /** Editor step (0-based, see SECTIONS in modules/editor/components/Editor.tsx) where each detail is filled in. */
 export const DETAIL_STEP: Record<MissingDetail, number> = {
   names: 0,
+  name: 0,
   date: 1,
   time: 1,
   venue: 2,
@@ -34,6 +39,10 @@ export const DETAIL_STEP: Record<MissingDetail, number> = {
 };
 
 export type Checkable = {
+  /** Decides which names are needed: both of a couple's, or a birthday's one. */
+  templateId: string;
+  mainNameKm: string;
+  mainNameEn: string;
   groomKm: string;
   groomEn: string;
   brideKm: string;
@@ -58,7 +67,9 @@ const allFilled = (...values: (string | null | undefined)[]) => values.every(fil
 /** In editor order, so the first item is the earliest step to fix. */
 export function missingDetails(inv: Checkable): MissingDetail[] {
   const missing: MissingDetail[] = [];
-  if (!allFilled(inv.groomKm, inv.groomEn, inv.brideKm, inv.brideEn)) missing.push("names");
+  if (formOfTemplate(inv.templateId) === "birthday") {
+    if (!allFilled(inv.mainNameKm, inv.mainNameEn)) missing.push("name");
+  } else if (!allFilled(inv.groomKm, inv.groomEn, inv.brideKm, inv.brideEn)) missing.push("names");
   if (!filled(inv.eventDate)) missing.push("date");
   if (!filled(inv.startTime)) missing.push("time");
   if (!allFilled(inv.venueNameKm, inv.venueNameEn)) missing.push("venue");

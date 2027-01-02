@@ -7,6 +7,7 @@ type Labels = Record<MissingDetail, string>;
 
 const en: Labels = {
   names: "Add both names",
+  name: "Add the name",
   date: "Add the event date",
   time: "Add the start time",
   venue: "Add the venue name",
@@ -19,6 +20,7 @@ const en: Labels = {
 
 const km: Labels = {
   names: "បំពេញឈ្មោះទាំងពីរ",
+  name: "បំពេញឈ្មោះ",
   date: "បំពេញកាលបរិច្ឆេទកម្មវិធី",
   time: "បំពេញម៉ោងចាប់ផ្ដើម",
   venue: "បំពេញឈ្មោះទីកន្លែង",

@@ -27,8 +27,8 @@ export async function POST(request: NextRequest) {
   // RLS: only the owner can see the invitation.
   const { data: inv } = await supabase
     .from("invitations")
-    // One string literal so the typed client can infer the row shape.
-    .select("id, user_id, status, paid_tier, purged_at, template_id, music_url, groom_km, groom_en, bride_km, bride_en, event_date, start_time, venue_name_km, venue_name_en, venue_address_km, venue_address_en, schedule, gift_qr_url, gift_note_km, gift_note_en")
+    // Every column, so this still works before migration 20270106120000 adds the birthday ones.
+    .select("*")
     .eq("id", invitationId)
     .maybeSingle();
   if (!inv || inv.user_id !== auth.user.id) return error(404, "not_found");
@@ -48,6 +48,9 @@ export async function POST(request: NextRequest) {
 
   // Don't charge for an invitation that isn't fully filled in (same rules as the editor).
   const missing = missingDetails({
+    templateId: inv.template_id,
+    mainNameKm: inv.main_name_km ?? "",
+    mainNameEn: inv.main_name_en ?? "",
     groomKm: inv.groom_km,
     groomEn: inv.groom_en,
     brideKm: inv.bride_km,

@@ -18,11 +18,14 @@ import { DevicePreview, DeviceSwitch, type Device } from "@/modules/designs/shar
 import type { PreviewTarget } from "@/modules/designs/shared/preview-message";
 import { PreviewDialog } from "@/modules/designs/shared/PreviewDialog";
 import { cn } from "@/lib/cn";
+import { formOfTemplate, oneName } from "@/lib/event-names";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { formatNumber } from "@/lib/khmer";
 import { PLANS, getTemplate, templates } from "@/lib/mock-data";
 import type { Draft } from "@/lib/store";
 import { editorContent } from "@/modules/editor/content";
+import { BirthdaySection } from "@/modules/event-forms/birthday/BirthdaySection";
+import { birthdayContent } from "@/modules/event-forms/birthday/content";
 import {
   CoupleSection, DateSection, GiftSection, MusicSection, PhotosSection, ScheduleSection, VenueSection,
   type SectionProps,
@@ -95,7 +98,12 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
     });
     return () => cancelAnimationFrame(id);
   }, [previewOpen, step]);
-  const Section = SECTIONS[step];
+  // The first step asks for the names, so it depends on the kind of event.
+  const birthday = useContent(birthdayContent);
+  const isBirthday = formOfTemplate(template.id) === "birthday";
+  const Section = isBirthday && step === 0 ? BirthdaySection : SECTIONS[step];
+  const sections = isBirthday ? [birthday.step, ...c.sections.slice(1)] : c.sections;
+  const hint = isBirthday && step === 0 ? birthday.hint : c.hints[step];
   // Photos over the plan limit (after switching to a Basic template) never reach guests.
   const shownPhotos = draft.photos.slice(0, PLANS[template.tier].maxPhotos);
   const previewDraft = shownPhotos.some((p) => p.id === draft.coverPhotoId) ? draft : { ...draft, coverPhotoId: shownPhotos[0]?.id ?? null };
@@ -159,7 +167,7 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
   const [groom, bride] = lang === "km"
     ? [draft.groomKm || draft.groomEn, draft.brideKm || draft.brideEn]
     : [draft.groomEn || draft.groomKm, draft.brideEn || draft.brideKm];
-  const coupleName = groom || bride ? `${given(groom) || "—"} & ${given(bride) || "—"}` : "";
+  const title = oneName(draft)?.[lang] ?? (groom || bride ? `${given(groom) || "—"} & ${given(bride) || "—"}` : "");
 
   return (
     <div className="glass-shell glass-vivid flex min-h-dvh flex-col">
@@ -171,7 +179,7 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
             <BackIcon size={22} />
           </Link>
           <div className="min-w-0 grow">
-            <div className={cn("truncate text-[15px] leading-[1.6] font-bold lg:text-base", !coupleName && "text-muted")}>{coupleName || c.untitled}</div>
+            <div className={cn("truncate text-[15px] leading-[1.6] font-bold lg:text-base", !title && "text-muted")}>{title || c.untitled}</div>
             <div className="flex min-w-0 items-center gap-1.5 text-xs leading-[1.6]">
               <SaveIndicator status={status} />
               {!isLive && <span aria-hidden className="hidden text-muted sm:inline">·</span>}
@@ -205,7 +213,7 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
         {/* Desktop: the seven steps in a row, joined by a line that turns green behind finished ones */}
         <nav aria-label={c.sectionsLabel} className="glass-bar hidden rounded-full p-1.5 lg:block">
           <ol className="flex items-center">
-            {c.sections.map((label, i) => {
+            {sections.map((label, i) => {
               const need = missingByStep.has(i);
               const done = statuses[i].state === "complete";
               const current = i === step;
@@ -240,7 +248,7 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
         <div className="glass-bar mx-3 flex items-center gap-2.5 rounded-full pr-2 pl-4 lg:hidden">
           <span className="shrink-0 text-xs font-semibold text-maroon">{stepLabel}</span>
           <nav aria-label={c.sectionsLabel} className="grid min-w-0 grow grid-cols-7 gap-1">
-            {c.sections.map((label, i) => {
+            {sections.map((label, i) => {
               const need = missingByStep.has(i);
               const done = statuses[i].state === "complete";
               const current = i === step;
@@ -275,9 +283,9 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
           <div className="mb-4 lg:mb-6">
             {/* unslop-anything-ignore focus-removed -- focused by code on step change, not by Tab */}
             <h1 ref={headingRef} tabIndex={-1} className="text-xl leading-[1.6] font-bold outline-none lg:text-[28px]">
-              {c.sections[step]}
+              {sections[step]}
             </h1>
-            <p className="mt-0.5 text-[13px] leading-[1.7] text-muted lg:text-[15px]">{c.hints[step]}</p>
+            <p className="mt-0.5 text-[13px] leading-[1.7] text-muted lg:text-[15px]">{hint}</p>
           </div>
 
           {/* Shown after a blocked Publish click; disappears once everything is filled in. */}
@@ -384,7 +392,7 @@ export function Editor({ initial, initialStep = 0 }: { initial: Draft; initialSt
           {step < last ? (
             <Button className="flex-[2] lg:flex-none" onClick={() => goTo(step + 1)}>
               <span className="lg:hidden">{c.next}</span>
-              <span className="hidden lg:inline">{c.nextTo(c.sections[step + 1])}</span>
+              <span className="hidden lg:inline">{c.nextTo(sections[step + 1])}</span>
               <ChevronRightIcon size={16} />
             </Button>
           ) : (

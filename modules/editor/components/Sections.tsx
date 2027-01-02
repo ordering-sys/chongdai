@@ -15,11 +15,13 @@ import { isShortMapsLink, parseCoordinates, type LatLng } from "@/lib/maps-link"
 import { cn } from "@/lib/cn";
 import { MAX_UPLOAD_BYTES } from "@/modules/editor/lib/image";
 import { listMusicTracks, uploadGiftQr, uploadMusic, uploadPhoto, type MusicTrack, type UploadError } from "@/lib/store";
+import { formOfTemplate } from "@/lib/event-names";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { formatEnglishDate, formatKhmerDate, formatNumber, formatTime } from "@/lib/khmer";
 import { PLANS, sampleInvitation, type Tier } from "@/lib/mock-data";
 import type { Draft } from "@/lib/store";
 import { editorContent } from "@/modules/editor/content";
+import { birthdayContent } from "@/modules/event-forms/birthday/content";
 import { Alert, CardHeader, EditorCard, SubHeading, LabelledField, TextArea, TextField, fieldClass } from "./fields";
 import { newId } from "@/modules/editor/hooks/useDraft";
 import { LoadingBlock } from "@/components/ui/Spinner";
@@ -235,6 +237,8 @@ export function VenueSection({ draft, update }: SectionProps) {
 /* d. Schedule */
 export function ScheduleSection({ draft, update }: SectionProps) {
   const c = useContent(editorContent).schedule;
+  const birthday = useContent(birthdayContent);
+  const isBirthday = formOfTemplate(draft.templateId) === "birthday";
   const { lang } = useLanguage();
   const listRef = useRef<HTMLDivElement>(null);
   const prevCount = useRef(draft.schedule.length);
@@ -263,8 +267,8 @@ export function ScheduleSection({ draft, update }: SectionProps) {
               </LabelledField>
             </div>
             <div className="flex min-w-0 grow flex-col gap-2.5 max-lg:order-last max-lg:basis-full lg:flex-row">
-              <TextField id={`title-km-${i}`} label={c.titleKm} lang="km" placeholder={c.titleKmExample} value={ev.titleKm} onChange={(e) => setItem(i, "titleKm", e.target.value)} className="min-w-0 lg:flex-1" />
-              <TextField id={`title-en-${i}`} label={c.titleEn} lang="en" placeholder={c.titleEnExample} value={ev.titleEn} onChange={(e) => setItem(i, "titleEn", e.target.value)} className="min-w-0 lg:flex-1" />
+              <TextField id={`title-km-${i}`} label={c.titleKm} lang="km" placeholder={isBirthday ? birthday.eventKmExample : c.titleKmExample} value={ev.titleKm} onChange={(e) => setItem(i, "titleKm", e.target.value)} className="min-w-0 lg:flex-1" />
+              <TextField id={`title-en-${i}`} label={c.titleEn} lang="en" placeholder={isBirthday ? birthday.eventEnExample : c.titleEnExample} value={ev.titleEn} onChange={(e) => setItem(i, "titleEn", e.target.value)} className="min-w-0 lg:flex-1" />
             </div>
             <button
               type="button"
