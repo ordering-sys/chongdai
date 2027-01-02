@@ -18,6 +18,7 @@ import { TopBar } from "@/components/ui/TopBar";
 import { cn } from "@/lib/cn";
 import { COMPANY, isPlaceholder } from "@/lib/company";
 import { useContent, useLanguage } from "@/lib/i18n";
+import { shareMessage } from "@/modules/guest/lib/greeting";
 import { formatRiel, toKhmerNumerals } from "@/lib/khmer";
 import { PLANS, getTemplate, templates, type Tier } from "@/lib/mock-data";
 import { Badge } from "@/components/ui/Badge";
@@ -491,7 +492,7 @@ export function PayScreen({ initial }: { initial: Draft }) {
             </motion.span>
             <h3 role="status" className="text-xl font-bold">{upgradeMode ? c.upgraded : c.live}</h3>
             <p className="text-sm text-muted">{upgradeMode ? c.upgradedSub : c.liveSub}</p>
-            <ShareBar slug={draft.slug} title={names} showView={false} className="mt-1.5 w-full text-left shadow-none ring-1 ring-line" />
+            <ShareBar slug={draft.slug} title={names} message={shareMessage(draft, template.eventType)} showView={false} className="mt-1.5 w-full text-left shadow-none ring-1 ring-line" />
             <ButtonLink href={`/app/${draft.id}/dashboard`} fullWidth className="mt-1">{c.toDash}</ButtonLink>
             <ButtonLink href={`/i/${draft.slug}`} variant="secondary" fullWidth>{c.viewGuest}</ButtonLink>
           </div>

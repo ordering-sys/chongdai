@@ -269,7 +269,7 @@ function ShareScreen() {
         <span className="flex size-12 items-center justify-center rounded-full bg-jade text-white"><CheckIcon size={24} /></span>
         <h1 className="text-lg leading-[1.6] font-bold">{c.live}</h1>
       </div>
-      <div data-guide="demo-share"><ShareBar slug={sampleInvitation.slug} title="" /></div>
+      <div data-guide="demo-share"><ShareBar slug={sampleInvitation.slug} title="" message="" /></div>
     </div>
   );
 }

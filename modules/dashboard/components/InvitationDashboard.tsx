@@ -13,6 +13,7 @@ import { DisplayControls } from "@/components/ui/DisplayControls";
 import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
+import { shareMessage } from "@/modules/guest/lib/greeting";
 import { formatEnglishDate, formatKhmerDate, formatNumber, formatNumericDate, formatShortDate, toKhmerNumerals } from "@/lib/khmer";
 import { buildRsvpReportHtml, type ReportInfo } from "@/modules/dashboard/lib/rsvp-export";
 import { buildRsvpXlsx } from "@/modules/dashboard/lib/rsvp-xlsx";
@@ -353,6 +354,7 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
               <ShareBar
                 slug={inv.slug}
                 title={names}
+                message={shareMessage(inv, tpl.eventType)}
                 layout="wide"
                 className="h-full"
                 note={
