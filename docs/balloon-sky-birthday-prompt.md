@@ -186,6 +186,8 @@ Drive the arm, thread origins, clamps, shadows and print placement from one angl
 For an album with three or more pictures, conceal the rear image surface completely behind the front mat at rest, leaving only its backing edge and clip visible. This is the safe place to exchange the insert. If the next image is still loading, hold that pose. A selection of a distant thumbnail should cost one turn, however many items it skips.
 
 16. Give guests control of the mobile
+Changed on 2 January 2027 at the owner's request: the gallery plays by scrolling the page, both ways (`modules/designs/shared/reel.ts`). This replaces "Never scroll the page for a photo", the five-second clock and the pausing rules below. Current behaviour: `modules/designs/birthday-balloon-sky/README.md`.
+
 After five stationary visible seconds advance once, then restart the dwell only after settling. Stop at the last image with Replay. Provide localized Play, Pause, Previous, Next, Replay and direct thumbnail selection. Pause on interaction, scrolling, lost visibility, focus or an open sheet. Freeze at the current angle on Pause. On new selection settle toward the nearest end, then honor the latest target once. Preserve deliberate pauses. Never scroll the page for a photo.
 
 Provide a way to hold the comparison. A localized Compare button when two photos are available moves to the broadside pair and waits. Show both numbered choices under their corresponding images. Choosing either brings that print to the front by the shorter remaining arc. Keep autoplay paused. A keyboard user must be able to make the same comparison without timing a touch. In reduced motion show a still pair with the same choices. On very narrow screens allow a stacked pair in normal flow.

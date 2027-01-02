@@ -55,7 +55,7 @@ modules/designs/
   guest-designs.tsx every design for guests, each downloaded only when it is used (WithGuestDesign)
   guest-design.tsx  what a loaded design gives the page (useGuestDesign, GuestInvitation)
   shared/           TemplateThumb, OpeningThumb, InvitationCover, PreviewDialog;
-                    for film-like designs: film.ts, quiet.ts, watch.ts, Photographs.tsx
+                    for film-like designs: film.ts, reel.ts, quiet.ts, watch.ts, Photographs.tsx
   <id>/
     index.ts        manifest: id, name, eventTypes, thumb, optional doors, chrome and CoverCard
     Layout.tsx      the guest invitation page
@@ -72,7 +72,7 @@ public/templates/<id>/   its images
 ## Rules
 
 - A design's files import shared blocks from `@/modules/guest/components/sections`, `islands` and `reveal`, and its own files with `./`. They never import another design's folder.
-- **A new film-like design uses `shared/film.ts`** (scenes wound by the scroll), `quiet.ts` (what runs only on screen), `watch.ts` (finds the scroller) and `Photographs.tsx` (the full-screen viewer; give it your colours and icons as `look`). Never copy them into its folder. `birthday-balloon-sky` uses them; older designs still have their own copies, to be moved over one at a time, each tested before the next.
+- **A new film-like design uses `shared/film.ts`** (scenes wound by the scroll), `reel.ts` (the gallery that scrolls the page by itself, both ways), `quiet.ts` (what runs only on screen), `watch.ts` (finds the scroller) and `Photographs.tsx` (the full-screen viewer; give it your colours and icons as `look`). Never copy them into its folder. `birthday-balloon-sky` uses them; older designs still have their own copies, to be moved over one at a time, each tested before the next.
 - In `shared/film.ts`, `always: true` is for a scene that changes something outside its own section (a sky behind the whole page). Without it, one jump right over that section leaves the old picture standing.
 - Shared files (`GuestShell`, `opening/Doors`, `sheets/`, `BottomSheet`, `sections/`) never check a design's id. A design that needs different doors says so in its manifest's `doors`; a different bar, sheets or QR frame in `chrome`.
 - Decorations are `alt=""` images or sit in an `aria-hidden` element. On invitations they, and all buttons, can't be selected, dragged or copied (`app/globals.css`, `.guest-one-lang`), so never put a tap handler on an `aria-hidden` image: put it on the button around it.
