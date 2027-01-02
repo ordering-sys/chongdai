@@ -1,5 +1,5 @@
 "use client";
-/* eslint-disable @next/next/no-img-element -- generated QR data URL */
+/* eslint-disable @next/next/no-img-element -- generated QR data URL, and the link preview exactly as chat apps get it */
 
 import Link from "next/link";
 import QRCode from "qrcode";
@@ -13,13 +13,15 @@ import { inviteUrl } from "@/lib/use-client";
 import { LoadingBlock } from "@/components/ui/Spinner";
 
 const content = {
-  en: { link: "Share link", send: "Send", copy: "Copy", copied: "Copied", copiedToast: "Link copied", messengerToast: "Link copied. Paste it in Messenger.", qr: "QR code", view: "View", viewInvite: "View invitation", qrTitle: "QR code for your invitation", qrHint: "Print it on cards or show it at the venue.", download: "Download QR image", close: "Close", qrAlt: "QR code linking to the invitation" },
-  km: { link: "តំណចែករំលែក", send: "ផ្ញើ", copy: "ចម្លង", copied: "បានចម្លង", copiedToast: "បានចម្លងតំណ", messengerToast: "បានចម្លងតំណ។ សូមបិទភ្ជាប់ក្នុង Messenger។", qr: "QR", view: "មើល", viewInvite: "មើលលិខិតអញ្ជើញ", qrTitle: "កូដ QR សម្រាប់លិខិតអញ្ជើញរបស់អ្នក", qrHint: "បោះពុម្ពលើកាត ឬបង្ហាញនៅកន្លែងកម្មវិធី។", download: "ទាញយករូប QR", close: "បិទ", qrAlt: "កូដ QR ភ្ជាប់ទៅលិខិតអញ្ជើញ" },
+  en: { link: "Share link", send: "Send", copy: "Copy", copied: "Copied", copiedToast: "Link copied", messengerToast: "Link copied. Paste it in Messenger.", qr: "QR code", view: "View", viewInvite: "View invitation", qrTitle: "QR code for your invitation", qrHint: "Print it on cards or show it at the venue.", download: "Download QR image", close: "Close", preview: "See how your link looks in chats", previewAlt: "The picture chat apps show under your link", qrAlt: "QR code linking to the invitation" },
+  km: { link: "តំណចែករំលែក", send: "ផ្ញើ", copy: "ចម្លង", copied: "បានចម្លង", copiedToast: "បានចម្លងតំណ", messengerToast: "បានចម្លងតំណ។ សូមបិទភ្ជាប់ក្នុង Messenger។", qr: "QR", view: "មើល", viewInvite: "មើលលិខិតអញ្ជើញ", qrTitle: "កូដ QR សម្រាប់លិខិតអញ្ជើញរបស់អ្នក", qrHint: "បោះពុម្ពលើកាត ឬបង្ហាញនៅកន្លែងកម្មវិធី។", download: "ទាញយករូប QR", close: "បិទ", preview: "មើលរូបរាងតំណរបស់អ្នកក្នុងកម្មវិធីជជែក", previewAlt: "រូបភាពដែលកម្មវិធីជជែកបង្ហាញក្រោមតំណរបស់អ្នក", qrAlt: "កូដ QR ភ្ជាប់ទៅលិខិតអញ្ជើញ" },
 };
 
 type Props = {
   slug: string;
   title: string;
+  /** The words sent along with the link (`shareMessage()`). */
+  message: string;
   showView?: boolean;
   /** "wide": link and actions side by side from `lg` (dashboard). "stack" keeps the phone layout everywhere (pay success). */
   layout?: "stack" | "wide";
@@ -32,7 +34,7 @@ type Props = {
  * Copy link + Telegram / Messenger / QR / View. Used on the pay success screen and the dashboard.
  * "wide" on desktop: Copy plus one "Send" menu, so the card stays calm.
  */
-export function ShareBar({ slug, title, showView = true, layout = "stack", note, className }: Props) {
+export function ShareBar({ slug, title, message, showView = true, layout = "stack", note, className }: Props) {
   const wide = layout === "wide";
   const c = useContent(content);
   const { showToast } = useToast();
@@ -41,6 +43,11 @@ export function ShareBar({ slug, title, showView = true, layout = "stack", note,
   const sendMenu = useRef<HTMLDetailsElement>(null);
   const url = inviteUrl(slug);
   const display = url.replace(/^https?:\/\//, "");
+
+  // Open the page and its picture once, so both are ready when a chat app asks for them: it gives up if they are slow.
+  useEffect(() => {
+    for (const path of [`/i/${slug}`, `/i/${slug}/opengraph-image`]) fetch(path, { priority: "low" }).catch(() => {});
+  }, [slug]);
 
   async function copy(toast = c.copiedToast) {
     try {
@@ -57,7 +64,7 @@ export function ShareBar({ slug, title, showView = true, layout = "stack", note,
     // The share sheet reaches Messenger on phones; desktop falls back to copying.
     if (navigator.share) {
       try {
-        await navigator.share({ title, url });
+        await navigator.share({ title, text: message, url });
         return;
       } catch {
         return; // user cancelled
@@ -66,9 +73,11 @@ export function ShareBar({ slug, title, showView = true, layout = "stack", note,
     copy(c.messengerToast);
   }
 
-  const telegram = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`;
+  const telegram = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(message)}`;
+  const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${message}\n${url}`)}`;
+  const picture = `/i/${slug}/opengraph-image`;
   const tile = cn(
-    "flex min-h-11 min-w-16 flex-1 flex-col items-center gap-1 text-xs font-semibold text-charcoal no-underline cursor-pointer",
+    "flex min-h-11 min-w-0 flex-1 flex-col items-center gap-1 text-xs font-semibold text-charcoal no-underline cursor-pointer",
     wide && "lg:h-13 lg:flex-none lg:flex-row lg:gap-2.5 lg:rounded-card lg:border-[1.5px] lg:border-line lg:bg-white lg:pr-4 lg:pl-2 lg:text-[13px] lg:transition-colors lg:hover:border-line-strong lg:hover:bg-sand-light",
   );
   const icon = "flex size-11 items-center justify-center rounded-full";
@@ -140,6 +149,14 @@ export function ShareBar({ slug, title, showView = true, layout = "stack", note,
                 </span>
                 Messenger
               </button>
+              <a href={whatsapp} target="_blank" rel="noreferrer" onClick={closeSendMenu} className={menuItem}>
+                <span className={cn(menuIcon, "bg-whatsapp text-white")}>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                    <path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7a10 10 0 0 0 3.9 3.4c1.4.6 2 .6 2.7.5.4-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.3-.2-.7-.2z" />
+                  </svg>
+                </span>
+                WhatsApp
+              </a>
               <button type="button" onClick={() => { closeSendMenu(); setQrOpen(true); }} className={menuItem}>
                 <span className={cn(menuIcon, "bg-charcoal text-white")}><QrIcon size={15} /></span>
                 {c.qr}
@@ -160,6 +177,14 @@ export function ShareBar({ slug, title, showView = true, layout = "stack", note,
           </span>
           Messenger
         </button>
+        <a href={whatsapp} target="_blank" rel="noreferrer" className={tile}>
+          <span className={cn(icon, "bg-whatsapp text-white")}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                    <path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7a10 10 0 0 0 3.9 3.4c1.4.6 2 .6 2.7.5.4-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.3-.2-.7-.2z" />
+                  </svg>
+          </span>
+          WhatsApp
+        </a>
         <button type="button" onClick={() => setQrOpen(true)} className={tile}>
           <span className={cn(icon, "bg-charcoal text-white")}><QrIcon size={20} /></span>
           {c.qr}
@@ -177,6 +202,13 @@ export function ShareBar({ slug, title, showView = true, layout = "stack", note,
         )}
         </div>
       </div>
+      <details className="mt-2.5">
+        <summary className="flex min-h-11 w-fit cursor-pointer items-center text-[13px] font-semibold text-maroon hover:underline">{c.preview}</summary>
+        <div className="mt-1 max-w-[420px] overflow-hidden rounded-xl border border-line">
+          <img src={picture} alt={c.previewAlt} width={1200} height={630} loading="lazy" className="block h-auto w-full" />
+          <p className="px-3 py-2.5 text-[13px] leading-[1.7] whitespace-pre-line text-charcoal">{message}</p>
+        </div>
+      </details>
       {note && <div className="mt-2.5 flex items-center gap-1.5 text-xs leading-[1.7] text-muted">{note}</div>}
       <QrSheet open={qrOpen} onClose={() => setQrOpen(false)} url={url} slug={slug} />
     </div>

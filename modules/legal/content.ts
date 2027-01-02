@@ -3,7 +3,7 @@ import { formatPlanPrice, type PlanPrices } from "@/modules/plans/prices";
 import { COMPANY } from "@/lib/company";
 import { toKhmerNumerals } from "@/lib/khmer";
 import type { LegalDoc, PhotoCredit } from "@/modules/legal/components/LegalPage";
-import { DRAFT_IDLE_MONTHS, PAYMENT_DETAIL_DAYS, PURGE_GRACE_DAYS } from "@/modules/retention/lib/policy";
+import { ACTIVITY_LOG_MONTHS, DRAFT_IDLE_MONTHS, PAYMENT_DETAIL_DAYS, PURGE_GRACE_DAYS } from "@/modules/retention/lib/policy";
 
 /* ─── Shared page chrome ─────────────────────────────────────────────── */
 
@@ -94,6 +94,7 @@ const privacyEn: LegalDoc = {
             "To send sign-in codes and important messages about your account or payments.",
             "To prevent abuse and fix problems.",
             "To keep a record of every change our staff make to an account, invitation or payment (such as confirming a payment by hand or taking an invitation offline): who made it, when, and why.",
+            "To keep an activity log of what happens in the app, so we can give support and spot misuse: sign-ins, and when an invitation is created, edited, published, paid for, replied to or deleted. It says which part was changed, never what was written, who replied or what a gift was.",
           ],
         },
         "We don't sell personal information, and we don't use it for advertising.",
@@ -142,6 +143,7 @@ const privacyEn: LegalDoc = {
             `After that, the link shows only the couple's names, the date and a note that the invitation has ended. ${PURGE_GRACE_DAYS} days later we delete its photos, music, gift KHQR, event details, guest replies, guest list, gift ledger and view counts. We keep the names, date and link so the link can keep saying that the invitation has ended.`,
             `Unpaid drafts that you haven't edited for ${DRAFT_IDLE_MONTHS} months are deleted, together with their photos and music.`,
             `We delete unfinished payment attempts after ${PAYMENT_DETAIL_DAYS} days. For completed payments we keep the amount, plan, date and reference for as long as accounting and tax rules require, and delete the other details from the payment provider after ${PAYMENT_DETAIL_DAYS} days.`,
+            `We delete activity log entries after ${ACTIVITY_LOG_MONTHS} months, or when you ask us to delete your account.`,
             "When you ask us to delete your account, we delete your invitations, photos, music, guest replies and gift ledgers. We keep payment records, no longer linked to your account, where accounting and tax rules require it.",
             "Deleted data can stay in our backups for up to 30 days before it is overwritten.",
           ],
@@ -235,6 +237,7 @@ const privacyKm: LegalDoc = {
             "ដើម្បីផ្ញើលេខកូដចូលគណនី និងសារសំខាន់ៗអំពីគណនី ឬការបង់ប្រាក់របស់អ្នក។",
             "ដើម្បីការពារការរំលោភបំពាន និងដោះស្រាយបញ្ហា។",
             "ដើម្បីកត់ត្រារាល់ការផ្លាស់ប្ដូរដែលបុគ្គលិករបស់យើងធ្វើលើគណនី លិខិតអញ្ជើញ ឬការបង់ប្រាក់ (ដូចជាការបញ្ជាក់ការបង់ប្រាក់ដោយដៃ ឬការបិទលិខិតអញ្ជើញ)៖ អ្នកណាជាអ្នកធ្វើ ពេលណា និងហេតុអ្វី។",
+            "ដើម្បីរក្សាទុកកំណត់ត្រាសកម្មភាពក្នុងកម្មវិធី សម្រាប់ផ្ដល់ជំនួយ និងរកឃើញការប្រើប្រាស់មិនត្រឹមត្រូវ៖ ការចូលគណនី និងពេលលិខិតអញ្ជើញត្រូវបានបង្កើត កែសម្រួល ផ្សព្វផ្សាយ បង់ប្រាក់ ឆ្លើយតប ឬលុប។ កំណត់ត្រានេះប្រាប់តែផ្នែកណាដែលបានកែ មិនរក្សាទុកអ្វីដែលបានសរសេរ អ្នកណាបានឆ្លើយតប ឬចំណងដៃអ្វីឡើយ។",
           ],
         },
         "យើងមិនលក់ព័ត៌មានផ្ទាល់ខ្លួន ហើយមិនប្រើវាសម្រាប់ការផ្សាយពាណិជ្ជកម្មទេ។",
@@ -283,6 +286,7 @@ const privacyKm: LegalDoc = {
             `បន្ទាប់មក តំណនឹងបង្ហាញតែឈ្មោះគូស្វាមីភរិយា កាលបរិច្ឆេទ និងសារថាលិខិតអញ្ជើញបានបញ្ចប់។ ${toKhmerNumerals(PURGE_GRACE_DAYS)} ថ្ងៃក្រោយមក យើងលុបរូបថត តន្ត្រី រូប KHQR ចំណងដៃ ព័ត៌មានកម្មវិធី ការឆ្លើយតបរបស់ភ្ញៀវ បញ្ជីភ្ញៀវ បញ្ជីចំណងដៃ និងចំនួនដងដែលបានបើកមើល។ យើងរក្សាទុកតែឈ្មោះ កាលបរិច្ឆេទ និងតំណ ដើម្បីឱ្យតំណនៅតែបង្ហាញថាលិខិតអញ្ជើញបានបញ្ចប់។`,
             `លិខិតអញ្ជើញព្រាងដែលមិនទាន់បង់ប្រាក់ ហើយអ្នកមិនបានកែសម្រួលរយៈពេល ${toKhmerNumerals(DRAFT_IDLE_MONTHS)} ខែ នឹងត្រូវលុប រួមទាំងរូបថត និងតន្ត្រីរបស់វា។`,
             `យើងលុបការបង់ប្រាក់ដែលមិនបានបញ្ចប់ បន្ទាប់ពី ${toKhmerNumerals(PAYMENT_DETAIL_DAYS)} ថ្ងៃ។ សម្រាប់ការបង់ប្រាក់ដែលបានបញ្ចប់ យើងរក្សាទុកចំនួនទឹកប្រាក់ កញ្ចប់ កាលបរិច្ឆេទ និងលេខយោង តាមរយៈពេលដែលច្បាប់គណនេយ្យ និងពន្ធដារតម្រូវ ហើយលុបព័ត៌មានលម្អិតផ្សេងទៀតពីអ្នកផ្ដល់សេវាបង់ប្រាក់ បន្ទាប់ពី ${toKhmerNumerals(PAYMENT_DETAIL_DAYS)} ថ្ងៃ។`,
+            `យើងលុបកំណត់ត្រាសកម្មភាពបន្ទាប់ពី ${toKhmerNumerals(ACTIVITY_LOG_MONTHS)} ខែ ឬនៅពេលអ្នកស្នើឱ្យលុបគណនី។`,
             "នៅពេលអ្នកស្នើឱ្យលុបគណនី យើងលុបលិខិតអញ្ជើញ រូបថត តន្ត្រី ការឆ្លើយតបរបស់ភ្ញៀវ និងបញ្ជីចំណងដៃ។ យើងរក្សាទុកកំណត់ត្រាការបង់ប្រាក់ ដោយលែងភ្ជាប់ជាមួយគណនីរបស់អ្នក តាមតម្រូវការគណនេយ្យ និងពន្ធដារ។",
             `ទិន្នន័យដែលបានលុប អាចនៅសល់ក្នុងច្បាប់បម្រុងទុក (backup) របស់យើង រហូតដល់ ${toKhmerNumerals(30)} ថ្ងៃ មុនពេលត្រូវសរសេរជាន់លើ។`,
           ],

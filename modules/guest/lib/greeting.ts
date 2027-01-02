@@ -1,4 +1,5 @@
 import { eventType, type EventType } from "@/lib/event-types";
+import { formatEnglishDate, formatKhmerDate } from "@/lib/khmer";
 /**
  * Personal invitation greetings (Premium "special guests"). Pure, safe on client and server.
  * Title and companion keys match the check constraints on invitation_guests.
@@ -47,6 +48,21 @@ export function guestNameEn(g: Pick<InvitedGuest, "title" | "nameKm" | "nameEn" 
 /** RSVP party size to start from: just them, or them plus someone. */
 export function defaultPartySize(g: Pick<InvitedGuest, "companion">): number {
   return g.companion ? 2 : 1;
+}
+
+/** Ready-to-send bilingual message for the general link. The link itself isn't in it: each app adds that its own way. */
+export function shareMessage(
+  inv: { groomKm: string; brideKm: string; groomEn: string; brideEn: string; eventDate: string },
+  type: EventType,
+): string {
+  const { ceremonyKm, ceremonyEn } = eventType(type);
+  const couple = (a: string, b: string) => [a, b].map((s) => s.trim()).filter(Boolean).join(" & ");
+  const km = couple(inv.groomKm, inv.brideKm) || couple(inv.groomEn, inv.brideEn);
+  const en = couple(inv.groomEn, inv.brideEn) || km;
+  return [
+    `សូមគោរពអញ្ជើញ លោកអ្នក ចូលរួម${ceremonyKm}របស់ ${km}${inv.eventDate ? ` នៅ${formatKhmerDate(inv.eventDate)}` : ""}។`,
+    `You're invited to the ${ceremonyEn} of ${en}${inv.eventDate ? ` on ${formatEnglishDate(inv.eventDate)}` : ""}.`,
+  ].join("\n");
 }
 
 /** Ready-to-send bilingual message with the guest's own link. */

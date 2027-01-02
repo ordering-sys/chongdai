@@ -193,6 +193,12 @@ export function GuestList({ invitation: inv, rsvps, enabled, canUpgrade, embedde
     }
   }
 
+  /** Opens the guest's page and its picture once, so both are ready when a chat app asks for them: it gives up if they are slow. */
+  function warmPreview(g: InvitationGuest) {
+    const path = `/i/${inv.slug}/${g.code}`;
+    for (const url of [path, `${path}/opengraph-image`]) fetch(url).catch(() => {});
+  }
+
   function markSent(g: InvitationGuest) {
     if (g.sentAt) return;
     void markGuestSent(g.id);
@@ -201,6 +207,7 @@ export function GuestList({ invitation: inv, rsvps, enabled, canUpgrade, embedde
 
   async function send(g: InvitationGuest) {
     const text = messageFor(g);
+    warmPreview(g);
     // Phones: the share sheet (Telegram, Messenger, SMS…). Desktop: Telegram's share page.
     if (navigator.share) {
       try {
@@ -217,6 +224,7 @@ export function GuestList({ invitation: inv, rsvps, enabled, canUpgrade, embedde
   }
 
   async function copy(g: InvitationGuest) {
+    warmPreview(g);
     try {
       await navigator.clipboard.writeText(messageFor(g));
     } catch {
@@ -227,6 +235,7 @@ export function GuestList({ invitation: inv, rsvps, enabled, canUpgrade, embedde
   }
 
   async function copyLink(g: InvitationGuest) {
+    warmPreview(g);
     try {
       await navigator.clipboard.writeText(linkFor(g));
     } catch {

@@ -9,6 +9,8 @@ import {
   googleRedirectUri,
   sameToken,
 } from "@/lib/auth/google-oauth";
+import { logHostSignIn } from "@/lib/auth/activity";
+import { alertTeamOfSignup } from "@/lib/auth/signup-alert";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 /**
@@ -54,13 +56,15 @@ export async function GET(request: NextRequest) {
   if (!tokens?.id_token) return fail("oauth_failed");
 
   const supabase = await getSupabaseServerClient();
-  const { error } = await supabase.auth.signInWithIdToken({
+  const { data, error } = await supabase.auth.signInWithIdToken({
     provider: "google",
     token: tokens.id_token,
     access_token: tokens.access_token,
     nonce: flow.nonce,
   });
-  if (error) return fail("oauth_failed");
+  if (error || !data.user) return fail("oauth_failed");
+  alertTeamOfSignup(data.user);
+  logHostSignIn(data.user, "google");
 
   return NextResponse.redirect(new URL(flow.next, origin));
 }

@@ -291,13 +291,17 @@ export function ScheduleSection({ draft, update }: SectionProps) {
 }
 
 /* e. Photos */
+/** Upload errors caused by the chosen file itself, not by the account or the connection. */
+const BAD_FILE: UploadError[] = ["size", "type", "read", "fake"];
+
 export function PhotosSection({ draft, update, tier }: SectionProps) {
   const c = useContent(editorContent).photos;
   const { lang } = useLanguage();
   const input = useRef<HTMLInputElement>(null);
-  const [error, setError] = useState<UploadError | null>(null);
+  const [failed, setFailed] = useState<{ name: string; error: UploadError }[]>([]);
   const [skipped, setSkipped] = useState(false);
-  const [uploading, setUploading] = useState(false);
+  const [progress, setProgress] = useState<{ n: number; total: number } | null>(null);
+  const uploading = progress !== null;
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const max = PLANS[tier].maxPhotos;
   const photos = draft.photos;
@@ -308,16 +312,22 @@ export function PhotosSection({ draft, update, tier }: SectionProps) {
   async function onFiles(files: FileList | null) {
     const list = files ? Array.from(files) : [];
     if (input.current) input.current.value = "";
-    setError(null);
+    if (list.length === 0) return;
+    setFailed([]);
     const room = Math.max(max - photos.length, 0);
     setSkipped(list.length > room);
-    setUploading(true);
-    for (const [i, file] of list.slice(0, room).entries()) {
-      const result = await uploadPhoto(draft.id, file, photos.length + i);
+    const batch = list.slice(0, room);
+    let added = 0;
+    for (const [i, file] of batch.entries()) {
+      setProgress({ n: i + 1, total: batch.length });
+      const result = await uploadPhoto(draft.id, file, photos.length + added);
       if (!result.ok) {
-        setError(result.error);
+        setFailed((f) => [...f, { name: file.name, error: result.error }]);
+        // A bad file only skips itself; any other problem would stop the remaining photos too.
+        if (BAD_FILE.includes(result.error)) continue;
         break;
       }
+      added += 1;
       const photo = result.photo;
       // Re-check here: two uploads started together must not exceed the limit.
       update((d) =>
@@ -329,7 +339,7 @@ export function PhotosSection({ draft, update, tier }: SectionProps) {
             },
       );
     }
-    setUploading(false);
+    setProgress(null);
   }
 
   function move(from: number, to: number) {
@@ -418,19 +428,23 @@ export function PhotosSection({ draft, update, tier }: SectionProps) {
               <span aria-hidden className="flex size-9 items-center justify-center rounded-full bg-gold-soft">
                 {uploading ? <span className="text-lg leading-none">…</span> : <PlusIcon size={18} />}
               </span>
-              <span className="text-xs font-semibold">{uploading ? c.uploading : c.add}</span>
+              <span className="text-xs font-semibold">{progress ? (progress.total > 1 ? c.uploadingOf(formatNumber(progress.n, lang), formatNumber(progress.total, lang)) : c.uploading) : c.add}</span>
             </button>
           </li>
         )}
       </ul>
       <input ref={input} type="file" accept="image/jpeg,image/png" multiple hidden onChange={(e) => onFiles(e.target.files)} />
 
-      <p className="text-xs text-muted">{c.note} {photos.length > 1 && c.dragHint}</p>
+      <p className="text-xs text-muted">{!full && max - photos.length > 1 && `${c.pickSeveral} `}{c.note} {photos.length > 1 && c.dragHint}</p>
       {(full || overLimit) && <p className="text-[13px] text-gold-ink">{c.limitReached(formatNumber(max, lang))}</p>}
       {skipped && <p role="status" className="text-[13px] text-gold-ink">{c.someSkipped(formatNumber(max, lang))}</p>}
-      {error && (
-        <Alert title={c.errTitle} onDismiss={() => setError(null)} dismissLabel={c.dismiss}>
-          {c.errors[error]}
+      {failed.length > 0 && (
+        <Alert title={c.errTitle} onDismiss={() => setFailed([])} dismissLabel={c.dismiss}>
+          {failed.map((f, i) => (
+            <span key={i} className="block break-words">
+              {f.name}: {c.errors[f.error]}
+            </span>
+          ))}
         </Alert>
       )}
     </EditorCard>

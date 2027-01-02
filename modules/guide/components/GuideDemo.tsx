@@ -14,6 +14,7 @@ import { useContent, useLanguage } from "@/lib/i18n";
 import { formatNumber } from "@/lib/khmer";
 import { sampleInvitation, samplePhotos, type Template } from "@/lib/mock-data";
 import type { Draft } from "@/lib/store";
+import { OtpInput } from "@/modules/auth/components/OtpInput";
 import { signInContent } from "@/modules/auth/content";
 import { OpeningThumb } from "@/modules/designs/shared/OpeningThumb";
 import { CoupleSection, DateSection, GiftSection, MusicSection, PhotosSection, ScheduleSection, VenueSection } from "@/modules/editor/components/Sections";
@@ -106,7 +107,7 @@ function SignInScreen({ code }: { code: boolean }) {
       </div>
       {code ? (
         <>
-          <input readOnly aria-label={c.code} value="482913" className={cn(field, "text-center indent-[0.4em] text-2xl font-bold tracking-[0.4em]")} />
+          <OtpInput readOnly aria-label={c.code} value="482913" />
           <Button fullWidth className="min-h-[52px]">{c.cont}</Button>
         </>
       ) : (
@@ -268,7 +269,7 @@ function ShareScreen() {
         <span className="flex size-12 items-center justify-center rounded-full bg-jade text-white"><CheckIcon size={24} /></span>
         <h1 className="text-lg leading-[1.6] font-bold">{c.live}</h1>
       </div>
-      <div data-guide="demo-share"><ShareBar slug={sampleInvitation.slug} title="" /></div>
+      <div data-guide="demo-share"><ShareBar slug={sampleInvitation.slug} title="" message="" /></div>
     </div>
   );
 }

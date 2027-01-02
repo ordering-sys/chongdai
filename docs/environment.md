@@ -41,6 +41,12 @@ BAKONG_MERCHANT_CITY=Phnom Penh
 BAKONG_MERCHANT_ID=
 BAKONG_ACQUIRING_BANK=
 
+# ── New account alerts ────────────────────────────────────────────────
+# Emails support@chongdai.online when a host registers. Both empty = no alerts.
+RESEND_API_KEY=
+# A sender on your verified Resend domain, e.g. Chongdai <no-reply@mail.your-domain.com>
+SIGNUP_ALERT_FROM=
+
 # ── Data retention cron ───────────────────────────────────────────────
 CRON_SECRET=
 ADMIN_REVALIDATE_SECRET=
@@ -114,6 +120,15 @@ You only need the variables for the provider you choose.
 | `ASSISTANT_API_URL` | No | No | The provider's OpenAI-compatible address (default `https://dashscope-intl.aliyuncs.com/compatible-mode/v1`). Alibaba recommends moving to `https://<WorkspaceId>.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1`; the default still works. |
 | `ASSISTANT_DAILY_LIMIT` | No | No | Most AI answers per day for the whole site (default 300). Each visitor also gets at most 30 an hour. |
 
+### New account alerts
+
+When a host registers (their first completed sign-in), the app emails `COMPANY.email` in `lib/company.ts` through Resend. Without both values no alert is sent. Setup: `docs/supabase-setup.md`, "New account alerts".
+
+| Variable | Needed | Secret? | What it is |
+|---|---|---|---|
+| `RESEND_API_KEY` | For alerts | **Yes** | A Resend API key with **Sending access** only. Make a separate one from the key in Supabase's SMTP settings, so either can be revoked alone. |
+| `SIGNUP_ALERT_FROM` | For alerts | No | The sender, on a domain verified in Resend, such as `Chongdai <no-reply@mail.your-domain.com>`. |
+
 ### Data retention
 
 | Variable | Needed | Secret? | What it is |
@@ -131,7 +146,7 @@ You only need the variables for the provider you choose.
 ## Rules for keeping keys safe
 
 - Anything starting with `NEXT_PUBLIC_` is sent to every visitor's browser. Only public values go there.
-- **Secret values:** `SUPABASE_SERVICE_ROLE_KEY`, `GOOGLE_CLIENT_SECRET`, `PAYMENT_WEBHOOK_SECRET`, `BAKONG_API_TOKEN`, `CRON_SECRET`, `ADMIN_REVALIDATE_SECRET` and `DASHSCOPE_API_KEY`. Keep them server-side only.
+- **Secret values:** `SUPABASE_SERVICE_ROLE_KEY`, `GOOGLE_CLIENT_SECRET`, `PAYMENT_WEBHOOK_SECRET`, `BAKONG_API_TOKEN`, `CRON_SECRET`, `ADMIN_REVALIDATE_SECRET`, `RESEND_API_KEY` and `DASHSCOPE_API_KEY`. Keep them server-side only.
 - If a secret leaks (committed, pasted, screenshotted), rotate it in the Supabase or provider dashboard right away.
 - **Each environment gets its own keys.** Use test keys locally and production keys only in Vercel's production environment.
 

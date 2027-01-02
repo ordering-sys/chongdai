@@ -10,11 +10,13 @@ import { Button } from "@/components/ui/Button";
 import { GoogleIcon } from "@/components/ui/Icons";
 import { TopBar } from "@/components/ui/TopBar";
 import { useSession } from "@/modules/auth/components/RequireSession";
+import { reportEmailSignIn } from "@/lib/auth/actions";
 import * as auth from "@/lib/auth/client";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { toKhmerNumerals } from "@/lib/khmer";
 import { listInvitations } from "@/lib/store";
+import { OTP_LENGTH, OtpInput } from "@/modules/auth/components/OtpInput";
 import { signInContent } from "@/modules/auth/content";
 import { inputClass } from "@/components/ui/field";
 
@@ -65,7 +67,9 @@ export function SignIn() {
   const address = email.trim().toLowerCase();
   const emailOk = auth.isValidEmail(address);
   const showEmailError = touched && address.length > 0 && !emailOk;
-  const otpOk = otp.length >= 6; // 6 expected; up to 8 accepted (see lib/auth/client.ts)
+  const otpOk = otp.length === OTP_LENGTH;
+  const otpRef = useRef<HTMLInputElement>(null);
+  const [codeRejected, setCodeRejected] = useState(false);
 
   useEffect(() => {
     if (step !== "otp" || seconds <= 0) return;
@@ -91,21 +95,40 @@ export function SignIn() {
     if (!r.ok) return setError(errorText(r));
     setStep("otp");
     setOtp("");
+    setCodeRejected(false);
+    otpRef.current?.focus(); // after a resend; on the first send the field focuses itself
     setSeconds(RESEND_SECONDS);
     setNotice(resend ? c.resent : "");
   }
 
-  async function verify() {
-    if (!otpOk || busy) return;
+  /** The last digit sends the code by itself; the button stays for trying again after a lost connection. */
+  function changeOtp(code: string) {
+    if (busy || code === otp) return;
+    setOtp(code);
+    setCodeRejected(false);
+    setError("");
+    if (code.length === OTP_LENGTH) verify(code);
+  }
+
+  async function verify(code = otp) {
+    if (code.length !== OTP_LENGTH || busy) return;
     setError("");
     signingIn.current = true;
     setBusy(true);
-    const r = await auth.verifyEmailOtp(address, otp);
+    const r = await auth.verifyEmailOtp(address, code);
     if (!r.ok || !r.session) {
       setBusy(false);
       signingIn.current = false;
+      if (!r.ok && r.error === "invalid_code") {
+        // Empty the boxes so the next code can be typed straight away.
+        setOtp("");
+        setCodeRejected(true);
+        otpRef.current?.focus();
+      }
       return setError(errorText(r));
     }
+    // Tells the team about a new account. Not awaited: it must never hold up signing in.
+    reportEmailSignIn().catch((e) => console.error("reportEmailSignIn failed:", e));
     // ?next= (e.g. a template picked on the landing page) wins; otherwise new hosts go to the picker.
     const next = auth.nextFromLocation();
     if (next) return router.push(next);
@@ -201,18 +224,15 @@ export function SignIn() {
             }}
           >
             <label htmlFor="otp" className="text-sm font-semibold">{c.code}</label>
-            <input
+            <OtpInput
+              ref={otpRef}
               id="otp"
-              inputMode="numeric"
-              pattern="[0-9]*"
-              autoComplete="one-time-code"
-              maxLength={8}
-              placeholder="••••••"
-              value={otp}
               autoFocus
+              value={otp}
+              onChange={changeOtp}
+              readOnly={busy}
+              invalid={codeRejected}
               aria-describedby="otp-hint"
-              onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 8))}
-              className={cn(inputClass, "glass-field min-h-[52px] px-3.5 text-center indent-[0.6em] text-2xl font-bold tracking-[0.6em] placeholder:text-line-strong")}
             />
             <p id="otp-hint" className="text-center text-[13px] text-muted">{c.codeHint}</p>
             <Button type="submit" fullWidth disabled={!otpOk || busy} className="min-h-[52px]">{busy && !googleBusy ? c.wait : c.cont}</Button>
@@ -222,6 +242,7 @@ export function SignIn() {
                 onClick={() => {
                   setStep("email");
                   setOtp("");
+                  setCodeRejected(false);
                   setError("");
                 }}
                 className="min-h-11 cursor-pointer text-maroon"

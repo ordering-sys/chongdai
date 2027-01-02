@@ -96,7 +96,7 @@ Hosts sign in (and register, on first use) with their email: the app sends a 6-d
 
 ### Sending sign-in emails with Resend
 
-The app has no email code of its own: Supabase Auth sends the codes, so Resend is configured in the two dashboards only. No env vars are needed in this project.
+Supabase Auth sends the sign-in codes, so for them Resend is configured in the two dashboards only, with no env vars in this project.
 
 1. **Verify a domain in Resend.** Use a subdomain you own, such as `mail.your-domain.com`.
    - In Resend, go to **Domains → Add domain**, enter it, and pick the region closest to your users (Tokyo or Singapore if offered).
@@ -120,7 +120,18 @@ The app has no email code of its own: Supabase Auth sends the codes, so Resend i
 4. **Raise Supabase's email rate limit.** With custom SMTP on, go to **Authentication → Rate Limits** and set **emails per hour** to what your Resend plan allows (Supabase's default is low). Keep the per-user limits.
 5. **Test.** Sign in at `/signin` with a Gmail, a Yahoo and an Outlook address. Check that the code arrives in the inbox (not spam) and the sender shows as Chongdai. Delivery logs are in Resend under **Emails**; failures on the Supabase side show in **Authentication → Logs**.
 
-Treat the Resend API key as a secret: it lives only in Supabase's SMTP settings, never in this repo or `.env`.
+Treat this Resend API key as a secret: it lives only in Supabase's SMTP settings, never in this repo or `.env`.
+
+### New account alerts
+
+The app emails the team (`COMPANY.email` in `lib/company.ts`) once per new host, when they first complete a sign-in by code or Google. Asking for a code without entering it sends nothing.
+
+1. Apply `supabase/migrations/20270102130000_signup_alerts.sql`. Existing hosts are marked as already alerted.
+2. In Resend, create a second API key with **Sending access** only, on the same verified domain.
+3. Set `RESEND_API_KEY` and `SIGNUP_ALERT_FROM` (e.g. `Chongdai <no-reply@mail.your-domain.com>`) in Vercel for **Production** only, unless you want alerts from previews too, and redeploy.
+4. Check that the team's mailbox can receive mail, then register with a new address. Failures show in the server log as `[signup-alert]`; a failed alert is tried again at that host's next sign-in.
+
+The email gives the sign-in method, time and account ID, plus the address of hosts who registered by email code. For Google sign-ins it leaves out the name and address, because the privacy policy says no person reads Google data except for support, security or the law.
 
 ## 4. Auth: Google
 
@@ -261,6 +272,7 @@ Sending it twice returns `{"ok":true,"alreadyPaid":true}` the second time.
 - [ ] A test host can create an invitation, see it on `/app`, and delete it while it's a draft.
 - [ ] The pay screen refuses an incomplete invitation and lists what's missing.
 - [ ] Sign-in code emails arrive (inbox, not spam) at Gmail, Yahoo and Outlook addresses through your own SMTP.
+- [ ] Registering a new account sends one alert to the team, and signing in again sends none.
 - [ ] Google sign-in works on the production domain.
 - [ ] A small real Bakong payment flips an invitation to live, and the status check isn't refused (HTTP 401/403 in the server log means an expired token or a server outside Cambodia).
 - [ ] `PAYMENT_PROVIDER` is unset or `bakong` in production.

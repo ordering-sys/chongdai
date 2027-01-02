@@ -41,6 +41,8 @@ export type ProfileRow = {
   google_id: string | null;
   name: string | null;
   language: AppLanguage;
+  /** When the team was emailed about this new account; null = not yet. Set by the server only. */
+  signup_alerted_at: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -202,9 +204,23 @@ export type AdminAuditRow = {
   id: number;
   admin_email: string;
   action: string;
-  target_type: "payment" | "invitation" | "plan" | "template" | "music_track";
+  target_type: "payment" | "invitation" | "plan" | "template" | "music_track" | "admin";
   target_id: string;
   reason: string | null;
+  details: Json;
+  created_at: string;
+};
+
+/** What hosts and guests did, written by database triggers and lib/auth/activity.ts. Service role only. */
+export type ActivityLogRow = {
+  id: number;
+  actor: "host" | "guest" | "system";
+  user_id: string | null;
+  invitation_id: string | null;
+  action: string;
+  target_type: "account" | "invitation" | "payment";
+  target_id: string;
+  label: string;
   details: Json;
   created_at: string;
 };
@@ -239,6 +255,7 @@ export type Database = {
         Omit<PaymentRow, "id" | "status" | "paid_at" | "raw" | "qr_payload" | "kind" | "created_at" | "updated_at"> &
           Partial<PaymentRow>
       >;
+      activity_log: Table<ActivityLogRow, Pick<ActivityLogRow, "actor" | "action" | "target_type" | "target_id"> & Partial<ActivityLogRow>>;
       admin_audit_log: Table<AdminAuditRow, Omit<AdminAuditRow, "id" | "created_at" | "details" | "reason"> & Partial<AdminAuditRow>>;
     };
     Views: { [_ in never]: never };

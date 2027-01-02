@@ -1,4 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { logHostSignIn } from "@/lib/auth/activity";
+import { alertTeamOfSignup } from "@/lib/auth/signup-alert";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 /**
@@ -14,8 +16,12 @@ export async function GET(request: NextRequest) {
 
   if (code) {
     const supabase = await getSupabaseServerClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(new URL(next, origin));
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+    if (!error) {
+      alertTeamOfSignup(data.user);
+      logHostSignIn(data.user, "google");
+      return NextResponse.redirect(new URL(next, origin));
+    }
   }
 
   const failed = new URL("/signin", origin);
