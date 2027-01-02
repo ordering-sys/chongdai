@@ -11,6 +11,8 @@ export const PURGE_GRACE_DAYS = 30;
 export const DRAFT_IDLE_MONTHS = 3;
 /** Expired/pending payments are deleted, and raw provider data cleared, after this many days. */
 export const PAYMENT_DETAIL_DAYS = 30;
+/** Activity log rows (the admin console's Audit page) are deleted after this many months. */
+export const ACTIVITY_LOG_MONTHS = 12;
 /** The online period counts from the event date, but never from later than this many months after publishing. */
 const MAX_EVENT_OFFSET_MONTHS = 12;
 

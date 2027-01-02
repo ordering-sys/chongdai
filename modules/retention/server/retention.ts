@@ -11,7 +11,7 @@ import { revalidateTag } from "next/cache";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { assertServer } from "@/lib/supabase/env";
 import { invitationTag } from "@/lib/data/server";
-import { DRAFT_IDLE_MONTHS, PAYMENT_DETAIL_DAYS, PURGE_GRACE_DAYS } from "../lib/policy";
+import { ACTIVITY_LOG_MONTHS, DRAFT_IDLE_MONTHS, PAYMENT_DETAIL_DAYS, PURGE_GRACE_DAYS } from "../lib/policy";
 
 assertServer("modules/retention/server/retention");
 
@@ -124,10 +124,23 @@ async function trimPayments() {
   return { deleted: deleted ?? 0, trimmed: trimmed ?? 0 };
 }
 
+/** Delete old activity log rows. */
+async function trimActivityLog() {
+  const cutoff = new Date();
+  cutoff.setMonth(cutoff.getMonth() - ACTIVITY_LOG_MONTHS);
+  const { count, error } = await getSupabaseAdminClient()
+    .from("activity_log")
+    .delete({ count: "exact" })
+    .lt("created_at", cutoff.toISOString());
+  if (error) throw new Error(`trim activity log: ${error.message}`);
+  return { deleted: count ?? 0 };
+}
+
 export type RetentionReport = {
   invitations: { purged: number; failed: string[] };
   drafts: { deleted: number; failed: string[] };
   payments: { deleted: number; trimmed: number };
+  activity: { deleted: number };
 };
 
 /** One retention pass. Called daily by /api/cron/retention. */
@@ -135,5 +148,6 @@ export async function runRetention({ limit = 50 } = {}): Promise<RetentionReport
   const invitations = await purgeEndedInvitations(limit);
   const drafts = await deleteStaleDrafts(limit);
   const payments = await trimPayments();
-  return { invitations, drafts, payments };
+  const activity = await trimActivityLog();
+  return { invitations, drafts, payments, activity };
 }
