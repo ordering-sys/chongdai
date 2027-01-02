@@ -81,6 +81,19 @@ Use this project note to continue the user's invitation design series across ses
 
 ## Give every new template its own identity
 
+### Creative priorities for every new prompt
+
+For every new Basic and Premium template, include a **CREATIVE PRIORITIES** paragraph near the top of the copyable block. Write it specifically for that design. Prioritize one memorable signature scene, believable physics and high-quality artwork over extra decoration. Include the strongest idea in the first complete draft.
+
+1. Name the scene and describe what the guest sees before, during and after it. Specify the gesture, viewpoint, timing, pause, reversal and reduced-motion composition. Respect the plan’s opening and interaction limits.
+2. Explain what makes the movement believable for this subject. Identify contact points, weight, momentum, depth or light behavior, and one visible mistake to check in slow motion. For a quiet design, focus on subtle material behavior.
+3. Give the main artwork a production brief covering source, scale, texture, lighting, perspective, edges and phone crops. Identify a specific still frame to inspect at full size and in the picker.
+4. Name the optional effects to cut first if they compete with the scene, text, photos, controls or mobile performance. Preserve the signature composition in a lightweight fallback.
+
+Carry these priorities into the art directions, asset budget and acceptance tests. Require evidence of the key frame and the transition in both directions. Use the template’s own subject and materials each time.
+
+### Originality review
+
 Apply this to Basic and Premium. Keep the 33 sections, but choose their titles, order and emphasis around the concept. Start with the experience a guest should remember. Describe what the guest sees, what they do and what changes in response. Choose a particular place, material, craft or custom that explains those choices. Follow the planning row and the user's explicit requests.
 
 Before drafting, compare the idea with the two closest designs and one recent prompt. Look beyond the names and palettes. Check the closed silhouette, first gesture, portrait composition, reading order, use of space, motion, photo changes, navigation and last frame. Include a brief comparison above the copyable block naming the closest overlaps and the decisions that make this invitation different. Keep the block standalone.
@@ -96,7 +109,24 @@ Before saving, remove the name, palette and decorative nouns from the proposed s
 
 ## Deliver the master prompt
 
-Write or update `docs/<template-slug>-prompt.md`. Reuse an existing filename. Include a title, short creative introduction and one copyable plain-text block with uppercase metadata and 33 substantial numbered sections. The user prefers detailed, standalone prompts with actionable art briefs, motion timing and testing instructions. Keep the full document even when the chat summary is shorter.
+Save master prompts in `docs/`. Keep existing filenames when improving a prompt unless the user requests a rename. For new prompts, choose the filename by category.
+
+- Wedding, Engagement or both keep `<template-slug>-prompt.md`, as in `butterfly-waltz-prompt.md`.
+- For other categories use `<template-slug>-<category-slug>-prompt.md`, as in [Balloon Sky](balloon-sky-birthday-prompt.md). Use the category slugs below. If one prompt covers several categories, include each applicable suffix once in table order and omit Wedding and Engagement.
+
+| Category | Filename suffix |
+|---|---|
+| Birthday | `-birthday-prompt.md` |
+| Housewarming | `-housewarming-prompt.md` |
+| Wedding Anniversary | `-wedding-anniversary-prompt.md` |
+| Relationship Anniversary | `-relationship-anniversary-prompt.md` |
+| Grand Opening | `-grand-opening-prompt.md` |
+| Business Anniversary | `-business-anniversary-prompt.md` |
+| Other Events | `-other-events-prompt.md` |
+
+This convention applies only to prompt filenames. Preserve design IDs, template IDs and database records.
+
+Include a title, short creative introduction and one copyable plain-text block with uppercase metadata and 33 substantial numbered sections. The user prefers detailed, standalone prompts with actionable art briefs, motion timing and testing instructions. Keep the full document even when the chat summary is shorter.
 
 Add or update the matching plan row with a relative Full prompt link, tier, event types, distinguishing features and migration status if known. Never mark a design done on the strength of documentation alone. Verify that the saved text, Khmer, sequential sections, code fence and relative link are intact.
 

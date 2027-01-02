@@ -38,6 +38,13 @@ SIGNATURE FLOWER: Lily of the valley
 MATERIALS: Mahogany, cream ticket stock, petrol blue leather
 STATUS: Built (modules/designs/love-express). Its migration is not applied yet.
 
+CREATIVE PRIORITIES
+
+Prioritize the exterior steel-bridge crossing, realistic train physics and premium artwork over extra decorative effects.
+At the midpoint the entire train should read clearly against the misty valley, even on a small phone.
+Check wheel contact, coach spacing and the perspective of the rails against the photographed landscape.
+Reduce rain, reflections and steam density first. Preserve the train silhouette and the view back into the gallery.
+
 01. THE VIEW FROM A RESERVED SEAT
 
 Tell this story from inside a vintage railway carriage. The guest sits still and watches a station clock drift past the window. Later they recognize a matching clock standing still at the destination. Use the change from motion to stillness to signal arrival. Make this a formal invitation to a wedding. Never imply a train journey, ticket purchase, reserved wedding seat or transport service is required.
@@ -204,16 +211,26 @@ Landscape cuts
 - Departure reveals roof trusses, a near post and the receding platform edge.
 - At the date, open the scene to flooded rice plots divided by narrow raised paths.
 - At the family table, let a line of palms and distant fields move slowly behind the sill.
-- At the programme, cross a short railway bridge with one clear glimpse of water below.
-- As the gallery approaches, enter a mountain tunnel and see the interior lamps in the glass.
-- Leave the tunnel before the first photo settles. Reveal blue ridges in the distance.
+- After the programme, move through the window to see the full train on a high steel bridge.
+- Return through a different carriage window into the gallery, or toward the venue when photos are absent.
 - On the way to the venue, exchange the ridges for roofs and a lit station canopy.
 
 Build the panorama in separate depth bands with shared horizon and perspective.
 In a sample 100 px of foreground travel, try 32 px for fields and 6 px for ridges.
 Review these distances in the real scaled preview before fixing the ratios.
 Use a single broad bridge truss shadow instead of repeated rapid stripes.
-Tunnel entry darkens only the exterior. Never black out text or flash the whole page.
+Never black out text or flash the whole page.
+
+Bridge crossing by local scroll progress
+- 0–20%, approach the window until the interior frame moves beyond the screen edges.
+- 20–45%, widen the view across the valley until the locomotive and last coach are visible.
+- 45–65%, hold the broadside composition as the train crosses the main span and steam trails behind.
+- 65–90%, approach a second coach and match its window to the first gallery frame.
+- 90–100%, settle inside the carriage with the photograph upright and unobstructed.
+
+Keep the train, bridge and camera on one reversible timeline. Sample each coach along the same track curve.
+Match the 3D bridge supports to the scale, light direction and atmospheric depth of the valley photograph.
+For reduced motion show a static wide crossing followed by the settled interior.
 
 09. THE JOINERY AND THE LIGHT
 
@@ -223,7 +240,7 @@ Lighting continuity
 
 Morning puts a cool highlight along the polished rail nearest the window.
 At midday move that highlight up to the brass luggage rack.
-Inside the tunnel warm reading lamps become visible in the glass.
+As the camera returns through the window, warm reading lamps become visible in the glass.
 Late afternoon makes the wood grain easier to see at grazing angles.
 At the venue, practical lamps take over as the sky cools to indigo.
 Night appears only at the farewell, with a few steady stars in the darkest sky.
@@ -336,7 +353,7 @@ Measure ticket exit, window sill, date stub, first and last programme rows, gall
 Build a sorted list of anchors that are actually present.
 Interpolate the exterior and lighting between those surviving anchors.
 When neither programme nor gallery exists, transition directly from the table to arrival.
-Remove the bridge and tunnel if there is too little space to show them comfortably.
+If space is short, use the wide bridge still between the nearest available sections.
 Do not insert empty scrolling distance to make every shot fit.
 For an editor jump calculate the final scene before painting the new viewport.
 When sheets close, restore the previous visible section and measured progress.
@@ -557,7 +574,7 @@ Opening bundle
 
 Middle bundle
 - Window surround, leather foreground, daylight exterior and carriage lamps.
-- Locomotive bend, field layers, bridge, tunnel mouth and distant ridges.
+- Locomotive bend, field layers, steel bridge, valley photograph and distant ridges.
 - Flap mechanism, seating plan vectors and one reusable window mount.
 
 Arrival bundle
@@ -614,7 +631,8 @@ Verify muted effects stay muted after a language change and a sheet interaction.
 Repeat with disabled animation, blocked audio, offline decoration and delayed photo decode.
 Check that an unreachable clip does not prevent opening or RSVP access.
 
-Take stills of the punch contact, engine bend, split-flap hinge and tunnel exit.
+Take stills of the punch contact, engine bend, split-flap hinge, full bridge crossing and gallery re-entry.
+Compare the same midpoint in both directions. Check for sliding wheels, drifting rails and jumps in coach spacing.
 Include the occupied and empty platform from the same camera angle.
 Review Khmer line endings as actual screenshots at phone width.
 State clearly if a fluent Khmer wording review is still outstanding.
