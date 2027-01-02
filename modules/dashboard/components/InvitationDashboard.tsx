@@ -12,6 +12,7 @@ import { Lotus } from "@/components/invitation/Lotus";
 import { DisplayControls } from "@/components/ui/DisplayControls";
 import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
+import { oneName } from "@/lib/event-names";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { shareMessage } from "@/modules/guest/lib/greeting";
 import { formatEnglishDate, formatKhmerDate, formatNumber, formatNumericDate, formatShortDate, toKhmerNumerals } from "@/lib/khmer";
@@ -113,8 +114,9 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
 
   const tpl = getTemplate(inv.templateId) ?? templates[0];
   const short = (s: string) => s.split(" ").at(-1) || s;
-  const names = `${short(inv.groomEn)} & ${short(inv.brideEn)}`;
-  const namesKm = `${short(inv.groomKm)} & ${short(inv.brideKm)}`;
+  const one = oneName(inv);
+  const names = one ? one.en : `${short(inv.groomEn)} & ${short(inv.brideEn)}`;
+  const namesKm = one ? one.km : `${short(inv.groomKm)} & ${short(inv.brideKm)}`;
   const venue = lang === "km" ? inv.venueNameKm || inv.venueNameEn : inv.venueNameEn || inv.venueNameKm;
   const live = inv.status === "live";
   const retention = retentionState(inv);
@@ -299,7 +301,7 @@ export function InvitationDashboard({ invitation: inv, session }: { invitation: 
               >
                 <Lotus size={20} color={tpl.theme.accent} strokeWidth={1.3} />
                 <span className="font-serif text-lg leading-none italic lg:text-xl">
-                  {short(inv.groomEn).charAt(0)}&amp;{short(inv.brideEn).charAt(0)}
+                  {one ? short(one.en).charAt(0) : <>{short(inv.groomEn).charAt(0)}&amp;{short(inv.brideEn).charAt(0)}</>}
                 </span>
                 <span className="h-px w-7" style={{ background: tpl.theme.accent }} />
               </span>

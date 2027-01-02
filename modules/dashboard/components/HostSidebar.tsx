@@ -8,6 +8,7 @@ import {
   NavOverviewIcon, NavRepliesIcon, SidebarIcon, SignOutIcon, UserIcon,
 } from "@/components/ui/Icons";
 import { cn } from "@/lib/cn";
+import { oneName } from "@/lib/event-names";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { formatNumber } from "@/lib/khmer";
 import { PLANS, getTemplate, templates, type Template } from "@/lib/mock-data";
@@ -54,6 +55,8 @@ export function HostSidebar({
   const n = c.nav;
 
   const names = (d: Draft) => {
+    const one = oneName(d);
+    if (one) return one[lang] || n.untitled;
     const pair = lang === "km" ? [d.groomKm, d.brideKm] : [d.groomEn, d.brideEn];
     return pair.some((x) => x.trim()) ? pair.map((x) => short(x) || "—").join(" & ") : n.untitled;
   };

@@ -9,6 +9,7 @@ import { CopyIcon, EditIcon, LinkIcon, PlusIcon, SendIcon, TrashIcon, UserIcon }
 import { useToast } from "@/components/ui/Toast";
 import { inputClass } from "@/components/ui/field";
 import { cn } from "@/lib/cn";
+import { oneName } from "@/lib/event-names";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { formatNumber } from "@/lib/khmer";
 import { getTemplate, templates } from "@/lib/mock-data";
@@ -108,7 +109,7 @@ export function GuestList({ invitation: inv, rsvps, enabled, canUpgrade, embedde
 
   const template = getTemplate(inv.templateId) ?? templates[0];
   const short = (s: string) => s.split(" ").at(-1) || s;
-  const couple = { km: `${inv.groomKm} & ${inv.brideKm}`, en: `${short(inv.groomEn)} & ${short(inv.brideEn)}` };
+  const couple = oneName(inv) ?? { km: `${inv.groomKm} & ${inv.brideKm}`, en: `${short(inv.groomEn)} & ${short(inv.brideEn)}` };
   const linkFor = (g: InvitationGuest) => `${inviteUrl(inv.slug)}/${g.code}`;
   const messageFor = (g: InvitationGuest) => inviteMessage(g, couple, template.eventType, linkFor(g));
   const bulkNames = bulk.split("\n").map((s) => s.trim()).filter(Boolean);

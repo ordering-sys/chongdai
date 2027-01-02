@@ -17,6 +17,7 @@ import { CheckIcon, TelegramIcon } from "@/components/ui/Icons";
 import { TopBar } from "@/components/ui/TopBar";
 import { cn } from "@/lib/cn";
 import { COMPANY, isPlaceholder } from "@/lib/company";
+import { oneName } from "@/lib/event-names";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { shareMessage } from "@/modules/guest/lib/greeting";
 import { formatRiel, toKhmerNumerals } from "@/lib/khmer";
@@ -120,7 +121,7 @@ export function PayScreen({ initial }: { initial: Draft }) {
   // The side preview (lg) scrolls smoothly and keeps the page still while the pointer is over it.
   const { ref: previewScroll } = useSmoothScrollIn();
   const link = inviteUrl(draft.slug).replace(/^https?:\/\//, "");
-  const names = `${draft.groomEn.split(" ").at(-1)} & ${draft.brideEn.split(" ").at(-1)}`;
+  const names = oneName(draft)?.en ?? `${draft.groomEn.split(" ").at(-1)} & ${draft.brideEn.split(" ").at(-1)}`;
 
   // Countdown while the code is showing; at zero the code counts as expired.
   useEffect(() => {

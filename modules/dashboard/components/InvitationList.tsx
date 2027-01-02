@@ -7,6 +7,7 @@ import { Badge, StatusBadge } from "@/components/ui/Badge";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { DisplayControls } from "@/components/ui/DisplayControls";
 import { ChevronRightIcon, ClockIcon, EditIcon, MailIcon, PlusIcon, TrashIcon, UserIcon } from "@/components/ui/Icons";
+import { oneName } from "@/lib/event-names";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { formatNumber, formatNumericDate } from "@/lib/khmer";
 import { getRsvpStats, getTemplate, templates } from "@/lib/mock-data";
@@ -27,6 +28,13 @@ type Row = Draft & { going: number };
 
 /** Given name for cards ("Sok Dara" -> "Dara"); a dash until the host fills it in. */
 const short = (name: string) => name.trim().split(/\s+/).at(-1) || "—";
+/** "Dara & Sophea", or a birthday's one name. */
+const namesOf = (inv: Draft) => {
+  const one = oneName(inv);
+  return one
+    ? { km: one.km || "—", en: one.en || "—" }
+    : { km: `${short(inv.groomKm)} & ${short(inv.brideKm)}`, en: `${short(inv.groomEn)} & ${short(inv.brideEn)}` };
+};
 
 /** Whole days from today (local time) to a YYYY-MM-DD date; null when unset. */
 function daysUntil(date: string): number | null {
@@ -153,8 +161,8 @@ export function InvitationList({ session }: { session: Session }) {
             <TrashIcon size={28} className="text-alert" />
             <h2 className="mt-1 text-lg leading-[1.6] font-bold">{c.deleteTitle}</h2>
             <div className="w-full rounded-card bg-ivory px-3 py-2.5">
-              <p lang="km" className="text-[15px] leading-[1.7] font-semibold">{short(deleting.groomKm)} &amp; {short(deleting.brideKm)}</p>
-              <p lang="en" className="font-serif text-sm text-muted italic">{short(deleting.groomEn)} &amp; {short(deleting.brideEn)}</p>
+              <p lang="km" className="text-[15px] leading-[1.7] font-semibold">{namesOf(deleting).km}</p>
+              <p lang="en" className="font-serif text-sm text-muted italic">{namesOf(deleting).en}</p>
             </div>
             <p className="text-sm leading-[1.7] text-muted">{c.deleteBody}</p>
             <div className="mt-3 grid w-full grid-cols-2 gap-2.5">
@@ -175,6 +183,7 @@ export function InvitationList({ session }: { session: Session }) {
 
 function InvitationCard({ inv, c, onDelete }: { inv: Row; c: DashboardContent; onDelete: () => void }) {
   const { lang, t } = useLanguage();
+  const names = namesOf(inv);
   const known = getTemplate(inv.templateId);
   const tpl = known ?? templates[0];
   const live = inv.status === "live";
@@ -201,10 +210,10 @@ function InvitationCard({ inv, c, onDelete }: { inv: Row; c: DashboardContent; o
             {(live || offline) && <StatusBadge status="paid" />}
           </span>
           <span lang="km" className="mt-1.5 block truncate text-[16px] leading-[1.6] font-bold">
-            {short(inv.groomKm)} &amp; {short(inv.brideKm)}
+            {names.km}
           </span>
           <span lang="en" className="block truncate font-serif text-[15px] leading-snug text-ink-soft italic">
-            {short(inv.groomEn)} &amp; {short(inv.brideEn)}
+            {names.en}
           </span>
           <span className="mt-1 block truncate text-xs text-muted">
             {t.eventType[tpl.eventType]} · {inv.eventDate ? formatNumericDate(inv.eventDate, lang) : c.noDate}
@@ -248,7 +257,7 @@ function InvitationCard({ inv, c, onDelete }: { inv: Row; c: DashboardContent; o
       <button
         type="button"
         onClick={onDelete}
-        aria-label={`${c.deleteDraft}: ${short(inv.groomEn)} & ${short(inv.brideEn)}`}
+        aria-label={`${c.deleteDraft}: ${names.en}`}
         title={c.deleteDraft}
         className="absolute top-2 right-2 flex size-11 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-alert-soft hover:text-alert focus-visible:outline-2 focus-visible:outline-gold"
       >
