@@ -4,43 +4,44 @@ One folder per design. A **design** is the look of an invitation: its page, orna
 
 ## Designs
 
-| Design | Wedding | Engagement | Templates using it |
-| --- | --- | --- | --- |
-| `classic` | ✓ | ✓ | Silk Rose |
-| `palm-scroll` | ✓ | ✓ | None. Kept for saved themes that still name it (Classic Ivory and Rumduol used it) |
-| `royal-frame` | ✓ | | Royal Maroon |
-| `modern-minimal` | ✓ | | Jasmine |
-| `pavilion` | ✓ | | Blush Pavilion |
-| `gilded-card` | ✓ | | Gilded Card |
-| `photo-story` | | ✓ | Jade Garden |
-| `sapphire-night` | ✓ | ✓ | Sapphire Night |
-| `angkor-dusk` | ✓ | | Angkor Dusk |
-| `ocean-vows` | ✓ | ✓ | Ocean Vows (one template per event type: `ocean`, `ocean-engagement`) |
-| `khmer-heritage` | ✓ | ✓ | Khmer Heritage (one template per event type: `heritage`, `heritage-engagement`) |
-| `orchid-mist` | ✓ | ✓ | Orchid Mist (one template per event type: `orchid`, `orchid-engagement`) |
-| `parisian-letters` | ✓ | ✓ | Parisian Letters (one template per event type: `parisian`, `parisian-engagement`) |
-| `moonlit-garden` | ✓ | ✓ | Moonlit Garden (one template per event type: `moonlit`, `moonlit-engagement`) |
-| `crystal-palace` | ✓ | ✓ | Crystal Palace (one template per event type: `crystal`, `crystal-engagement`) |
-| `autumn-serenade` | ✓ | ✓ | Autumn Serenade (one template per event type: `autumn`, `autumn-engagement`) |
-| `celestial-love` | ✓ | ✓ | Celestial Love (one template per event type: `celestial`, `celestial-engagement`) |
-| `silk-and-stone` | ✓ | ✓ | Silk & Stone (one template per event type: `silk-stone`, `silk-stone-engagement`) |
-| `lavender-chateau` | ✓ | ✓ | Lavender Château (one template per event type: `lavender`, `lavender-engagement`) |
-| `pearl-sonata` | ✓ | ✓ | Pearl Sonata (one template per event type: `pearl`, `pearl-engagement`) |
-| `emerald-dynasty` | ✓ | ✓ | Emerald Dynasty (one template per event type: `emerald`, `emerald-engagement`) |
-| `scarlet-promise` | ✓ | ✓ | Scarlet Promise (one template per event type: `scarlet`, `scarlet-engagement`) |
-| `golden-harvest` | ✓ | ✓ | Golden Harvest (one template per event type: `harvest`, `harvest-engagement`) |
-| `neang-neak` | ✓ | ✓ | Neang Neak Legend (one template per event type: `neang-neak`, `neang-neak-engagement`) |
-| `khmer-kite` | ✓ | ✓ | Khmer Kite (one template per event type: `kite`, `kite-engagement`) |
-| `first-snow` | ✓ | ✓ | First Snow (one template per event type: `first-snow`, `first-snow-engagement`) |
-| `peacock-dance` | ✓ | ✓ | Peacock Dance (one template per event type: `peacock-dance`, `peacock-dance-engagement`) |
-| `water-moon` | ✓ | ✓ | Water Moon (one template per event type: `water-moon`, `water-moon-engagement`) |
-| `shadow-theatre` | ✓ | ✓ | Shadow Theatre (one template per event type: `shadow-theatre`, `shadow-theatre-engagement`) |
-| `butterfly-waltz` | ✓ | ✓ | Butterfly Waltz (one template per event type: `butterfly-waltz`, `butterfly-waltz-engagement`) |
-| `love-express` | ✓ | | Love Express (weddings only: `love-express`, no engagement twin) |
-| `deco-soiree` | ✓ | ✓ | Deco Soirée (one template per event type: `deco-soiree`, `deco-soiree-engagement`) |
-| `golden-lotus` | ✓ | | Golden Lotus |
-| `classic-ivory` | ✓ | | Classic Ivory |
-| `rumduol` | | ✓ | Rumduol |
+| Design | Wedding | Engagement | Birthday | Templates using it |
+| --- | --- | --- | --- | --- |
+| `classic` | ✓ | ✓ | | Silk Rose |
+| `palm-scroll` | ✓ | ✓ | | None. Kept for saved themes that still name it (Classic Ivory and Rumduol used it) |
+| `royal-frame` | ✓ | | | Royal Maroon |
+| `modern-minimal` | ✓ | | | Jasmine |
+| `pavilion` | ✓ | | | Blush Pavilion |
+| `gilded-card` | ✓ | | | Gilded Card |
+| `photo-story` | | ✓ | | Jade Garden |
+| `sapphire-night` | ✓ | ✓ | | Sapphire Night |
+| `angkor-dusk` | ✓ | | | Angkor Dusk |
+| `ocean-vows` | ✓ | ✓ | | Ocean Vows (one template per event type: `ocean`, `ocean-engagement`) |
+| `khmer-heritage` | ✓ | ✓ | | Khmer Heritage (one template per event type: `heritage`, `heritage-engagement`) |
+| `orchid-mist` | ✓ | ✓ | | Orchid Mist (one template per event type: `orchid`, `orchid-engagement`) |
+| `parisian-letters` | ✓ | ✓ | | Parisian Letters (one template per event type: `parisian`, `parisian-engagement`) |
+| `moonlit-garden` | ✓ | ✓ | | Moonlit Garden (one template per event type: `moonlit`, `moonlit-engagement`) |
+| `crystal-palace` | ✓ | ✓ | | Crystal Palace (one template per event type: `crystal`, `crystal-engagement`) |
+| `autumn-serenade` | ✓ | ✓ | | Autumn Serenade (one template per event type: `autumn`, `autumn-engagement`) |
+| `celestial-love` | ✓ | ✓ | | Celestial Love (one template per event type: `celestial`, `celestial-engagement`) |
+| `silk-and-stone` | ✓ | ✓ | | Silk & Stone (one template per event type: `silk-stone`, `silk-stone-engagement`) |
+| `lavender-chateau` | ✓ | ✓ | | Lavender Château (one template per event type: `lavender`, `lavender-engagement`) |
+| `pearl-sonata` | ✓ | ✓ | | Pearl Sonata (one template per event type: `pearl`, `pearl-engagement`) |
+| `emerald-dynasty` | ✓ | ✓ | | Emerald Dynasty (one template per event type: `emerald`, `emerald-engagement`) |
+| `scarlet-promise` | ✓ | ✓ | | Scarlet Promise (one template per event type: `scarlet`, `scarlet-engagement`) |
+| `golden-harvest` | ✓ | ✓ | | Golden Harvest (one template per event type: `harvest`, `harvest-engagement`) |
+| `neang-neak` | ✓ | ✓ | | Neang Neak Legend (one template per event type: `neang-neak`, `neang-neak-engagement`) |
+| `khmer-kite` | ✓ | ✓ | | Khmer Kite (one template per event type: `kite`, `kite-engagement`) |
+| `first-snow` | ✓ | ✓ | | First Snow (one template per event type: `first-snow`, `first-snow-engagement`) |
+| `peacock-dance` | ✓ | ✓ | | Peacock Dance (one template per event type: `peacock-dance`, `peacock-dance-engagement`) |
+| `water-moon` | ✓ | ✓ | | Water Moon (one template per event type: `water-moon`, `water-moon-engagement`) |
+| `shadow-theatre` | ✓ | ✓ | | Shadow Theatre (one template per event type: `shadow-theatre`, `shadow-theatre-engagement`) |
+| `butterfly-waltz` | ✓ | ✓ | | Butterfly Waltz (one template per event type: `butterfly-waltz`, `butterfly-waltz-engagement`) |
+| `love-express` | ✓ | | | Love Express (weddings only: `love-express`, no engagement twin) |
+| `deco-soiree` | ✓ | ✓ | | Deco Soirée (one template per event type: `deco-soiree`, `deco-soiree-engagement`) |
+| `birthday-balloon-sky` | | | ✓ | Balloon Sky (birthdays only: `birthday-balloon-sky`) |
+| `golden-lotus` | ✓ | | | Golden Lotus |
+| `classic-ivory` | ✓ | | | Classic Ivory |
+| `rumduol` | | ✓ | | Rumduol |
 
 Keep this table in step with each design's `eventTypes`.
 
@@ -53,7 +54,8 @@ modules/designs/
   layouts.tsx       every design's page (InvitationLayout), for the editor, picker, pay page and /preview
   guest-designs.tsx every design for guests, each downloaded only when it is used (WithGuestDesign)
   guest-design.tsx  what a loaded design gives the page (useGuestDesign, GuestInvitation)
-  shared/           TemplateThumb, OpeningThumb, InvitationCover, PreviewDialog
+  shared/           TemplateThumb, OpeningThumb, InvitationCover, PreviewDialog;
+                    for film-like designs: film.ts, quiet.ts, watch.ts, Photographs.tsx
   <id>/
     index.ts        manifest: id, name, eventTypes, thumb, optional doors, chrome and CoverCard
     Layout.tsx      the guest invitation page
@@ -70,12 +72,14 @@ public/templates/<id>/   its images
 ## Rules
 
 - A design's files import shared blocks from `@/modules/guest/components/sections`, `islands` and `reveal`, and its own files with `./`. They never import another design's folder.
+- **A new film-like design uses `shared/film.ts`** (scenes wound by the scroll), `quiet.ts` (what runs only on screen), `watch.ts` (finds the scroller) and `Photographs.tsx` (the full-screen viewer; give it your colours and icons as `look`). Never copy them into its folder. `birthday-balloon-sky` uses them; older designs still have their own copies, to be moved over one at a time, each tested before the next.
+- In `shared/film.ts`, `always: true` is for a scene that changes something outside its own section (a sky behind the whole page). Without it, one jump right over that section leaves the old picture standing.
 - Shared files (`GuestShell`, `opening/Doors`, `sheets/`, `BottomSheet`, `sections/`) never check a design's id. A design that needs different doors says so in its manifest's `doors`; a different bar, sheets or QR frame in `chrome`.
 - Decorations are `alt=""` images or sit in an `aria-hidden` element. On invitations they, and all buttons, can't be selected, dragged or copied (`app/globals.css`, `.guest-one-lang`), so never put a tap handler on an `aria-hidden` image: put it on the button around it.
 - On computers the reply and gift sheets have a slim scrollbar in the template's own colour. A design whose sheet needs another shade sets `--sheet-scroll` on the panel in its stylesheet.
 - The guest page scrolls with Lenis. `scroll` in a design's manifest tunes how that feels; `scroll: { native: true }` leaves scrolling to the browser and starts no Lenis (`crystal-palace`).
 - A manifest is read on the server too, so `index.ts`, `Thumb.tsx` and `Doors.tsx` have no `"use client"`. A piece that needs the browser (motion, state) goes in its own `"use client"` file, like `pavilion/DoorsCanopy.tsx`.
-- **Every design has its own flower**, a real photograph cut out (not a drawn icon), used for its falling petals and doors. Never reuse another design's flower. Images go in `public/templates/<id>/`, with their source and licence in the design's `README.md`. A photo whose licence asks for credit (CC BY, CC BY-SA) is also listed in `photoCredits` in `modules/legal/content.ts`, shown on `/terms`. Taken so far: white calla lily, Zantedeschia aethiopica (`deco-soiree`), lily of the valley, Convallaria majalis (`love-express`), ivory freesia (`classic-ivory`), yellow ylang-ylang, Cananga odorata var. fruticosa (`rumduol`; despite the template's name it is not rumdul, which belongs to `gilded-card`), Arabian jasmine, Jasminum sambac (`modern-minimal`), blue water lily (`sapphire-night`), pink sacred lotus (`angkor-dusk`), cherry blossom (`pavilion`, cut from its own painted cover art rather than a photo, see its README), rumdul (`gilded-card`), white hibiscus (`ocean-vows`), golden shower, Cassia fistula (`khmer-heritage`), white moth orchid, Phalaenopsis (`orchid-mist`), powder-blue hydrangea (`parisian-letters`), lavender wisteria (`moonlit-garden`), white gardenia, Gardenia jasminoides (`crystal-palace`), copper-orange dahlia "David Howard", with maple leaves (`autumn-serenade`), blush cosmos, Cosmos bipinnatus (`celestial-love`), white anthurium, Anthurium andraeanum (`silk-and-stone`), English lavender, Lavandula angustifolia (`lavender-chateau`), blush camellia, Camellia japonica (`pearl-sonata`), ivory Yulan magnolia, Magnolia denudata (`emerald-dynasty`), scarlet carnation, Dianthus caryophyllus (`scarlet-promise`), sunflower, Helianthus annuus, with ears of ripe rice (`golden-harvest`), white crinum lily, Crinum asiaticum (`neang-neak`), blue morning glory, Ipomoea tricolor (`khmer-kite`), red amaryllis, Hippeastrum (`first-snow`), blue plumbago, Plumbago auriculata (`peacock-dance`), white tuberose, Agave amica (`water-moon`), scarlet flame-tree blossom, Delonix regia (`shadow-theatre`), peach and cream sweet pea, Lathyrus odoratus (`butterfly-waltz`), pale yellow American lotus, Nelumbo lutea (`golden-lotus`), burgundy cymbidium orchid, Cymbidium Kiwi Midnight "Geyserland" (`royal-frame`), pale green hellebore, Helleborus odorus (`photo-story`) and champei (the shared error and "ended" pages, `public/guest/`).
+- **Every design has its own flower**, a real photograph cut out (not a drawn icon), used for its falling petals and doors. Never reuse another design's flower. Images go in `public/templates/<id>/`, with their source and licence in the design's `README.md`. A photo whose licence asks for credit (CC BY, CC BY-SA) is also listed in `photoCredits` in `modules/legal/content.ts`, shown on `/terms`. Taken so far: white daisy, Bellis perennis (`birthday-balloon-sky`), white calla lily, Zantedeschia aethiopica (`deco-soiree`), lily of the valley, Convallaria majalis (`love-express`), ivory freesia (`classic-ivory`), yellow ylang-ylang, Cananga odorata var. fruticosa (`rumduol`; despite the template's name it is not rumdul, which belongs to `gilded-card`), Arabian jasmine, Jasminum sambac (`modern-minimal`), blue water lily (`sapphire-night`), pink sacred lotus (`angkor-dusk`), cherry blossom (`pavilion`, cut from its own painted cover art rather than a photo, see its README), rumdul (`gilded-card`), white hibiscus (`ocean-vows`), golden shower, Cassia fistula (`khmer-heritage`), white moth orchid, Phalaenopsis (`orchid-mist`), powder-blue hydrangea (`parisian-letters`), lavender wisteria (`moonlit-garden`), white gardenia, Gardenia jasminoides (`crystal-palace`), copper-orange dahlia "David Howard", with maple leaves (`autumn-serenade`), blush cosmos, Cosmos bipinnatus (`celestial-love`), white anthurium, Anthurium andraeanum (`silk-and-stone`), English lavender, Lavandula angustifolia (`lavender-chateau`), blush camellia, Camellia japonica (`pearl-sonata`), ivory Yulan magnolia, Magnolia denudata (`emerald-dynasty`), scarlet carnation, Dianthus caryophyllus (`scarlet-promise`), sunflower, Helianthus annuus, with ears of ripe rice (`golden-harvest`), white crinum lily, Crinum asiaticum (`neang-neak`), blue morning glory, Ipomoea tricolor (`khmer-kite`), red amaryllis, Hippeastrum (`first-snow`), blue plumbago, Plumbago auriculata (`peacock-dance`), white tuberose, Agave amica (`water-moon`), scarlet flame-tree blossom, Delonix regia (`shadow-theatre`), peach and cream sweet pea, Lathyrus odoratus (`butterfly-waltz`), pale yellow American lotus, Nelumbo lutea (`golden-lotus`), burgundy cymbidium orchid, Cymbidium Kiwi Midnight "Geyserland" (`royal-frame`), pale green hellebore, Helleborus odorus (`photo-story`) and champei (the shared error and "ended" pages, `public/guest/`).
 - Event wording (titles, the invitation sentence, labels) comes from `lib/event-types.ts`; never write `eventType === "wedding" ? … : …`.
 - Every layout keeps the `data-preview-section` markers (`card`, `schedule`, `gallery`, `venue`) so the editor's preview can scroll to them.
 - The template picker draws its whole phone smaller. `getBoundingClientRect` includes that, but `clientHeight`, `offsetHeight` and `scrollTop` do not: never compare the two kinds directly (see `heightOf` in a design's `film.ts`), or the scenes and galleries run wrong in the picker only.
@@ -121,7 +125,7 @@ A category needs its own form only when its fields differ from the couple's. Tho
 | Engagement | `engagement` | Two names (in the editor) | Plain name | Done |
 | Wedding Anniversary | `wedding_anniversary` | Two names, to confirm | Plain name | Not started |
 | Relationship Anniversary | `relationship_anniversary` | Two names, to confirm | Plain name | Not started |
-| Birthday | `birthday` | `birthday` | `birthday-` | Form built, switched off. Still needs a template, the privacy policy and the public pages |
+| Birthday | `birthday` | `birthday` | `birthday-` | Switched on in the code, with one template (`birthday-balloon-sky`). Hosts can choose it once that template's SQL has been run after the deploy. Still to decide: the privacy policy's words about children |
 | Housewarming | `housewarming` | `home` | `home-` | Not started |
 | Grand Opening | `grand_opening` | `business` | `business-` | Not started |
 | Business Anniversary | `business_anniversary` | `business` | `business-` | Not started |

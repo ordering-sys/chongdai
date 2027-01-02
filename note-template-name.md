@@ -1,3 +1,18 @@
+# Find a template by category
+
+| Category | Khmer | Numbers | Templates |
+|---|---|---|---|
+| 👰 Wedding and Engagement | អាពាហ៍ពិពាហ៍ និង ភ្ជាប់ពាក្យ | 01–32 | See the lists below (21 Sacred Thread and 27 Love Express are Wedding only) |
+| 🏠 Housewarming | ឡើងផ្ទះថ្មី | 33–35 | Warm Welcome, Blessed Home, Golden Key |
+| 🎂 Birthday | ខួបកំណើត | 36–38 | Birthday Wish, Balloon Sky, Long Life Blessing |
+| 💍 Wedding Anniversary | ខួបអាពាហ៍ពិពាហ៍ | 39–41 | Golden Years, Two Swans, Hand in Hand |
+| ❤️ Relationship Anniversary | ខួបស្នេហា | 42–44 | Our First Date, Love Diary, Riverside Evening |
+| 🎀 Grand Opening | ពិធីសម្ពោធ | 45–47 | Ribbon Ceremony, Lucky Lion Dance, Doors of Fortune |
+| 🏢 Business Anniversary | ខួបអាជីវកម្ម | 48–50 | Our Milestone, Strong Roots, Silver Craft |
+| 🎉 Other Events | ពិធីផ្សេងៗ | 51–53 | Garden Party, Merit Day, Graduation Day |
+
+# Wedding and Engagement (01–32)
+
 Additional template names and creative directions
 For each new session, reuse the master prompt and replace the template-specific creative direction, palette, flower, artwork, opening sequence and file identifiers.
 #	Template name	Design ID	Signature style
@@ -80,3 +95,63 @@ Blue Porcelain	Brush painting the pattern onto a white plate	Painted plate rim	B
 Butterfly Waltz	Butterflies lifting off to reveal the names	Ring of butterflies	Sweet pea and thin watercolour paper
 Olive Grove	Linen cloth drawn back from a long table	Olive branch over a terracotta arch	Ranunculus, olive leaves and linen
 First Snow	Warm breath clearing a frosted window	Frosted cabin window	Red amaryllis, pine and wool
+
+# Templates for the newer categories
+
+Names and ideas only: no prompts or designs yet.
+
+## 🏠 Housewarming — ឡើងផ្ទះថ្មី
+
+| # | Template name | Khmer name | Plan | Design ID | Signature style | Palette | Opening animation | Signature frame | Flower and material |
+|---|---|---|---|---|---|---|---|---|---|
+| 33 | Warm Welcome | ផ្ទះកក់ក្ដៅ | Basic | home-warm-welcome | A Khmer wooden stilt house with its lamps lit | Teak, cream, lamp yellow | Window shutters opening as the lamps come on | Carved wooden window | Yellow allamanda and teak |
+| 34 | Blessed Home | គេហដ្ឋានសិរីមង្គល | Premium | home-blessed | A morning house blessing with offerings and incense | Saffron, white, gold | Incense smoke clearing from the offering tray | Ceremonial cloth canopy | Globe amaranth and brass |
+| 35 | Golden Key | កូនសោមាស | Premium | home-golden-key | A modern new home and its first key | Warm white, sage, gold | Key turning, then the front door opening | Modern doorway | Golden shower flower and brushed gold |
+
+## 🎂 Birthday — ខួបកំណើត
+
+| # | Template name | Khmer name | Plan | Design ID | Signature style | Palette | Opening animation | Signature frame | Flower and material |
+|---|---|---|---|---|---|---|---|---|---|
+| 36 | Birthday Wish | ពរថ្ងៃកំណើត | Basic | birthday-wish | A candlelit cake and one wish | Coral, cream, candle gold | Candles blown out, names left in the smoke | Cake-stand circle | Gerbera and icing |
+| 37 | Balloon Sky | ប៉ោងប៉ោងលើមេឃ | Premium | birthday-balloon-sky | [Full prompt](docs/balloon-sky-birthday-prompt.md) · Birthday (ខួបកំណើត, `birthday`) only · A child's flight above the clouds, rotating photo mobile with side-by-side comparison and a picnic quilt landing · Built, template SQL pending | Sky blue, lemon, pink | Satin loop releases tethered balloons to reveal the name | Hot-air balloon basket with a cloth rabbit | Daisy and satin ribbon |
+| 38 | Long Life Blessing | ពរជ័យអាយុវែង | Premium | birthday-long-life | Children honouring a parent or grandparent | Deep red, gold, ivory | Silk cloth lifted from a gift tray | Carved wooden family frame | Golden chrysanthemum and silk |
+
+## 💍 Wedding Anniversary — ខួបអាពាហ៍ពិពាហ៍
+
+| # | Template name | Khmer name | Plan | Design ID | Signature style | Palette | Opening animation | Signature frame | Flower and material |
+|---|---|---|---|---|---|---|---|---|---|
+| 39 | Golden Years | អនុស្សាវរីយ៍មាស | Premium | golden-years | An old family album of a long marriage | Antique gold, sepia, cream | Album clasp opening | Gold-cornered photo mount | Mimosa and aged paper |
+| 40 | Two Swans | ហង្សមួយគូ | Premium | two-swans | A pair of swans on a still lake | Pearl white, mist blue, silver | Two swans meeting as the mist lifts | Curved swan necks | Iris and still water |
+| 41 | Hand in Hand | ដៃក្នុងដៃ | Basic | hand-in-hand | A quiet path walked together | Dusty rose, linen, olive | Two paths joining into one | Woven linen oval | Lisianthus and linen |
+
+## ❤️ Relationship Anniversary — ខួបស្នេហា
+
+| # | Template name | Khmer name | Plan | Design ID | Signature style | Palette | Opening animation | Signature frame | Flower and material |
+|---|---|---|---|---|---|---|---|---|---|
+| 42 | Our First Date | ណាត់ជួបដំបូង | Basic | first-date | A small café table for two | Coffee, cream, soft red | Coffee steam clearing from a café window | Café window | Tulip and ceramic |
+| 43 | Love Diary | កំណត់ហេតុស្នេហា | Basic | love-diary | Handwritten pages and instant photos | Paper white, ink blue, blush | Diary strap untied | Instant photo with paper tape | Forget-me-not and paper |
+| 44 | Riverside Evening | ល្ងាចមាត់ទន្លេ | Premium | riverside-evening | Phnom Penh's riverside from sunset to night | Peach, violet, river blue | Riverside lamps lighting one by one | Riverside railing and lamp posts | Pink trumpet tree blossom and polished stone |
+
+## 🎀 Grand Opening — ពិធីសម្ពោធ
+
+| # | Template name | Khmer name | Plan | Design ID | Signature style | Palette | Opening animation | Signature frame | Flower and material |
+|---|---|---|---|---|---|---|---|---|---|
+| 45 | Ribbon Ceremony | ខ្សែបូសម្ពោធ | Premium | business-ribbon-ceremony | A formal ribbon cutting | Red, white, gold | Scissors cutting the ribbon | Folded ribbon rosette | Gladiolus and satin |
+| 46 | Lucky Lion Dance | មុងសាយមង្គល | Premium | business-lion-dance | Lion dance and drums at the shop front | Vermilion, yellow, black | Lion's eyes opening to the drum | Lion-mane fringe | Red ginger flower and silk tassels |
+| 47 | Doors of Fortune | ទ្វារសំណាង | Basic | business-fortune-doors | A bright new shop opening for the day | Emerald, cream, brass | Shop shutter rolling up | Shop awning and sign | Heliconia and brass |
+
+## 🏢 Business Anniversary — ខួបអាជីវកម្ម
+
+| # | Template name | Khmer name | Plan | Design ID | Signature style | Palette | Opening animation | Signature frame | Flower and material |
+|---|---|---|---|---|---|---|---|---|---|
+| 48 | Our Milestone | ដំណើរជោគជ័យ | Premium | business-milestone | The company's story, year by year | Navy, white, gold | Year numbers counting up to today | Engraved plaque | Protea and polished metal |
+| 49 | Strong Roots | ឫសរឹងមាំ | Basic | business-strong-roots | A seedling that became a great tree | Forest green, bark, cream | Seedling growing into a tree | Tree rings | Kapok flower and wood |
+| 50 | Silver Craft | ស្នាដៃប្រាក់ | Premium | business-silver-craft | Khmer silverwork engraved by hand | Silver, charcoal, deep blue | Engraver's tool tracing the company name | Hammered silver rim | Agapanthus and silver |
+
+## 🎉 Other Events — ពិធីផ្សេងៗ
+
+| # | Template name | Khmer name | Plan | Design ID | Signature style | Palette | Opening animation | Signature frame | Flower and material |
+|---|---|---|---|---|---|---|---|---|---|
+| 51 | Garden Party | ជប់លៀងក្នុងសួន | Basic | garden-party | A long table under garden lights | Leaf green, white, tangerine | Garden lights switching on | Lights strung between branches | Zinnia and rattan |
+| 52 | Merit Day | ថ្ងៃបុណ្យកុសល | Premium | merit-day | A calm merit-making ceremony at the pagoda | Saffron, white, temple gold | Pagoda gate opening at sunrise | Pagoda gable | Yellow canna and gold leaf |
+| 53 | Graduation Day | ថ្ងៃបញ្ចប់ការសិក្សា | Basic | graduation-day | Caps thrown into an open sky | Royal blue, white, gold | Diploma ribbon untied | Diploma scroll | Snapdragon and parchment |
