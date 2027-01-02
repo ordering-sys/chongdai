@@ -19,6 +19,8 @@ import { giftNameEn, giftNameKm, giftTotals, type GiftKind } from "./gift-ledger
 export type GiftSheetInfo = {
   namesKm: string;
   namesEn: string;
+  /** False for events without a groom's and a bride's side: the Side column is hidden. */
+  showSides: boolean;
   /** Already formatted, or "". */
   eventDate: string;
   exportedAt: string;
@@ -89,6 +91,7 @@ export async function buildGiftXlsx(info: GiftSheetInfo): Promise<ArrayBuffer> {
     { key: "note", width: 32 },
     { key: "date", width: 14 },
   ];
+  ws.getColumn("side").hidden = !info.showSides;
   const lastCol = "J";
   const font = (extra: Partial<import("exceljs").Font> = {}) => ({ name: FONT, size: 11, color: { argb: C.charcoal }, ...extra });
   const fill = (argb: string) => ({ type: "pattern" as const, pattern: "solid" as const, fgColor: { argb } });

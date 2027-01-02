@@ -35,6 +35,8 @@ type Props = {
   formKey: number;
   /** Currency the host used last, for new entries. */
   defaultCurrency: GiftCurrency;
+  /** A couple's gifts come from the groom's or the bride's side; other events have no sides. */
+  showSides: boolean;
   onSaved: (saved: GiftEntry[], mode: "add" | "edit") => void;
   onCurrencyUsed: (currency: GiftCurrency) => void;
   /** Edit mode: offers "Delete this gift" (the parent asks for confirmation). */
@@ -59,6 +61,7 @@ function GiftForm({
   invitationId,
   guests,
   defaultCurrency,
+  showSides,
   onSaved,
   onCurrencyUsed,
   onDelete,
@@ -279,8 +282,8 @@ function GiftForm({
         </>
       )}
 
-      {/* Side */}
-      <fieldset className="flex flex-col gap-1">
+      {/* Side (a couple's only) */}
+      {showSides && <fieldset className="flex flex-col gap-1">
         <legend className={cn("mb-1", label)}>{c.side}</legend>
         <Segmented<GiftSide>
           value={side}
@@ -292,7 +295,7 @@ function GiftForm({
           ]}
           className="grid-cols-3"
         />
-      </fieldset>
+      </fieldset>}
 
       {/* Gift type */}
       <fieldset className="flex flex-col gap-1">

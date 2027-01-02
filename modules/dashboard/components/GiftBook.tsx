@@ -11,6 +11,7 @@ import { Select } from "@/components/ui/Select";
 import { useToast } from "@/components/ui/Toast";
 import { inputClass } from "@/components/ui/field";
 import { cn } from "@/lib/cn";
+import { oneName } from "@/lib/event-names";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { formatEnglishDate, formatKhmerDate, formatNumber, formatNumericDate, toKhmerNumerals } from "@/lib/khmer";
 import { deleteGiftEntry, listGiftEntries, listGuests, type Draft, type GiftEntry, type InvitationGuest, type Session } from "@/lib/store";
@@ -140,6 +141,10 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
   }, []);
 
   const short = (s: string) => s.split(" ").at(-1) || s;
+  // A birthday has one name, and no groom's or bride's side.
+  const one = oneName(inv);
+  const namesKm = one ? one.km : `${short(inv.groomKm)} & ${short(inv.brideKm)}`;
+  const namesEn = one ? one.en : `${short(inv.groomEn)} & ${short(inv.brideEn)}`;
   const fmt = (n: number) => formatNumber(n, lang);
   const fmtDate = (d: string) => (lang === "km" ? formatKhmerDate(d) : formatEnglishDate(d));
 
@@ -245,8 +250,9 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
     const file = `gifts-${inv.slug}.xlsx`;
     try {
       const data = await buildGiftXlsx({
-        namesKm: `${short(inv.groomKm)} & ${short(inv.brideKm)}`,
-        namesEn: `${short(inv.groomEn)} & ${short(inv.brideEn)}`,
+        namesKm,
+        namesEn,
+        showSides: !one,
         eventDate: inv.eventDate ? fmtDate(inv.eventDate) : "",
         exportedAt: `${formatNumericDate(today, lang)} ${lang === "km" ? toKhmerNumerals(time) : time}`,
         rows: ordered,
@@ -282,8 +288,8 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
             <span lang="en" className="font-serif text-sm tracking-[0.2em] text-white/80 uppercase italic">{b.coverEn}</span>
           </h1>
           <JasmineDivider className="mx-auto my-3 max-w-60" />
-          <p lang="km" className="text-lg leading-[1.7] font-bold">{short(inv.groomKm)} &amp; {short(inv.brideKm)}</p>
-          <p lang="en" className="font-serif text-base text-gold-light italic">{short(inv.groomEn)} &amp; {short(inv.brideEn)}</p>
+          <p lang="km" className="text-lg leading-[1.7] font-bold">{namesKm}</p>
+          <p lang="en" className="font-serif text-base text-gold-light italic">{namesEn}</p>
           {inv.eventDate && <p className="mt-1 text-xs leading-[1.7] text-white/75">{fmtDate(inv.eventDate)}</p>}
 
           {/* Label plate with the totals: riel and dollars side by side, never added together. */}
@@ -339,7 +345,7 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
             className={cn(inputClass, "glass-field min-h-11 pr-3 pl-10 text-[15px]")}
           />
         </div>
-        <div role="group" aria-label={g.side} className="flex rounded-2xl bg-sand p-1">
+        {!one && <div role="group" aria-label={g.side} className="flex rounded-2xl bg-sand p-1">
           {sideOptions.map(([value, label]) => {
             const on = side === value;
             return (
@@ -360,7 +366,7 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
               </button>
             );
           })}
-        </div>
+        </div>}
         <div className="flex items-center gap-2 lg:ml-auto">
           {readOnly ? (
             <Button size="sm" onClick={() => void download()} disabled={!hasEntries} className="grow leading-[1.6] lg:grow-0">
@@ -484,6 +490,7 @@ export function GiftBook({ invitation: inv, session }: { invitation: Draft; sess
         editing={editing}
         formKey={formKey}
         defaultCurrency={currency}
+        showSides={!one}
         onSaved={onSaved}
         onCurrencyUsed={rememberCurrency}
         onDelete={askDelete}
