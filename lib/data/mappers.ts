@@ -7,6 +7,7 @@ import type {
   RsvpRow,
   TemplateRow,
 } from "@/lib/supabase/database.types";
+import { formOfTemplate } from "@/lib/event-names";
 import { urlToRef } from "./storage-refs";
 import type { Draft, Invitation, MusicTrack, Photo, Rsvp, ScheduleItem, Template } from "./types";
 import { TEMPLATE_LAYOUTS, type TemplateLayout } from "@/lib/mock-data";
@@ -76,6 +77,13 @@ export function rowToInvitation(row: InvitationRow, urls: ResolvedUrls, musicMod
     brideEn: row.bride_en,
     groomKm: row.groom_km,
     groomEn: row.groom_en,
+    // Missing until migration 20270106120000 has run.
+    mainNameKm: row.main_name_km ?? "",
+    mainNameEn: row.main_name_en ?? "",
+    hostsKm: row.hosts_km ?? "",
+    hostsEn: row.hosts_en ?? "",
+    relation: row.relation ?? "",
+    age: row.age ?? null,
     parents: toParents(row.parents),
     eventDate: row.event_date ?? "",
     startTime: row.start_time ? row.start_time.slice(0, 5) : "",
@@ -171,6 +179,17 @@ export function draftToWritable(d: Draft): Partial<InvitationWritable> {
     gift_note_km: d.giftNoteKm,
     gift_note_en: d.giftNoteEn,
   };
+  // Only sent for the events that use them, so a couple's invitation still saves before migration 20270106120000.
+  if (formOfTemplate(d.templateId) !== "couple") {
+    Object.assign(out, {
+      main_name_km: d.mainNameKm,
+      main_name_en: d.mainNameEn,
+      hosts_km: d.hostsKm,
+      hosts_en: d.hostsEn,
+      relation: d.relation,
+      age: d.age,
+    } satisfies Partial<InvitationWritable>);
+  }
   if (!isLocalOnly(d.musicUrl)) out.music_url = urlToRef(d.musicUrl);
   if (!isLocalOnly(d.giftQrUrl)) out.gift_qr_url = urlToRef(d.giftQrUrl);
   return out;

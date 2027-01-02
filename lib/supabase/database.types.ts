@@ -7,6 +7,7 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 type EventType = "wedding" | "engagement";
+type BirthdayRelation = "" | "son" | "daughter" | "father" | "mother" | "grandfather" | "grandmother";
 type Tier = "basic" | "premium";
 type InvitationStatus = "draft" | "live";
 type PaymentStatus = "pending" | "paid" | "expired" | "refunded";
@@ -85,6 +86,14 @@ export type InvitationRow = {
   bride_en: string;
   groom_km: string;
   groom_en: string;
+  /** The one name of an event that isn't a couple's (the birthday person). */
+  main_name_km: string;
+  main_name_en: string;
+  /** Who invites, when it isn't the couple's families. */
+  hosts_km: string;
+  hosts_en: string;
+  relation: BirthdayRelation;
+  age: number | null;
   parents: Json;
   event_date: string | null;
   start_time: string | null;

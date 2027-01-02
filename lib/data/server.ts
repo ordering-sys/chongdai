@@ -38,7 +38,7 @@ export async function getSession(): Promise<Session | null> {
 /** What's left to show for an invitation whose online period is over (see data retention). */
 export type EndedInvitation = Pick<
   Invitation,
-  "slug" | "templateId" | "eventDate" | "brideKm" | "brideEn" | "groomKm" | "groomEn"
+  "slug" | "templateId" | "eventDate" | "brideKm" | "brideEn" | "groomKm" | "groomEn" | "mainNameKm" | "mainNameEn"
 >;
 
 export type PublishedLookup =
@@ -80,7 +80,7 @@ export async function getPublishedBySlug(slug: string): Promise<PublishedLookup 
 
   if ((data as { ended?: boolean }).ended) {
     cacheLife("hours");
-    const t = (data as unknown as { invitation: Pick<InvitationRow, "slug" | "template_id" | "event_date" | "bride_km" | "bride_en" | "groom_km" | "groom_en"> }).invitation;
+    const t = (data as unknown as { invitation: Pick<InvitationRow, "slug" | "template_id" | "event_date" | "bride_km" | "bride_en" | "groom_km" | "groom_en"> & Partial<Pick<InvitationRow, "main_name_km" | "main_name_en">> }).invitation;
     return {
       ended: true,
       invitation: {
@@ -91,6 +91,8 @@ export async function getPublishedBySlug(slug: string): Promise<PublishedLookup 
         brideEn: t.bride_en,
         groomKm: t.groom_km,
         groomEn: t.groom_en,
+        mainNameKm: t.main_name_km ?? "",
+        mainNameEn: t.main_name_en ?? "",
       },
     };
   }

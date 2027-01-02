@@ -109,5 +109,17 @@ export const EVENT_TYPE_IDS = ["wedding", "engagement"] as const satisfies reado
 export type EventType = (typeof EVENT_TYPE_IDS)[number];
 export type EventTypeInfo = (typeof EVENT_TYPES)[keyof typeof EVENT_TYPES];
 
+/**
+ * Which form an event type uses, in the editor and everywhere names are shown: two names (`couple`,
+ * unless listed here) or one name with who invites and an age (`birthday`, modules/event-forms/birthday).
+ */
+export type EventForm = "couple" | "birthday";
+const EVENT_FORMS: Partial<Record<keyof typeof EVENT_TYPES, EventForm>> = { birthday: "birthday" };
+export const eventForm = (type: keyof typeof EVENT_TYPES): EventForm => EVENT_FORMS[type] ?? "couple";
+
+/** Who the birthday person is to the people inviting ("" = not said). */
+export const BIRTHDAY_RELATIONS = ["", "son", "daughter", "father", "mother", "grandfather", "grandmother"] as const;
+export type BirthdayRelation = (typeof BIRTHDAY_RELATIONS)[number];
+
 /** The wording for one event type. */
 export const eventType = (type: keyof typeof EVENT_TYPES): EventTypeInfo => EVENT_TYPES[type];

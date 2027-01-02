@@ -8,7 +8,7 @@
  * The prototypes use Sunday 13 December 2026, so we do too.
  */
 
-import type { EventType } from "./event-types";
+import type { BirthdayRelation, EventType } from "./event-types";
 export type { EventType } from "./event-types";
 export type Tier = "basic" | "premium";
 export type InvitationStatus = "draft" | "live";
@@ -181,6 +181,15 @@ export type Invitation = {
   brideEn: string;
   groomKm: string;
   groomEn: string;
+  /** Events about one name (a birthday), see lib/event-names.ts; empty for a couple. */
+  mainNameKm: string;
+  mainNameEn: string;
+  /** Who invites to a birthday, and who the person is to them. */
+  hostsKm: string;
+  hostsEn: string;
+  relation: BirthdayRelation;
+  /** The age being celebrated; null when the host leaves it out. */
+  age: number | null;
   parents: {
     groom: { fatherKm: string; motherKm: string; fatherEn: string; motherEn: string };
     bride: { fatherKm: string; motherKm: string; fatherEn: string; motherEn: string };
@@ -241,6 +250,12 @@ export const sampleInvitation: Invitation = {
   groomEn: "Sok Dara",
   brideKm: "ចាន់ សុភា",
   brideEn: "Chan Sophea",
+  mainNameKm: "",
+  mainNameEn: "",
+  hostsKm: "",
+  hostsEn: "",
+  relation: "",
+  age: null,
   parents: {
     groom: { fatherKm: "លោក សុខ វណ្ណា", motherKm: "លោកស្រី ម៉ម សុខា", fatherEn: "Mr. Sok Vanna", motherEn: "Mrs. Mom Sokha" },
     bride: { fatherKm: "លោក ចាន់ ពិសិដ្ឋ", motherKm: "លោកស្រី លី សុភាព", fatherEn: "Mr. Chan Piseth", motherEn: "Mrs. Ly Sopheap" },
