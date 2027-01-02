@@ -4,6 +4,7 @@ import { GuestInvitation } from "@/modules/designs/guest-design";
 import { GuestShell } from "@/modules/guest/components/GuestShell";
 import { InvitationEnded } from "@/modules/guest/components/InvitationEnded";
 import { guestNameEn, guestNameKm, type InvitedGuest } from "@/modules/guest/lib/greeting";
+import { oneName } from "@/lib/event-names";
 import { eventType } from "@/lib/event-types";
 import { formatEnglishDate, formatKhmerDate, formatTime } from "@/lib/khmer";
 import { PLANS, getTemplate, templates, type Invitation } from "@/lib/mock-data";
@@ -14,7 +15,9 @@ import { findInvitedGuest, findPublished } from "./published";
  * Premium). An unknown or deleted code shows the general invitation, never an error.
  */
 
-function titleFor(inv: Pick<Invitation, "groomKm" | "brideKm" | "groomEn" | "brideEn">) {
+function titleFor(inv: Pick<Invitation, "templateId" | "groomKm" | "brideKm" | "groomEn" | "brideEn" | "mainNameKm" | "mainNameEn">) {
+  const one = oneName(inv);
+  if (one) return `${one.km} · ${one.en}`;
   const short = (s: string) => s.split(" ").at(-1) || s;
   return `${inv.groomKm} & ${inv.brideKm} · ${short(inv.groomEn)} & ${short(inv.brideEn)}`;
 }

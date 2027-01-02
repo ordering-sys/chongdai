@@ -1,3 +1,4 @@
+import { oneName } from "@/lib/event-names";
 import { eventType, type EventType } from "@/lib/event-types";
 import { formatEnglishDate, formatKhmerDate } from "@/lib/khmer";
 /**
@@ -52,13 +53,14 @@ export function defaultPartySize(g: Pick<InvitedGuest, "companion">): number {
 
 /** Ready-to-send bilingual message for the general link. The link itself isn't in it: each app adds that its own way. */
 export function shareMessage(
-  inv: { groomKm: string; brideKm: string; groomEn: string; brideEn: string; eventDate: string },
+  inv: Parameters<typeof oneName>[0] & { groomKm: string; brideKm: string; groomEn: string; brideEn: string; eventDate: string },
   type: EventType,
 ): string {
   const { ceremonyKm, ceremonyEn } = eventType(type);
   const couple = (a: string, b: string) => [a, b].map((s) => s.trim()).filter(Boolean).join(" & ");
-  const km = couple(inv.groomKm, inv.brideKm) || couple(inv.groomEn, inv.brideEn);
-  const en = couple(inv.groomEn, inv.brideEn) || km;
+  const one = oneName(inv);
+  const km = one ? one.km : couple(inv.groomKm, inv.brideKm) || couple(inv.groomEn, inv.brideEn);
+  const en = one ? one.en : couple(inv.groomEn, inv.brideEn) || km;
   return [
     `សូមគោរពអញ្ជើញ លោកអ្នក ចូលរួម${ceremonyKm}របស់ ${km}${inv.eventDate ? ` នៅ${formatKhmerDate(inv.eventDate)}` : ""}។`,
     `You're invited to the ${ceremonyEn} of ${en}${inv.eventDate ? ` on ${formatEnglishDate(inv.eventDate)}` : ""}.`,

@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- sample photos are SVGs; real ones come from Supabase Storage */
 import { cn } from "@/lib/cn";
+import { oneName } from "@/lib/event-names";
 import { toKhmerNumerals } from "@/lib/khmer";
 import type { Invitation, Photo } from "@/lib/mock-data";
 import { GuestStagger, GuestStaggerItem } from "../reveal";
@@ -7,7 +8,10 @@ import { galleryPhotos, shortName } from "./helpers";
 
 /** Bilingual alt text for photo `i` of `total`. */
 export function photoAlt(inv: Invitation, i: number, total: number) {
-  return `រូបថត ${inv.groomKm} និង ${inv.brideKm} ទី${toKhmerNumerals(i + 1)} នៃ ${toKhmerNumerals(total)} · Photo ${i + 1} of ${total} of ${shortName(inv.groomEn)} & ${shortName(inv.brideEn)}`;
+  const one = oneName(inv);
+  const km = one ? one.km : `${inv.groomKm} និង ${inv.brideKm}`;
+  const en = one ? one.en : `${shortName(inv.groomEn)} & ${shortName(inv.brideEn)}`;
+  return `រូបថត ${km} ទី${toKhmerNumerals(i + 1)} នៃ ${toKhmerNumerals(total)} · Photo ${i + 1} of ${total} of ${en}`;
 }
 
 /** Gallery: the cover large, the rest in a 3-column grid. Renders nothing without photos. */

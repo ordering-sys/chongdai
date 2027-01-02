@@ -3,6 +3,7 @@
 import { motion, type Transition } from "motion/react";
 import { EASE } from "@/components/motion/Motion";
 import { cn } from "@/lib/cn";
+import { oneName } from "@/lib/event-names";
 import { eventType } from "@/lib/event-types";
 import { useContent } from "@/lib/i18n";
 import type { Invitation, Template } from "@/lib/mock-data";
@@ -37,6 +38,7 @@ export function Doors({ invitation: inv, template, guest, opening, onOpen }: { i
   const Overlay = spec.Overlay;
   const hinged = spec.hinged ?? false;
   const seal: ReturnType<NonNullable<typeof spec.seal>> = spec.seal?.(theme) ?? { background: accent, borderColor: "var(--color-gold-light)", ink: bg };
+  const one = oneName(inv);
   const initial = (s: string) => (s.split(" ").at(-1) || s).charAt(0).toUpperCase();
   const swing = (side: DoorSide) =>
     hinged
@@ -95,14 +97,14 @@ export function Doors({ invitation: inv, template, guest, opening, onOpen }: { i
         </span>
         <span className="flex size-24 items-center justify-center rounded-full border-4" style={{ background: seal.background, borderColor: seal.borderColor, boxShadow: seal.shadow }}>
           <span lang="en" className="lang-both font-serif text-[30px] italic" style={{ color: seal.ink }}>
-            {initial(inv.groomEn)}&amp;{initial(inv.brideEn)}
+            {one ? initial(one.en) : <>{initial(inv.groomEn)}&amp;{initial(inv.brideEn)}</>}
           </span>
         </span>
         <span lang="km" className="font-moul text-xl leading-[1.9]">
-          {inv.groomKm.split(" ").at(-1)} &amp; {inv.brideKm.split(" ").at(-1)}
+          {one ? one.km : <>{inv.groomKm.split(" ").at(-1)} &amp; {inv.brideKm.split(" ").at(-1)}</>}
         </span>
         <span lang="en" className="font-serif text-2xl italic">
-          {inv.groomEn.split(" ").at(-1)} &amp; {inv.brideEn.split(" ").at(-1)}
+          {one ? one.en : <>{inv.groomEn.split(" ").at(-1)} &amp; {inv.brideEn.split(" ").at(-1)}</>}
         </span>
         <span className="mt-[18px] rounded-full border px-[18px] py-2 text-sm" style={{ borderColor: accent }}>
           <span lang="km">ចុចដើម្បីបើក</span><span className="lang-sep"> · </span><span lang="en">Tap to open</span>

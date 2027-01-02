@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
+import { oneName } from "@/lib/event-names";
 import { eventType } from "@/lib/event-types";
 import { formatEnglishDate } from "@/lib/khmer";
 import { getTemplate, templates } from "@/lib/mock-data";
@@ -58,8 +59,9 @@ export async function linkPreviewImage(slug: string, code?: string): Promise<Res
   const pair = (a: string, b: string) => [a, b].map((s) => s.trim()).filter(Boolean).join(" & ");
   const short = (s: string) => s.trim().split(" ").at(-1) ?? "";
 
-  const namesKm = inv ? pair(inv.groomKm, inv.brideKm) : "";
-  const namesEn = inv ? pair(short(inv.groomEn), short(inv.brideEn)) : "Chongdai";
+  const one = inv && oneName(inv);
+  const namesKm = one ? one.km : inv ? pair(inv.groomKm, inv.brideKm) : "";
+  const namesEn = one ? one.en : inv ? pair(short(inv.groomEn), short(inv.brideEn)) : "Chongdai";
   const venue = inv && "venueNameEn" in inv ? inv.venueNameEn.trim() || inv.venueNameKm.trim() : "";
   const [artwork, khmerNames, khmerVenue, welcome, guestName] = await Promise.all([
     inv ? artworkFor(template.id) : null,

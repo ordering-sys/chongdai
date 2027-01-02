@@ -1,5 +1,6 @@
 "use client";
 
+import { oneName } from "@/lib/event-names";
 import { eventType } from "@/lib/event-types";
 import { useContent } from "@/lib/i18n";
 import { guestContent } from "@/modules/guest/content";
@@ -16,6 +17,7 @@ import { CoverGreeting } from "./CoverGreeting";
 export function PlainCover({ invitation: inv, template, guest, onOpen }: { invitation: Invitation; template: Template; guest?: InvitedGuest; onOpen: () => void }) {
   const c = useContent(guestContent);
   const { bg, fg, accent } = template.theme;
+  const one = oneName(inv);
   const last = (s: string) => s.split(" ").at(-1) || s;
   // The design's own still artwork, if it has any (manifest `plainCover`).
   const { Frame, Content } = useGuestDesign().manifest.plainCover ?? {};
@@ -43,10 +45,10 @@ export function PlainCover({ invitation: inv, template, guest, onOpen }: { invit
             {eventType(template.eventType).headingEn}
           </span>
           <span lang="km" className="font-moul text-xl leading-[1.9]">
-            {last(inv.groomKm)} &amp; {last(inv.brideKm)}
+            {one ? one.km : <>{last(inv.groomKm)} &amp; {last(inv.brideKm)}</>}
           </span>
           <span lang="en" className="font-serif text-2xl italic">
-            {last(inv.groomEn)} &amp; {last(inv.brideEn)}
+            {one ? one.en : <>{last(inv.groomEn)} &amp; {last(inv.brideEn)}</>}
           </span>
           <span className="mt-5 flex min-h-11 items-center rounded-full border px-5 text-sm" style={{ borderColor: accent }}>
             <span lang="km">ចុចដើម្បីបើក</span><span className="lang-sep">&nbsp;·&nbsp;</span><span lang="en">Tap to open</span>

@@ -1,3 +1,4 @@
+import { oneName } from "@/lib/event-names";
 import type { Invitation } from "@/lib/mock-data";
 
 /** Cambodia is UTC+7 all year (no daylight saving). */
@@ -38,7 +39,8 @@ export function buildIcs(inv: Invitation, url: string) {
   const start = toUtcStamp(inv.eventDate, inv.startTime);
   const lastTime = [...inv.schedule.map((s) => s.time).filter(Boolean)].sort().at(-1) ?? inv.startTime;
   const end = new Date(toUtcStamp(inv.eventDate, lastTime).getTime() + 3 * 3600_000);
-  const title = `${inv.groomKm} & ${inv.brideKm} · ${inv.groomEn} & ${inv.brideEn}`;
+  const one = oneName(inv);
+  const title = one ? `${one.km} · ${one.en}` : `${inv.groomKm} & ${inv.brideKm} · ${inv.groomEn} & ${inv.brideEn}`;
   const location = [inv.venueNameEn, inv.venueAddressEn].filter(Boolean).join(", ");
   return [
     "BEGIN:VCALENDAR",
