@@ -1,4 +1,4 @@
-import { EVENT_TYPES } from "@/lib/event-types";
+import { EVENT_TYPES, type EventType } from "@/lib/event-types";
 
 /** `{basic}` and `{premium}` become the live prices (see `usePriceText`). */
 const en = {
@@ -31,7 +31,7 @@ const en = {
   },
   design: {
     breadcrumb: "Breadcrumb",
-    titleFor: { wedding: "{name} wedding invitation", engagement: "{name} engagement invitation", both: "{name} invitation" },
+    titleFor: { wedding: "{name} wedding invitation", engagement: "{name} engagement invitation", birthday: "{name} birthday invitation", both: "{name} invitation" },
     occasion: "Occasion",
     paidOnce: "Paid once, when you publish",
     preview: "Preview full screen",
@@ -167,7 +167,7 @@ const km: typeof en = {
   },
   design: {
     breadcrumb: "ទីតាំងទំព័រ",
-    titleFor: { wedding: "ធៀបការ {name}", engagement: "ធៀបភ្ជាប់ពាក្យ {name}", both: "លិខិតអញ្ជើញ {name}" },
+    titleFor: { wedding: "ធៀបការ {name}", engagement: "ធៀបភ្ជាប់ពាក្យ {name}", birthday: "ធៀបខួបកំណើត {name}", both: "លិខិតអញ្ជើញ {name}" },
     occasion: "កម្មវិធី",
     paidOnce: "បង់តែម្ដង ពេលផ្សព្វផ្សាយ",
     preview: "មើលជាមុនពេញអេក្រង់",
@@ -276,4 +276,4 @@ const km: typeof en = {
 export const marketingContent = { km, en };
 
 /** The formal sentence of each occasion, from the invitations themselves. */
-export const inviteSentence = (type: "wedding" | "engagement") => ({ km: EVENT_TYPES[type].inviteKm, en: `${EVENT_TYPES[type].inviteEn}…` });
+export const inviteSentence = (type: EventType) => ({ km: EVENT_TYPES[type].inviteKm, en: `${EVENT_TYPES[type].inviteEn}…` });

@@ -23,6 +23,9 @@ const en = {
   more: "More people",
   msg: "Message (optional)",
   msgPh: "Send the couple your wishes",
+  /** The same two lines for an event about one name (a birthday). */
+  msgPhOne: "Send your wishes",
+  rsvpClosedOne: "This invitation isn't taking more replies online. Please let the hosts know directly whether you can come.",
   send: "Send reply",
   sending: "Sending…",
   sendFailed: "Your reply wasn't sent. Check your connection and try again.",
@@ -70,6 +73,8 @@ const km: typeof en = {
   more: "បន្ថែមចំនួន",
   msg: "សារជូនពរ (ស្រេចចិត្ត)",
   msgPh: "ផ្ញើពាក្យជូនពរដល់កូនកំលោះ កូនក្រមុំ",
+  msgPhOne: "ផ្ញើពាក្យជូនពររបស់អ្នក",
+  rsvpClosedOne: "លិខិតអញ្ជើញនេះលែងទទួលការឆ្លើយតបតាមអនឡាញទៀតហើយ។ សូមប្រាប់ម្ចាស់ពិធីដោយផ្ទាល់ ថាអ្នកអាចចូលរួមបានឬទេ។",
   send: "ផ្ញើការឆ្លើយតប",
   sending: "កំពុងផ្ញើ…",
   sendFailed: "ការឆ្លើយតបមិនទាន់ផ្ញើទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។",

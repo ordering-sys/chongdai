@@ -1,0 +1,131 @@
+/* Balloon Sky's reply and gift sheets: the shared light sheet on canvas, in deep ink (the panel carries data-design="birthday-balloon-sky"). Errors stay red. */
+[data-design="birthday-balloon-sky"] {
+  --color-maroon: #17364d;
+  --color-maroon-dark: #0f2639;
+  --color-rose-soft: #e3f3fb;
+  --color-jade: #2f6b3c;
+  --color-jade-soft: #e4f3e2;
+  --color-jade-ink: #24522e;
+  --color-gold: #17364d;
+  --color-gold-light: #b9a06d;
+  --color-gold-soft: #ffefc2;
+  --color-gold-ink: #6e5320;
+  --color-ivory: #fff3d6;
+  isolation: isolate;
+  background: #fffbf1;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 9px;
+    background: linear-gradient(#fbc0d1, #f699b4 50%, #e07f9f);
+  }
+  & [data-sheet-handle] {
+    background: #b9a06d;
+  }
+  & [data-sheet-close] {
+    border: 1px solid #b9a06d;
+    border-radius: 13px;
+    background: #fff;
+    color: #17364d;
+  }
+  & :is(input, textarea) {
+    font-size: 16px;
+  }
+  & :is(input, textarea)[aria-invalid="true"] {
+    border-color: #b3261e;
+  }
+  & [id$="-name-err"],
+  & [role="alert"] {
+    color: #a3211a;
+  }
+  & [role="alert"] {
+    border: 1px solid #dfa39f;
+    background: #fdf0ef;
+  }
+  & .bg-gold {
+    color: #fff;
+  }
+  /* The QR keeps its own white ground and is always still; the satin line stands outside it. */
+  & img:not([alt=""]) {
+    border: 0;
+    border-radius: 2px;
+    background: #fff;
+    box-shadow:
+      0 0 0 8px #fff,
+      0 0 0 12px #f699b4;
+    margin: 16px 0 20px;
+  }
+  & [data-gift-details] {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+}
+/* Behind the title, and out of the way of the forms. */
+.bs-sheet-flower {
+  position: absolute;
+  z-index: -1;
+  top: 14px;
+  right: 78px;
+  width: 58px;
+  height: 64px;
+  pointer-events: none;
+  & > img {
+    position: absolute;
+    display: block;
+    max-width: none;
+    height: auto;
+    &:first-child {
+      top: 0;
+      left: 11px;
+      width: 36px;
+      rotate: -14deg;
+    }
+    &:last-child {
+      top: 23px;
+      left: 2px;
+      width: 54px;
+    }
+  }
+}
+.bs-thanks {
+  display: flex;
+  height: 92px;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  & > img {
+    width: 44px;
+    height: auto;
+    &:nth-child(2) {
+      margin-bottom: 26px;
+    }
+    &:last-child {
+      margin-bottom: 8px;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bs-thanks > img {
+    animation: bs-up 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    &:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+    &:last-child {
+      animation-delay: 0.2s;
+    }
+  }
+}
+@keyframes bs-up {
+  from {
+    transform: translate3d(0, 50px, 0);
+    opacity: 0;
+  }
+}

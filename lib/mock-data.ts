@@ -8,7 +8,7 @@
  * The prototypes use Sunday 13 December 2026, so we do too.
  */
 
-import type { BirthdayRelation, EventType } from "./event-types";
+import { eventForm, type BirthdayRelation, type EventType } from "./event-types";
 export type { EventType } from "./event-types";
 export type Tier = "basic" | "premium";
 export type InvitationStatus = "draft" | "live";
@@ -90,6 +90,7 @@ export type Template = {
  * "butterfly-waltz": two watercolour paper doors under a heart of paper butterflies that flies apart to show the names: one meadow that goes from a fresh morning to a golden afternoon, a wreath of butterflies round the couple's portrait, a sealed letter, photographs that change between two enormous translucent wings, and two butterflies that fly off into the light (Butterfly Waltz).
  * "love-express" (weddings only): one train journey from morning to night behind a mahogany carriage window: a ticket that a conductor punches, rain that clears over rice fields, the whole steam train crossing a steel bridge, photographs in numbered window seats along one carriage wall, and a small lit train that leaves the guests at a wedding pavilion under the stars (Love Express).
  * "deco-soiree": one evening at a grand ballroom: a lift of brushed gold with a round call button and a fan of lamps, the couple in a stepped black arch, a view that goes up through the open middle of a crystal chandelier and looks down on dancers who part to show the day in the floor, photographs changed over between two lanterns, and a roof over the city at night (Deco Soirée).
+ * "birthday-balloon-sky" (birthdays only): a ride in a hot-air balloon's basket: two bunches of balloons whose strings run through brass eyes until the name stands in clear sky, the portrait behind a wicker rail with a cloth rabbit, family photographs on a turning mobile that can be compared side by side, and a landing beside a quilt with a stitched cake (Balloon Sky).
  * "shadow-theatre": two pierced timber doors that open on a lit woven screen: two leather bird puppets touch beaks and raise their wings round the couple's portrait, a flame-tree branch casts its shadow over the letter, photographs that change behind a moving wing, and both birds on one branch at the end (Shadow Theatre).
  * "peacock-dance": a garden in the morning behind two cobalt doors: a copper pull shaped like the eye of a feather, a real peacock that turns its spread train to the guest, the couple in a copper oval before the same fan of feathers, one copper line that is an arc or a rule, photographs chosen from the eyes of a small fan, and a peahen who walks up to him at the end (Peacock Dance).
  * "golden-lotus": the first light of a morning: a closed yellow lotus that opens at a tap and settles at the foot of the couple's gold arch of three petals, the arch's rim that becomes the letter's top rule, buds along one gold stem, a folding fan of ivory silk that opens behind the photographs as the page scrolls, and a bead of dew that runs down a leaf (Golden Lotus).
@@ -97,7 +98,7 @@ export type Template = {
  * "rumduol": one long letter on honey-coloured palm paper, bound with woven palm leaf and lying on a wooden veranda: sunlight between bamboo slats, photographs behind blinds that go up and down with the scroll, and a last strip of light beside a yellow ylang-ylang (Rumduol).
  * "angkor-dusk": the last light at Angkor: doors held by a bronze lotus, one photograph of Angkor Wat behind the whole page, the couple in a carved sandstone window that rises out of the moat between real pink lotuses, a letter in the same stone with a countdown in bronze lotuses, fireflies over the moat, the photographs in the doorways of a sunlit stone passage, and the first star over the same temple (Angkor Dusk).
  */
-export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace", "autumn-serenade", "celestial-love", "silk-and-stone", "lavender-chateau", "pearl-sonata", "emerald-dynasty", "scarlet-promise", "golden-harvest", "neang-neak", "khmer-kite", "first-snow", "peacock-dance", "water-moon", "shadow-theatre", "butterfly-waltz", "golden-lotus", "classic-ivory", "rumduol", "love-express", "deco-soiree"] as const;
+export const TEMPLATE_LAYOUTS = ["classic", "pavilion", "royal-frame", "palm-scroll", "gilded-card", "photo-story", "modern-minimal", "sapphire-night", "angkor-dusk", "ocean-vows", "khmer-heritage", "orchid-mist", "parisian-letters", "moonlit-garden", "crystal-palace", "autumn-serenade", "celestial-love", "silk-and-stone", "lavender-chateau", "pearl-sonata", "emerald-dynasty", "scarlet-promise", "golden-harvest", "neang-neak", "khmer-kite", "first-snow", "peacock-dance", "water-moon", "shadow-theatre", "butterfly-waltz", "golden-lotus", "classic-ivory", "rumduol", "love-express", "deco-soiree", "birthday-balloon-sky"] as const;
 export type TemplateLayout = (typeof TEMPLATE_LAYOUTS)[number];
 
 const t = (
@@ -167,6 +168,7 @@ export const templates: Template[] = [
   t("love-express", "រថភ្លើងស្នេហា", "Love Express", "wedding", "premium", "#FFF3D8", "#103F49", "#592F26", "#FFF3D8", "love-express"),
   t("deco-soiree", "រាត្រីអាតដេកូ", "Deco Soirée", "wedding", "premium", "#16151A", "#FFF7E7", "#DDC18C", "#111215", "deco-soiree"),
   t("deco-soiree-engagement", "រាត្រីអាតដេកូ", "Deco Soirée", "engagement", "premium", "#16151A", "#FFF7E7", "#DDC18C", "#111215", "deco-soiree"),
+  t("birthday-balloon-sky", "ប៉ោងប៉ោងលើមេឃ", "Balloon Sky", "birthday", "premium", "#FFF9EC", "#17364D", "#F699B4", "#17364D", "birthday-balloon-sky"),
 ];
 
 export type ScheduleItem = { id?: string; time: string; titleKm: string; titleEn: string };
@@ -285,6 +287,34 @@ export const sampleInvitation: Invitation = {
   createdAt: "2026-11-08T14:20:00+07:00",
   updatedAt: "2026-11-10T09:00:00+07:00",
 };
+
+/**
+ * The same demo for a birthday: a made-up name, and example pictures without people (public/sample/birthday-*.webp,
+ * our own renders), because a child's photograph is never used as a sample.
+ */
+const sampleBirthday: Invitation = {
+  ...sampleInvitation,
+  templateId: "birthday-balloon-sky",
+  groomKm: "", groomEn: "", brideKm: "", brideEn: "",
+  parents: { groom: { fatherKm: "", motherKm: "", fatherEn: "", motherEn: "" }, bride: { fatherKm: "", motherKm: "", fatherEn: "", motherEn: "" } },
+  mainNameKm: "សុខ រស្មី",
+  mainNameEn: "Sok Rasmey",
+  hostsKm: "គ្រួសារសុខ",
+  hostsEn: "The Sok family",
+  startTime: "16:00",
+  schedule: [
+    { time: "16:00", titleKm: "ស្វាគមន៍ភ្ញៀវ", titleEn: "Welcome" },
+    { time: "17:00", titleKm: "កាត់នំខួបកំណើត", titleEn: "Cutting the birthday cake" },
+    { time: "18:00", titleKm: "អាហារពេលល្ងាច", titleEn: "Dinner together" },
+  ],
+};
+const sampleBirthdayPhotos: Photo[] = [3, 4, 1, 2].map((n, i) => ({ id: `photo_b${n}`, invitationId: sampleInvitation.id, url: `/sample/birthday-${n}.webp`, position: i }));
+
+/** The sample details and pictures that suit a template: one name for a birthday, the sample couple for the rest. */
+export function sampleFor(template: Template): { invitation: Invitation; photos: Photo[] } {
+  const birthday = eventForm(template.eventType) === "birthday";
+  return { invitation: { ...(birthday ? sampleBirthday : sampleInvitation), templateId: template.id }, photos: birthday ? sampleBirthdayPhotos : samplePhotos };
+}
 
 /**
  * What a brand-new invitation starts with: the host's own details are empty

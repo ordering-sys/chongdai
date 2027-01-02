@@ -1,0 +1,1738 @@
+/*
+ * Balloon Sky. Everything stands in its settled place here; the films only move it (film.ts).
+ * `--ph` is the height of what the page is seen in: the window, or a preview's own frame. `--R` is the width of the
+ * basket's picture: every layer of the basket, the cords and the balloons are placed in shares of it. Words stand on
+ * canvas or in open sky, never on weave or clouds.
+ */
+.bs-page,
+.bs-gate,
+.bs-thumb,
+.bs-bar {
+  --bs-stitch: #d2557d;
+  --bs-line: #d9c8a3;
+  --bs-deep: #b93e69;
+}
+.bs-page,
+.bs-gate {
+  --R: min(104cqw, var(--ph) * 0.62, 500px);
+  --ct: clamp(58px, var(--ph) * 0.125, 112px);
+}
+.bs-page {
+  --ph: max(100cqh / var(--sn-zoom, 1), 460px);
+  --bar: calc(88px + max(8px, env(safe-area-inset-bottom)));
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  background: #bde6fa;
+  color: var(--bs-ink);
+  overflow-x: clip;
+}
+/* The shared blocks inside use the app's names for its strong colours. */
+.bs-page {
+  --color-maroon: #17364d;
+  --color-maroon-dark: #0f2639;
+  --color-ivory: #fff3d6;
+  --color-sand-light: #f4e6c4;
+  --color-muted: #4d6273;
+  --color-ink-soft: #2c4a60;
+}
+.bs-page :focus-visible {
+  outline: 2.5px solid #17364d;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2.5px #fff9ec;
+}
+.bs-viewer :focus-visible {
+  outline: 2.5px solid #fff9ec;
+  outline-offset: 3px;
+}
+.bs-page h1:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* --- The world behind the whole page --- */
+.bs-world {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+.bs-view {
+  position: sticky;
+  top: 0;
+  height: var(--ph);
+  overflow: clip;
+  background: linear-gradient(#72bde8, #bde6fa 62%);
+  & img {
+    display: block;
+    max-width: none;
+  }
+}
+.bs-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+.bs-high {
+  position: absolute;
+  inset: 0;
+}
+/* The field, far below: only through the gap in the clouds. */
+.bs-field {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 46%;
+  overflow: clip;
+  -webkit-mask: linear-gradient(transparent, #000 26%);
+  mask: linear-gradient(transparent, #000 26%);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(190 228 246 / 78%), rgb(190 228 246 / 22%) 55%, rgb(190 228 246 / 8%));
+  }
+}
+.bs-field-in {
+  position: absolute;
+  inset: 0;
+  transform-origin: 62% 52%;
+}
+.bs-below {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+.bs-tiny-quilt {
+  position: absolute;
+  top: 47%;
+  left: 54%;
+  width: 11%;
+  height: auto;
+  filter: drop-shadow(0 1px 1px rgb(20 50 20 / 45%));
+}
+.bs-tiny-sock {
+  position: absolute;
+  top: 37%;
+  left: 68%;
+  width: 9%;
+  height: auto;
+}
+.bs-tiny-sock + .bs-own-shadow {
+  position: absolute;
+  top: 58%;
+  left: 30%;
+  width: 15%;
+  aspect-ratio: 2.4;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(18 44 30 / 46%), rgb(18 44 30 / 30%) 62%, transparent);
+}
+.bs-cloud-shade {
+  position: absolute;
+  top: 16%;
+  left: 0;
+  width: 70%;
+  height: 46%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(20 50 46 / 26%), transparent);
+}
+.bs-bank {
+  position: absolute;
+  top: calc(54% - 18cqw);
+  left: -30%;
+  width: 160%;
+  height: auto;
+  opacity: 0.95;
+}
+[data-part] {
+  position: absolute;
+  bottom: -4%;
+  display: block;
+  width: 118%;
+  &[data-part="left"] {
+    left: -46%;
+  }
+  &[data-part="right"] {
+    right: -52%;
+    bottom: 2%;
+  }
+  & > img {
+    width: 100%;
+    height: auto;
+  }
+}
+/* Low over the landing field. */
+.bs-meadow {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  overflow: clip;
+  & > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 100%;
+    transform-origin: 50% 45%;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 50%, rgb(255 249 236 / 14%));
+  }
+}
+.bs-world[data-low] .bs-meadow {
+  visibility: visible;
+}
+.bs-world[data-low] .bs-high {
+  visibility: hidden;
+}
+.bs-windsock {
+  position: absolute;
+  top: 12%;
+  right: 21%;
+  display: block;
+  width: 5px;
+  height: 34%;
+  & > img:first-child {
+    width: 5px;
+    height: 100%;
+  }
+  & > img:last-child {
+    position: absolute;
+    top: 2%;
+    left: 3px;
+    width: 74px;
+    height: auto;
+  }
+}
+/* The cloud that goes by on the way down: whole in the middle, so the change behind it is never seen. */
+.bs-fog {
+  position: absolute;
+  inset: -70% -10%;
+  transform: translate3d(0, 100%, 0);
+  background: linear-gradient(transparent, #e6f3fb 22%, #cbe1ef 42%, #d3e7f3 60%, #eaf6fd 78%, transparent);
+  & > img {
+    position: absolute;
+    width: 170%;
+    height: auto;
+  }
+  & > :nth-child(1) {
+    top: 9%;
+    left: -46%;
+  }
+  & > :nth-child(2) {
+    top: 24%;
+    left: -8%;
+  }
+  & > :nth-child(3) {
+    top: 37%;
+    right: -62%;
+    transform: scaleX(-1);
+  }
+  & > :nth-child(4) {
+    top: 54%;
+    right: -30%;
+    transform: scaleX(-1);
+  }
+  & > :nth-child(5) {
+    bottom: 8%;
+    width: 130%;
+    right: -24%;
+  }
+}
+
+/* --- The basket: every layer in one camera's frame --- */
+.bs-rig {
+  position: absolute;
+  top: calc(var(--ph) - var(--R) * 0.73);
+  left: calc(50% - var(--R) / 2);
+  display: block;
+  width: var(--R);
+  height: calc(var(--R) * 1.0714);
+  pointer-events: none;
+  & img {
+    display: block;
+    max-width: none;
+  }
+}
+.bs-back,
+.bs-front,
+.bs-rabbit,
+.bs-rabbit-head,
+.bs-party,
+.bs-cords,
+.bs-balloons,
+.bs-bunch {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.bs-piece {
+  position: absolute;
+  top: var(--t);
+  left: var(--l);
+  width: var(--w);
+  height: auto;
+}
+[data-piece="back"] {
+  --l: 1.34%;
+  --t: 24.67%;
+  --w: 97.32%;
+}
+[data-piece="body"] {
+  --l: 59.91%;
+  --t: 26.17%;
+  --w: 15.27%;
+}
+[data-piece="earl"] {
+  --l: 57.86%;
+  --t: 3.58%;
+  --w: 7.05%;
+  transform-origin: 78% 98%;
+}
+[data-piece="earr"] {
+  --l: 67.23%;
+  --t: 6.33%;
+  --w: 13.57%;
+  transform-origin: 12% 88%;
+}
+[data-piece="head"] {
+  --l: 58.21%;
+  --t: 15.08%;
+  --w: 15.45%;
+}
+[data-piece="rail"] {
+  --l: 0;
+  --t: 26.58%;
+  --w: 100%;
+}
+[data-piece="eyel"] {
+  --l: 6.88%;
+  --t: 31.5%;
+  --w: 8.13%;
+}
+[data-piece="eyer"] {
+  --l: 85%;
+  --t: 31.5%;
+  --w: 8.13%;
+}
+[data-piece="paws"] {
+  --l: 60.54%;
+  --t: 29.17%;
+  --w: 16.52%;
+}
+[data-piece="knot"] {
+  --l: 21.96%;
+  --t: 28.92%;
+  --w: 17.95%;
+}
+[data-piece="loop"] {
+  --l: 42.05%;
+  --t: 28.83%;
+  --w: 15.89%;
+}
+.bs-rabbit-head {
+  transform-origin: 66% 27.5%;
+}
+.bs-rope {
+  position: absolute;
+  top: -160%;
+  display: block;
+  width: 1.9%;
+  height: 190%;
+  background: url("/templates/birthday-balloon-sky/rope.webp") 50% 100% / 100% auto repeat-y;
+  filter: drop-shadow(1px 0 1px rgb(60 40 10 / 28%));
+  &[data-side="left"] {
+    left: 12.6%;
+  }
+  &[data-side="right"] {
+    right: 12.6%;
+  }
+}
+.bs-daisy {
+  position: absolute;
+  top: 23.2%;
+  left: 25.4%;
+  width: 10.8%;
+  height: auto;
+  rotate: -14deg;
+  filter: drop-shadow(0 2px 2px rgb(60 40 10 / 40%));
+}
+.bs-ray {
+  position: absolute;
+  top: 27%;
+  left: 24%;
+  width: 2.6%;
+  height: auto;
+  opacity: 0;
+}
+/* The satin loop hangs on its pin; let go, it has fallen along the leather and lies in shade. */
+.bs-loop {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 50% 30%;
+  & > img {
+    transform-origin: 50% 4%;
+  }
+}
+.bs-hero .bs-loop {
+  transform: translate3d(1%, 1.2%, 0) rotate(-44deg);
+  filter: brightness(0.8) saturate(0.82);
+}
+/* A balloon hangs over its bunch's knot: its own string first, then its neck. */
+.bs-balloon {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  display: block;
+  width: calc(var(--w) * 1%);
+  height: calc((var(--s) + var(--w) * 1.33) / 107.14 * 100%);
+  margin-left: calc(var(--w) * -0.5%);
+  transform-origin: 50% 100%;
+  & > img {
+    position: absolute;
+    bottom: calc(var(--s) / (var(--s) + var(--w) * 1.33) * 100%);
+    left: calc((0.5 - var(--n)) * 100%);
+    width: 100%;
+    height: auto;
+  }
+  & > i {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 0.6px);
+    width: 1.2px;
+    height: calc(var(--s) / (var(--s) + var(--w) * 1.33) * 100% + 3px);
+    background: linear-gradient(90deg, #fffdf4, #a8875a);
+  }
+}
+.bs-lean {
+  position: absolute;
+  inset: 0;
+  display: block;
+  &[data-side="left"] {
+    transform-origin: 10.9% 33.23%;
+  }
+  &[data-side="right"] {
+    transform-origin: 89.1% 33.23%;
+  }
+}
+path.bs-lean {
+  transform-box: view-box;
+}
+.bs-cords {
+  & > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: #a07a45;
+    stroke-width: 0.5;
+    stroke-linecap: round;
+    filter: drop-shadow(0.6px 0.8px 0 rgb(255 250 232 / 75%));
+  }
+}
+.bs-bead {
+  position: absolute;
+  inset: 0;
+  display: block;
+  & > img {
+    position: absolute;
+    top: -3%;
+    left: -2.3%;
+    width: 5%;
+    height: auto;
+  }
+}
+.bs-eye-front {
+  clip-path: inset(54% 0 0 0);
+}
+
+/* --- The mouth of the big balloon overhead: its lowest scallop stands at --ct --- */
+.bs-canopy {
+  --cw: max(132cqw, 420px);
+  position: absolute;
+  top: calc(var(--ct) - var(--cw) * 0.3132);
+  left: calc(50% - var(--cw) / 2);
+  display: block;
+  width: var(--cw);
+  height: calc(var(--cw) * 0.3132);
+  pointer-events: none;
+  & > img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+}
+
+/* --- The first view --- */
+.bs-hero {
+  position: relative;
+  text-align: center;
+  &[data-film] {
+    height: calc(var(--ph) * 1.55);
+  }
+  &[data-film][data-photo] {
+    height: calc(var(--ph) * 2.15);
+  }
+}
+.bs-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: var(--ph);
+  box-sizing: border-box;
+  grid-template-rows: auto minmax(0, 1fr);
+  justify-items: center;
+  gap: 12px;
+  overflow: clip;
+  border-radius: 0 0 50% 50% / 0 0 30px 30px;
+  padding: calc(var(--ct) + 10px) 0 calc(var(--R) * 0.3052 - 32px);
+}
+.bs-far {
+  z-index: 0;
+}
+.bs-hero .bs-canopy {
+  z-index: 1;
+}
+.bs-berth {
+  position: relative;
+  z-index: 2;
+  grid-row: 2;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  pointer-events: none;
+}
+/* `--pw`: the portrait, as large as the place between the name and the rail. Only the cloth under it goes behind the weave. */
+.bs-mount {
+  --under: calc(var(--R) * 0.15 + 34px);
+  --pw: min(64cqw, (100cqh - 7px - var(--under)) * 0.8);
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - var(--pw) / 2 - 7px);
+  width: calc(var(--pw) + 14px);
+  box-sizing: border-box;
+  padding: 7px 7px var(--under);
+  pointer-events: auto;
+  background: linear-gradient(100deg, rgb(255 255 255 / 45%), transparent 30% 76%, rgb(120 86 40 / 10%)), #f6ecd4;
+  box-shadow:
+    0 1px 0 #fffdf6 inset,
+    0 8px 18px -6px rgb(20 50 80 / 45%);
+}
+.bs-print {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: #e9dcbc;
+  cursor: zoom-in;
+  &:focus-visible {
+    outline-offset: -5px;
+  }
+}
+.bs-mount[data-wide] {
+  --pw: min(68cqw, (100cqh - 7px - var(--under)) * 1.333);
+  & .bs-print {
+    aspect-ratio: 4 / 3;
+  }
+  & .bs-portrait {
+    object-fit: contain;
+  }
+}
+.bs-portrait {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+.bs-words {
+  z-index: 3;
+  grid-row: 1;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 12cqw;
+  transition: opacity 0.35s 0.16s;
+}
+.bs-near {
+  z-index: 4;
+}
+.bs-hero[data-phase="wait"] :is(.bs-words, .bs-mount, .bs-ray) {
+  opacity: 0;
+  transition: none;
+}
+.bs-hero:is([data-phase="wait"], [data-phase="arrive"]) .bs-party {
+  visibility: hidden;
+}
+/* Without the film (less motion) the rail is down already, and the name keeps its clear sky. */
+.bs-hero[data-photo]:not([data-film]) {
+  & .bs-lean[data-side="left"] {
+    transform: rotate(-17deg);
+  }
+  & .bs-lean[data-side="right"] {
+    transform: rotate(17deg);
+  }
+  & .bs-rig {
+    transform: translate3d(0, 13.1%, 0);
+  }
+  & .bs-rabbit {
+    transform: translate3d(0, 3.6%, 0);
+  }
+  & [data-piece="earl"] {
+    transform: rotate(-62deg);
+  }
+  & [data-piece="earr"] {
+    transform: rotate(20deg);
+  }
+}
+.bs-hero:not([data-photo]):not([data-film]) .bs-words {
+  padding-top: calc(var(--ph) * 0.16);
+}
+
+/* --- Words --- */
+.bs-label {
+  scroll-margin-top: 84px;
+  margin: 0;
+  color: inherit;
+  font-weight: 400;
+  & > span {
+    display: block;
+  }
+  & > [lang="km"] {
+    font-size: 22px;
+    line-height: 1.9;
+  }
+  & > [lang="en"] {
+    font-size: 33px;
+    line-height: 1.25;
+  }
+}
+.bs-heading {
+  margin: 0;
+  text-shadow: 0 0 10px rgb(222 243 253 / 90%);
+  & > span {
+    display: block;
+  }
+  & > [lang="km"] {
+    font-size: 17px;
+    line-height: 1.9;
+  }
+  & > [lang="en"] {
+    font-size: 23px;
+    line-height: 1.35;
+  }
+}
+.bs-name {
+  display: block;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-weight: 400;
+  color: var(--bs-ink);
+  text-wrap: balance;
+  & > span {
+    display: block;
+  }
+  & > [lang="km"] {
+    line-height: 1.85;
+  }
+  & > [lang="en"] {
+    line-height: 1.14;
+  }
+}
+.bs-words .bs-name {
+  text-shadow: 0 0 14px rgb(222 243 253 / 95%);
+}
+.bs-btn {
+  display: flex;
+  width: 100%;
+  min-height: 50px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 6px 20px;
+  border: 1.5px solid var(--bs-ink);
+  border-radius: 13px;
+  background: #fffdf6;
+  color: var(--bs-ink);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.18s;
+  &:hover {
+    background: #fff0c4;
+  }
+}
+.bs-btn-full {
+  background: var(--bs-ink);
+  color: #fff9ec;
+  &:hover {
+    background: #234a67;
+  }
+}
+
+/* --- Canvas: the letter, the sign, the thank-you. A satin binding along the top, one line of stitches inside. --- */
+.bs-cloth,
+.bs-sign,
+.bs-thanks-cloth,
+.bs-patch,
+.bs-pocket {
+  position: relative;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  background:
+    linear-gradient(104deg, rgb(255 255 255 / 55%), transparent 34% 80%, rgb(150 112 52 / 9%)), var(--bs-canvas);
+  color: var(--bs-ink);
+  box-shadow: 0 12px 26px -12px rgb(16 50 78 / 50%);
+}
+:is(.bs-cloth, .bs-sign, .bs-thanks-cloth, .bs-pocket)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 11px;
+  border-radius: inherit;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+  background: linear-gradient(#fbc0d1, #f699b4 48%, #e07f9f);
+}
+:is(.bs-cloth, .bs-sign, .bs-thanks-cloth, .bs-patch)::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1.5px dashed var(--bs-line);
+  border-radius: 10px;
+  pointer-events: none;
+}
+:is(.bs-cloth, .bs-sign, .bs-thanks-cloth)::after {
+  top: 19px;
+}
+
+.bs-letter {
+  padding: calc(var(--ph) * 0.14) 22px calc(var(--ph) * 0.1);
+}
+.bs-cloth {
+  padding: 46px 30px 42px;
+  border-radius: 16px;
+  text-align: center;
+  & p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+  & > p[lang="km"] {
+    font-size: 17px;
+    line-height: 2;
+    color: var(--bs-ink);
+  }
+  & > p[lang="en"] {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-style: normal;
+    line-height: 1.5;
+    color: var(--bs-ink);
+  }
+  & > div:first-child {
+    max-width: none;
+    margin: 0 0 20px;
+    border-radius: 0;
+    background: none !important;
+    border-bottom: 1.5px dashed var(--bs-line);
+    & > p {
+      font-style: normal;
+    }
+  }
+}
+.bs-line {
+  margin-top: 12px !important;
+  & > span {
+    display: block;
+  }
+  & > [lang="km"] {
+    font-size: 17px;
+    line-height: 1.9;
+  }
+  & > [lang="en"] {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+}
+.bs-letter-name {
+  margin: 6px 0 !important;
+}
+.bs-hosts {
+  margin-top: 20px !important;
+  padding-top: 16px;
+  border-top: 1.5px dashed var(--bs-line);
+}
+
+/* --- The date, in open air --- */
+.bs-date {
+  display: flex;
+  min-height: calc(var(--ph) * 1.12);
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--ph) * 0.16) 24px calc(var(--ph) * 0.4);
+  text-align: center;
+  text-shadow: 0 0 12px rgb(226 245 254 / 95%);
+}
+.bs-when {
+  margin: 8px 0 0;
+  & > b {
+    display: block;
+    font-size: 104px;
+    font-weight: 400;
+    line-height: 1.5;
+    font-variant-numeric: lining-nums;
+  }
+  &[lang="en"] > b {
+    font-size: 120px;
+    line-height: 1.1;
+  }
+  & > span {
+    display: block;
+    & > span {
+      display: block;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.8;
+    }
+    & > time {
+      display: block;
+      margin-top: 4px;
+      font-size: 19px;
+      line-height: 1.8;
+    }
+  }
+  &[lang="en"] > span > span {
+    font-family: var(--font-serif);
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+}
+.bs-date .bs-btn {
+  width: auto;
+  margin-top: 20px;
+  text-shadow: none;
+}
+
+/* --- The programme, in the canvas pocket of the inner wall --- */
+.bs-inside {
+  background:
+    linear-gradient(90deg, rgb(130 92 30 / 16%), transparent 12% 88%, rgb(130 92 30 / 16%)),
+    repeating-linear-gradient(90deg, #fbe7b4 0 74px, #fff4d9 74px 148px);
+  border-top: 12px solid #f699b4;
+  padding: 54px 20px 64px;
+}
+.bs-pocket {
+  padding: 34px 24px 34px;
+  border-radius: 4px 4px 34px 34px;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 20px 9px 9px;
+    border: 1.5px dashed var(--bs-stitch);
+    border-top: 0;
+    border-radius: 0 0 26px 26px;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+}
+.bs-programme {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  & > li {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 0 15px;
+    background: repeating-linear-gradient(90deg, #d9c8a3 0 9px, transparent 9px 16px) 0 100% / 100% 1.5px no-repeat;
+  }
+  & time {
+    flex: 0 0 auto;
+    min-width: 104px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.9;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--bs-deep);
+  }
+  & p {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    & > span {
+      display: block;
+    }
+    & > [lang="km"] {
+      font-size: 17px;
+      line-height: 1.9;
+    }
+    & > [lang="en"] {
+      font-size: 17px;
+      line-height: 1.6;
+    }
+  }
+}
+[lang="en"] .bs-programme time,
+html[lang="en"] .bs-programme time {
+  min-width: 78px;
+}
+
+/* --- The photo mobile, under the lining of the big balloon --- */
+.bs-photos {
+  position: relative;
+  overflow: clip;
+  padding: 46px 0 64px;
+  text-align: center;
+  background: #fbe3ab url("/templates/birthday-balloon-sky/lining.webp") 50% 0 / cover no-repeat;
+}
+.bs-inside + div + .bs-photos {
+  padding-top: 34px;
+}
+.bs-photos {
+  --mh: max(190px, min(84cqw, var(--ph) - var(--bar) - 27cqw - 190px));
+}
+.bs-mobile {
+  position: relative;
+  width: 100%;
+  height: calc(39cqw + var(--mh));
+  touch-action: pan-y pinch-zoom;
+  & img {
+    max-width: none;
+  }
+}
+.bs-hub {
+  position: absolute;
+  z-index: 5;
+  top: -1cqw;
+  left: 41.5cqw;
+  width: 17cqw;
+  height: auto;
+  pointer-events: none;
+}
+.bs-spar-box {
+  position: absolute;
+  z-index: 3;
+  top: 18.9cqw;
+  left: 24.5cqw;
+  display: block;
+  width: 51cqw;
+}
+.bs-spar {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scaleX(0.2);
+}
+.bs-threads {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 100cqw;
+  height: 60cqw;
+  pointer-events: none;
+  stroke: #7d5b2c;
+  stroke-width: 0.34;
+  & [data-threads="b"] {
+    opacity: 0;
+  }
+}
+.bs-mobile[data-pair] .bs-threads [data-threads],
+.bs-mobile:is([data-b], [data-changed]) [data-threads],
+.bs-mobile:not([data-still]) [data-threads] {
+  opacity: 1;
+}
+.bs-card,
+.bs-print-shade {
+  position: absolute;
+  top: 0;
+  left: 10cqw;
+  width: 80cqw;
+  transform-origin: 50% 0;
+  transform: translate3d(0, 27.1cqw, 0);
+}
+.bs-card {
+  z-index: 2;
+  &[data-place="back"] {
+    transform: translate3d(26.2cqw, 26.9cqw, 0) scale(0.45);
+  }
+}
+.bs-print-shade {
+  pointer-events: none;
+  z-index: 1;
+  display: block;
+  height: calc(var(--mh) + 6cqw);
+  margin-top: 7cqw;
+  background: rgb(96 58 10);
+  opacity: 0.16;
+  border-radius: 6px;
+  filter: blur(7px);
+}
+.bs-card[data-card="a"] {
+  z-index: 4;
+}
+.bs-mobile:is([data-b]:not([data-changed]), [data-changed]:not([data-b])) {
+  & .bs-card[data-card="a"] {
+    z-index: 2;
+  }
+  & .bs-card[data-card="b"] {
+    z-index: 4;
+  }
+}
+.bs-clamp {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 78cqw;
+  height: auto;
+  margin: 0 auto;
+  pointer-events: none;
+}
+/* The mat is always one size; the photograph lies whole on it. */
+.bs-mat {
+  display: block;
+  width: 76cqw;
+  height: var(--mh);
+  box-sizing: border-box;
+  margin: -4cqw auto 0;
+  padding: calc(4cqw + 8px) 10px 12px;
+  border: 0;
+  background: linear-gradient(150deg, #fffdf6, #f8eed6);
+  box-shadow: 0 0 0 1px rgb(150 112 52 / 22%);
+  cursor: zoom-in;
+  &:focus-visible {
+    outline-offset: -5px;
+  }
+}
+.bs-mat-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.bs-choices {
+  position: absolute;
+  z-index: 6;
+  top: calc(31cqw + var(--mh) * 0.55);
+  right: 3cqw;
+  left: 3cqw;
+  display: flex;
+  gap: 4cqw;
+  justify-content: space-around;
+}
+.bs-choice {
+  min-height: 48px;
+  flex: 1 1 0;
+  padding: 4px 8px;
+  border: 1.5px solid var(--bs-ink);
+  border-radius: 13px;
+  background: #fffdf6;
+  color: var(--bs-ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  cursor: pointer;
+  touch-action: manipulation;
+  &:hover {
+    background: #fff0c4;
+  }
+}
+.bs-desk {
+  position: relative;
+  padding: 0 14px;
+  margin-top: 2px;
+}
+.bs-keys {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.bs-key {
+  display: flex;
+  min-width: 50px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 2px 12px;
+  border: 1.5px solid var(--bs-ink);
+  border-radius: 13px;
+  background: #fffdf6;
+  color: var(--bs-ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  cursor: pointer;
+  touch-action: manipulation;
+  &[aria-disabled="true"] {
+    border-color: #a58f62;
+    color: #8b7a55;
+  }
+  &[aria-pressed="true"] {
+    background: var(--bs-ink);
+    color: #fff9ec;
+  }
+}
+.bs-strip {
+  display: flex;
+  margin: 10px 0 0;
+  padding: 12px 4px 6px;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  list-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & > li {
+    flex: 0 0 auto;
+    &:first-child {
+      margin-left: auto;
+    }
+    &:last-child {
+      margin-right: auto;
+    }
+  }
+}
+/* The chosen one stands up like a tab. */
+.bs-peg-photo {
+  position: relative;
+  display: block;
+  width: 50px;
+  height: 62px;
+  padding: 3px 3px 17px;
+  border: 0;
+  background: #fffdf6;
+  color: var(--bs-ink);
+  box-shadow: 0 2px 4px rgb(110 70 10 / 35%);
+  cursor: pointer;
+  touch-action: manipulation;
+  & > img {
+    display: block;
+    width: 44px;
+    height: 42px;
+    object-fit: cover;
+  }
+  & > .bs-missing {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 42px;
+    & svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+  & > b {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 17px;
+  }
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -3px -2px;
+  }
+  &[aria-current] {
+    translate: 0 -7px;
+    background: var(--bs-ink);
+    color: #fff9ec;
+  }
+}
+.bs-retry {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  margin: 0 0 10px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1.5px solid #a3211a;
+  border-radius: 13px;
+  background: #fff6f3;
+  color: #8f1d17;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.7;
+  cursor: pointer;
+}
+.bs-missing {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  background: #efe4c9;
+  color: #7d6b45;
+}
+.bs-knob {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #8cb6d2;
+  border-radius: 13px;
+  background: #17364d;
+  color: #fff9ec;
+  cursor: pointer;
+  touch-action: manipulation;
+  &[aria-disabled="true"] {
+    opacity: 0.4;
+  }
+}
+
+/* --- The way down, and the landing field --- */
+.bs-descent {
+  height: calc(var(--ph) * 1.5);
+}
+.bs-photos ~ .bs-descent,
+.bs-inside ~ .bs-descent {
+  border-top: 12px solid #f699b4;
+}
+.bs-venue {
+  padding: 0 20px calc(var(--ph) * 0.16);
+}
+.bs-sign {
+  padding: 42px 28px 30px;
+  border-radius: 16px;
+}
+.bs-place-name {
+  margin: 10px 0 0;
+  & > span {
+    display: block;
+  }
+  & > [lang="km"] {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.8;
+  }
+  & > [lang="en"] {
+    font-size: 28px;
+    line-height: 1.3;
+  }
+}
+.bs-address {
+  margin: 8px 0 0;
+  font-size: 16px;
+  user-select: text;
+  & > span {
+    display: block;
+  }
+  & > [lang="km"] {
+    line-height: 1.9;
+  }
+  & > [lang="en"] {
+    line-height: 1.6;
+  }
+}
+.bs-map {
+  position: relative;
+  z-index: 1;
+  height: 240px;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 10px;
+  & + .bs-btn {
+    margin-top: 14px;
+  }
+}
+.bs-sign .bs-btn {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Good to Know: two patches of the quilt --- */
+.bs-know {
+  padding: 0 20px calc(var(--ph) * 0.1);
+  & > .bs-label {
+    margin: 0 auto 16px;
+    width: fit-content;
+    padding: 4px 22px;
+    border-radius: 12px;
+    background: var(--bs-canvas);
+    text-align: center;
+  }
+}
+.bs-patches {
+  padding: 9px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #fbb9cb, #f699b4 52%, #e88aa8);
+  box-shadow: 0 14px 28px -14px rgb(16 50 30 / 60%);
+}
+.bs-patch {
+  scroll-margin-top: 90px;
+  padding: 26px 24px 26px;
+  border-radius: 13px;
+  box-shadow: none;
+  & + .bs-patch {
+    margin-top: 9px;
+    background: linear-gradient(104deg, rgb(255 255 255 / 55%), transparent 40%), #e3f3fb;
+  }
+  & h3 {
+    display: flex;
+    margin: 0;
+    align-items: center;
+    gap: 10px;
+    font-weight: 400;
+    & > span[aria-hidden] {
+      color: var(--bs-deep);
+    }
+    & > [lang="km"] {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+    & > [lang="en"] {
+      font-size: 27px;
+      line-height: 1.35;
+    }
+  }
+  & p {
+    margin: 8px 0 0;
+    font-size: 16px;
+    text-wrap: pretty;
+    & > span {
+      display: block;
+    }
+    & > [lang="km"] {
+      line-height: 1.9;
+    }
+    & > [lang="en"] {
+      line-height: 1.6;
+    }
+  }
+  & .bs-btn {
+    position: relative;
+    z-index: 1;
+    margin-top: 18px;
+  }
+}
+
+/* --- The landing --- */
+.bs-landing {
+  position: relative;
+  &[data-film] {
+    height: calc(var(--ph) * 2);
+  }
+}
+.bs-ground {
+  --sw: min(100cqw, (var(--ph) - var(--bar) - 210px) * 1.35);
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: var(--ph);
+  min-height: max-content;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: clip;
+  padding: 64px 0 calc(var(--bar) - 8px);
+}
+.bs-thanks-cloth {
+  z-index: 2;
+  width: calc(100cqw - 40px);
+  padding: 32px 24px 24px;
+  border-radius: 16px;
+  text-align: center;
+  & h2 {
+    margin: 0;
+    font-weight: 400;
+    text-wrap: balance;
+    & > span {
+      display: block;
+    }
+    & > [lang="km"] {
+      font-size: 18px;
+      line-height: 1.95;
+    }
+    & > [lang="en"] {
+      font-size: 28px;
+      line-height: 1.3;
+    }
+  }
+  & .bs-btn {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    min-height: 46px;
+    margin: 12px auto 0;
+    display: inline-flex;
+  }
+}
+/* One scene, 100 units wide and 62 high: the basket stands on the grass, the quilt lies before it. */
+.bs-touchdown {
+  position: relative;
+  width: var(--sw);
+  flex: none;
+  aspect-ratio: 100 / 62; /* The ropes end behind the thank-you card: nothing shows above its middle. */
+  clip-path: inset(min(-30px, 150px + var(--bar) + var(--sw) * 0.62 - var(--ph)) -100vw -100vh);
+  & > svg {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: #f5ecd6;
+    stroke-width: 0.85;
+    stroke-linecap: round;
+    filter: drop-shadow(0 1px 1px rgb(20 40 10 / 65%));
+    & .bs-peg {
+      stroke: #7d4f22;
+      stroke-width: 1.7;
+    }
+  }
+}
+.bs-landed {
+  position: absolute;
+  z-index: 2;
+  bottom: 42%;
+  left: 4%;
+  display: block;
+  width: 40%;
+  & > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    & > path {
+      stroke: #a8946a;
+      stroke-width: 11;
+    }
+    & > path + path {
+      stroke: #d9c9a4;
+      stroke-width: 6;
+    }
+  }
+  & > img:not(.bs-landed-ear) {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+}
+.bs-landed-ear {
+  position: absolute;
+  top: 40.6%;
+  left: 62.6%;
+  width: 13.1%;
+  max-width: none;
+  height: auto;
+  transform: rotate(24deg);
+  transform-origin: 20% 92%;
+}
+.bs-ground-shadow {
+  position: absolute;
+  z-index: 1;
+  bottom: 38.5%;
+  left: 5%;
+  width: 41%;
+  height: 15%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(14 34 8 / 78%), rgb(14 34 8 / 46%) 62%, transparent);
+}
+.bs-quilt {
+  position: absolute;
+  z-index: 3;
+  right: -2%;
+  bottom: -3%;
+  display: block;
+  width: 92%;
+  aspect-ratio: 1400 / 760;
+  & > img {
+    position: absolute;
+    display: block;
+    max-width: none;
+    height: auto;
+  }
+}
+.bs-quilt-base {
+  top: 18.75%;
+  left: 0;
+  width: 93.3%;
+  filter: drop-shadow(0 3px 3px rgb(16 40 8 / 55%));
+}
+.bs-flap {
+  opacity: 0;
+  &[data-on] {
+    opacity: 1;
+  }
+  &[data-flap="0"] {
+    top: 39.8%;
+    left: 46.43%;
+    width: 48.84%;
+  }
+  &[data-flap="1"] {
+    top: 28.29%;
+    left: 46.43%;
+    width: 41.07%;
+  }
+  &[data-flap="2"] {
+    top: 11.51%;
+    left: 46.43%;
+    width: 41.07%;
+  }
+  &[data-flap="3"] {
+    top: 31.25%;
+    left: 46.43%;
+    width: 41.07%;
+  }
+}
+.bs-end {
+  position: relative;
+  margin: 0 20px;
+  padding-bottom: calc(var(--bar) + 6px);
+  & > * {
+    padding: 8px 16px !important;
+    border-radius: 14px;
+    background: var(--bs-canvas);
+  }
+}
+
+/* --- The still card in the picker --- */
+.bs-thumb {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 8px;
+  container-type: size;
+  background: #a9dbf5;
+  color: #17364d;
+  & > img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 70%;
+  }
+}
+.bs-thumb-words {
+  position: absolute;
+  top: 50%;
+  right: 15%;
+  left: 15%;
+  display: block;
+  translate: 0 -50%;
+  text-align: center;
+  text-shadow: 0 0 2cqw #dff3fd;
+  & > span {
+    display: block;
+    font-size: clamp(5px, min(5cqw, 3.4cqh), 15px);
+    line-height: 1.8;
+  }
+  & > b {
+    display: block;
+    font-size: clamp(9px, min(12cqw, 8cqh), 40px);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+}
+
+/* --- The tab bar: a slim canvas binding with one line of topstitching --- */
+.bs-bar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 clamp(6px, 2.5vw, 14px) max(10px, env(safe-area-inset-bottom));
+  padding: 7px 4px 3px;
+  background: linear-gradient(#fffdf6, #fbf1d8);
+  color: #17364d;
+  border-radius: 15px;
+  box-shadow:
+    0 0 0 1px rgb(150 112 52 / 30%),
+    0 10px 20px -8px rgb(16 50 78 / 65%);
+  &::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: 12px;
+    left: 12px;
+    border-top: 1.5px dashed #d2557d;
+    opacity: 0.7;
+  }
+}
+.bs-tab {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 48px;
+  min-height: 56px;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 2px 0 4px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #3d586c;
+  font-size: clamp(11px, 3vw, 12.5px);
+  font-weight: 500;
+  line-height: 1.65;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  &:is([aria-current], [data-here]) {
+    color: #17364d;
+    font-weight: 700;
+    & .bs-tab-name {
+      background-size: 100% 2px;
+    }
+  }
+  &:active {
+    background: #fbe3ab;
+  }
+  &:focus-visible {
+    outline: 2.5px solid #17364d;
+    outline-offset: -3px;
+  }
+}
+.bs-tab-name {
+  padding-bottom: 3px;
+  background: repeating-linear-gradient(90deg, #d2557d 0 5px, transparent 5px 8px) 0 100% / 0 2px no-repeat;
+}
+@media (max-width: 280px) {
+  .bs-tab {
+    flex: 1 1 30%;
+  }
+  .bs-page {
+    --bar: 150px;
+  }
+  .bs-keys {
+    flex-wrap: wrap;
+  }
+}
+@media (max-height: 480px) {
+  .bs-bar {
+    margin-bottom: 6px;
+  }
+  .bs-tab {
+    min-height: 44px;
+    flex-direction: row;
+    gap: 4px;
+    padding: 0 0 2px;
+    font-size: 11.5px;
+    & > svg {
+      width: 17px;
+    }
+  }
+  .bs-page {
+    --bar: 62px;
+  }
+  .bs-label {
+    scroll-margin-top: 62px;
+  }
+}
+
+/* Less motion: the mobile hangs still, or as a still pair. */
+.bs-mobile[data-still] {
+  & .bs-card[data-place="front"] {
+    z-index: 4;
+  }
+  & .bs-card[data-place="back"] {
+    z-index: 2;
+  }
+  & .bs-print-shade,
+  & [data-threads="b"] {
+    display: none;
+  }
+  &[data-pair] {
+    & .bs-threads {
+      display: none;
+    }
+    & .bs-card {
+      transform: translate3d(-24cqw, 24cqw, 0) scale(0.54);
+      &[data-place="back"] {
+        transform: translate3d(24cqw, 24cqw, 0) scale(0.54);
+      }
+    }
+    & .bs-spar {
+      transform: none;
+    }
+  }
+}
+/* A larger window gives the same column a longer view of the date. */
+@container (min-width: 440px) {
+  .bs-when {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    text-align: left;
+    &:is([lang="en"]) > b {
+      font-size: 136px;
+    }
+  }
+  .bs-date {
+    align-items: center;
+  }
+}
+/* Large letters or a very narrow screen: the time over what happens. */
+@container (max-width: 300px) {
+  .bs-programme > li {
+    flex-direction: column;
+    gap: 0;
+  }
+  .bs-label {
+    & > [lang="km"] {
+      font-size: 18px;
+    }
+    & > [lang="en"] {
+      font-size: 24px;
+    }
+  }
+  .bs-cloth,
+  .bs-sign,
+  .bs-patch,
+  .bs-pocket {
+    padding-inline: 20px;
+  }
+  .bs-when > b {
+    font-size: 76px !important;
+  }
+  .bs-compare > span {
+    display: none;
+  }
+}

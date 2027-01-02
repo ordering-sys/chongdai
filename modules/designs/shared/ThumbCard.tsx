@@ -5,12 +5,13 @@ import { eventType } from "@/lib/event-types";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { toKhmerNumerals } from "@/lib/khmer";
-import { sampleInvitation as inv, type Template } from "@/lib/mock-data";
+import { oneName } from "@/lib/event-names";
+import { sampleFor, sampleInvitation, type Template } from "@/lib/mock-data";
 import { KbachCorners } from "@/components/invitation/Kbach";
 import { Lotus } from "@/components/invitation/Lotus";
 import type { ThumbSize, ThumbSpec } from "../types";
 
-const shortDate = inv.eventDate.split("-").reverse().join(" \u00B7 ");
+const shortDate = sampleInvitation.eventDate.split("-").reverse().join(" \u00B7 ");
 
 const thumbSizes: Record<ThumbSize, { pad: string; lotus: number; head: string; names: string; date: string }> = {
   sm: { pad: "p-1.5", lotus: 0, head: "text-[8px]", names: "text-sm", date: "hidden" },
@@ -28,11 +29,12 @@ export const thumbCard = (spec: ThumbSpec) => function DesignThumb(props: ThumbP
 /** Colours come from the template's own palette (data), so they're inline styles, not theme tokens. */
 function ThumbCard({ template, size = "md", className, style, spec }: ThumbProps & { spec: ThumbSpec }) {
   const { lang } = useLanguage();
-  const event = eventType(template.eventType);
+  const event = eventType(template.eventType), inv = sampleFor(template).invitation, one = oneName(inv);
   const text = {
     lang,
     heading: size === "sm" ? event[lang] : lang === "km" ? event.headingKm : event.headingEn,
-    groom: (lang === "km" ? inv.groomKm : inv.groomEn).split(" ").at(-1)!,
+    // An event about one name has it here, and no second one.
+    groom: (one?.[lang] ?? (lang === "km" ? inv.groomKm : inv.groomEn)).split(" ").at(-1)!,
     bride: (lang === "km" ? inv.brideKm : inv.brideEn).split(" ").at(-1)!,
     date: lang === "km" ? toKhmerNumerals(shortDate) : shortDate,
   };
@@ -52,7 +54,7 @@ function ThumbCard({ template, size = "md", className, style, spec }: ThumbProps
         <div lang={lang} className={cn("font-moul leading-[1.9]", size === "lg" && "mt-1", s.head)} style={{ color: accent }}>
           {text.heading}
         </div>
-        <div lang={lang} className={cn(lang === "km" ? "font-moul leading-[1.8]" : "font-serif italic leading-snug", s.names)}>{text.groom} &amp; {text.bride}</div>
+        <div lang={lang} className={cn(lang === "km" ? "font-moul leading-[1.8]" : "font-serif italic leading-snug", s.names)}>{text.groom}{text.bride && <> &amp; {text.bride}</>}</div>
         {size === "lg" && <div aria-hidden className="my-2 h-px w-12" style={{ background: accent }} />}
         <div lang={lang} className={s.date}>{text.date}</div>
       </div>

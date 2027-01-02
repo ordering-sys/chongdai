@@ -16,7 +16,7 @@ const MIDDLE = {
   "first-snow": 0.42, gilded: 0.3, harvest: 0.3, heritage: 0.35, jade: 0.858, kite: 0.84, lavender: 0.54, lotus: 0.5,
   "love-express": 0.858, moonlit: 0.53, "neang-neak": 0.4, ocean: 0.42, orchid: 0.5, parisian: 0.54, pavilion: 0.8,
   "peacock-dance": 0.5, pearl: 0.32, royal: 0.488, sapphire: 0.48, scarlet: 0.74, "shadow-theatre": 0.32, "silk-stone": 0.41,
-  "water-moon": 0.32,
+  "water-moon": 0.32, "birthday-balloon-sky": 0.73,
 };
 
 const out = new URL("../assets/link-previews/", import.meta.url);

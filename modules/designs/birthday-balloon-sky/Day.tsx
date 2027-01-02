@@ -1,0 +1,34 @@
+import { formatEnglishDate, formatTime, khmerDateParts } from "@/lib/khmer";
+import type { Invitation } from "@/lib/mock-data";
+import { AddToCalendar } from "@/modules/guest/components/islands";
+import { Label } from "./text";
+
+/** The day in the open air, over the gap in the clouds: a large numeral, its month and year beside it, the time under them. Nothing here moves. */
+export function Day({ invitation: inv, url }: { invitation: Invitation; url: string }) {
+  const km = khmerDateParts(inv.eventDate),
+    [weekday, day, month, year] = formatEnglishDate(inv.eventDate).replace(",", "").split(" ");
+  return (
+    <section className="bs-date" aria-labelledby="bs-day">
+      <Label id="bs-day" km="ថ្ងៃកំណើតដ៏រីករាយ" en="The day" />
+      <p className="bs-when" lang="km">
+        <b className="font-moul">{km.day}</b>
+        <span>
+          <span>{km.weekday}</span>
+          <span>{km.monthYear}</span>
+          {inv.startTime && <time dateTime={inv.startTime}>{formatTime(inv.startTime, "km")}</time>}
+        </span>
+      </p>
+      <p className="bs-when" lang="en">
+        <b className="font-serif">{day}</b>
+        <span>
+          <span>{weekday}</span>
+          <span>
+            {month} {year}
+          </span>
+          {inv.startTime && <time dateTime={inv.startTime}>{formatTime(inv.startTime, "en")}</time>}
+        </span>
+      </p>
+      <AddToCalendar invitation={inv} url={url} className="bs-btn bs-btn-canvas" />
+    </section>
+  );
+}

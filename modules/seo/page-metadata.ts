@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { Lang } from "@/lib/dictionary";
+import { eventType } from "@/lib/event-types";
 import { SITE_URL } from "@/lib/site";
 import { designCopy } from "@/modules/marketing/design-copy";
 import type { Design } from "@/modules/marketing/lib/designs";
@@ -48,8 +49,8 @@ export const pageMetadata = (lang: Lang, page: MarketingPage) => metadataFor(lan
 
 export function designMetadata(lang: Lang, { slug, template, byEvent }: Design): Metadata {
   const title = lang === "km"
-    ? `${byEvent.wedding ? "ធៀបការ" : "ធៀបភ្ជាប់ពាក្យ"} ${template.nameKm} | Chongdai ចងដៃ`
-    : `${template.nameEn} ${byEvent.wedding ? "Wedding" : "Engagement"} Invitation | Chongdai`;
+    ? `${byEvent.wedding ? "ធៀបការ" : byEvent.engagement ? "ធៀបភ្ជាប់ពាក្យ" : `ធៀប${eventType(template.eventType).km}`} ${template.nameKm} | Chongdai ចងដៃ`
+    : `${template.nameEn} ${eventType(byEvent.wedding ? "wedding" : template.eventType).en} Invitation | Chongdai`;
   return metadataFor(lang, designPath(slug), { title, description: designCopy[template.id]?.[lang] ?? COPY.templates[lang].description });
 }
 

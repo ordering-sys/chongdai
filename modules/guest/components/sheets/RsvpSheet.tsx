@@ -7,6 +7,7 @@ import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
 import { CheckIcon, CloseIcon } from "@/components/ui/Icons";
 import { cn } from "@/lib/cn";
+import { oneName } from "@/lib/event-names";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { formatNumber } from "@/lib/khmer";
 import { addRsvp } from "@/lib/store";
@@ -171,7 +172,7 @@ export function RsvpForm({
         </div>
       ) : closed ? (
         <div role="status" className="flex flex-col gap-3 pb-2">
-          <p className={cn("text-sm leading-[1.7]", t.body)}>{c.rsvpClosed}</p>
+          <p className={cn("text-sm leading-[1.7]", t.body)}>{oneName(inv) ? c.rsvpClosedOne : c.rsvpClosed}</p>
           {inline ? null : navy ? (
             <button type="button" className={cn("min-h-12 w-full cursor-pointer rounded-card px-5 text-[15px] font-semibold", t.quiet)} onClick={close}>{c.backInv}</button>
           ) : (
@@ -255,7 +256,7 @@ export function RsvpForm({
               id={`${idPrefix}-msg`}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder={c.msgPh}
+              placeholder={oneName(inv) ? c.msgPhOne : c.msgPh}
               rows={3}
               maxLength={500}
               className={cn(t.input, "min-h-[72px] resize-none px-3 py-2.5 text-[15px]")}

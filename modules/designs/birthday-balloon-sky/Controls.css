@@ -1,0 +1,39 @@
+/* Balloon Sky's language and music controls: small canvas patches. The shell draws and runs them. */
+[data-guest-controls="birthday-balloon-sky"] {
+  & > [role="group"],
+  & > button {
+    border: 1px solid #b9a06d;
+    background: #fffaf0;
+    color: #17364d;
+    backdrop-filter: none;
+    box-shadow: 0 5px 14px -7px rgb(16 50 78 / 70%);
+  }
+  & > [role="group"] {
+    padding: 4px;
+    border-radius: 13px;
+  }
+  & > button {
+    border-radius: 13px;
+  }
+  & [role="group"] button {
+    border-radius: 9px;
+    color: #17364d;
+  }
+  & [role="group"] button[aria-pressed="true"] {
+    background: #17364d;
+    color: #fff9ec;
+  }
+  & button:focus-visible {
+    outline: 2.5px solid #17364d;
+    outline-offset: 2px;
+  }
+}
+/* On the narrowest phones the sample's link leaves out its badge, so it stays clear of these controls. */
+@media (max-width: 359px) {
+  a:has(+ [data-guest-controls="birthday-balloon-sky"]) {
+    padding-left: 14px;
+    & > span {
+      display: none;
+    }
+  }
+}

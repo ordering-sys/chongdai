@@ -44,6 +44,7 @@ const GUEST_DESIGNS = {
   "butterfly-waltz": dynamic(() => import("./butterfly-waltz/guest")),
   "love-express": dynamic(() => import("./love-express/guest")),
   "deco-soiree": dynamic(() => import("./deco-soiree/guest")),
+  "birthday-balloon-sky": dynamic(() => import("./birthday-balloon-sky/guest")),
   "golden-lotus": dynamic(() => import("./golden-lotus/guest")),
   "classic-ivory": dynamic(() => import("./classic-ivory/guest")),
   rumduol: dynamic(() => import("./rumduol/guest")),

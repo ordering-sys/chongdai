@@ -10,6 +10,7 @@ import type { InvitedGuest } from "@/modules/guest/lib/greeting";
  */
 export type LayoutProps = { invitation: Invitation; photos: Photo[]; template: Template; url: string; guest?: InvitedGuest };
 
+/** `bride` is "" for an event about one name (a birthday); `groom` is that name. */
 export type ThumbText = { lang: Lang; heading: string; groom: string; bride: string; date: string };
 export type ThumbSize = "sm" | "md" | "lg";
 

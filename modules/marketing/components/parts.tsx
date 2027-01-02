@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { cn } from "@/lib/cn";
+import type { EventType } from "@/lib/event-types";
 import { useLanguage } from "@/lib/i18n";
 import type { Template } from "@/lib/mock-data";
 import { OpeningThumb } from "@/modules/designs/shared/OpeningThumb";
@@ -28,7 +29,7 @@ export function TextLink({ href, className, children }: { href: string; classNam
 }
 
 /** Designs by their opening screen, each a link to its own page. `event` picks the picture for that occasion. */
-export function DesignGrid({ designs, event }: { designs: Design[]; event?: "wedding" | "engagement" }) {
+export function DesignGrid({ designs, event }: { designs: Design[]; event?: EventType }) {
   const { lang, t } = useLanguage();
   const { priceOf } = usePlanPrices();
   return (

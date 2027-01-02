@@ -43,6 +43,7 @@ const THUMBS = {
   "butterfly-waltz": dynamic(() => import("../butterfly-waltz/Thumb").then((m) => thumbCard(m.butterflyWaltzThumb))),
   "love-express": dynamic(() => import("../love-express/Thumb").then((m) => thumbCard(m.loveExpressThumb))),
   "deco-soiree": dynamic(() => import("../deco-soiree/Thumb").then((m) => thumbCard(m.decoSoireeThumb))),
+  "birthday-balloon-sky": dynamic(() => import("../birthday-balloon-sky/Thumb").then((m) => thumbCard(m.balloonSkyThumb))),
   "golden-lotus": dynamic(() => import("../golden-lotus/Thumb").then((m) => thumbCard(m.goldenLotusThumb))),
   "classic-ivory": dynamic(() => import("../classic-ivory/Thumb").then((m) => thumbCard(m.classicIvoryThumb))),
   rumduol: dynamic(() => import("../rumduol/Thumb").then((m) => thumbCard(m.rumduolThumb))),

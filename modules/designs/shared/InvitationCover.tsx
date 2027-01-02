@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- user photos are data URLs in the prototype */
 import { Suspense } from "react";
+import { oneName } from "@/lib/event-names";
 import { eventType } from "@/lib/event-types";
 import { cn } from "@/lib/cn";
 import { formatEnglishDate, formatKhmerDate, formatTime } from "@/lib/khmer";
@@ -36,6 +37,7 @@ function Cover({ invitation: inv, photos = [], compact, className }: Props) {
   const cover = photos.find((p) => p.id === inv.coverPhotoId) ?? photos[0];
   const groomShort = inv.groomEn.split(" ").at(-1) || inv.groomEn;
   const brideShort = inv.brideEn.split(" ").at(-1) || inv.brideEn;
+  const one = oneName(inv);
   const { CoverCard } = useGuestDesign().manifest;
   if (CoverCard) return <CoverCard invitation={inv} photos={photos} className={className} />;
 
@@ -63,10 +65,10 @@ function Cover({ invitation: inv, photos = [], compact, className }: Props) {
           {eventType(template.eventType).headingEn}
         </div>
         <div lang="km" className={cn("mt-3 font-semibold break-words", compact ? "text-[17px]" : "text-xl")}>
-          {inv.groomKm || "—"} &amp; {inv.brideKm || "—"}
+          {one ? one.km || "—" : <>{inv.groomKm || "—"} &amp; {inv.brideKm || "—"}</>}
         </div>
         <div lang="en" className={cn("font-serif leading-[1.3] break-words italic", compact ? "text-2xl" : "text-[28px]")}>
-          {groomShort || "—"} &amp; {brideShort || "—"}
+          {one ? one.en || "—" : <>{groomShort || "—"} &amp; {brideShort || "—"}</>}
         </div>
         <div aria-hidden className="my-3.5 h-px w-[70px]" style={{ background: accent }} />
         {inv.eventDate ? (

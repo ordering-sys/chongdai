@@ -17,7 +17,7 @@ import { isSameDesign, oneDesignEach } from "@/modules/templates/lib/one-design-
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
 import Link from "next/link";
-import { sampleInvitation as sample, samplePhotos, templates, type Template } from "@/lib/mock-data";
+import { sampleFor, templates, type Template } from "@/lib/mock-data";
 import { changeTemplate, createDraft, getDraft, listPickableTemplateIds, type Session } from "@/lib/store";
 import { HostShell } from "@/modules/dashboard/components/HostShell";
 import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
@@ -311,13 +311,13 @@ function TemplatePreview({ template, variants, onVariant, onClose, onStep }: {
   // ?from=<draftId>: switching template for an existing draft (from the pay screen) keeps its details.
   const params = useSearchParams();
   const from = params.get("from");
-  // With ?from=, preview the host's own details; otherwise the sample couple.
+  // With ?from=, preview the host's own details; otherwise the sample that suits the template.
   const [own, setOwn] = useState<Draft | null>(null);
   useEffect(() => {
     if (!from) return;
     getDraft(from).then((d) => d && setOwn(d), () => {});
   }, [from]);
-  const inv = own ?? sample;
+  const sample = template && sampleFor(template), inv = own ?? sample?.invitation;
 
   async function chooseTemplate() {
     if (!template) return;
@@ -370,7 +370,7 @@ function TemplatePreview({ template, variants, onVariant, onClose, onStep }: {
       aria-label={template ? `${c.preview} · ${lang === "km" ? template.nameKm : template.nameEn}` : c.preview}
       className="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-scrim"
     >
-      {template && theme && price && (
+      {template && theme && price && inv && (
         <motion.div
           // No key: stepping to another template swaps the content without replaying the slide-up.
           initial={{ y: "100%" }}
@@ -493,7 +493,7 @@ function TemplatePreview({ template, variants, onVariant, onClose, onStep }: {
                 <div inert className={cn("mx-auto overflow-x-clip bg-white", device !== "phone" && "max-w-[480px] lg:my-10 lg:shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_20px_60px_-20px_rgba(0,0,0,0.55)]")}>
                   <InvitationBody
                     invitation={{ ...inv, templateId: template.id }}
-                    photos={own ? own.photos : samplePhotos}
+                    photos={own ? own.photos : sample?.photos ?? []}
                     template={template}
                     url={`/i/${inv.slug}`}
                   />

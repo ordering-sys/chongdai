@@ -25,7 +25,7 @@ const en = {
   },
   status: { draft: "Draft", live: "Live", paid: "Paid" },
   tier: { basic: "Basic", premium: "Premium" },
-  eventType: { wedding: EVENT_TYPES.wedding.en as string, engagement: EVENT_TYPES.engagement.en as string },
+  eventType: { wedding: EVENT_TYPES.wedding.en as string, engagement: EVENT_TYPES.engagement.en as string, birthday: EVENT_TYPES.birthday.en as string },
   rsvp: { attending: "Attending", notAttending: "Not attending", people: "people" },
 };
 
@@ -51,7 +51,7 @@ const km: Dictionary = {
   },
   status: { draft: "ព្រាង", live: "ផ្សាយហើយ", paid: "បានបង់" },
   tier: { basic: "មូលដ្ឋាន", premium: "ពិសេស" },
-  eventType: { wedding: EVENT_TYPES.wedding.km, engagement: EVENT_TYPES.engagement.km },
+  eventType: { wedding: EVENT_TYPES.wedding.km, engagement: EVENT_TYPES.engagement.km, birthday: EVENT_TYPES.birthday.km },
   rsvp: { attending: "ចូលរួម", notAttending: "មិនចូលរួម", people: "នាក់" },
 };
 

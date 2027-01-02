@@ -6,7 +6,7 @@
 
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
-type EventType = "wedding" | "engagement";
+type EventType = "wedding" | "engagement" | "birthday";
 type BirthdayRelation = "" | "son" | "daughter" | "father" | "mother" | "grandfather" | "grandmother";
 type Tier = "basic" | "premium";
 type InvitationStatus = "draft" | "live";

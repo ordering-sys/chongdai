@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
-import { EVENT_TYPE_IDS, eventType, type EventType } from "@/lib/event-types";
+import { EVENT_TYPE_IDS, eventForm, eventType, type EventType } from "@/lib/event-types";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { sampleInvitation } from "@/lib/mock-data";
 import { GUEST_TITLES, inviteMessage } from "@/modules/guest/lib/greeting";
@@ -14,6 +14,8 @@ import { WRAP } from "./parts";
 import { SitePage } from "./SitePage";
 
 const TITLES = ["he", "lok_chumteav", "mr", "mrs", "miss", "teacher_m", "teacher_f"] as const;
+/** This guide is about couples (both families, two names); a birthday is worded differently. */
+const COUPLE_EVENTS = EVENT_TYPE_IDS.filter((id) => eventForm(id) === "couple");
 const SECTIONS = ["sentence", "titles", "parents", "program", "message", "check"] as const;
 
 const CELL = "border-b border-line px-3 py-3 text-left align-top leading-[1.8] first:pl-0";
@@ -61,7 +63,7 @@ export function WordingPage() {
             <Section id="sentence" title={c.sentence.title} body={c.sentence.body}>
               <div className="mt-5 rounded-card bg-hero p-5 lg:p-7">
                 <div role="group" className="flex flex-wrap gap-2.5">
-                  {EVENT_TYPE_IDS.map((e) => (
+                  {COUPLE_EVENTS.map((e) => (
                     <button
                       key={e}
                       type="button"

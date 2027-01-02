@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/cn";
-import { eventType } from "@/lib/event-types";
+import { EVENT_TYPE_IDS, eventType } from "@/lib/event-types";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { LandingHeading } from "@/modules/landing/components/LandingHeading";
 import { marketingContent } from "@/modules/marketing/content";
@@ -11,7 +11,7 @@ import { localPath, PAGE_PATHS } from "@/modules/marketing/lib/paths";
 import { DesignGrid, TextLink, usePriceText, WRAP } from "./parts";
 import { SitePage } from "./SitePage";
 
-const FILTERS = ["all", "wedding", "engagement"] as const;
+const FILTERS = ["all", ...EVENT_TYPE_IDS] as const;
 
 export function TemplatesPage({ designs }: { designs: Design[] }) {
   const c = useContent(marketingContent).templates;
@@ -29,7 +29,7 @@ export function TemplatesPage({ designs }: { designs: Design[] }) {
 
       <section aria-label={c.title} className={cn(WRAP, "pb-16 lg:pb-24")}>
         <div role="group" aria-label={c.filterLabel} className="mb-7 flex flex-wrap gap-2.5">
-          {FILTERS.map((f) => (
+          {FILTERS.filter((f) => f === "all" || designs.some((d) => d.byEvent[f])).map((f) => (
             <button
               key={f}
               type="button"

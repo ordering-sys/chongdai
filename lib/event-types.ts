@@ -105,7 +105,7 @@ export const EVENT_TYPES = {
 } as const;
 
 /** Enable categories in the picker only when their templates and forms are ready. */
-export const EVENT_TYPE_IDS = ["wedding", "engagement"] as const satisfies readonly (keyof typeof EVENT_TYPES)[];
+export const EVENT_TYPE_IDS = ["wedding", "engagement", "birthday"] as const satisfies readonly (keyof typeof EVENT_TYPES)[];
 export type EventType = (typeof EVENT_TYPE_IDS)[number];
 export type EventTypeInfo = (typeof EVENT_TYPES)[keyof typeof EVENT_TYPES];
 

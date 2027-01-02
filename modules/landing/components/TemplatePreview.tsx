@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 import { useContent, useLanguage } from "@/lib/i18n";
-import { sampleInvitation, type Template } from "@/lib/mock-data";
+import { sampleFor, sampleInvitation, type Template } from "@/lib/mock-data";
 import { PreviewDialog } from "@/modules/designs/shared/PreviewDialog";
 import { landingContent } from "@/modules/landing/content";
 import { usePlanPrices } from "@/modules/plans/PlanPricesProvider";
@@ -22,7 +22,7 @@ export function TemplatePreview({ template, onClose }: { template: Template | nu
     <PreviewDialog
       open={template !== null}
       onClose={onClose}
-      invitation={{ ...sampleInvitation, templateId: template?.id ?? sampleInvitation.templateId }}
+      invitation={template ? sampleFor(template).invitation : sampleInvitation}
       photos={[]}
       label={name ? `${c.preview} · ${name}` : c.preview}
       closeLabel={c.closePreview}
