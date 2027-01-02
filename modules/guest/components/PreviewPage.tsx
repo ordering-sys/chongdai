@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n";
 import { getTemplate, templates } from "@/lib/mock-data";
+import { getDesign } from "@/modules/designs/registry";
 import { PREVIEW_READY, type PreviewMessage } from "@/modules/designs/shared/preview-message";
 import { GuestColumn } from "./GuestColumn";
 import { InvitationBody } from "./InvitationBody";
@@ -51,7 +52,7 @@ export function PreviewPage() {
   if (!data) return <div className="guest-page min-h-dvh" />;
   const template = getTemplate(data.invitation.templateId) ?? templates[0];
   return (
-    <GuestColumn template={template}>
+    <GuestColumn template={template} chrome={getDesign(template.theme.layout).chrome}>
       {/* A picture of the page: its buttons and links can't be used. */}
       <div inert>
         <InvitationBody invitation={data.invitation} photos={data.photos} template={template} url={data.url} />

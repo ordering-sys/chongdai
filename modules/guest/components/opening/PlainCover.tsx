@@ -5,7 +5,7 @@ import { useContent } from "@/lib/i18n";
 import { guestContent } from "@/modules/guest/content";
 import type { Invitation, Template } from "@/lib/mock-data";
 import type { InvitedGuest } from "@/modules/guest/lib/greeting";
-import { getDesign } from "@/modules/designs/registry";
+import { useGuestDesign } from "@/modules/designs/guest-design";
 import { CoverFocusRing } from "./CoverFocusRing";
 import { CoverGreeting } from "./CoverGreeting";
 
@@ -18,7 +18,7 @@ export function PlainCover({ invitation: inv, template, guest, onOpen }: { invit
   const { bg, fg, accent } = template.theme;
   const last = (s: string) => s.split(" ").at(-1) || s;
   // The design's own still artwork, if it has any (manifest `plainCover`).
-  const { Frame, Content } = getDesign(template.theme.layout).plainCover ?? {};
+  const { Frame, Content } = useGuestDesign().manifest.plainCover ?? {};
 
   return (
     <button

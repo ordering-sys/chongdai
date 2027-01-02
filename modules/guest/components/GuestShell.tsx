@@ -22,7 +22,8 @@ import { GiftSheet } from "./sheets/GiftSheet";
 import { RsvpSheet } from "./sheets/RsvpSheet";
 import { useMusic } from "@/modules/guest/hooks/useMusic";
 import { useSmoothScroll } from "@/modules/guest/hooks/useSmoothScroll";
-import { getDesign } from "@/modules/designs/registry";
+import { useGuestDesign } from "@/modules/designs/guest-design";
+import { WithGuestDesign } from "@/modules/designs/guest-designs";
 
 /**
  * `demo`: the built-in sample invitation. Views and RSVPs aren't saved, and a "Sample" pill links home.
@@ -46,9 +47,15 @@ type Props = {
 /**
  * Interactive layer around the server-rendered invitation: opening doors,
  * music, language toggle, sticky RSVP/Gift bar and their bottom sheets.
+ * Loads only this invitation's design, for itself and for `GuestInvitation` inside it.
  */
-export function GuestShell({ invitation: inv, template, demo = false, openingAnimation = true, rsvpsOpen = true, guest, guestCode, children }: Props) {
+export function GuestShell(props: Props) {
+  return <WithGuestDesign id={props.template.theme.layout}><Shell {...props} /></WithGuestDesign>;
+}
+
+function Shell({ invitation: inv, template, demo = false, openingAnimation = true, rsvpsOpen = true, guest, guestCode, children }: Props) {
   const c = useContent(guestContent);
+  const { manifest: design } = useGuestDesign();
   const [doors, setDoors] = useState<"closed" | "opening" | "gone">("closed");
   // The floating controls step aside while the guest scrolls down (so text never runs under them) and come back on scroll up.
   const [scrollingDown, setScrollingDown] = useState(false);
@@ -65,7 +72,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
   }, []);
   const [sheet, setSheet] = useState<"rsvp" | "gift" | null>(null);
   // Lenis-style smooth scrolling, held still behind the doors and under an open sheet.
-  useSmoothScroll(doors !== "gone" || sheet !== null, getDesign(template.theme.layout).scroll);
+  useSmoothScroll(doors !== "gone" || sheet !== null, design.scroll);
   // An audio file (built-in song or upload); `broken` (missing file, expired link) hides the button.
   const songUrl = inv.musicUrl && !inv.musicUrl.startsWith("custom:") ? inv.musicUrl : null;
   const music = useMusic(songUrl);
@@ -91,7 +98,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
     };
   }, [doors]);
 
-  const spec = getDesign(template.theme.layout).doors;
+  const spec = design.doors;
   const sequence = openingAnimation ? spec?.opening : undefined;
   const stopOpening = useRef<() => void>(undefined);
   useEffect(() => () => stopOpening.current?.(), []);
@@ -140,7 +147,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
   // Same object between renders, so showing or hiding the controls mid-scroll doesn't redraw the page's form.
   const page = useMemo(() => ({ demo, rsvpsOpen }), [demo, rsvpsOpen]);
   // The design's own look for the action bar and both sheets (manifest `chrome`).
-  const chrome = getDesign(template.theme.layout).chrome;
+  const chrome = design.chrome;
   // A design can keep the floating controls on screen while scrolling (`chrome.pinnedControls`).
   const hideControls = scrollingDown && !chrome?.pinnedControls;
   const navy = chrome?.tone === "navy";
@@ -148,7 +155,7 @@ export function GuestShell({ invitation: inv, template, demo = false, openingAni
 
   return (
     <DoorsOpenContext.Provider value={opened}>
-    <GuestColumn template={template}>
+    <GuestColumn template={template} chrome={chrome}>
       {/* unslop-anything-ignore focus-removed -- focused by code when the doors open, not by Tab */}
       <main id="invitation" tabIndex={-1} className="outline-none" inert={doors !== "gone"}><GuestPageContext.Provider value={page}>{children}</GuestPageContext.Provider></main>
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { GuestInvitation } from "@/modules/designs/guest-design";
 import { GuestShell } from "@/modules/guest/components/GuestShell";
-import { InvitationBody } from "@/modules/guest/components/InvitationBody";
 import { InvitationEnded } from "@/modules/guest/components/InvitationEnded";
 import { guestNameEn, guestNameKm } from "@/modules/guest/lib/greeting";
 import { formatEnglishDate, formatKhmerDate } from "@/lib/khmer";
@@ -64,7 +64,7 @@ export async function InvitationPageView({ slug, code }: { slug: string; code?: 
       guest={guest}
       guestCode={guest ? code : undefined}
     >
-      <InvitationBody invitation={inv} photos={photos} template={template} url={url} guest={guest} />
+      <GuestInvitation invitation={inv} photos={photos} template={template} url={url} guest={guest} />
     </GuestShell>
   );
 }

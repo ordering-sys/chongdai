@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { eventType } from "@/lib/event-types";
 import { useContent } from "@/lib/i18n";
 import type { Invitation, Template } from "@/lib/mock-data";
-import { getDesign } from "@/modules/designs/registry";
+import { useGuestDesign } from "@/modules/designs/guest-design";
 import type { DoorSide } from "@/modules/designs/types";
 import { guestContent } from "@/modules/guest/content";
 import type { InvitedGuest } from "@/modules/guest/lib/greeting";
@@ -32,7 +32,7 @@ export function Doors({ invitation: inv, template, guest, opening, onOpen }: { i
   const c = useContent(guestContent);
   const { theme } = template;
   const { bg, fg, accent } = theme;
-  const spec = getDesign(theme.layout).doors ?? {};
+  const spec = useGuestDesign().manifest.doors ?? {};
   const Panel = spec.Panel ?? DefaultPanel;
   const Overlay = spec.Overlay;
   const hinged = spec.hinged ?? false;

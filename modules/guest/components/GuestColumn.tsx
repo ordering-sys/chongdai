@@ -1,14 +1,13 @@
 import { cn } from "@/lib/cn";
 import type { Template } from "@/lib/mock-data";
-import { getDesign } from "@/modules/designs/registry";
+import type { DesignManifest } from "@/modules/designs/types";
 import { sheetScroll } from "./sheets/sheet-theme";
 
 /**
  * The guest page's ground and column. Phones see only the column; on wide screens the template's
  * own colour (a soft tint of the accent for white templates) or the design's backdrop sits around it.
  */
-export function GuestColumn({ template, children }: { template: Template; children: React.ReactNode }) {
-  const chrome = getDesign(template.theme.layout).chrome;
+export function GuestColumn({ template, chrome, children }: { template: Template; chrome: DesignManifest["chrome"]; children: React.ReactNode }) {
   const navy = chrome?.tone === "navy";
   return (
     <div
