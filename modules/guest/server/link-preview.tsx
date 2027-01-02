@@ -5,7 +5,8 @@ import sharp from "sharp";
 import { eventType } from "@/lib/event-types";
 import { formatEnglishDate } from "@/lib/khmer";
 import { getTemplate, templates } from "@/lib/mock-data";
-import { findPublished } from "./published";
+import { guestNameKm } from "../lib/greeting";
+import { findInvitedGuest, findPublished } from "./published";
 
 export const LINK_PREVIEW_SIZE = { width: 1200, height: 630 };
 
@@ -45,10 +46,13 @@ async function khmerLine(text: string, size: number, color: string) {
 
 /**
  * The picture chat apps show under an invitation's link: the couple's names, date and venue on a card, over the
- * artwork of their design. A JPEG, because WhatsApp leaves out big pictures (a PNG of this is over 1 MB).
+ * artwork of their design. On a personal link (`code`) it also greets the guest by name. A JPEG, because WhatsApp leaves out big pictures (a PNG of this is over 1 MB).
  */
-export async function linkPreviewImage(slug: string): Promise<Response> {
-  const inv = (await findPublished(slug))?.invitation;
+export async function linkPreviewImage(slug: string, code?: string): Promise<Response> {
+  const found = await findPublished(slug);
+  const inv = found?.invitation;
+  // An unknown code gets the general picture, like its page.
+  const guest = code && found && !found.ended ? await findInvitedGuest(slug, code, found.demo) : undefined;
   const template = (inv && getTemplate(inv.templateId)) ?? templates[0];
   const { bg, fg, accent } = template.theme;
   const pair = (a: string, b: string) => [a, b].map((s) => s.trim()).filter(Boolean).join(" & ");
@@ -57,11 +61,16 @@ export async function linkPreviewImage(slug: string): Promise<Response> {
   const namesKm = inv ? pair(inv.groomKm, inv.brideKm) : "";
   const namesEn = inv ? pair(short(inv.groomEn), short(inv.brideEn)) : "Chongdai";
   const venue = inv && "venueNameEn" in inv ? inv.venueNameEn.trim() || inv.venueNameKm.trim() : "";
-  const [artwork, khmerNames, khmerVenue] = await Promise.all([
+  const [artwork, khmerNames, khmerVenue, welcome, guestName] = await Promise.all([
     inv ? artworkFor(template.id) : null,
     namesKm ? khmerLine(namesKm, 42, fg) : null,
     KHMER.test(venue) ? khmerLine(venue, 28, fg) : null,
+    guest ? khmerLine("សូមគោរពអញ្ជើញ", 26, accent) : null,
+    guest ? khmerLine(guestNameKm(guest), 40, fg) : null,
   ]);
+
+  // The guest's two lines need room, so the couple's names are a little smaller there.
+  const namesSize = (namesEn.length > 24 ? 56 : namesEn.length > 17 ? 72 : 92) * (guestName ? 0.8 : 1);
 
   const png = new ImageResponse(
     (
@@ -86,7 +95,7 @@ export async function linkPreviewImage(slug: string): Promise<Response> {
               {eventType(template.eventType).headingEn.toUpperCase()}
             </div>
             {namesEn && (
-              <div style={{ fontFamily: "Playfair", fontStyle: "italic", fontSize: namesEn.length > 24 ? 56 : namesEn.length > 17 ? 72 : 92, lineHeight: 1.2, marginTop: 10, maxWidth: TEXT_WIDTH }}>
+              <div style={{ fontFamily: "Playfair", fontStyle: "italic", fontSize: namesSize, lineHeight: 1.2, marginTop: 10, maxWidth: TEXT_WIDTH }}>
                 {namesEn}
               </div>
             )}
@@ -95,13 +104,21 @@ export async function linkPreviewImage(slug: string): Promise<Response> {
             {inv && (
               // A real box, not a fragment: next/og lays a fragment's children out in a row.
               <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-                <div style={{ width: 110, height: 2, background: accent, margin: "26px 0 20px" }} />
+                <div style={{ width: 110, height: 2, background: accent, margin: guestName ? "18px 0 14px" : "26px 0 20px" }} />
                 <div style={{ fontFamily: "Sans", fontSize: 32 }}>{formatEnglishDate(inv.eventDate)}</div>
                 {/* eslint-disable-next-line @next/next/no-img-element -- drawn by next/og, not a web page */}
                 {khmerVenue && <img src={khmerVenue.src} alt="" width={khmerVenue.width} height={khmerVenue.height} style={{ marginTop: 12 }} />}
                 {venue && !KHMER.test(venue) && (
                   <div style={{ fontFamily: "Sans", fontSize: 26, opacity: 0.85, marginTop: 8, maxWidth: TEXT_WIDTH }}>{venue.length > 90 ? `${venue.slice(0, 88)}…` : venue}</div>
                 )}
+              </div>
+            )}
+            {guestName && (
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: 22 }}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- drawn by next/og, not a web page */}
+                {welcome && <img src={welcome.src} alt="" width={welcome.width} height={welcome.height} />}
+                {/* eslint-disable-next-line @next/next/no-img-element -- drawn by next/og, not a web page */}
+                <img src={guestName.src} alt="" width={guestName.width} height={guestName.height} style={{ marginTop: 8 }} />
               </div>
             )}
           </div>
