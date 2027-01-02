@@ -50,11 +50,14 @@ Keep this table in step with each design's `eventTypes`.
 modules/designs/
   types.ts          DesignManifest, ThumbSpec, LayoutProps
   registry.ts       every design's manifest (DESIGNS, getDesign)
-  layouts.tsx       every design's page (InvitationLayout)
+  layouts.tsx       every design's page (InvitationLayout), for the editor, picker, pay page and /preview
+  guest-designs.tsx every design for guests, each downloaded only when it is used (WithGuestDesign)
+  guest-design.tsx  what a loaded design gives the page (useGuestDesign, GuestInvitation)
   shared/           TemplateThumb, OpeningThumb, InvitationCover, PreviewDialog
   <id>/
     index.ts        manifest: id, name, eventTypes, thumb, optional doors, chrome and CoverCard
     Layout.tsx      the guest invitation page
+    guest.tsx       joins the manifest and the page, for guest-designs.tsx
     Thumb.tsx       its card artwork (cards of Basic templates, and until it has an opening picture)
     Doors.tsx       how its opening doors differ from the shared ones (optional, Premium)
     art.tsx         its ornaments (optional)
@@ -62,7 +65,7 @@ modules/designs/
 public/templates/<id>/   its images
 ```
 
-The pages are listed in `layouts.tsx`, apart from `registry.ts`, so screens that only show thumbnails (the landing page) don't load every invitation page.
+`registry.ts` and `layouts.tsx` load **every** design at once. The guest page and the public pages (home, templates) must stay light, so they never import those two, or a design directly: they use `WithGuestDesign` and `shared/TemplateThumb.tsx`, which download one design at a time. Breaking this still works and still passes TypeScript, but sends all designs to every guest.
 
 ## Rules
 
@@ -82,7 +85,7 @@ The pages are listed in `layouts.tsx`, apart from `registry.ts`, so screens that
 
 1. Copy a design folder that is close to the new one and rename it, e.g. `lotus-garden/`.
 2. Edit `index.ts` (id, name, `eventTypes`), `Layout.tsx` and `Thumb.tsx`. Put images in `public/templates/lotus-garden/`.
-3. Add `"lotus-garden"` to `TEMPLATE_LAYOUTS` in `lib/mock-data.ts`, then add the design to `registry.ts` and `layouts.tsx`. TypeScript fails until all three agree.
+3. Add `"lotus-garden"` to `TEMPLATE_LAYOUTS` in `lib/mock-data.ts`, write its `guest.tsx` (copy another design's, four lines), then add the design to `registry.ts`, `layouts.tsx`, `guest-designs.tsx` and `THUMBS` in `shared/TemplateThumb.tsx`. TypeScript fails until all of them agree.
 4. Add a template that uses it: a migration in `supabase/migrations/` inserting the row with `theme.layout = "lotus-garden"`, and the same row in `templates` in `lib/mock-data.ts`.
    The planned Premium designs already have their rows (`20261223120000_template_collection.sql`), so they need no insert: use the same ids in `lib/mock-data.ts` (`velvet`, `parisian`, `moonlit`, `crystal`, `autumn`, `celestial`, `silk-stone`, `lavender`, `pearl`, `emerald`, `scarlet`, `harvest`, each with an `-engagement` twin). If the finished design changes a name or colour, `update` those rows in a new migration; an insert with `on conflict do nothing` would change nothing.
 5. Add it to the table above.
