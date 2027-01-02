@@ -57,6 +57,7 @@ Modules may import from `components/`, `lib/` and, when needed, from another mod
 - `npm run build`: production build (run it to check types before calling work done). On this machine it can run out of memory during static page generation (Windows paging file); close the dev server first. If it still fails, `npx next typegen && npx tsc --noEmit -p .` checks types without building.
 - `npm run lint`: ESLint
 - `npx next typegen`: regenerate route types (needed after adding a route, before a standalone `tsc`).
+- `npm run check:designs`: check that every template is complete (description, pictures, migration, guide table), that no design imports another, and that public pages don't load every design. Run it after any template work.
 - `npm run bakong:check`: check the Bakong KHQR settings and token (never prints secrets). `-- --qr 0.01` writes a real $0.01 test QR and waits for payment; `-- --md5 <md5>` looks up one payment.
 - `node --env-file=.env scripts/push-email-templates.mjs [--dry-run]`: push the 6-digit sign-in code email (`supabase/templates/otp-code.html`) to Supabase Auth. Needs `SUPABASE_ACCESS_TOKEN`.
 

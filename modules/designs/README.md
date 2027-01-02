@@ -81,6 +81,26 @@ public/templates/<id>/   its images
 - The template picker draws its whole phone smaller. `getBoundingClientRect` includes that, but `clientHeight`, `offsetHeight` and `scrollTop` do not: never compare the two kinds directly (see `heightOf` in a design's `film.ts`), or the scenes and galleries run wrong in the picker only.
 - Khmer text needs a line height of at least 1.6.
 
+## Keep old templates safe
+
+1. A new template gets its own folder. Never edit an old design to make a new one.
+2. Designs never import from each other.
+3. Never rename or delete a design or template that is in the database: invitations store its id. Hide it in the admin console instead.
+4. Shared files (`GuestShell`, `sections/`, `app/globals.css`) change every invitation. After editing one, open several old designs too.
+5. Never edit a migration that has been applied; add a new one. New columns are optional or have a default, so old invitations keep working.
+6. Deploy the code first, then run the template's SQL.
+7. Run `npm run check:designs` before every commit that touches a template. It finds what TypeScript can't: a missing description, opening or link preview picture, migration or table row, a design that imports another, and a public page that loads every design.
+
+## Names and categories
+
+All designs stay side by side in `modules/designs/`, never in a folder per category: one design can suit several, and its folder name is also its id in the database and its picture folder.
+
+- A design made for one of the newer categories starts with it, so they sort together: `birthday-balloons`, `home-warm-welcome`, `business-gold-ribbon`.
+- A design for several categories has just its name: `golden-years`. The designs from before this rule keep their names.
+- Choose the folder name well, because it can't change later. The name customers see (`nameEn`, `nameKm`) is separate.
+
+A category needs its own form only when its fields differ from the couple's. Those forms will go in `modules/event-forms/<form>/` (`birthday`, `home`, `business`, `custom`); create each one when its category is built, not before.
+
 ## Add a design
 
 1. Copy a design folder that is close to the new one and rename it, e.g. `lotus-garden/`.
@@ -90,6 +110,8 @@ public/templates/<id>/   its images
    The planned Premium designs already have their rows (`20261223120000_template_collection.sql`), so they need no insert: use the same ids in `lib/mock-data.ts` (`velvet`, `parisian`, `moonlit`, `crystal`, `autumn`, `celestial`, `silk-stone`, `lavender`, `pearl`, `emerald`, `scarlet`, `harvest`, each with an `-engagement` twin). If the finished design changes a name or colour, `update` those rows in a new migration; an insert with `on conflict do nothing` would change nothing.
 5. Add it to the table above.
 6. The landing page and the picker show Premium templates by their opening screen: save a picture of it (390 × 720 screen, 640 px wide WebP) as `public/templates/openings/<template id>-km.webp` and `-en.webp`, and add the id to `PICTURES` in `shared/OpeningThumb.tsx`. Until then the card artwork shows. An `-engagement` twin needs its own two pictures but no entry. Retake them when the doors change. Then add the design to `MIDDLE` in `scripts/link-preview-art.mjs` and run it: that cuts the background of its link preview (`assets/link-previews/`) from the English picture, and no sample text may show around the card.
+7. Describe it in Khmer and English in `modules/marketing/design-copy.ts`, by its first template's id, for its public page and Google.
+8. Run `npm run check:designs` and `npm run build`, then open the new template and two or three old ones.
 
 ## Add an event type
 
